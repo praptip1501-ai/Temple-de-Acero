@@ -1,0 +1,66 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-contact",
+      "settings": {
+        "eyebrow": "Theme support",
+        "image": "shopify://shop_images/tda-prime-shaker-sunrise.png",
+        "image_heading": "Stuck on a setting? Tell us what you are building and we will help.",
+        "char_limit": 1000,
+        "show_topics": false,
+        "show_store_email": true,
+        "show_location": false,
+        "show_phone": false,
+        "show_order_number": false
+      }
+    },
+    "faq": {
+      "type": "product-faq",
+      "blocks": {
+        "docs": {
+          "type": "question",
+          "settings": {
+            "question": "Where can I find the theme documentation?",
+            "answer": "<p>The <a href=\"https://cdn.shopify.com/s/files/1/0687/3310/8374/files/temple-de-acero-documentation.md\">theme documentation</a> covers installation, theme settings, sections and blocks.</p>",
+            "open": true
+          }
+        },
+        "include": {
+          "type": "question",
+          "settings": {
+            "question": "What should I include in my request?",
+            "answer": "<p>Your store URL, theme version, the page where the issue happens, the steps to reproduce it, and your device and browser. Never send passwords or access tokens.</p>",
+            "open": false
+          }
+        },
+        "scope": {
+          "type": "question",
+          "settings": {
+            "question": "What does theme support cover?",
+            "answer": "<p>Setup questions, theme settings, and bugs in the theme's own code. Custom code changes and third-party apps are outside standard support.</p>",
+            "open": false
+          }
+        }
+      },
+      "block_order": ["docs", "include", "scope"],
+      "settings": {
+        "eyebrow": "Before you write",
+        "heading": "Quick answers",
+        "contact_text": "<p>If your question is not answered here, the form above reaches the theme team.</p>",
+        "contact_label": "",
+        "contact_link": "",
+        "color_scheme": "obsidian"
+      }
+    }
+  },
+  "order": ["main", "faq"]
+}

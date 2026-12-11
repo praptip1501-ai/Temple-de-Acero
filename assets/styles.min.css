@@ -12,6 +12,7 @@
     --container-xs: 20rem;
     --container-sm: 24rem;
     --container-md: 28rem;
+    --container-lg: 32rem;
     --container-xl: 36rem;
     --container-2xl: 42rem;
     --container-3xl: 48rem;
@@ -553,6 +554,15 @@
   .mb-8 {
     margin-bottom: calc(var(--spacing) * 8);
   }
+  .mb-10 {
+    margin-bottom: calc(var(--spacing) * 10);
+  }
+  .mb-12 {
+    margin-bottom: calc(var(--spacing) * 12);
+  }
+  .mb-14 {
+    margin-bottom: calc(var(--spacing) * 14);
+  }
   .line-clamp-1 {
     overflow: hidden;
     display: -webkit-box;
@@ -933,6 +943,9 @@
   .max-w-full {
     max-width: 100%;
   }
+  .max-w-lg {
+    max-width: var(--container-lg);
+  }
   .max-w-page {
     max-width: var(--spacing-page);
   }
@@ -1004,6 +1017,9 @@
   }
   .-rotate-2 {
     rotate: calc(2deg * -1);
+  }
+  .rotate-180 {
+    rotate: 180deg;
   }
   .\[transform\:translateY\(0\)\] {
     transform: translateY(0);
@@ -1319,6 +1335,10 @@
   .border-4 {
     border-style: var(--tw-border-style);
     border-width: 4px;
+  }
+  .border-\[2px\] {
+    border-style: var(--tw-border-style);
+    border-width: 2px;
   }
   .border-\[3px\] {
     border-style: var(--tw-border-style);
@@ -1703,6 +1723,9 @@
   .pe-3 {
     padding-inline-end: calc(var(--spacing) * 3);
   }
+  .pe-4 {
+    padding-inline-end: calc(var(--spacing) * 4);
+  }
   .pe-8 {
     padding-inline-end: calc(var(--spacing) * 8);
   }
@@ -1813,6 +1836,9 @@
   }
   .text-start {
     text-align: start;
+  }
+  .align-top {
+    vertical-align: top;
   }
   .font-body {
     font-family: var(--font-body);
@@ -2054,9 +2080,6 @@
   }
   .whitespace-nowrap {
     white-space: nowrap;
-  }
-  .text-\[\#F0F0E7\] {
-    color: #F0F0E7;
   }
   .text-\[var\(--color-on-surface\)\] {
     color: var(--color-on-surface);
@@ -2638,6 +2661,13 @@
       border-color: var(--scheme-accent);
     }
   }
+  .hover\:border-current {
+    &:hover {
+      @media (hover: hover) {
+        border-color: currentcolor;
+      }
+    }
+  }
   .hover\:border-interactive {
     &:hover {
       @media (hover: hover) {
@@ -2704,6 +2734,13 @@
       }
     }
   }
+  .hover\:text-current {
+    &:hover {
+      @media (hover: hover) {
+        color: currentcolor;
+      }
+    }
+  }
   .hover\:text-on-surface {
     &:hover {
       @media (hover: hover) {
@@ -2739,10 +2776,24 @@
       }
     }
   }
+  .hover\:opacity-75 {
+    &:hover {
+      @media (hover: hover) {
+        opacity: 75%;
+      }
+    }
+  }
   .hover\:opacity-80 {
     &:hover {
       @media (hover: hover) {
         opacity: 80%;
+      }
+    }
+  }
+  .hover\:opacity-85 {
+    &:hover {
+      @media (hover: hover) {
+        opacity: 85%;
       }
     }
   }
@@ -3938,6 +3989,11 @@
       grid-column: span 7 / span 7;
     }
   }
+  .lg\:col-span-8 {
+    @media (width >= 64rem) {
+      grid-column: span 8 / span 8;
+    }
+  }
   .lg\:col-span-9 {
     @media (width >= 64rem) {
       grid-column: span 9 / span 9;
@@ -4172,6 +4228,11 @@
       scale: var(--tw-scale-x) var(--tw-scale-y);
     }
   }
+  .rtl\:rotate-0 {
+    &:where(:dir(rtl), [dir="rtl"], [dir="rtl"] *) {
+      rotate: 0deg;
+    }
+  }
   .rtl\:transform-\[translateX\(-100\%\)\] {
     &:where(:dir(rtl), [dir="rtl"], [dir="rtl"] *) {
       transform: translateX(-100%);
@@ -4268,6 +4329,16 @@
     & svg {
       width: 100%;
       height: 100%;
+    }
+  }
+  .\[\&_ul\]\:m-0 {
+    & ul {
+      margin: 0;
+    }
+  }
+  .\[\&_ul\]\:ps-4 {
+    & ul {
+      padding-inline-start: calc(var(--spacing) * 4);
     }
   }
   .\[\&_ul\]\:ps-5 {
