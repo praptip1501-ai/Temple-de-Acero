@@ -1,0 +1,124 @@
+{%- comment -%}
+  Ticker chapter. A slow marquee of short lines with a visible pause control (WCAG 2.2.2: motion longer than 5s must be pausable).
+  It also pauses on hover and keyboard focus, and sits still under reduced motion or when the theme's motion setting is off.
+  The second copy exists only to close the loop visually, so it is hidden from assistive tech and its links leave the tab order.
+{%- endcomment -%}
+{{ 'section-ticker.css' | asset_url | stylesheet_tag }}
+<script type="module" src="{{ 'section-ticker.js' | asset_url }}"></script>
+
+{%- liquid
+  case section.settings.color_scheme
+    when 'citron'
+      assign scheme_class = 'ticker--citron'
+    when 'olive'
+      assign scheme_class = 'color-scheme-2'
+    else
+      assign scheme_class = 'color-scheme-1 ticker--horizon'
+  endcase
+  assign separator = section.settings.separator | default: '/'
+-%}
+
+{%- capture ticker_items -%}
+  {%- for block in section.blocks -%}
+    <li class="ticker__item flex shrink-0 items-center gap-8 pe-8" {{ block.shopify_attributes }}>
+      {%- if block.settings.link != blank -%}
+        <a href="{{ block.settings.link }}" class="no-underline text-current hover:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current motion-safe:transition-opacity">{{ block.settings.text | escape }}</a>
+      {%- else -%}
+        <span>{{ block.settings.text | escape }}</span>
+      {%- endif -%}
+      <span class="ticker__separator opacity-60" aria-hidden="true">{{ separator | escape }}</span>
+    </li>
+  {%- endfor -%}
+{%- endcapture -%}
+{%- capture repeat_items -%}
+  {%- for block in section.blocks -%}
+    <li aria-hidden="true" inert class="ticker__item flex shrink-0 items-center gap-8 pe-8">
+      {%- if block.settings.link != blank -%}
+        <a href="{{ block.settings.link }}" tabindex="-1" class="no-underline text-current hover:opacity-70 motion-safe:transition-opacity">{{ block.settings.text | escape }}</a>
+      {%- else -%}
+        <span>{{ block.settings.text | escape }}</span>
+      {%- endif -%}
+      <span class="ticker__separator opacity-60" aria-hidden="true">{{ separator | escape }}</span>
+    </li>
+  {%- endfor -%}
+{%- endcapture -%}
+
+{%- if section.blocks.size > 0 -%}
+  <ticker-strip
+    id="chapter-{{ section.index }}"
+    class="ticker relative flex items-stretch overflow-hidden {{ scheme_class }}"
+    style="--ticker-duration: {{ section.settings.speed }}s;"
+    role="region"
+    aria-label="{{ 'sections.ticker.label' | t | escape }}"
+  >
+    <div class="ticker__viewport relative min-w-0 flex-1 overflow-hidden">
+      <div class="ticker__track flex w-max py-3 text-sm font-medium uppercase tracking-[0.18em]">
+        {%- comment -%} Each copy repeats the items so a short list still spans wide screens. {%- endcomment -%}
+        <ul role="list" class="ticker__list flex shrink-0 m-0 p-0 list-none">
+          {{ ticker_items }}{{ repeat_items }}{{ repeat_items }}
+        </ul>
+        <ul role="list" class="ticker__list ticker__list--clone flex shrink-0 m-0 p-0 list-none" aria-hidden="true" inert>
+          {{ repeat_items }}{{ repeat_items }}{{ repeat_items }}
+        </ul>
+      </div>
+    </div>
+
+    {%- if section.settings.show_pause -%}
+      <button
+        type="button"
+        class="ticker__toggle relative z-10 inline-flex shrink-0 items-center justify-center min-w-touch-target min-h-touch-target px-4 cursor-pointer text-current border-s border-current/25 bg-inherit hover:opacity-70 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-current motion-safe:transition-[opacity,transform] motion-safe:active:scale-[0.93]"
+        aria-label="{{ 'sections.ticker.pause' | t | escape }}"
+        data-label-pause="{{ 'sections.ticker.pause' | t | escape }}"
+        data-label-play="{{ 'sections.ticker.play' | t | escape }}"
+      >
+        <svg class="ticker__icon-pause size-3.5" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12"/><rect x="8.5" y="1" width="3.5" height="12"/></svg>
+        <svg class="ticker__icon-play size-3.5" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M3 1v12l10-6z"/></svg>
+      </button>
+    {%- endif -%}
+  </ticker-strip>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.ticker.name",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "t:sections.chapter.color_scheme",
+      "default": "horizon",
+      "options": [
+        { "value": "horizon", "label": "t:sections.ticker.scheme_horizon" },
+        { "value": "citron", "label": "t:sections.chapter.scheme_citron" },
+        { "value": "olive", "label": "t:sections.chapter.scheme_olive" }
+      ]
+    },
+    { "type": "range", "id": "speed", "label": "t:sections.ticker.speed", "info": "t:sections.ticker.speed_info", "min": 20, "max": 120, "step": 5, "unit": "s", "default": 60 },
+    { "type": "text", "id": "separator", "label": "t:sections.ticker.separator", "default": "/" },
+    { "type": "checkbox", "id": "show_pause", "label": "t:sections.ticker.show_pause", "info": "t:sections.ticker.show_pause_info", "default": true }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "t:sections.ticker.item",
+      "settings": [
+        { "type": "text", "id": "text", "label": "t:sections.ticker.text", "default": "Featured collection" },
+        { "type": "url", "id": "link", "label": "t:sections.ticker.link" }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [
+    {
+      "name": "t:sections.ticker.name",
+      "blocks": [
+        { "type": "item", "settings": { "text": "Featured collection" } },
+        { "type": "item", "settings": { "text": "New arrivals" } },
+        { "type": "item", "settings": { "text": "Everyday essentials" } },
+        { "type": "item", "settings": { "text": "Curated sets" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,15 @@
+/* Newsletter close: the arrow leans forward on hover, exit faster than entry. */
+.close__arrow {
+  transition: translate 160ms var(--ease-ui);
+}
+
+.close__form button:hover .close__arrow,
+.close__form button:focus-visible .close__arrow {
+  translate: 0.25rem 0;
+  transition-duration: 240ms;
+}
+
+[dir='rtl'] .close__arrow { scale: -1 1; }
+[dir='rtl'] .close__form button:hover .close__arrow { translate: -0.25rem 0; }
+
+html[data-motion='off'] .close__arrow { transition: none; }

@@ -1,0 +1,91 @@
+{%- assign scheme = section.settings.color_scheme.id | default: 'scheme-3' -%}
+
+<section class="customer-page chapter color-{{ scheme }}" aria-labelledby="account-title-{{ section.id }}">
+  <div class="max-w-page mx-auto px-margin pt-12 md:pt-16 pb-20 md:pb-28">
+    <header class="pb-10 mb-12 border-b-[3px] border-current flex flex-wrap items-end justify-between gap-6">
+      <div class="flex flex-col gap-3">
+        <p class="m-0 flex items-center gap-3 text-xs uppercase tracking-[0.2em]">
+          <span class="block w-8 h-px bg-current" aria-hidden="true"></span>{{ 'customer.account.title' | t }}
+        </p>
+        <h1 id="account-title-{{ section.id }}" class="m-0 font-heading text-5xl md:text-7xl leading-[0.92] tracking-tight text-balance">
+          {{- customer.name | default: customer.email | escape -}}
+        </h1>
+      </div>
+      <a href="{{ routes.account_logout_url }}" class="listing-link inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.16em] text-current no-underline border-b pb-1 hover:opacity-75">
+        {{ 'customer.log_out' | t }}
+      </a>
+    </header>
+
+    <div class="grid gap-12 lg:grid-cols-12 lg:gap-16 items-start">
+      <div class="lg:col-span-8 flex flex-col gap-6">
+        <h2 class="m-0 font-heading text-3xl tracking-tight">{{ 'customer.orders.title' | t }}</h2>
+
+        {%- paginate customer.orders by 20 -%}
+          {%- if customer.orders.size > 0 -%}
+            <div class="overflow-x-auto border-t border-[var(--scheme-border)]">
+              <table class="w-full border-collapse text-start text-sm">
+                <thead>
+                  <tr class="border-b border-current text-xs uppercase tracking-[0.16em] text-[var(--scheme-muted)]">
+                    <th scope="col" class="py-3 pe-4 text-start font-medium">{{ 'customer.orders.order_number' | t }}</th>
+                    <th scope="col" class="py-3 pe-4 text-start font-medium">{{ 'customer.orders.date' | t }}</th>
+                    <th scope="col" class="py-3 pe-4 text-start font-medium">{{ 'customer.orders.payment_status' | t }}</th>
+                    <th scope="col" class="py-3 pe-4 text-start font-medium">{{ 'customer.orders.fulfillment_status' | t }}</th>
+                    <th scope="col" class="py-3 text-end font-medium">{{ 'customer.orders.total' | t }}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {%- for order in customer.orders -%}
+                    <tr class="border-b border-[var(--scheme-border)]">
+                      <td class="py-4 pe-4 font-medium">
+                        <a href="{{ order.customer_url }}" class="text-current underline underline-offset-4 hover:opacity-75" aria-label="{{ 'customer.orders.order_number_link' | t: number: order.name }}">{{ order.name }}</a>
+                      </td>
+                      <td class="py-4 pe-4 text-[var(--scheme-muted)]">{{ order.created_at | time_tag: format: 'date' }}</td>
+                      <td class="py-4 pe-4">{{ order.financial_status_label }}</td>
+                      <td class="py-4 pe-4">{{ order.fulfillment_status_label }}</td>
+                      <td class="py-4 text-end font-medium tabular-nums"><bdi>{{ order.total_net_amount | money_with_currency }}</bdi></td>
+                    </tr>
+                  {%- endfor -%}
+                </tbody>
+              </table>
+            </div>
+
+            <div class="mt-8">
+              {% render 'listing-pagination', paginate: paginate %}
+            </div>
+          {%- else -%}
+            <p class="m-0 py-8 border-t border-[var(--scheme-border)] text-base text-[var(--scheme-muted)]">{{ 'customer.orders.none' | t }}</p>
+          {%- endif -%}
+        {%- endpaginate -%}
+      </div>
+
+      <aside class="lg:col-span-4 border-t-[3px] border-current pt-6 flex flex-col gap-5">
+        <h2 class="m-0 font-heading text-3xl tracking-tight">{{ 'customer.account.details' | t }}</h2>
+        <div class="text-sm leading-relaxed text-[var(--scheme-muted)] [&_p]:m-0">
+          {{ customer.default_address | format_address }}
+        </div>
+        <p class="m-0">
+          <a href="{{ routes.account_addresses_url }}" class="listing-link inline-flex items-center gap-3 text-xs font-medium uppercase tracking-[0.16em] text-current no-underline border-b pb-1">
+            {{ 'customer.account.view_addresses' | t }} ({{ customer.addresses_count }})
+            <span class="inline-flex rtl:-scale-x-100" aria-hidden="true">{%- render 'icon-line-arrow', length: 20 -%}</span>
+          </a>
+        </p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.main_account.name",
+  "tag": "div",
+  "class": "section-main-account",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.chapter.color_scheme",
+      "default": "scheme-3"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,739 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "settings": {
+    "motion": "Pohyb",
+    "motion_enabled": "Povolit animace",
+    "motion_enabled_info": "Vypnutím zastavíte veškerý pohyb včetně běžícího pásu a efektů při zobrazení. Návštěvníci, kteří si v zařízení nastavili omezení pohybu, animace nikdy neuvidí.",
+    "cart": "Košík",
+    "free_shipping_threshold": "Hranice pro dopravu zdarma",
+    "free_shipping_threshold_info": "V měně vašeho obchodu. V košíku zobrazí ukazatel průběhu. Nastavte částku dopravy zdarma, kterou skutečně nabízíte, nebo ponechte 0 a ukazatel se skryje.",
+    "cart_upsell": "Hodí se k",
+    "cart_upsell_enabled": "Zobrazit návrhy v panelu košíku",
+    "cart_upsell_heading": "Nadpis",
+    "cart_upsell_heading_info": "Ponechte prázdné pro „Hodí se k“.",
+    "cart_upsell_collection": "Doporučené produkty",
+    "cart_upsell_collection_info": "Produkty z této kolekce se doporučují v panelu košíku. Položky již v košíku se přeskočí.",
+    "cart_upsell_limit": "Počet produktů",
+    "social_media": "Sociální sítě",
+    "social_accounts": "Účty",
+    "social_instagram": "Instagram",
+    "social_tiktok": "TikTok",
+    "social_youtube": "YouTube",
+    "social_facebook": "Facebook",
+    "social_x": "X (Twitter)",
+    "social_pinterest": "Pinterest",
+    "social_strava": "Strava",
+    "border_radius": "Poloměr ohraničení",
+    "colors": "Barvy",
+    "fonts": "Písma",
+    "secondary_background": "Sekundární pozadí",
+    "accent": "Akcent",
+    "button_label": "Popisek tlačítka",
+    "background_gradient": "Přechod pozadí"
+  },
+  "sections": {
+    "groups": {
+      "header": "Záhlaví",
+      "footer": "Zápatí"
+    },
+    "header": {
+      "name": "Záhlaví"
+    },
+    "footer": {
+      "name": "Zápatí",
+      "brand": "Značka",
+      "heading": "Nadpis",
+      "logo": "Logo",
+      "logo_height": "Výška loga",
+      "logo_info": "Pokud nevyberete jiné, použije se logo z nastavení značky.",
+      "menu": "Nabídka",
+      "menu_heading_info": "Ponechte prázdné, chcete-li použít název nabídky.",
+      "newsletter": "Přihlášení k odběru novinek",
+      "show_localization": "Zobrazit výběr země a jazyka",
+      "show_localization_info": "Výběr se zobrazí, když prodáváte ve více než jedné zemi nebo jazyce.",
+      "show_payment_icons": "Zobrazit ikony plateb",
+      "show_policies": "Zobrazit odkazy na zásady",
+      "show_social": "Zobrazit odkazy na sociální sítě",
+      "show_social_info": "Účty přidáte v Nastavení motivu > Sociální sítě.",
+      "show_wordmark": "Zobrazit název obchodu jako slovní značku",
+      "text": "Text",
+      "text_block": "Text",
+      "hide_newsletter_on_home": "Skrýt přihlášení k odběru novinek na domovské stránce",
+      "hide_newsletter_on_home_info": "Použijte, když domovská stránka již končí vlastní kapitolou s přihlášením, aby zákazníci viděli jen jeden formulář.",
+      "wordmark_text": "Text logotypu",
+      "wordmark_text_info": "Používá se také v řádku autorských práv. Ponechte prázdné pro použití názvu obchodu.",
+      "enable_follow_on_shop": "Enable Follow on Shop"
+    },
+    "custom_liquid": {
+      "name": "Vlastní Liquid",
+      "liquid": "Kód Liquid",
+      "liquid_info": "Přidejte úryvky kódu aplikací nebo jiný kód Liquid a vytvořte pokročilé úpravy.",
+      "padding": "Svislé odsazení",
+      "width": "Šířka",
+      "width_page": "Šířka stránky",
+      "width_full": "Plná šířka"
+    },
+    "chapter": {
+      "timestamp": "Časový údaj",
+      "timestamp_info": "Volitelný čas dne, například 05:30.",
+      "next_label": "Odkaz na další kapitolu",
+      "next_label_info": "Odkazuje na sekci níže. Ponechte prázdné, chcete-li odkaz skrýt.",
+      "color_scheme": "Barevné schéma",
+      "scheme_obsidian": "Obsidián",
+      "scheme_olive": "Tmavá olivová",
+      "scheme_chalk": "Křída",
+      "scheme_citron": "Citron"
+    },
+    "hero": {
+      "name": "Hero",
+      "image": "Obrázek",
+      "mobile_image": "Obrázek pro mobilní zařízení",
+      "mobile_image_info": "Volitelné. Zobrazuje se na obrazovkách užších než 750 px.",
+      "height": "Výška",
+      "height_medium": "Střední",
+      "height_large": "Velká",
+      "height_full": "Celá obrazovka",
+      "overlay": "Neprůhlednost překryvu",
+      "content_position": "Umístění obsahu",
+      "position_bottom_start": "Dole na začátku",
+      "position_center_start": "Uprostřed na začátku",
+      "position_bottom_center": "Dole uprostřed",
+      "heading": "Nadpis",
+      "heading_size": "Velikost nadpisu",
+      "size_large": "Velký",
+      "size_extra_large": "Extra velký",
+      "text": "Text",
+      "button": "Tlačítko",
+      "button_label": "Popisek",
+      "button_link": "Odkaz",
+      "button_style": "Styl",
+      "style_primary": "Primární",
+      "style_secondary": "Sekundární",
+      "button_label_1": "First button label",
+      "button_link_1": "First button link",
+      "button_label_2": "Second button label",
+      "button_link_2": "Second button link"
+    },
+    "ticker": {
+      "name": "Běžící pás",
+      "item": "Položka",
+      "text": "Text",
+      "link": "Odkaz",
+      "speed": "Délka smyčky",
+      "speed_info": "Počet sekund jedné celé smyčky. Vyšší hodnota znamená pomalejší pohyb.",
+      "separator": "Oddělovač",
+      "show_pause": "Zobrazit tlačítko pozastavení",
+      "show_pause_info": "Ponechte zapnuté: vše, co se pohybuje déle než pět sekund, musí mít ovládání pozastavení, aby splňovalo pravidla přístupnosti.",
+      "scheme_horizon": "Linie obzoru"
+    },
+    "prime": {
+      "name": "Příběh s připnutým obrázkem",
+      "image": "Obrázek",
+      "image_position": "Umístění obrázku",
+      "position_start": "Začátek",
+      "position_end": "Konec",
+      "heading": "Nadpis",
+      "intro": "Úvod",
+      "step": "Krok",
+      "step_label": "Popisek",
+      "step_heading": "Nadpis",
+      "step_text": "Text",
+      "button": "Tlačítko",
+      "button_label": "Popisek",
+      "button_link": "Odkaz",
+      "step_image": "Obrázek při najetí",
+      "step_image_info": "Nahradí obrázek sekce, když na počítači najedete myší na tento krok."
+    },
+    "quick_view": {
+      "name": "Rychlý náhled",
+      "show_vendor": "Zobrazit dodavatele",
+      "show_description": "Zobrazit krátký popis"
+    },
+    "collection_goals": {
+      "name": "Navigátor cílů",
+      "eyebrow": "Štítek",
+      "show_count": "Zobrazit počet produktů",
+      "show_all": "Zobrazit odkaz na všechny produkty",
+      "goal": "Cíl",
+      "collection": "Kolekce",
+      "collection_info": "Dlaždice sem odkazuje, používá její obrázek, pokud nevyberete jiný, a zvýrazní se, když ji zákazníci procházejí.",
+      "image": "Obrázek",
+      "title": "Název",
+      "title_info": "Ponechte prázdné, chcete-li použít název kolekce.",
+      "timestamp": "Denní doba",
+      "timestamp_info": "Volitelné, například 06:00."
+    },
+    "goals": {
+      "name": "Nakupovat podle cíle",
+      "heading": "Nadpis",
+      "intro": "Úvod",
+      "goal": "Cíl",
+      "collection": "Kolekce",
+      "collection_info": "Dlaždice odkazuje sem a používá obrázek kolekce, pokud níže nevyberete jiný.",
+      "image": "Obrázek",
+      "title": "Název",
+      "title_info": "Ponechte prázdné, chcete-li použít název kolekce.",
+      "text": "Krátký popis",
+      "show_count": "Zobrazit počet produktů"
+    },
+    "range": {
+      "name": "Posuvník produktů",
+      "heading": "Nadpis",
+      "intro": "Úvod",
+      "collection": "Kolekce",
+      "collection_info": "Zobrazí tuto kolekci v jejím vlastním pořadí. Nezobrazujte stejné produkty jako v sekci Produkt v centru pozornosti.",
+      "products_to_show": "Počet zobrazených produktů",
+      "show_vendor": "Zobrazit dodavatele",
+      "view_all": "Popisek odkazu Zobrazit vše"
+    },
+    "spotlight": {
+      "name": "Produkt v centru pozornosti",
+      "product": "Produkt",
+      "image_position": "Umístění obrázku",
+      "show_detail": "Zobrazit druhý obrázek jako detailní výřez",
+      "heading": "Nadtitulek",
+      "title": "Název produktu",
+      "price": "Cena",
+      "variant_picker": "Výběr varianty",
+      "buy_buttons": "Tlačítka nákupu",
+      "show_dynamic_checkout": "Zobrazit tlačítka dynamické pokladny",
+      "description": "Popis",
+      "text": "Text",
+      "text_label": "Text",
+      "spec": "Řádek specifikace",
+      "spec_label": "Popisek",
+      "spec_value": "Hodnota",
+      "custom_liquid": "Vlastní Liquid",
+      "custom_liquid_label": "Kód Liquid",
+      "custom_liquid_info": "Přidejte úryvky kódu aplikací nebo jiný kód Liquid."
+    },
+    "label": {
+      "name": "Nutriční štítek",
+      "heading": "Nadpis",
+      "intro": "Úvod",
+      "serving": "Řádek porce",
+      "column_ours": "Nadpis prvního sloupce",
+      "column_other": "Nadpis druhého sloupce",
+      "show_other": "Zobrazit srovnávací sloupec",
+      "row": "Řádek",
+      "row_label": "Živina nebo vlastnost",
+      "row_ours": "Hodnota v prvním sloupci",
+      "row_other": "Hodnota ve druhém sloupci",
+      "row_emphasis": "Zvýraznit tento řádek",
+      "footnote": "Poznámka pod čarou",
+      "footnote_info": "Uvádějte jen údaje, které můžete ověřit."
+    },
+    "stacks": {
+      "name": "Sady produktů",
+      "heading": "Nadpis",
+      "intro": "Úvod",
+      "stack": "Sada",
+      "stack_title": "Název",
+      "stack_text": "Popis",
+      "stack_products": "Produkty",
+      "stack_products_info": "Vyberte až 3 produkty.",
+      "show_total": "Zobrazit celkovou cenu"
+    },
+    "recover": {
+      "name": "Obrázek s paralaxou",
+      "image": "Obrázek",
+      "height": "Výška",
+      "overlay": "Neprůhlednost překryvu",
+      "heading": "Nadpis",
+      "text": "Text",
+      "button": "Tlačítko",
+      "button_label": "Popisek",
+      "button_link": "Odkaz"
+    },
+    "close": {
+      "name": "Závěrečný newsletter",
+      "heading": "Nadpis",
+      "text": "Text",
+      "show_form": "Zobrazit formulář pro přihlášení",
+      "form_info": "Přihlášení se přidají do seznamu zákazníků se souhlasem s e-mailovým marketingem."
+    },
+    "main_product": {
+      "name": "Informace o produktu",
+      "media": "Média",
+      "media_ratio": "Poměr stran médií",
+      "ratio_natural": "Přirozený (bez oříznutí)",
+      "ratio_portrait": "Na výšku (4:5)",
+      "ratio_square": "Čtverec",
+      "media_numbers": "Zobrazit čísla médií",
+      "enable_zoom": "Povolit přiblížení obrázků",
+      "show_sticky": "Zobrazit připnutý panel pro přidání do košíku",
+      "vendor": "Dodavatel",
+      "title": "Název",
+      "eyebrow": "Zobrazit typ produktu nad názvem",
+      "price": "Cena",
+      "show_tax": "Zobrazit poznámku o dani",
+      "show_installments": "Zobrazit Shop Pay Installments",
+      "variant_picker": "Výběr varianty",
+      "picker_style": "Styl",
+      "style_swatch": "Vzorky",
+      "style_buttons": "Tlačítka",
+      "style_dropdown": "Rozbalovací nabídka",
+      "buy_buttons": "Tlačítka nákupu",
+      "show_quantity": "Zobrazit výběr množství",
+      "show_dynamic_checkout": "Zobrazit tlačítka dynamické pokladny",
+      "show_gift_card_recipient": "Zobrazit formulář příjemce dárkové karty",
+      "gift_info": "Umožní zákazníkům poslat dárkovou kartu jiné osobě ve zvolený den.",
+      "pickup": "Dostupnost vyzvednutí",
+      "description": "Popis",
+      "nutrition": "Panel informací",
+      "nutrition_heading": "Nadpis",
+      "nutrition_serving": "Poznámka k tabulce",
+      "nutrition_rows": "Řádky",
+      "nutrition_rows_info": "Jeden řádek na položku ve formátu Popisek | Hodnota, pro nutriční hodnoty, péči nebo specifikace. Začněte řádek znakem *, chcete-li ho zvýraznit. Připojte metapole pro hodnoty jednotlivých produktů.",
+      "nutrition_footnote": "Poznámka pod čarou",
+      "spec": "Řádek specifikace",
+      "spec_label": "Popisek",
+      "spec_value": "Hodnota",
+      "collapsible": "Sbalitelný řádek",
+      "collapsible_heading": "Nadpis",
+      "collapsible_content": "Obsah",
+      "collapsible_page": "Obsah stránky",
+      "collapsible_open": "Ve výchozím stavu otevřený",
+      "text": "Text",
+      "custom_liquid": "Vlastní Liquid",
+      "collapsible_policy": "Zásady obchodu",
+      "collapsible_policy_info": "Zobrazí shrnutí zásad s odkazem na ně. Řádek se skryje, když nemá obsah a zásady jsou prázdné.",
+      "collapsible_policy_none": "Žádné",
+      "collapsible_policy_shipping": "Zásady dopravy",
+      "collapsible_policy_refund": "Zásady vrácení peněz",
+      "collapsible_policy_both": "Zásady dopravy a vrácení peněz",
+      "media_layout": "Rozvržení galerie",
+      "layout_thumbnails": "Posuvník s náhledy",
+      "layout_grid": "Skládaná mřížka",
+      "thumbnail_position": "Umístění náhledů",
+      "thumbnail_position_info": "Platí pro rozvržení posuvníku s náhledy. Na mobilu jsou náhledy vždy dole.",
+      "thumbs_below": "Pod obrázkem",
+      "thumbs_left": "Vlevo od obrázku",
+      "info_style": "Styl informací o produktu",
+      "info_plain": "Jednoduchý",
+      "info_boxed": "V rámečku",
+      "style_cards": "Karty s fotkami",
+      "collapsible_placement": "Umístění",
+      "collapsible_placement_info": "Možnost Pod galerií se na počítači zobrazí pod médii, na mobilu za informacemi o produktu.",
+      "placement_info": "Sloupec s informacemi o produktu",
+      "placement_media": "Pod galerií",
+      "corner_radius": "Zaoblení rohů",
+      "corner_radius_info": "Zaoblí obrázky, náhledy, karty variant, videa a informace o produktu v rámečku.",
+      "video_reel": "Pás videí",
+      "reel_heading": "Nadpis",
+      "reel_text": "Text",
+      "reel_videos": "Videa",
+      "reel_videos_info": "Přidejte až šest krátkých videí. Nejlépe fungují videa na výšku.",
+      "reel_video": "Video",
+      "reel_video_1": "Video 1",
+      "reel_video_2": "Video 2",
+      "reel_video_3": "Video 3",
+      "reel_video_4": "Video 4",
+      "reel_video_5": "Video 5",
+      "reel_video_6": "Video 6"
+    },
+    "related": {
+      "name": "Související produkty",
+      "heading": "Nadpis",
+      "limit": "Počet zobrazených produktů",
+      "intent": "Typ doporučení",
+      "intent_related": "Související",
+      "intent_complementary": "Doplňkové",
+      "info": "Doporučení se vytvářejí z vašich objednávek a údajů o produktech. Doplňkové produkty můžete nastavit v aplikaci Search & Discovery."
+    },
+    "assurance": {
+      "name": "Pás záruk",
+      "label": "Přístupný popisek",
+      "label_info": "Čtečky obrazovky ho přečtou jako název tohoto pásu.",
+      "promise": "Záruka",
+      "icon": "Ikona",
+      "icon_none": "Žádná",
+      "icon_truck": "Doručení",
+      "icon_return": "Vrácení",
+      "icon_lock": "Zabezpečené",
+      "icon_flask": "Testované",
+      "icon_leaf": "Přírodní",
+      "icon_check": "Zaškrtnutí",
+      "title": "Název",
+      "text": "Text"
+    },
+    "formula": {
+      "name": "Co obsahuje",
+      "eyebrow": "Nadtitulek",
+      "heading": "Nadpis",
+      "heading_info": "Ponechte prázdné, chcete-li použít název produktu.",
+      "intro": "Úvod",
+      "serving": "Poznámka k tabulce",
+      "serving_info": "Například: Na porci (10 g) nebo Rozměry v cm.",
+      "rows": "Řádky",
+      "rows_info": "Jedna položka na řádek: Název | Hodnota | Poznámka, například složka a její dávka nebo materiál a jeho podíl. Připojte pole produktu, aby každý produkt zobrazoval vlastní údaje. Když je prázdné, použijí se bloky položek.",
+      "ingredient": "Položka",
+      "ingredient_name": "Název",
+      "ingredient_dose": "Hodnota",
+      "ingredient_purpose": "Poznámka"
+    },
+    "editorial": {
+      "name": "Při používání",
+      "image": "Obrázek",
+      "image_info": "Připojte pole obrázku produktu, aby se u každého produktu zobrazila jiná fotka. Když je prázdné, použije se poslední obrázek produktu, pokud má aspoň tři.",
+      "height": "Výška",
+      "height_medium": "Střední",
+      "height_large": "Velká",
+      "height_full": "Celá obrazovka",
+      "overlay": "Síla překryvu",
+      "eyebrow": "Nadtitulek",
+      "heading": "Nadpis",
+      "text": "Text",
+      "color_scheme_info": "Nastavuje barvy překryvu a textu."
+    },
+    "timing": {
+      "name": "Kam zapadá do vašeho dne",
+      "eyebrow": "Nadtitulek",
+      "heading": "Nadpis",
+      "intro": "Úvod",
+      "lit_label": "Popisek zvýraznění",
+      "hide_unmatched": "Skrýt, když žádný okamžik neodpovídá",
+      "hide_unmatched_info": "Skryje sekci u produktů, které neodpovídají žádnému okamžiku podle štítku nebo zvýraznění.",
+      "moment": "Okamžik",
+      "time": "Čas",
+      "title": "Název",
+      "text": "Text",
+      "tags": "Štítky nebo typy produktů",
+      "tags_info": "Oddělené čárkami. Okamžik se zvýrazní u produktů s kterýmkoli z těchto štítků nebo s jedním z těchto typů produktu.",
+      "highlight": "Vždy zvýraznit"
+    },
+    "faq": {
+      "name": "Otázky",
+      "eyebrow": "Nadtitulek",
+      "heading": "Nadpis",
+      "contact_text": "Kontaktní text",
+      "contact_label": "Popisek kontaktního odkazu",
+      "contact_link": "Kontaktní odkaz",
+      "question": "Otázka",
+      "answer": "Odpověď",
+      "open": "Ve výchozím stavu otevřená"
+    },
+    "main_collection": {
+      "name": "Kolekce",
+      "show_quick_actions": "Zobrazit rychlý náhled a přidání do košíku na kartách produktů",
+      "show_image": "Zobrazit obrázek kolekce",
+      "show_description": "Zobrazit popis kolekce",
+      "grid": "Mřížka produktů",
+      "products_per_page": "Produkty na stránku",
+      "columns_desktop": "Sloupce na počítači",
+      "show_vendor": "Zobrazit dodavatele",
+      "filtering": "Filtrování a řazení",
+      "enable_filtering": "Povolit filtrování",
+      "enable_filtering_info": "Filtry upravíte v aplikaci Search & Discovery.",
+      "enable_sorting": "Povolit řazení",
+      "filter_style": "Styl filtru na počítači",
+      "filter_style_info": "Na počítači se postranní panel otevře vedle produktů a posune je doprava. Na mobilu se vždy používá výsuvný panel.",
+      "filter_style_sidebar": "Postranní panel, na začátku zavřený",
+      "filter_style_sidebar_open": "Postranní panel, na začátku otevřený",
+      "filter_style_drawer": "Výsuvný panel"
+    },
+    "main_search": {
+      "name": "Výsledky vyhledávání",
+      "results_per_page": "Výsledky na stránku"
+    },
+    "main_cart": {
+      "name": "Košík",
+      "show_accelerated": "Zobrazit tlačítka zrychlené pokladny",
+      "show_note": "Zobrazit poznámku k objednávce"
+    },
+    "main_blog": {
+      "name": "Blog",
+      "eyebrow": "Nadtitulek",
+      "intro": "Úvod",
+      "show_tags": "Zobrazit filtry témat",
+      "feature_first": "Zvýraznit nejnovější příběh",
+      "articles_per_page": "Příběhy na stránku",
+      "show_excerpt": "Zobrazit úryvek",
+      "show_author": "Zobrazit autora"
+    },
+    "main_article": {
+      "name": "Článek",
+      "show_image": "Zobrazit hlavní obrázek"
+    },
+    "main_page": {
+      "name": "Stránka",
+      "eyebrow": "Nadtitulek",
+      "width": "Šířka obsahu",
+      "width_narrow": "Šířka pro čtení",
+      "width_wide": "Plná šířka"
+    },
+    "main_contact": {
+      "name": "Kontaktní formulář",
+      "show_phone": "Zobrazit pole pro telefon",
+      "show_order_number": "Zobrazit pole pro číslo objednávky",
+      "detail": "Kontaktní údaj",
+      "detail_label": "Popisek",
+      "detail_value": "Údaj",
+      "image": "Obrázek",
+      "char_limit": "Limit znaků zprávy",
+      "image_heading": "Prohlášení k obrázku",
+      "show_location": "Zobrazit sídlo obchodu",
+      "show_store_email": "Zobrazit e-mail obchodu",
+      "show_topics": "Zobrazit výběr tématu"
+    },
+    "main_list_collections": {
+      "name": "Seznam kolekcí",
+      "layout": "Rozvržení",
+      "layout_index": "Rejstřík",
+      "layout_grid": "Mřížka",
+      "per_page": "Kolekce na stránku",
+      "layout_large": "Velká",
+      "show_header": "Zobrazit nadpis stránky",
+      "show_header_info": "Vypněte, když nad tímto seznamem leží sekce banneru.",
+      "show_view_toggle": "Umožnit zákazníkům přepínat zobrazení",
+      "show_view_toggle_info": "Zobrazuje tlačítka Mřížka, Seznam a Velké. Volba zákazníka se uloží na jeho zařízení."
+    },
+    "main_404": {
+      "name": "Stránka 404",
+      "image": "Obrázek"
+    },
+    "main_password": {
+      "name": "Stránka s heslem",
+      "logo": "Logo",
+      "logo_height": "Výška loga",
+      "image": "Obrázek",
+      "image_info": "Na velkých obrazovkách se zobrazí vedle zprávy. Pokud nevyberete jiný, použije se titulní obrázek značky."
+    },
+    "collections_banner": {
+      "eyebrow": "Nadtitulek",
+      "heading": "Nadpis",
+      "text": "Úvod",
+      "name": "Banner kolekcí"
+    },
+    "main_login": {
+      "name": "Customer login"
+    },
+    "main_register": {
+      "name": "Customer registration"
+    },
+    "main_account": {
+      "name": "Customer account"
+    },
+    "main_order": {
+      "name": "Customer order"
+    },
+    "main_addresses": {
+      "name": "Customer addresses"
+    },
+    "main_activate_account": {
+      "name": "Activate account"
+    },
+    "main_reset_password": {
+      "name": "Reset password"
+    }
+  },
+  "general": {
+    "background": "Pozadí",
+    "buttons": "Tlačítka",
+    "cards": "Karty",
+    "color": "Barva",
+    "collection": "Kolekce",
+    "default": "Výchozí",
+    "forms": "Formuláře",
+    "link": "Odkaz",
+    "pill": "Pilulka",
+    "rounded": "Zaoblené",
+    "sharp": "Ostré",
+    "size": "Velikost",
+    "small": "Malá",
+    "style": "Styl",
+    "text_style": "Styl textu",
+    "transparent": "Průhledné",
+    "video": "Video",
+    "alignment": "Zarovnání",
+    "none": "Žádné",
+    "medium": "Střední",
+    "large": "Velká",
+    "corner_radius": "Poloměr rohu"
+  },
+  "variants": {
+    "typography_size": {
+      "2xl": "2XL",
+      "xl": "XL",
+      "l": "L",
+      "m": "M",
+      "s": "S"
+    },
+    "text_style": {
+      "display": "Zobrazení",
+      "heading_xl": "Nadpis XL",
+      "heading_lg": "Nadpis LG",
+      "heading_md": "Nadpis MD",
+      "heading_sm": "Nadpis SM",
+      "body_lg": "Text LG",
+      "body": "Text",
+      "body_sm": "Text – malý",
+      "overline": "Nadřádek"
+    },
+    "quantity_selector": {
+      "outlined": "S obrysem",
+      "filled": "Vyplněné"
+    },
+    "button": {
+      "custom": "Vlastní",
+      "outline": "Obrys",
+      "plain": "Jednoduché",
+      "primary": "Primární",
+      "secondary": "Sekundární"
+    },
+    "variant_picker": {
+      "style": {
+        "swatch": "Vzorek",
+        "buttons": "Tlačítka",
+        "dropdown": "Rozevírací nabídka"
+      }
+    }
+  },
+  "blocks": {
+    "heading": "Nadpis",
+    "overline": "Nadřádek",
+    "button": "Tlačítko",
+    "container": "Kontejner",
+    "container_settings": {
+      "fill": "Výplň",
+      "fill_info": "Automatické nastavení zachová stávající pozadí.",
+      "fill_automatic": "Automaticky",
+      "background_image": "Obrázek na pozadí",
+      "padding": "Vnitřní okraj",
+      "padding_small": "Malý",
+      "padding_medium": "Střední",
+      "padding_large": "Velký",
+      "padding_extra_large": "Extra velký"
+    },
+    "featured_collection": "Doporučená kolekce",
+    "image": "Obrázek",
+    "link": "Odkaz",
+    "image_settings": {
+      "image": "Obrázek",
+      "aspect_ratio": "Poměr",
+      "auto": "Auto",
+      "square": "Čtverec",
+      "portrait": "Na výšku"
+    },
+    "logo": "Logo",
+    "logo_settings": {
+      "image": "Obrázek loga",
+      "image_info": "Vlastní obrázek loga pro toto umístění.",
+      "height_info": "Použije se pouze tehdy, když je vybrána možnost vlastní velikosti.",
+      "size": "Velikost",
+      "size_small": "Malá",
+      "size_medium": "Střední",
+      "size_large": "Velká",
+      "size_custom": "Vlastní",
+      "height": "Výška loga"
+    },
+    "main_menu": "Hlavní menu",
+    "basic_menu": "Základní menu",
+    "header": "Záhlaví",
+    "footer": "Zápatí",
+    "menu_settings": {
+      "menu": "Nabídka",
+      "menu_info": "Vyberte, kterou navigační nabídku chcete zobrazit.",
+      "dropdown_color": "Barva rozevírací nabídky",
+      "mega_menu": "Mega menu",
+      "mega_menu_info": "Položky nabídky s jednou úrovní pododkazů otevřou panel přes celou šířku s velkým písmem a náhledovým obrázkem. Hlubší nabídky si ponechají standardní rozbalovací seznam."
+    },
+    "card": "Karta",
+    "product_card": "Karta produktu",
+    "collection_card": "Karta kolekce",
+    "article_card": "Karta článku",
+    "text": "Text",
+    "richtext": "Formátovaný text",
+    "video": "Video",
+    "video_settings": {
+      "vimeo_id": "Vimeo ID",
+      "youtube_id": "YouTube ID",
+      "ratio": "Poměr",
+      "ratio_auto": "Auto",
+      "ratio_square": "Čtverec",
+      "ratio_video": "Video (16:9)",
+      "ratio_portrait": "Na výšku (3:4)",
+      "autoplay": "Automatické přehrávání",
+      "loop": "Smyčka",
+      "muted": "Ztlumeno",
+      "plays_inline": "Přehrávat vložené",
+      "pause_on_hover": "Pozastavit při najetí myší"
+    },
+    "pagination": "Stránkování",
+    "predictive_search": "Prediktivní vyhledávání",
+    "price": "Cena",
+    "quantity_selector": "Výběr množství",
+    "quantity_selector_settings": {
+      "button_color": "Barva tlačítka"
+    },
+    "variant_picker_settings": {
+      "shape": "Tvar",
+      "shape_square": "Čtverec",
+      "shape_rounded": "Zaoblené",
+      "shape_circle": "Kruh"
+    },
+    "variant_picker": "Selektor variant",
+    "gift_card": "Dárková karta"
+  },
+  "typography": {
+    "primary_font": "Primární písmo",
+    "secondary_font": "Sekundární písmo"
+  },
+  "direction": {
+    "start": "Vlevo",
+    "center": "Na střed",
+    "end": "Vpravo"
+  },
+  "shopify_library": {
+    "blocks": {
+      "_quick_view": "Rychlý náhled",
+      "article_card": "Karta článku",
+      "card": "Karta",
+      "collection_card": "Karta kolekce",
+      "product_card": "Karta produktu",
+      "_quick_add_settings": {
+        "primary": "Primární",
+        "secondary": "Sekundární",
+        "outline": "Obrys",
+        "plain": "Jednoduché",
+        "custom": "Vlastní",
+        "background_color": "Barva pozadí",
+        "label": "Popisek tlačítka",
+        "variant": "Styl tlačítka"
+      },
+      "_quick_view_settings": {
+        "primary": "Primární",
+        "secondary": "Sekundární",
+        "outline": "Obrys",
+        "plain": "Jednoduché",
+        "custom": "Vlastní",
+        "background_color": "Barva pozadí",
+        "label": "Popisek tlačítka",
+        "variant": "Styl tlačítka"
+      },
+      "_quick_add": "Rychlé přidání"
+    },
+    "direction": {
+      "center": "Na střed",
+      "end": "Vpravo",
+      "start": "Vlevo"
+    },
+    "general": {
+      "alignment": "Zarovnání",
+      "color": "Barva",
+      "corner_radius": "Poloměr rohu",
+      "default": "Výchozí",
+      "large": "Velká",
+      "none": "Žádné",
+      "rounded": "Zaoblené"
+    }
+  }
+}

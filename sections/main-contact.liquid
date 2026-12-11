@@ -1,0 +1,207 @@
+{%- comment -%}
+  Contact. Split layout: title, intro and the form on the left (fields, topic choices, full-width submit, store email
+  below); a tall photograph on the right with a statement and frosted info chips over its lower edge.
+{%- endcomment -%}
+{%- assign scheme = section.settings.color_scheme.id | default: 'scheme-3' -%}
+
+{{ 'section-main-blog.css' | asset_url | stylesheet_tag }}
+
+<section class="contact-page chapter color-{{ scheme }}" aria-labelledby="contact-title-{{ section.id }}">
+  <div class="max-w-page mx-auto px-margin pt-12 md:pt-16 pb-20 md:pb-28">
+    <div class="grid gap-12 md:grid-cols-12 md:gap-16 items-stretch">
+      {%- comment -%} Form column: title and intro on top, then the form. {%- endcomment -%}
+      <div class="md:col-span-6 flex flex-col gap-10 md:py-6">
+        <header class="flex flex-col gap-5">
+          {%- if section.settings.eyebrow != blank -%}
+            <p class="m-0 flex items-center gap-3 text-xs uppercase tracking-[0.2em]"><span class="block w-8 h-px bg-current" aria-hidden="true"></span>{{ section.settings.eyebrow | escape }}</p>
+          {%- endif -%}
+          <h1 id="contact-title-{{ section.id }}" class="m-0 font-heading text-5xl md:text-7xl leading-[0.9] tracking-tight text-balance">{{ page.title | escape }}</h1>
+          <div class="max-w-prose text-base md:text-lg leading-relaxed text-[var(--scheme-muted)] text-pretty">
+            {%- if page.content != blank -%}
+              <div class="richtext [&_p]:m-0 [&_p+p]:mt-3">{{ page.content }}</div>
+            {%- else -%}
+              <p class="m-0">{{ 'contact.intro' | t }}</p>
+            {%- endif -%}
+          </div>
+        </header>
+
+        {%- form 'contact', id: 'contact-form', class: 'flex flex-col gap-7' -%}
+          {%- if form.posted_successfully? -%}
+            <p class="m-0 p-5 border-[3px] border-current text-base font-medium" role="status" tabindex="-1" autofocus>{{ 'contact.success' | t }}</p>
+          {%- endif -%}
+          {%- if form.errors -%}
+            <div class="p-5 border-s-4 border-s-current bg-current/5 text-sm" role="alert">
+              <p class="m-0 font-semibold">{{ 'forms.form_errors_title' | t }}</p>
+            </div>
+          {%- endif -%}
+          <div class="grid gap-6 sm:grid-cols-2">
+            {% render 'form-field', type: 'text', name: 'contact[name]', id: 'contact-name', label_key: 'contact.name', value: form.name, autocomplete: 'name' %}
+            {% render 'form-field', type: 'email', name: 'contact[email]', id: 'contact-email', label_key: 'contact.email', value: form.email, autocomplete: 'email', required: true, errors: form.errors, error_field: 'email' %}
+          </div>
+          {%- if section.settings.show_phone or section.settings.show_order_number -%}
+            <div class="grid gap-6 sm:grid-cols-2">
+              {%- if section.settings.show_phone -%}
+                {% render 'form-field', type: 'tel', name: 'contact[phone]', id: 'contact-phone', label_key: 'contact.phone', value: form.phone, autocomplete: 'tel' %}
+              {%- endif -%}
+              {%- if section.settings.show_order_number -%}
+                {% render 'form-field', type: 'text', name: 'contact[order_number]', id: 'contact-order', label_key: 'contact.order_number' %}
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+          {% render 'form-field', type: 'textarea', name: 'contact[body]', id: 'contact-body', label_key: 'contact.message', value: form.body, required: true, errors: form.errors, error_field: 'body', char_limit: section.settings.char_limit %}
+          {%- if section.settings.show_topics -%}
+            {%- comment -%} Topic choices: a two-column radio list sent with the message as its "Topic". {%- endcomment -%}
+            <fieldset class="m-0 p-0 border-0">
+              <legend class="p-0 mb-4 text-xs uppercase tracking-[0.2em]">{{ 'contact.topic_legend' | t }}</legend>
+              <div class="grid grid-cols-2 gap-x-6 gap-y-3">
+                {%- assign topic_keys = 'order,product,training,other' | split: ',' -%}
+                {%- for topic in topic_keys -%}
+                  {%- assign topic_key = 'contact.topic_' | append: topic -%}
+                  {%- assign topic_label = topic_key | t -%}
+                  <label class="contact-topic">
+                    <input type="radio" name="contact[{{ 'contact.topic_field' | t }}]" value="{{ topic_label | escape }}" class="sr-only"{% if forloop.first %} checked{% endif %}>
+                    <span class="contact-topic__box" aria-hidden="true"></span>
+                    <span class="text-sm">{{ topic_label }}</span>
+                  </label>
+                {%- endfor -%}
+              </div>
+            </fieldset>
+          {%- endif -%}
+          <button type="submit" class="form-submit button-sweep [--sweep-color:var(--color-interactive)] [--sweep-text:var(--color-interactive-text)] w-full inline-flex items-center justify-center gap-4 h-14 px-10 bg-[var(--scheme-fg)] text-[var(--scheme-bg)] border-0 text-sm font-semibold uppercase tracking-[0.16em] cursor-pointer">
+            {{ 'contact.submit' | t }}
+            <span class="inline-flex rtl:-scale-x-100" aria-hidden="true">{%- render 'icon-line-arrow', length: 24 -%}</span>
+          </button>
+          {%- if section.settings.show_store_email and shop.email != blank -%}
+            <p class="m-0 text-center text-sm text-[var(--scheme-muted)]">{{ 'contact.email_prompt' | t }} <a href="mailto:{{ shop.email }}" class="contact-card__link text-current">{{ shop.email }}</a></p>
+          {%- endif -%}
+        {%- endform -%}
+      </div>
+
+      {%- comment -%} Image panel: a tall photograph with a statement and info chips laid over its lower edge. {%- endcomment -%}
+      <aside class="contact-visual md:col-span-6 relative overflow-hidden min-h-[34rem] md:min-h-full" aria-label="{{ 'contact.details_heading' | t }}">
+        {%- if section.settings.image != blank -%}
+          {{ section.settings.image | image_url: width: 2000 | image_tag: class: 'absolute inset-0 size-full object-cover', sizes: '(min-width: 768px) 50vw, 100vw', loading: 'lazy', widths: '750, 1100, 1500, 2000' }}
+        {%- else -%}
+          {{ 'lifestyle-1' | placeholder_svg_tag: 'absolute inset-0 size-full bg-[var(--scheme-border)]' }}
+        {%- endif -%}
+        <div class="contact-visual__scrim absolute inset-0" aria-hidden="true"></div>
+
+        {%- if section.settings.show_location and shop.address.city != blank -%}
+          <p class="contact-chip absolute top-6 inset-s-6 m-0">
+            <span class="contact-card__dot" aria-hidden="true"></span>
+            <span><span class="opacity-70">{{ 'contact.location_label' | t }}</span> {{ shop.address.city | escape }}{% if shop.address.country != blank %}, {{ shop.address.country | escape }}{% endif %}</span>
+          </p>
+        {%- endif -%}
+
+        <div class="absolute inset-x-0 bottom-0 flex flex-col gap-6 p-6 md:p-10 text-[var(--scheme-fg)]">
+          {%- if section.settings.image_heading != blank -%}
+            <p class="contact-visual__heading m-0 font-heading text-balance">{{ section.settings.image_heading | escape }}</p>
+          {%- endif -%}
+          <div class="flex flex-wrap gap-3">
+            {%- if section.settings.show_order_number -%}
+              <p class="contact-chip m-0"><span class="contact-card__dot" aria-hidden="true"></span><span>{{ 'contact.order_tip' | t }}</span></p>
+            {%- endif -%}
+            {%- for block in section.blocks -%}
+              <div class="contact-chip" {{ block.shopify_attributes }}>
+                <span class="opacity-70 uppercase tracking-[0.16em] text-xs">{{ block.settings.label | escape }}</span>
+                <span class="[&_p]:m-0 [&_a]:text-current">{{ block.settings.value }}</span>
+              </div>
+            {%- endfor -%}
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.main_contact.name",
+  "tag": "div",
+  "class": "section-main-contact",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.chapter.color_scheme",
+      "default": "scheme-3"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:sections.main_page.eyebrow",
+      "default": "Contact"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:sections.main_contact.image"
+    },
+    {
+      "type": "text",
+      "id": "image_heading",
+      "label": "t:sections.main_contact.image_heading",
+      "default": "Real people behind every detail. Write to us any time."
+    },
+    {
+      "type": "range",
+      "id": "char_limit",
+      "label": "t:sections.main_contact.char_limit",
+      "min": 50,
+      "max": 1000,
+      "step": 10,
+      "default": 200
+    },
+    {
+      "type": "checkbox",
+      "id": "show_topics",
+      "label": "t:sections.main_contact.show_topics",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_store_email",
+      "label": "t:sections.main_contact.show_store_email",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_location",
+      "label": "t:sections.main_contact.show_location",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_phone",
+      "label": "t:sections.main_contact.show_phone",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_order_number",
+      "label": "t:sections.main_contact.show_order_number",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "detail",
+      "name": "t:sections.main_contact.detail",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "t:sections.main_contact.detail_label",
+          "default": "Email"
+        },
+        {
+          "type": "richtext",
+          "id": "value",
+          "label": "t:sections.main_contact.detail_value",
+          "default": "<p>Add your support email</p>"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

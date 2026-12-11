@@ -1,0 +1,51 @@
+{% doc %}
+  One collapsible row from the main product section. Renders nothing when the row has no content, page, or policy.
+  Used both in the data column and under the media, so both placements share one markup.
+
+  @param {object} block - The collapsible block.
+{% enddoc %}
+{%- liquid
+  assign row_empty = false
+  assign row_policies = ''
+  case block.settings.policy
+    when 'shipping'
+      assign row_policies = 'shipping_policy'
+    when 'refund'
+      assign row_policies = 'refund_policy'
+    when 'shipping_refund'
+      assign row_policies = 'shipping_policy,refund_policy'
+  endcase
+  assign row_policies = row_policies | split: ','
+  assign has_policy = false
+  for policy_key in row_policies
+    if shop[policy_key].body != blank
+      assign has_policy = true
+    endif
+  endfor
+  if block.settings.content == blank and block.settings.page == blank and has_policy == false
+    assign row_empty = true
+  endif
+-%}
+{%- unless row_empty -%}
+<details data-accordion data-accordion-group="pdp-rows" class="pdp-collapsible group/row border-t border-[var(--scheme-border)]" {% if block.settings.open %} open {% endif %} {{ block.shopify_attributes }}>
+  <summary class="flex items-center justify-between gap-4 py-5 cursor-pointer list-none text-sm font-medium uppercase tracking-[0.16em] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current [&::-webkit-details-marker]:hidden">
+    {{ block.settings.heading | escape }}
+    <span class="pdp-collapsible__icon inline-flex size-4 shrink-0" aria-hidden="true">{{- 'icon-plus.svg' | inline_asset_content -}}</span>
+  </summary>
+  <div class="pdp-collapsible__content" data-row-content>
+  <div class="pb-6 text-sm leading-relaxed text-[var(--scheme-muted)] text-pretty [&_p]:m-0 [&_p+p]:mt-3">
+    {{ block.settings.content }}
+    {{ block.settings.page.content }}
+    {%- for policy_key in row_policies -%}
+      {%- assign row_policy = shop[policy_key] -%}
+      {%- if row_policy.body != blank -%}
+        <div class="pdp-collapsible__policy pt-3 first:pt-0">
+          <p>{{ row_policy.body | strip_html | truncatewords: 45 }}</p>
+          <p class="pt-2"><a href="{{ row_policy.url }}" class="underline underline-offset-4 text-current">{{ 'product.read_policy' | t: title: row_policy.title }}</a></p>
+        </div>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+  </div>
+</details>
+{%- endunless -%}

@@ -1,0 +1,919 @@
+{%- comment -%}
+  Main product (product page). The Temple de Acero spec sheet: numbered media plates (lead plate spans the gallery) beside a sticky data column
+  ruled with hairlines. Every element is a block so merchants can reorder, remove or repeat them; apps and Custom Liquid sit between them.
+
+  Commerce contract (Theme Store product page requirements):
+  - The first available variant loads; ?variant= selects one. Options render as separate pickers with swatch support (blocks/variant-picker).
+  - Variant change: section-main-product.js re-renders this section through the Section Rendering API and swaps every [data-pdp-swap] region
+    (price with compare-at and unit price, picker availability, add to cart state, pickup availability, sticky bar), updates every
+    input[name="id"] (main form and the Shop Pay Installments form), moves the variant's media to the lead plate, and updates ?variant=.
+  - <s-product-form> (starter) adds to cart on-page and opens the cart drawer; without JavaScript the native form posts to /cart/add.
+  - Gift card products get the recipient form (email, name, message, send on) using form.email, form.name, form.message and form.send_on.
+{%- endcomment -%}
+{{ 'section-main-product.css' | asset_url | stylesheet_tag }}
+<script type="module" src="{{ 'section-main-product.js' | asset_url }}"></script>
+<script type="module" src="{{ 's-product-form.js' | asset_url }}"></script>
+
+{%- liquid
+  assign scheme = section.settings.color_scheme.id | default: 'scheme-1'
+  assign current_variant = product.selected_or_first_available_variant
+  assign lead_media = current_variant.featured_media | default: product.featured_media
+  case section.settings.media_ratio
+    when 'square'
+      assign gallery_ratio = 1
+    when 'portrait'
+      assign gallery_ratio = 0.8
+    else
+      assign gallery_ratio = lead_media.preview_image.aspect_ratio | default: 1
+  endcase
+  assign form_id = 'pdp-form-' | append: section.id
+  assign installments_form_id = 'pdp-installments-' | append: section.id
+  assign product_title = product.title | default: 'product.placeholder_title'
+  if product.title == blank
+    assign product_title = 'product.placeholder_title' | t
+  endif
+
+  assign has_buy_block = false
+  for block in section.blocks
+    if block.type == 'buy_buttons'
+      assign has_buy_block = true
+    endif
+  endfor
+
+  assign media_count = product.media.size
+  assign media_layout = section.settings.media_layout | default: 'thumbnails'
+  assign thumbs_position = section.settings.thumbnail_position | default: 'below'
+  assign info_boxed = false
+  if section.settings.info_style == 'boxed'
+    assign info_boxed = true
+  endif
+
+  assign media_rows = 0
+  for block in section.blocks
+    if block.type == 'collapsible' and block.settings.placement == 'media'
+      assign media_rows = media_rows | plus: 1
+    endif
+  endfor
+  assign show_thumbs = false
+  if media_layout == 'thumbnails' and media_count > 1
+    assign show_thumbs = true
+  endif
+  if show_thumbs
+    assign lead_sizes = '(min-width: 1800px) 860px, (min-width: 768px) 50vw, 100vw'
+    assign gallery_sizes = lead_sizes
+  elsif media_count > 1
+    assign gallery_sizes = '(min-width: 1800px) 500px, (min-width: 768px) 29vw, 88vw'
+    assign lead_sizes = '(min-width: 1800px) 1000px, (min-width: 768px) 58vw, 88vw'
+  else
+    assign gallery_sizes = '(min-width: 1800px) 1000px, (min-width: 768px) 58vw, 100vw'
+    assign lead_sizes = gallery_sizes
+  endif
+-%}
+
+<s-view-event class="block" view-event-trigger="connect" view-event-payload="{{ product | standard_event_data: 'view', context: 'page' | escape }}">
+<main-product
+  id="MainProduct-{{ section.id }}"
+  class="pdp chapter color-{{ scheme }} block"
+  style="--pdp-radius: {{ section.settings.corner_radius | default: 0 }}px;"
+  data-section-id="{{ section.id }}"
+  data-product-url="{{ product.url }}"
+  data-current-media-id="{{ lead_media.id }}"
+  data-label-unavailable="{{ 'product.unavailable' | t | escape }}"
+  data-label-updated="{{ 'accessibility.variant_updated' | t | escape }}"
+  data-label-error="{{ 'accessibility.update_error' | t | escape }}"
+>
+  <div class="max-w-page mx-auto px-margin pt-8 md:pt-12 pb-16 md:pb-24 pdp__layout grid gap-10 md:grid-cols-12 md:gap-12 lg:gap-16 items-start">
+
+    {%- comment -%}
+      Left column: media plus any rows placed under it. On mobile the wrapper dissolves (display: contents) so the
+      rows can follow the data column; on desktop it is one sticky column.
+    {%- endcomment -%}
+    <div class="pdp__aside min-w-0" data-pdp-sticky-col>
+
+    {%- comment -%} Media plates {%- endcomment -%}
+    <div class="pdp__media min-w-0">
+      {%- if media_count > 0 -%}
+        {%- assign media_list_id = 'PdpMedia-' | append: section.id -%}
+        <div class="pdp-gallery" data-layout="{{ media_layout }}" data-ratio="{{ section.settings.media_ratio }}"{% if show_thumbs %} data-thumbs="{{ thumbs_position }}"{% endif %} style="--gallery-ratio: {{ gallery_ratio }};">
+        <div class="pdp-gallery__stage relative min-w-0">
+        <ul
+          id="{{ media_list_id }}"
+          class="pdp-media m-0 p-0 list-none"
+          role="list"
+          aria-label="{{ 'product.media_gallery' | t | escape }}"
+          data-pdp-media
+          data-count="{{ media_count }}"{% if show_thumbs %} tabindex="0"{% endif %}
+        >
+          {%- if lead_media -%}
+            {%- for media in product.media -%}
+              {%- if media.id == lead_media.id -%}
+                {% render 'pdp-media-item', media: media, product: product, number: forloop.index, ratio: section.settings.media_ratio, eager: true, zoom: section.settings.enable_zoom, show_number: section.settings.media_numbers, sizes: lead_sizes %}
+              {%- endif -%}
+            {%- endfor -%}
+          {%- endif -%}
+          {%- for media in product.media -%}
+            {%- unless media.id == lead_media.id -%}
+              {% render 'pdp-media-item', media: media, product: product, number: forloop.index, ratio: section.settings.media_ratio, eager: false, zoom: section.settings.enable_zoom, show_number: section.settings.media_numbers, sizes: gallery_sizes %}
+            {%- endunless -%}
+          {%- endfor -%}
+        </ul>
+        {%- if show_thumbs and thumbs_position == 'left' -%}
+          <button type="button" class="pdp-gallery__arrow pdp-gallery__arrow--prev" data-pdp-prev aria-controls="{{ media_list_id }}" aria-label="{{ 'product.previous_media' | t | escape }}" disabled>
+            <span class="inline-flex" aria-hidden="true">{%- render 'icon-line-arrow', direction: 'left', length: 32 -%}</span>
+          </button>
+          <button type="button" class="pdp-gallery__arrow pdp-gallery__arrow--next" data-pdp-next aria-controls="{{ media_list_id }}" aria-label="{{ 'product.next_media' | t | escape }}">
+            <span class="inline-flex" aria-hidden="true">{%- render 'icon-line-arrow', direction: 'right', length: 32 -%}</span>
+          </button>
+        {%- endif -%}
+        </div>
+        {%- if show_thumbs and thumbs_position == 'below' -%}
+          {%- comment -%} Slim line arrows between the plate and the thumbnail row. {%- endcomment -%}
+          <div class="pdp-gallery__nav">
+            <button type="button" class="pdp-gallery__line-arrow pdp-gallery__line-arrow--prev" data-pdp-prev aria-controls="{{ media_list_id }}" aria-label="{{ 'product.previous_media' | t | escape }}" disabled>
+              <span class="pdp-gallery__line" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="pdp-gallery__line-arrow pdp-gallery__line-arrow--next" data-pdp-next aria-controls="{{ media_list_id }}" aria-label="{{ 'product.next_media' | t | escape }}">
+              <span class="pdp-gallery__line" aria-hidden="true"></span>
+            </button>
+          </div>
+        {%- endif -%}
+        {%- if show_thumbs -%}
+          {%- capture thumb_order -%}
+            {%- if lead_media -%}{{ lead_media.id }},{%- endif -%}
+            {%- for media in product.media -%}{%- unless media.id == lead_media.id -%}{{ media.id }},{%- endunless -%}{%- endfor -%}
+          {%- endcapture -%}
+          {%- assign thumb_ids = thumb_order | split: ',' -%}
+          <ul class="pdp-thumbs m-0 p-0 list-none" role="list" aria-label="{{ 'product.media_gallery' | t | escape }}" data-pdp-thumbs>
+            {%- for thumb_id in thumb_ids -%}
+              {%- for media in product.media -%}
+                {%- assign media_id_string = media.id | append: '' -%}
+                {%- if media_id_string == thumb_id -%}
+                  <li class="min-w-0">
+                    <button
+                      type="button"
+                      class="pdp-thumb"
+                      data-media-id="{{ media.id }}"
+                      aria-controls="{{ media_list_id }}"
+                      aria-label="{{ 'product.media_number' | t: number: media.position | escape }}"
+                      {% if forloop.parentloop.first %}aria-current="true"{% endif %}
+                    >
+                      {%- if media.preview_image -%}
+                        {{ media.preview_image | image_url: width: 240 | image_tag: widths: '120,240', sizes: '80px', loading: 'lazy', alt: '', class: 'size-full object-cover' }}
+                      {%- endif -%}
+                      {%- if media.media_type == 'video' or media.media_type == 'external_video' or media.media_type == 'model' -%}
+                        <span class="pdp-thumb__badge" aria-hidden="true">{%- if media.media_type == 'model' -%}3D{%- else -%}▶{%- endif -%}</span>
+                      {%- endif -%}
+                    </button>
+                  </li>
+                {%- endif -%}
+              {%- endfor -%}
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+        </div>
+        {%- if media_count > 1 and show_thumbs == false -%}
+          <p class="pdp-media__counter md:hidden m-0 pt-3 text-xs tracking-[0.2em] tabular-nums text-[var(--scheme-muted)]" aria-hidden="true">
+            <span data-pdp-counter>1</span> / {{ media_count }}
+          </p>
+        {%- endif -%}
+      {%- else -%}
+        <div class="relative aspect-[4/5] overflow-hidden">
+          {% render 'placeholder-texture', kind: 'product', seed: 1, class: 'absolute inset-0 size-full aspect-auto' %}
+        </div>
+      {%- endif -%}
+
+      {%- assign model_media = product.media | where: 'media_type', 'model' -%}
+      {%- if model_media.size > 0 -%}
+        <script type="application/json" data-pdp-models>{{ model_media | json }}</script>
+      {%- endif -%}
+    </div>
+
+    {%- comment -%} Rows placed under the media: beneath the gallery on desktop, after the data column on mobile. {%- endcomment -%}
+    {%- if media_rows > 0 -%}
+      <div class="pdp__below-media min-w-0 border-b border-[var(--scheme-border)]">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'collapsible' and block.settings.placement == 'media' -%}
+            {% render 'pdp-collapsible', block: block %}
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+    </div>
+
+    {%- comment -%} Data column {%- endcomment -%}
+    <div class="pdp__info{% if info_boxed %} pdp__info--boxed{% endif %} flex flex-col" data-pdp-sticky-col>
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+
+          {%- when 'vendor' -%}
+            {%- if product.vendor != blank -%}
+              <p class="m-0 pb-3 text-xs font-medium uppercase tracking-[0.22em] text-[var(--scheme-muted)]" {{ block.shopify_attributes }}><bdi>{{ product.vendor | escape }}</bdi></p>
+            {%- endif -%}
+
+          {%- when 'title' -%}
+            <div class="pb-6" {{ block.shopify_attributes }}>
+              {%- if block.settings.show_type and product.type != blank -%}
+                <p class="pdp__type m-0 pb-4 flex items-center gap-3 text-xs font-medium uppercase tracking-[0.22em] text-[var(--scheme-accent)]">
+                  <span class="block h-px w-8 bg-current" aria-hidden="true"></span>{{ product.type | escape }}
+                </p>
+              {%- endif -%}
+              <h1 class="m-0 font-heading text-4xl lg:text-5xl xl:text-6xl leading-[0.95] tracking-tight text-balance break-words hyphens-auto">{{ product_title | escape }}</h1>
+            </div>
+
+          {%- when 'price' -%}
+            {%- liquid
+              # With a subscription plan chosen, show that plan's price and the one-time price it adjusts.
+              assign plan_allocation = current_variant.selected_selling_plan_allocation
+              assign display_price = current_variant.price
+              assign display_compare = current_variant.compare_at_price
+              if plan_allocation
+                assign display_price = plan_allocation.price
+                assign display_compare = plan_allocation.compare_at_price
+              endif
+            -%}
+            <div class="pdp__price pb-6 flex flex-col gap-2" {{ block.shopify_attributes }}>
+              <div data-pdp-swap="price" class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                {%- if display_compare > display_price -%}
+                  <span class="sr-only">{{ 'products.price.sale_price' | t }}</span>
+                  <span class="text-3xl font-medium tabular-nums"><bdi>{{ display_price | money }}</bdi></span>
+                  <span class="sr-only">{{ 'products.price.regular_price' | t }}</span>
+                  <s class="text-lg text-[var(--scheme-muted)] tabular-nums"><bdi>{{ display_compare | money }}</bdi></s>
+                {%- else -%}
+                  <span class="text-3xl font-medium tabular-nums"><bdi>{{ display_price | money }}</bdi></span>
+                {%- endif -%}
+                {%- if plan_allocation -%}
+                  <span class="basis-full text-sm text-[var(--scheme-muted)]">{{ plan_allocation.selling_plan.name | escape }}</span>
+                {%- endif -%}
+                {%- unless current_variant.available -%}
+                  <span class="pdp__flag text-xs font-medium uppercase tracking-[0.18em] border border-current px-2 py-1">{{ 'product.sold_out' | t }}</span>
+                {%- endunless -%}
+                {% render 'unit-price', variant: current_variant, class: 'basis-full text-sm text-[var(--scheme-muted)]' %}
+              </div>
+              {%- if block.settings.show_tax and cart.taxes_included -%}
+                <p class="m-0 text-xs text-[var(--scheme-muted)]">{{ 'product.taxes_included' | t }}</p>
+              {%- endif -%}
+              {%- if block.settings.show_installments -%}
+                <div class="pdp__installments text-sm">
+                  {%- form 'product', product, id: installments_form_id -%}
+                    <input type="hidden" name="id" value="{{ current_variant.id }}">
+                    {{ form | payment_terms }}
+                  {%- endform -%}
+                </div>
+              {%- endif -%}
+            </div>
+
+          {%- when 'variant_picker' -%}
+            {%- unless product.has_only_default_variant -%}
+              <div class="pdp__picker flex flex-col gap-5 py-6 border-t border-[var(--scheme-border)]" data-pdp-swap="picker" data-pdp-picker {{ block.shopify_attributes }}>
+                {% render 'pdp-variant-picker', product: product, style: block.settings.picker_style, section_id: section.id %}
+              </div>
+            {%- endunless -%}
+
+          {%- when 'buy_buttons' -%}
+            <div class="pdp__buy py-6 border-t border-[var(--scheme-border)]" {{ block.shopify_attributes }}>
+              <s-product-form class="block" data-product-form data-product-id="{{ product.id }}" data-error-message="{{ 'cart.update_error' | t | escape }}">
+                {%- form 'product', product, id: form_id, class: 'flex flex-col gap-4', novalidate: 'novalidate', data-pdp-form: '' -%}
+                  <input type="hidden" name="id" value="{{ current_variant.id }}" data-pdp-variant-input>
+
+                  {% render 'pdp-selling-plans', product: product, variant: current_variant, section_id: section.id %}
+
+                  {%- if product.gift_card? and block.settings.show_gift_card_recipient -%}
+                    {% render 'pdp-gift-recipient', form: form, section_id: section.id %}
+                  {%- endif -%}
+
+                  <div class="flex flex-wrap items-end gap-3">
+                    {%- if block.settings.show_quantity -%}
+                      {%- liquid
+                        assign qty_min = current_variant.quantity_rule.min | default: 1
+                        assign qty_max = current_variant.quantity_rule.max
+                        assign qty_step = current_variant.quantity_rule.increment | default: 1
+                        assign qty_id = 'pdp-qty-' | append: section.id
+                      -%}
+                      <div class="pdp-qty flex flex-col gap-2 shrink-0" data-pdp-swap="qty">
+                        <label for="{{ qty_id }}" class="text-xs font-medium uppercase tracking-[0.2em] text-[var(--scheme-muted)]">{{ 'product.quantity' | t }}</label>
+                        <div class="flex items-stretch h-13 border border-[var(--scheme-border)]" data-pdp-qty>
+                          <button type="button" class="pdp-qty__step inline-flex items-center justify-center w-11 bg-transparent border-0 text-current cursor-pointer focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-current motion-safe:active:scale-[0.93]" data-qty-step="-1" aria-label="{{ 'product.quantity_decrease' | t: title: product_title | escape }}">
+                            <span class="inline-flex size-4" aria-hidden="true">{{- 'icon-minus.svg' | inline_asset_content -}}</span>
+                          </button>
+                          <input
+                            id="{{ qty_id }}"
+                            type="number"
+                            name="quantity"
+                            inputmode="numeric"
+                            value="{{ qty_min }}"
+                            min="{{ qty_min }}"
+                            {% if qty_max %}max="{{ qty_max }}"{% endif %}
+                            step="{{ qty_step }}"
+                            class="pdp-qty__input w-12 text-center bg-transparent border-0 text-current tabular-nums focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-current"
+                          >
+                          <button type="button" class="pdp-qty__step inline-flex items-center justify-center w-11 bg-transparent border-0 text-current cursor-pointer focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-current motion-safe:active:scale-[0.93]" data-qty-step="1" aria-label="{{ 'product.quantity_increase' | t: title: product_title | escape }}">
+                            <span class="inline-flex size-4" aria-hidden="true">{{- 'icon-plus.svg' | inline_asset_content -}}</span>
+                          </button>
+                        </div>
+                      </div>
+                    {%- endif -%}
+
+                    <div class="flex-1 min-w-40" data-pdp-swap="add" data-pdp-main-add>
+                      {%- assign error_id = 'pdp-error-' | append: section.id -%}
+                      {% render 'pdp-add-button', variant: current_variant, form_id: form_id, error_id: error_id %}
+                    </div>
+                  </div>
+
+                  <p id="pdp-error-{{ section.id }}" data-add-to-cart-error role="alert" hidden class="m-0 text-sm"></p>
+
+                  {%- if block.settings.show_dynamic_checkout -%}
+                    <div class="pdp__dynamic [--shopify-accelerated-checkout-button-block-size:3.25rem] [--shopify-accelerated-checkout-button-border-radius:var(--radius-button)]">
+                      {{ form | payment_button }}
+                    </div>
+                  {%- endif -%}
+                {%- endform -%}
+              </s-product-form>
+            </div>
+
+          {%- when 'pickup' -%}
+            <div class="pdp__pickup" data-pdp-swap="pickup" {{ block.shopify_attributes }}>
+              {% render 'pdp-pickup', variant: current_variant, product: product, section_id: section.id %}
+            </div>
+
+          {%- when 'description' -%}
+            {%- if product.description != blank -%}
+              <div class="pdp__description py-6 border-t border-[var(--scheme-border)] text-base leading-relaxed text-pretty [&_p]:m-0 [&_p+p]:mt-4 [&_ul]:ps-5 [&_a]:text-current" {{ block.shopify_attributes }}>
+                {{ product.description }}
+              </div>
+            {%- endif -%}
+
+          {%- when 'nutrition' -%}
+            {%- if block.settings.rows != blank -%}
+              <div class="py-6 border-t border-[var(--scheme-border)]" {{ block.shopify_attributes }}>
+                <div class="pdp-nutrition border-[3px] border-current p-5">
+                  <table class="w-full border-collapse tabular-nums">
+                    <caption class="text-start pb-3">
+                      <span class="block font-heading text-3xl leading-none tracking-tight">{%- if block.settings.heading != blank -%}{{ block.settings.heading | escape }}{%- else -%}{{ 'sections.label.caption' | t }}{%- endif -%}</span>
+                      {%- if block.settings.serving != blank -%}
+                        <span class="block pt-2 text-sm">{{ block.settings.serving | escape }}</span>
+                      {%- endif -%}
+                    </caption>
+                    <tbody class="border-t-[10px] border-current">
+                      {%- comment -%} Rows arrive as rich text (typed in the editor or connected to a multi-line text field); one row per paragraph or line break. {%- endcomment -%}
+                      {%- assign nutrition_lines = block.settings.rows | newline_to_br | replace: '<br />', '<br>' | replace: '<br/>', '<br>' | replace: '</p>', '<br>' | split: '<br>' -%}
+                      {%- for raw_line in nutrition_lines -%}
+                        {%- assign line = raw_line | strip_html | replace: '&amp;', '&' | strip -%}
+                        {%- if line == blank -%}{%- continue -%}{%- endif -%}
+                        {%- assign first_char = line | slice: 0 -%}
+                        {%- assign emphasis = false -%}
+                        {%- if first_char == '*' -%}
+                          {%- assign emphasis = true -%}
+                          {%- assign line = line | remove_first: '*' | strip -%}
+                        {%- endif -%}
+                        {%- assign parts = line | split: '|' -%}
+                        <tr class="{% if emphasis and forloop.first == false %} border-t-[5px] {% else %} border-t {% endif %} border-current">
+                          <th scope="row" class="py-2 text-start text-sm {% if emphasis %} font-heading text-base {% else %} font-normal {% endif %}">{{ parts[0] | strip | escape }}</th>
+                          <td class="py-2 ps-4 text-end text-sm font-semibold">{{ parts[1] | strip | escape }}</td>
+                        </tr>
+                      {%- endfor -%}
+                    </tbody>
+                  </table>
+                  {%- if block.settings.footnote != blank -%}
+                    <div class="border-t-[5px] border-current pt-2 text-xs text-[var(--scheme-muted)] [&_p]:m-0">{{ block.settings.footnote }}</div>
+                  {%- endif -%}
+                </div>
+              </div>
+            {%- endif -%}
+
+          {%- when 'spec' -%}
+            {%- if block.settings.label != blank and block.settings.value != blank -%}
+              <div class="flex items-baseline justify-between gap-6 py-4 border-t border-[var(--scheme-border)] text-sm" {{ block.shopify_attributes }}>
+                <span class="uppercase tracking-[0.18em] text-xs text-[var(--scheme-muted)]">{{ block.settings.label | escape }}</span>
+                <span class="font-medium text-end">{{ block.settings.value | escape }}</span>
+              </div>
+            {%- endif -%}
+
+          {%- when 'collapsible' -%}
+            {%- unless block.settings.placement == 'media' -%}
+              {% render 'pdp-collapsible', block: block %}
+            {%- endunless -%}
+
+          {%- when 'text' -%}
+            <div class="py-4 text-sm text-[var(--scheme-muted)] text-pretty [&_p]:m-0" {{ block.shopify_attributes }}>{{ block.settings.text }}</div>
+
+          {%- when 'custom_liquid' -%}
+            <div class="py-4" {{ block.shopify_attributes }}>{{ block.settings.custom_liquid }}</div>
+
+          {%- when 'video_reel' -%}
+            {%- liquid
+              assign reel_count = 0
+              for i in (1..6)
+                assign reel_key = 'video_' | append: i
+                if block.settings[reel_key] != blank
+                  assign reel_count = reel_count | plus: 1
+                endif
+              endfor
+              assign reel_id = 'PdpReel-' | append: block.id
+            -%}
+            {%- if reel_count > 0 or request.design_mode -%}
+              <div class="pdp-reel py-6 border-t border-[var(--scheme-border)]" data-pdp-reel {{ block.shopify_attributes }}>
+                {%- if block.settings.heading != blank -%}
+                  <h2 class="m-0 text-center font-heading text-xl leading-tight tracking-tight">{{ block.settings.heading | escape }}</h2>
+                {%- endif -%}
+                {%- if block.settings.text != blank -%}
+                  <div class="pt-2 text-center text-sm text-[var(--scheme-muted)] text-pretty [&_p]:m-0">{{ block.settings.text }}</div>
+                {%- endif -%}
+                <div class="pdp-reel__viewport relative mt-5">
+                  <ul id="{{ reel_id }}" class="pdp-reel__track m-0 p-0 list-none" role="list" data-reel-track>
+                    {%- if reel_count > 0 -%}
+                      {%- for i in (1..6) -%}
+                        {%- assign reel_key = 'video_' | append: i -%}
+                        {%- assign reel_video = block.settings[reel_key] -%}
+                        {%- if reel_video != blank -%}
+                          <li class="pdp-reel__item">
+                            <div class="pdp-reel__frame">
+                              {{ reel_video | video_tag: image_size: '600x', playsinline: true, preload: 'none', class: 'pdp-reel__video' }}
+                              <button type="button" class="pdp-reel__play" data-reel-play aria-label="{{ 'general.play_video' | t | escape }}{% if reel_video.alt != blank %}: {{ reel_video.alt | escape }}{% endif %}">
+                                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
+                              </button>
+                            </div>
+                          </li>
+                        {%- endif -%}
+                      {%- endfor -%}
+                    {%- else -%}
+                      {%- for i in (1..3) -%}
+                        <li class="pdp-reel__item">
+                          <div class="pdp-reel__frame">
+                            {% render 'placeholder-texture', kind: 'product', seed: i, class: 'absolute inset-0 size-full aspect-auto' %}
+                          </div>
+                        </li>
+                      {%- endfor -%}
+                    {%- endif -%}
+                  </ul>
+                </div>
+                <div class="pdp-gallery__nav pdp-reel__nav mt-3" data-reel-nav>
+                  <button type="button" class="pdp-gallery__line-arrow pdp-gallery__line-arrow--prev" data-reel-prev aria-controls="{{ reel_id }}" aria-label="{{ 'product.previous_video' | t | escape }}" disabled>
+                    <span class="pdp-gallery__line" aria-hidden="true"></span>
+                  </button>
+                  <button type="button" class="pdp-gallery__line-arrow pdp-gallery__line-arrow--next" data-reel-next aria-controls="{{ reel_id }}" aria-label="{{ 'product.next_video' | t | escape }}">
+                    <span class="pdp-gallery__line" aria-hidden="true"></span>
+                  </button>
+                </div>
+              </div>
+            {%- endif -%}
+
+          {%- when '@app' -%}
+            <div class="py-4" {{ block.shopify_attributes }}>{% render block %}</div>
+        {%- endcase -%}
+      {%- endfor -%}
+    </div>
+  </div>
+
+  {%- if section.settings.enable_zoom and media_count > 0 -%}
+    {% render 'pdp-zoom', product: product, section_id: section.id %}
+  {%- endif -%}
+
+  {%- if section.settings.show_sticky and has_buy_block -%}
+    <div
+      class="pdp-sticky color-{{ settings.color_schemes.first.id | default: 'scheme-1' }} fixed inset-x-0 bottom-0 z-30 border-t border-[var(--scheme-border)] bg-[var(--scheme-bg)] text-[var(--scheme-fg)]"
+      role="region"
+      aria-label="{{ 'product.sticky_label' | t | escape }}"
+      data-pdp-sticky
+      inert
+    >
+      <div class="max-w-page mx-auto px-margin flex items-center gap-4 py-3">
+        {%- assign sticky_image = lead_media.preview_image | default: product.featured_image -%}
+        <div class="{% if sticky_image %}hidden sm:block size-12 shrink-0 overflow-hidden{% else %}hidden{% endif %}" data-pdp-swap="sticky-media">
+          {%- if sticky_image -%}
+            {{ sticky_image | image_url: width: 120 | image_tag: loading: 'lazy', class: 'size-full object-cover', alt: '' }}
+          {%- endif -%}
+        </div>
+        <p class="m-0 flex-1 min-w-0 text-sm font-medium leading-snug max-sm:hidden">{{ product_title | escape }}</p>
+        <p class="m-0 text-sm font-medium tabular-nums max-sm:flex-1" data-pdp-swap="sticky-price"><bdi>{{ current_variant.selected_selling_plan_allocation.price | default: current_variant.price | money }}</bdi></p>
+        <div class="w-48 sm:w-56 shrink-0" data-pdp-swap="sticky-add">
+          {% render 'pdp-add-button', variant: current_variant, form_id: form_id, compact: true %}
+        </div>
+      </div>
+    </div>
+  {%- endif -%}
+
+  <p class="sr-only" aria-live="polite" data-pdp-live></p>
+</main-product>
+</s-view-event>
+
+{% schema %}
+{
+  "name": "t:sections.main_product.name",
+  "tag": "section",
+  "class": "section-main-product",
+  "settings": [
+    {
+      "type": "select",
+      "id": "media_layout",
+      "label": "t:sections.main_product.media_layout",
+      "default": "thumbnails",
+      "options": [
+        {
+          "value": "thumbnails",
+          "label": "t:sections.main_product.layout_thumbnails"
+        },
+        {
+          "value": "grid",
+          "label": "t:sections.main_product.layout_grid"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "thumbnail_position",
+      "label": "t:sections.main_product.thumbnail_position",
+      "info": "t:sections.main_product.thumbnail_position_info",
+      "default": "below",
+      "options": [
+        {
+          "value": "below",
+          "label": "t:sections.main_product.thumbs_below"
+        },
+        {
+          "value": "left",
+          "label": "t:sections.main_product.thumbs_left"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "info_style",
+      "label": "t:sections.main_product.info_style",
+      "default": "plain",
+      "options": [
+        {
+          "value": "plain",
+          "label": "t:sections.main_product.info_plain"
+        },
+        {
+          "value": "boxed",
+          "label": "t:sections.main_product.info_boxed"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "corner_radius",
+      "label": "t:sections.main_product.corner_radius",
+      "info": "t:sections.main_product.corner_radius_info",
+      "min": 0,
+      "max": 24,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "select",
+      "id": "media_ratio",
+      "label": "t:sections.main_product.media_ratio",
+      "default": "natural",
+      "options": [
+        {
+          "value": "natural",
+          "label": "t:sections.main_product.ratio_natural"
+        },
+        {
+          "value": "portrait",
+          "label": "t:sections.main_product.ratio_portrait"
+        },
+        {
+          "value": "square",
+          "label": "t:sections.main_product.ratio_square"
+        }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "media_numbers",
+      "label": "t:sections.main_product.media_numbers",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_zoom",
+      "label": "t:sections.main_product.enable_zoom",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_sticky",
+      "label": "t:sections.main_product.show_sticky",
+      "default": true
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.chapter.color_scheme",
+      "default": "scheme-1"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@app"
+    },
+    {
+      "type": "vendor",
+      "name": "t:sections.main_product.vendor",
+      "limit": 1,
+      "settings": []
+    },
+    {
+      "type": "title",
+      "name": "t:sections.main_product.title",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "show_type",
+          "label": "t:sections.main_product.eyebrow",
+          "default": true
+        }
+      ]
+    },
+    {
+      "type": "price",
+      "name": "t:sections.main_product.price",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "show_tax",
+          "label": "t:sections.main_product.show_tax",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "show_installments",
+          "label": "t:sections.main_product.show_installments",
+          "default": true
+        }
+      ]
+    },
+    {
+      "type": "variant_picker",
+      "name": "t:sections.main_product.variant_picker",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "select",
+          "id": "picker_style",
+          "label": "t:sections.main_product.picker_style",
+          "default": "swatch",
+          "options": [
+            {
+              "value": "swatch",
+              "label": "t:sections.main_product.style_swatch"
+            },
+            {
+              "value": "cards",
+              "label": "t:sections.main_product.style_cards"
+            },
+            {
+              "value": "buttons",
+              "label": "t:sections.main_product.style_buttons"
+            },
+            {
+              "value": "dropdown",
+              "label": "t:sections.main_product.style_dropdown"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "buy_buttons",
+      "name": "t:sections.main_product.buy_buttons",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "show_quantity",
+          "label": "t:sections.main_product.show_quantity",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "show_dynamic_checkout",
+          "label": "t:sections.main_product.show_dynamic_checkout",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "show_gift_card_recipient",
+          "label": "t:sections.main_product.show_gift_card_recipient",
+          "info": "t:sections.main_product.gift_info",
+          "default": true
+        }
+      ]
+    },
+    {
+      "type": "pickup",
+      "name": "t:sections.main_product.pickup",
+      "limit": 1,
+      "settings": []
+    },
+    {
+      "type": "description",
+      "name": "t:sections.main_product.description",
+      "limit": 1,
+      "settings": []
+    },
+    {
+      "type": "nutrition",
+      "name": "t:sections.main_product.nutrition",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "t:sections.main_product.nutrition_heading",
+          "default": "Product facts"
+        },
+        {
+          "type": "text",
+          "id": "serving",
+          "label": "t:sections.main_product.nutrition_serving",
+          "default": "Per unit"
+        },
+        {
+          "type": "richtext",
+          "id": "rows",
+          "label": "t:sections.main_product.nutrition_rows",
+          "info": "t:sections.main_product.nutrition_rows_info",
+          "default": "<p>*Material | Cotton & Alloy</p><p>Weight | 240 g</p><p>Finish | Matte</p><p>Origin | Crafted in small runs</p>"
+        },
+        {
+          "type": "richtext",
+          "id": "footnote",
+          "label": "t:sections.main_product.nutrition_footnote",
+          "default": "<p>Example values. Replace them with your product's verified information.</p>"
+        }
+      ]
+    },
+    {
+      "type": "spec",
+      "name": "t:sections.main_product.spec",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "t:sections.main_product.spec_label",
+          "default": "Dimensions"
+        },
+        {
+          "type": "text",
+          "id": "value",
+          "label": "t:sections.main_product.spec_value",
+          "default": "Standard fit"
+        }
+      ]
+    },
+    {
+      "type": "collapsible",
+      "name": "t:sections.main_product.collapsible",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "t:sections.main_product.collapsible_heading",
+          "default": "How to use"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "t:sections.main_product.collapsible_content"
+        },
+        {
+          "type": "page",
+          "id": "page",
+          "label": "t:sections.main_product.collapsible_page"
+        },
+        {
+          "type": "select",
+          "id": "policy",
+          "label": "t:sections.main_product.collapsible_policy",
+          "info": "t:sections.main_product.collapsible_policy_info",
+          "options": [
+            {
+              "value": "none",
+              "label": "t:sections.main_product.collapsible_policy_none"
+            },
+            {
+              "value": "shipping",
+              "label": "t:sections.main_product.collapsible_policy_shipping"
+            },
+            {
+              "value": "refund",
+              "label": "t:sections.main_product.collapsible_policy_refund"
+            },
+            {
+              "value": "shipping_refund",
+              "label": "t:sections.main_product.collapsible_policy_both"
+            }
+          ],
+          "default": "none"
+        },
+        {
+          "type": "checkbox",
+          "id": "open",
+          "label": "t:sections.main_product.collapsible_open",
+          "default": false
+        },
+        {
+          "type": "select",
+          "id": "placement",
+          "label": "t:sections.main_product.collapsible_placement",
+          "info": "t:sections.main_product.collapsible_placement_info",
+          "default": "info",
+          "options": [
+            {
+              "value": "info",
+              "label": "t:sections.main_product.placement_info"
+            },
+            {
+              "value": "media",
+              "label": "t:sections.main_product.placement_media"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "t:sections.main_product.text",
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "t:sections.main_product.text"
+        }
+      ]
+    },
+    {
+      "type": "video_reel",
+      "name": "t:sections.main_product.video_reel",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "t:sections.main_product.reel_heading",
+          "default": "See it in use"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "t:sections.main_product.reel_text",
+          "default": "<p>Real customers, real routines.</p>"
+        },
+        {
+          "type": "header",
+          "content": "t:sections.main_product.reel_videos",
+          "info": "t:sections.main_product.reel_videos_info"
+        },
+        {
+          "type": "video",
+          "id": "video_1",
+          "label": "t:sections.main_product.reel_video_1"
+        },
+        {
+          "type": "video",
+          "id": "video_2",
+          "label": "t:sections.main_product.reel_video_2"
+        },
+        {
+          "type": "video",
+          "id": "video_3",
+          "label": "t:sections.main_product.reel_video_3"
+        },
+        {
+          "type": "video",
+          "id": "video_4",
+          "label": "t:sections.main_product.reel_video_4"
+        },
+        {
+          "type": "video",
+          "id": "video_5",
+          "label": "t:sections.main_product.reel_video_5"
+        },
+        {
+          "type": "video",
+          "id": "video_6",
+          "label": "t:sections.main_product.reel_video_6"
+        }
+      ]
+    },
+    {
+      "type": "custom_liquid",
+      "name": "t:sections.main_product.custom_liquid",
+      "settings": [
+        {
+          "type": "liquid",
+          "id": "custom_liquid",
+          "label": "t:sections.spotlight.custom_liquid_label",
+          "info": "t:sections.spotlight.custom_liquid_info"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

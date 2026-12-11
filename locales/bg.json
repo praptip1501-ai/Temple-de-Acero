@@ -1,0 +1,544 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "general": {
+    "social": {
+      "instagram": "Instagram (отваря се в нов прозорец)",
+      "tiktok": "TikTok (отваря се в нов прозорец)",
+      "youtube": "YouTube (отваря се в нов прозорец)",
+      "facebook": "Facebook (отваря се в нов прозорец)",
+      "x": "X (отваря се в нов прозорец)",
+      "pinterest": "Pinterest (отваря се в нов прозорец)",
+      "strava": "Strava (отваря се в нов прозорец)"
+    },
+    "skip_to_content": "Преминаване към съдържанието",
+    "play_video": "Пусни видео",
+    "video_player": "Видео плейър",
+    "captions": "Субтитри",
+    "clear": "Изчисти",
+    "back": "Назад",
+    "close": "Затвори",
+    "dismiss": "Отхвърли",
+    "drawer": "Страничен панел",
+    "placeholder_image": "Заместващо изображение",
+    "account": "Профил",
+    "search": "Търсене",
+    "pagination": {
+      "label": "Страниране",
+      "previous_page": "Предишна страница",
+      "next_page": "Следваща страница",
+      "page": "Страница {{ number }}",
+      "current_page": "Страница {{ number }}, текуща страница"
+    },
+    "meta": {
+      "tagged": "с таг „{{ tags }}“",
+      "page": "Страница {{ number }}"
+    }
+  },
+  "blog": {
+    "all_articles": "Всички статии",
+    "comment_success": "Коментарът ви е публикуван.",
+    "comment_success_moderated": "Благодарим ви. Коментарът ще се появи след одобрение.",
+    "moderated_note": "Коментарите се преглеждат преди публикуване.",
+    "more_stories": "Още статии",
+    "next_article": "Следваща статия",
+    "previous_article": "Предишна статия",
+    "tags_label": "Теми",
+    "articles_heading": "Статии",
+    "article_metadata_html": "<time datetime=\"{{ datetime }}\">{{ date }}</time> · {{ author }}",
+    "article_metadata_no_author_html": "<time datetime=\"{{ datetime }}\">{{ date }}</time>",
+    "comment_form_body": "Коментар",
+    "comment_form_email": "Имейл",
+    "comment_form_name": "Име",
+    "comment_form_submit": "Публикувай",
+    "comment_form_title": "Добавяне на коментар",
+    "comments_count": {
+      "one": "1 коментар",
+      "other": "{{ count }} коментара"
+    },
+    "no_articles": "Все още няма статии.",
+    "articles_count": {
+      "one": "1 история",
+      "other": "{{ count }} истории"
+    },
+    "coming_soon": "Очаквайте скоро",
+    "empty_cta": "Разгледайте серията",
+    "empty_heading": "Първите истории са на път.",
+    "empty_text": "Тренировъчни бележки, разбори на формули и рутини за възстановяване от екипа. Докато излязат, серията е налична.",
+    "empty_topic_nutrition": "Хранене",
+    "empty_topic_nutrition_text": "Какво има във всяка формула и кога да я приемате.",
+    "empty_topic_recovery": "Възстановяване",
+    "empty_topic_recovery_text": "Сън, мобилност и работата след тренировката.",
+    "empty_topic_training": "Тренировки",
+    "empty_topic_training_text": "Сесии, прогресии и как да разпределите темпото в тежка сутрин."
+  },
+  "cart": {
+    "select_item": "Включи {{ title }} в тази поръчка",
+    "held_heading": "Не са в тази поръчка",
+    "held_hint": "Отметнете артикул, за да го върнете в количката.",
+    "pairs_well_with": "Подхожда с",
+    "free_shipping_remaining_html": "Остават ви <strong>{{ amount }}</strong> до безплатна доставка.",
+    "free_shipping_unlocked": "Поръчката ви се доставя безплатно.",
+    "items_heading": "Артикули в количката",
+    "summary_heading": "Обобщение на поръчката",
+    "checkout": "Плащане",
+    "title": "Количка",
+    "remove": "Премахни: {{ title }}",
+    "empty": "Количката Ви е празна.",
+    "empty_description": "Изглежда, че все още не сте добавили нищо в количката си.",
+    "icon_label": {
+      "one": "Количка (1 артикул)",
+      "other": "Количка ({{ count }} артикула)"
+    },
+    "item_count": {
+      "one": "1 артикул в количката",
+      "other": "{{ count }} артикула в количката"
+    },
+    "item_removed": "Артикулът е премахнат от количката",
+    "updated": "Количката е актуализирана",
+    "note_label": "Бележки към поръчката",
+    "note_placeholder": "Добавете специални инструкции за поръчката си",
+    "taxes_and_shipping_at_checkout": "Данъците и доставката се изчисляват при плащане",
+    "discount_list": "Приложени отстъпки",
+    "discount_savings": "(-{{ amount }})",
+    "discount_code": "Код за отстъпка",
+    "discount_title": "Отстъпка: {{ title }}",
+    "update_error": "Неуспешно актуализиране на количката. Опитайте отново.",
+    "refresh_error": "Количката е актуализирана, но показаната информация може да не е актуална. Опреснете страницата, за да видите най-новото състояние на количката.",
+    "continue_shopping": "Продължи с пазаруването",
+    "checkout_description": "Продължава към сигурен процес на плащане",
+    "discount_placeholder": "Въведете код",
+    "discount_apply": "Приложи",
+    "note_accordion_label": "Специални инструкции",
+    "total_label": "Очаквана обща сума",
+    "drawer_count_unit": {
+      "one": "артикул",
+      "other": "артикула"
+    }
+  },
+  "contact": {
+    "order_number": "Номер на поръчка (по избор)",
+    "name": "Име",
+    "email": "Имейл",
+    "phone": "Телефон (по избор)",
+    "message": "Съобщение",
+    "submit": "Изпрати съобщение",
+    "success": "Благодарим Ви, че се свързахте с нас. Ще ви отговорим скоро.",
+    "email_label": "Имейл",
+    "details_heading": "Свържете се с нас",
+    "email_prompt": "Предпочитате имейл?",
+    "intro": "Въпроси за формула, поръчка или какво да приемате и кога? Изпратете ни съобщение.",
+    "location_label": "Базирани в",
+    "order_tip": "Пишете за поръчка? Добавете номера на поръчката, за да я намерим бързо.",
+    "topic_field": "Тема",
+    "topic_legend": "За какво се отнася?",
+    "topic_order": "Поръчка",
+    "topic_other": "Нещо друго",
+    "topic_product": "Продукт",
+    "topic_training": "Тренировки"
+  },
+  "footer": {
+    "payment_methods": "Приемани методи на плащане",
+    "quick_links": "Бързи връзки",
+    "policies": "Политики"
+  },
+  "gift_card": {
+    "code_label": "Код на картата за подарък",
+    "qr_label": "QR код за тази карта за подарък",
+    "qr_instructions": "Покажете този код на касата, за да бъде сканиран и да използвате баланса си в магазина.",
+    "print": "Отпечатване на картата за подарък",
+    "message_from": "От {{ name }}",
+    "add_to_apple_wallet": "Добави в Apple Wallet",
+    "card": "Подаръчна карта",
+    "expired": "Тази подаръчна карта е изтекла",
+    "expires_on": "Изтича на {{ expires_on }}",
+    "use_at_checkout": "Използвайте тази подаръчна карта при плащане",
+    "a_gift_for_you": "Подарък за вас",
+    "available": "Налични: {{ amount }}",
+    "a_little_something": "Малък подарък за вас",
+    "card_label": "Подаръчна карта от {{ shop }}",
+    "copy_code": "Копиране на кода",
+    "copied": "Кодът е копиран",
+    "copy_error": "Автоматичното копиране не бе успешно. Копирайте кода ръчно.",
+    "disabled": "Тази подаръчна карта вече не е валидна",
+    "start_shopping": "Започнете да пазарувате"
+  },
+  "product": {
+    "unavailable": "Не е налично",
+    "unit_price_label": "Единична цена",
+    "unit_price_separator": "за",
+    "taxes_included": "С включени данъци.",
+    "media_counter": "{{ current }} от {{ total }}",
+    "media_gallery": "Мултимедийна галерия",
+    "media_number": "Мултимедия {{ number }}",
+    "view_in_space": "Вижте в своето пространство",
+    "zoom_close": "Затваряне на увеличението",
+    "zoom_title": "Увеличени изображения на {{ title }}",
+    "sticky_label": "Бързо добавяне в количката",
+    "pickup_available": "Взимане на място е възможно в {{ location }}",
+    "pickup_unavailable": "Взимането на място в момента не е възможно в {{ location }}",
+    "pickup_check_other": "Проверете наличността в други магазини",
+    "pickup_title": "Възможност за взимане на място за {{ title }}",
+    "pickup_close": "Затваряне",
+    "pickup_available_short": "Взимане на място е възможно",
+    "pickup_unavailable_short": "Взимането на място в момента не е възможно",
+    "gift_toggle": "Искам да изпратя това като подарък",
+    "gift_email": "Имейл на получателя",
+    "gift_name": "Име на получателя (по избор)",
+    "gift_message": "Съобщение (по избор)",
+    "gift_message_limit": "Максимум 200 знака",
+    "gift_send_on": "Дата на изпращане (по избор)",
+    "gift_send_on_help": "Оставете празно за незабавно изпращане. До 90 дни напред.",
+    "gift_errors": "Проверете данните на получателя.",
+    "read_policy": "Прочетете цялата {{ title }}",
+    "purchase_options": "Опции за покупка",
+    "one_time_purchase": "Еднократна покупка",
+    "plan_saving": "Спестете {{ percent }}%",
+    "plan_per_delivery": "{{ price }} за доставка",
+    "details": "Подробности за продукта",
+    "placeholder_title": "Наименование на продукта",
+    "quantity": "Количество",
+    "quantity_decrease": "Намали количеството: {{ title }}",
+    "quantity_increase": "Увеличи количеството: {{ title }}",
+    "quantity_input": "Количество за {{ title }}",
+    "quick_view": "Бърз преглед",
+    "choose_options": "Изберете опции",
+    "view_full_details": "Вижте всички подробности",
+    "quick_view_loading": "Зареждане…",
+    "quick_view_error": "Нещо се обърка. Моля, опитайте отново.",
+    "add_to_cart": "Добави в количката",
+    "added_to_cart": "Добавено в количката",
+    "sold_out": "Изчерпано",
+    "description": "Описание",
+    "view_image": "View image: {{ title }}",
+    "image_zoom": "Expanded product image",
+    "previous_media": "Предишно изображение",
+    "next_media": "Следващо изображение",
+    "previous_video": "Предишно видео",
+    "next_video": "Следващо видео"
+  },
+  "products": {
+    "sale": "Разпродажба",
+    "sold_out": "Изчерпано",
+    "price": {
+      "price": "Цена",
+      "price_range_html": "{{ min }} – {{ max }}",
+      "price_range_label": "Ценови диапазон",
+      "regular_price": "Редовна цена",
+      "sale_price": "Промоционална цена",
+      "savings": "Спестете {{ amount }}"
+    },
+    "quantity": {
+      "decrease": "Намали количеството",
+      "increase": "Увеличи количеството",
+      "input_label": "Количество"
+    }
+  },
+  "search": {
+    "result_article": "Дневник",
+    "result_collection": "Колекция",
+    "result_page": "Страница",
+    "submit": "Търсене",
+    "title": "Търсене",
+    "label": "Търсене",
+    "placeholder": "Търсене",
+    "products_heading": "Продукти",
+    "results_heading": "Резултати от търсенето",
+    "view_all_results": "Виж всички резултати",
+    "results_count_announcement": {
+      "one": "Наличен е 1 резултат",
+      "other": "Налични са {{ count }} резултата"
+    },
+    "no_results_announcement": "Няма намерени резултати за {{ terms }}",
+    "results_for": "Намерени са {{ count }} резултата за {{ terms }}",
+    "no_results": "Няма намерени резултати за {{ terms }}",
+    "live_results_announcement": {
+      "one": "{{ count }} result found for {{ terms }}",
+      "other": "{{ count }} results found for {{ terms }}"
+    },
+    "live_no_results_announcement": "No results found for {{ terms }}",
+    "browse_heading": "Пазарувайте по цел",
+    "no_results_hint": "Проверете правописа, опитайте по-обща дума или започнете от цел.",
+    "articles_heading": "Journal",
+    "pages_heading": "Pages",
+    "collections_heading": "Collections"
+  },
+  "sections": {
+    "chapter": {
+      "next": "Следваща глава: {{ label }}"
+    },
+    "ticker": {
+      "label": "Акценти",
+      "pause": "Пауза на лентата",
+      "play": "Пускане на лентата"
+    },
+    "collection_goals": {
+      "current": "Разглеждате",
+      "view_all": "Всички продукти"
+    },
+    "goals": {
+      "products_count": {
+        "one": "{{ count }} продукт",
+        "other": "{{ count }} продукта"
+      }
+    },
+    "range": {
+      "previous": "Предишни продукти",
+      "next": "Следващи продукти",
+      "track_label": "{{ title }}, превъртащ се списък",
+      "placeholder_title": "Името на продукта ви"
+    },
+    "spotlight": {
+      "options": "Опции",
+      "unavailable": "Не е налично",
+      "placeholder_text": "Изберете продукт в редактора на темата, за да го представите тук."
+    },
+    "label": {
+      "caption": "Хранителна информация"
+    },
+    "stacks": {
+      "together": "Заедно",
+      "add_stack": "Добави комплекта",
+      "and": "плюс"
+    },
+    "close": {
+      "email": "Имейл",
+      "subscribe": "Абониране",
+      "success": "Вие сте в списъка. До 05:30.",
+      "error": "Въведете валиден имейл адрес."
+    },
+    "timing": {
+      "this_product": "този продукт"
+    }
+  },
+  "newsletter": {
+    "label": "Имейл адрес",
+    "submit": "Регистрация",
+    "success": "Благодарим ви за регистрацията.",
+    "consent": "С регистрацията се съгласявате да получавате маркетингови имейли. Можете да се отпишете по всяко време."
+  },
+  "404": {
+    "title": "404",
+    "title_accessible": "404 — Страницата не е намерена",
+    "not_found": "Страницата не е намерена.",
+    "back_to_shopping": "Разгледайте колекцията",
+    "suggestions_heading": "Друг път напред.",
+    "recovery_body": "Тази страница не беше намерена. Все още има много за откриване."
+  },
+  "accessibility": {
+    "results_updated": "Резултатите са актуализирани",
+    "variant_updated": "Изборът е актуализиран",
+    "update_error": "Възникна грешка. Опитайте отново."
+  },
+  "collections": {
+    "all_collections": "Всички колекции",
+    "browse_heading": "Разглеждане на колекции",
+    "products_heading": "Продукти",
+    "placeholder_title": "Наименование на колекцията",
+    "no_collections": "Не са намерени колекции.",
+    "no_products": "Няма продукти, които да отговарят на избраните филтри.",
+    "products_count": {
+      "one": "1 продукт",
+      "other": "{{ count }} продукта"
+    },
+    "filter": "Филтър",
+    "filters": "Филтри",
+    "active_filters": "Активни филтри",
+    "clear_all": "Изчисти всичко",
+    "remove_filter": "Премахни {{ filter }}",
+    "show_results": "Покажи резултатите",
+    "value_unavailable": "Unavailable",
+    "price_min": "Мин. цена",
+    "price_max": "Макс. цена",
+    "price_to": "до",
+    "sort_by": "Сортиране по",
+    "filtering": {
+      "show_more": "Покажи повече"
+    },
+    "view_all": "Вижте всички",
+    "view_grid": "Мрежа",
+    "view_label": "Изберете оформление",
+    "view_large": "Голям",
+    "view_list": "Списък"
+  },
+  "header": {
+    "menu": "Меню",
+    "mobile_navigation": "Мобилна навигация",
+    "navigation": "Основна навигация",
+    "show_submenu": "Показване на подменю {{ title }}",
+    "view_all": "Вижте всички {{ title }}"
+  },
+  "page": {
+    "content_heading": "Съдържание на страницата"
+  },
+  "password": {
+    "title": "Този магазин е частен",
+    "eyebrow": "Скоро отваряме",
+    "launch_description": "Надникнете първи какво предстои.",
+    "enter": "Вход",
+    "enter_with_password": "Вход с парола",
+    "enter_store": "Влезте в магазина",
+    "show": "Покажи",
+    "hide": "Скрий",
+    "error": "Грешна парола. Опитайте отново.",
+    "field_label": "Парола",
+    "placeholder": "Въведете парола",
+    "get_updates": "Получавайте новини за откриването",
+    "updates_description": "Научете първи, когато отворим.",
+    "updates_submit": "Извести ме",
+    "updates_success": "Благодарим, че се абонирахте."
+  },
+  "filters": {
+    "active_count": {
+      "one": "1 активен филтър",
+      "other": "{{ count }} активни филтъра"
+    }
+  },
+  "forms": {
+    "required": "задължително",
+    "form_errors_title": "Коригиране на следните грешки:",
+    "char_count": "{{ count }} / {{ limit }} знака",
+    "char_limit_reached": "{{ limit }} / {{ limit }} знака. Това е лимитът за едно съобщение."
+  },
+  "localization": {
+    "form_label": "Region and language",
+    "language": "Language",
+    "country_region_currency": "Country/region and currency",
+    "update_language": "Актуализиране"
+  },
+  "home": {
+    "hero": {
+      "title": "Нови предложения",
+      "subtitle": "Разгледайте колекцията"
+    }
+  },
+  "shopify_library": {
+    "accessibility": {
+      "loading_results": "Зареждане…",
+      "update_error": "Възникна грешка. Опитайте отново."
+    },
+    "general": {
+      "close": "Затвори"
+    },
+    "product": {
+      "add_to_cart": "Добави в количката"
+    },
+    "quick_view": {
+      "view": "Бърз преглед"
+    },
+    "quick_add": {
+      "add": "Бързо добавяне"
+    }
+  },
+  "customer": {
+    "account_fallback": "Account",
+    "log_out": "Log out",
+    "login_page": {
+      "cancel": "Cancel",
+      "create_account": "Create account",
+      "email": "Email",
+      "forgot_password": "Forgot your password?",
+      "guest_continue": "Continue",
+      "guest_title": "Continue as a guest",
+      "password": "Password",
+      "sign_in": "Sign in",
+      "submit": "Submit",
+      "title": "Login"
+    },
+    "recover_password": {
+      "title": "Reset your password",
+      "subtext": "We will send you an email to reset your password",
+      "success": "We've sent you an email with a link to update your password."
+    },
+    "register": {
+      "title": "Create account",
+      "first_name": "First name",
+      "last_name": "Last name",
+      "email": "Email",
+      "password": "Password",
+      "submit": "Create"
+    },
+    "account": {
+      "title": "Account",
+      "details": "Account details",
+      "view_addresses": "View addresses",
+      "return": "Return to Account details"
+    },
+    "orders": {
+      "title": "Order history",
+      "order_number": "Order",
+      "order_number_link": "Order number {{ number }}",
+      "date": "Date",
+      "payment_status": "Payment status",
+      "fulfillment_status": "Fulfillment status",
+      "total": "Total",
+      "none": "You haven't placed any orders yet."
+    },
+    "order": {
+      "title": "Order {{ name }}",
+      "date_html": "Placed on {{ date }}",
+      "cancelled_html": "Order Cancelled on {{ date }}",
+      "cancelled_reason": "Reason: {{ reason }}",
+      "billing_address": "Billing Address",
+      "payment_status": "Payment Status",
+      "shipping_address": "Shipping Address",
+      "fulfillment_status": "Fulfillment Status",
+      "discount": "Discount",
+      "shipping": "Shipping",
+      "tax": "Tax",
+      "product": "Product",
+      "sku": "SKU",
+      "price": "Price",
+      "quantity": "Quantity",
+      "total": "Total",
+      "fulfilled_at_html": "Fulfilled {{ date }}",
+      "track_shipment": "Track shipment",
+      "subtotal": "Subtotal"
+    },
+    "addresses": {
+      "title": "Addresses",
+      "default": "Default",
+      "add_new": "Add a new address",
+      "edit_address": "Edit address",
+      "first_name": "First name",
+      "last_name": "Last name",
+      "company": "Company",
+      "address1": "Address 1",
+      "address2": "Address 2",
+      "city": "City",
+      "country": "Country/region",
+      "province": "Province",
+      "zip": "Postal/ZIP code",
+      "phone": "Phone",
+      "set_default": "Set as default address",
+      "add": "Add address",
+      "update": "Update address",
+      "cancel": "Cancel",
+      "edit": "Edit",
+      "delete": "Delete",
+      "delete_confirm": "Are you sure you wish to delete this address?"
+    },
+    "activate_account": {
+      "title": "Activate account",
+      "subtext": "Create your password to activate your account.",
+      "password": "Password",
+      "password_confirm": "Confirm password",
+      "submit": "Activate account",
+      "cancel": "Decline invitation"
+    },
+    "reset_password": {
+      "title": "Reset account password",
+      "subtext": "Enter a new password",
+      "password": "Password",
+      "password_confirm": "Confirm password",
+      "submit": "Reset password"
+    }
+  }
+}

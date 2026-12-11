@@ -1,0 +1,169 @@
+{% doc %}
+  Renders the shared collection/search filter toolbar, sort select, active chips,
+  persistent dialog, and their named partials. Page templates own the form and
+  capture each independently editable button block before rendering this utility.
+  Only the dialog's filter-list partial is replaced, so its open state survives.
+
+  @param {string} page_type - 'collection' or 'search'. @required
+  @param {object} resource - The collection or search drop. @required
+  @param {string} drawer_id - Stable ID targeted by the captured command buttons. @required
+  @param {string} filter_trigger - Captured button block that opens the dialog. @required
+  @param {string} toolbar_submit - Captured no-JavaScript toolbar submit button. @required
+  @param {string} close_button - Captured dialog close button block. @required
+  @param {string} show_results_button - Captured dialog show-results button block. @required
+  @param {string} drawer_submit - Captured no-JavaScript dialog submit button. @required
+  @param {boolean} [show_sort] - Show the sort select (default true).
+  @param {string} [search_terms] - Sanitized, unescaped search terms; only for search.
+  @param {boolean} [render_panel] - Render the filter panel here (default true). Pass false and render `filter-panel` yourself to place it elsewhere.
+  @param {string} [toolbar_rules] - Border utilities for the toolbar row (default `border-y`). The search page passes `border-b` because its query field already rules the top.
+
+  @example
+  {% capture filter_trigger %}
+    {% block 'button', commandfor: 'collection-filter-drawer', command: 'show-modal' %}{{ 'collections.filter' | t }}{% endblock %}
+  {% endcapture %}
+  {% render 'filters', page_type: 'collection', resource: collection, drawer_id: 'collection-filter-drawer', filter_trigger: filter_trigger, toolbar_submit: submit_button, close_button: close_button, show_results_button: show_results_button, drawer_submit: drawer_submit %}
+{% enddoc %}
+
+{%- liquid
+  assign selected_sort = resource.sort_by | default: resource.default_sort_by
+  assign show_toolbar = true
+  if page_type == 'search'
+    assign show_toolbar = false
+    if resource.performed and resource.terms != blank
+      assign show_toolbar = true
+    endif
+    assign escaped_terms = search_terms | escape
+    assign encoded_terms = search_terms | url_encode
+    assign clear_url = routes.search_url | append: '?q=' | append: encoded_terms
+  else
+    assign clear_url = resource.url
+  endif
+-%}
+
+{% capture toolbar_markup %}
+  <div class="max-w-page mx-auto px-margin mb-8">
+  <div class="flex flex-wrap items-center gap-4 {% if toolbar_rules == 'border-b' %}border-b{% else %}border-y{% endif %} border-border py-3">
+    {% if resource.filters.size > 0 %}{{ filter_trigger }}{% endif %}
+    {% if page_type == 'collection' %}
+      {% partial 'collection-count' %}
+        <span data-results-count hidden>{{ resource.products_count }}</span>
+        <span class="text-sm text-on-surface-secondary">{{ 'collections.products_count' | t: count: resource.products_count }}</span>
+        <span class="sr-only" data-live-announce>{{ 'collections.products_count' | t: count: resource.products_count }}</span>
+      {% endpartial %}
+    {% else %}
+      <span class="text-sm text-on-surface-secondary">{{ 'search.results_for' | t: count: resource.results_count, terms: escaped_terms }}</span>
+    {% endif %}
+    {% if resource.sort_options.size > 0 and show_sort != false %}
+      {%- liquid
+        assign sort_id = page_type | escape | append: '-sort'
+        assign selected_sort_name = resource.sort_options.first.name
+        for option in resource.sort_options
+          if option.value == selected_sort
+            assign selected_sort_name = option.name
+          endif
+        endfor
+      -%}
+      <s-sort-dropdown id="{{ sort_id }}-dropdown" class="relative ms-auto">
+        <button
+          type="button"
+          commandfor="{{ sort_id }}-dropdown"
+          command="--toggle"
+          aria-expanded="false"
+          aria-controls="{{ sort_id }}-panel"
+          data-sort-trigger
+          class="group inline-flex min-h-touch-target cursor-pointer items-center gap-3 rounded-sm bg-transparent text-on-surface hover:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent motion-safe:transition-opacity"
+        >
+          <span class="text-xs leading-none uppercase tracking-[0.15em] font-medium text-on-surface-secondary whitespace-nowrap">{{ 'collections.sort_by' | t }}</span>
+          <span class="text-sm leading-none font-medium whitespace-nowrap" data-sort-current>{{ selected_sort_name | escape }}</span>
+          <span class="inline-flex size-4 shrink-0 items-center justify-center motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out group-aria-expanded:rotate-180" aria-hidden="true">{{- 'icon-chevron-down.svg' | inline_asset_content -}}</span>
+        </button>
+        <div
+          id="{{ sort_id }}-panel"
+          class="absolute inset-e-0 top-full z-40 mt-3 w-64 origin-top-right rounded-2xl border border-border bg-surface p-2 text-on-surface shadow-xl"
+          data-sort-panel
+          hidden
+        >
+          <fieldset>
+            <legend class="px-3.5 pt-2 pb-3 text-xs uppercase tracking-[0.15em] font-medium text-on-surface-secondary after:mt-2.5 after:block after:h-px after:w-6 after:bg-border">{{ 'collections.sort_by' | t }}</legend>
+            {% for option in resource.sort_options %}
+              <label class="group/sort flex cursor-pointer items-center justify-between gap-3 rounded-lg px-3.5 py-2.5 text-sm text-on-surface-secondary hover:bg-surface-secondary hover:text-on-surface has-checked:bg-surface-secondary has-checked:font-medium has-checked:text-on-surface has-focus-visible:outline-2 has-focus-visible:-outline-offset-2 has-focus-visible:outline-accent motion-safe:transition-colors">
+                <input type="radio" name="sort_by" value="{{ option.value | escape }}" data-label="{{ option.name | escape }}" class="sr-only"{% if option.value == selected_sort %} checked{% endif %}>
+                <span class="flex items-center">
+                  <span class="h-px w-0 shrink-0 bg-accent opacity-0 motion-safe:transition-[width,margin,opacity] motion-safe:duration-300 motion-safe:ease-out group-hover/sort:me-2.5 group-hover/sort:w-3 group-hover/sort:opacity-100 group-has-checked/sort:me-2.5 group-has-checked/sort:w-3 group-has-checked/sort:opacity-100 group-has-focus-visible/sort:me-2.5 group-has-focus-visible/sort:w-3 group-has-focus-visible/sort:opacity-100" aria-hidden="true"></span>
+                  <span>{{ option.name | escape }}</span>
+                </span>
+                <span class="inline-flex size-4 shrink-0 text-accent opacity-0 group-has-checked/sort:opacity-100 motion-safe:transition-opacity" aria-hidden="true">{{- 'icon-check.svg' | inline_asset_content -}}</span>
+              </label>
+            {% endfor %}
+          </fieldset>
+        </div>
+      </s-sort-dropdown>
+    {% endif %}
+    <noscript>{{ toolbar_submit }}</noscript>
+  </div>
+  </div>
+{% endcapture %}
+{% if page_type == 'search' %}
+  {% partial 'search-toolbar' %}
+    {% if show_toolbar %}{{ toolbar_markup }}{% endif %}
+  {% endpartial %}
+{% else %}
+  {{ toolbar_markup }}
+{% endif %}
+
+{%- assign has_active_filters = false -%}
+{%- for filter in resource.filters -%}
+  {%- if filter.type == 'price_range' -%}
+    {%- if filter.min_value.value != blank or filter.max_value.value != blank -%}{%- assign has_active_filters = true -%}{%- endif -%}
+  {%- else -%}
+    {%- for value in filter.values -%}
+      {%- if value.active -%}{%- assign has_active_filters = true -%}{%- break -%}{%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+  {%- if has_active_filters -%}{%- break -%}{%- endif -%}
+{%- endfor -%}
+{% capture chips_markup %}
+  {% if has_active_filters %}
+    <div class="max-w-page mx-auto px-margin flex flex-wrap items-center gap-2 mb-6" role="region" aria-label="{{ 'collections.active_filters' | t }}">
+      {% for filter in resource.filters %}
+        {% if filter.type == 'price_range' %}
+          {% if filter.min_value.value != blank or filter.max_value.value != blank %}
+            {%- capture price_label -%}{{ filter.label | escape }}: {{ filter.min_value.value | default: filter.range_min | money }} – {{ filter.max_value.value | default: filter.range_max | money }}{%- endcapture -%}
+            {%- assign remove_label = 'collections.remove_filter' | t: filter: filter.label -%}
+            <a href="{{ filter.url_to_remove | escape }}" aria-label="{{ remove_label | escape }}" class="inline-flex min-h-touch-target items-center gap-2 px-3 rounded-button bg-surface-secondary text-on-surface text-sm no-underline hover:bg-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent motion-safe:transition-[color,transform] motion-safe:active:scale-[0.97]">{{ price_label }}<span class="inline-flex size-4 shrink-0" aria-hidden="true">{{- 'icon-x.svg' | inline_asset_content -}}</span></a>
+          {% endif %}
+        {% else %}
+          {% for value in filter.values %}
+            {% if value.active %}
+              {%- assign remove_label = 'collections.remove_filter' | t: filter: value.label -%}
+              <a href="{{ value.url_to_remove | escape }}" aria-label="{{ remove_label | escape }}" class="inline-flex min-h-touch-target items-center gap-2 px-3 rounded-button bg-surface-secondary text-on-surface text-sm no-underline hover:bg-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent motion-safe:transition-[color,transform] motion-safe:active:scale-[0.97]">{{ value.label | escape }}<span class="inline-flex size-4 shrink-0" aria-hidden="true">{{- 'icon-x.svg' | inline_asset_content -}}</span></a>
+            {% endif %}
+          {% endfor %}
+        {% endif %}
+      {% endfor %}
+      <a href="{{ clear_url | escape }}" class="inline-flex min-h-touch-target items-center text-sm text-accent underline underline-offset-2 rounded-sm hover:text-on-surface-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent motion-safe:transition-[color,transform] motion-safe:active:scale-[0.97]">{{ 'collections.clear_all' | t }}</a>
+    </div>
+  {% endif %}
+{% endcapture %}
+{% if page_type == 'search' %}
+  {% partial 'search-chips' %}
+    {% if show_toolbar %}{{ chips_markup }}{% endif %}
+  {% endpartial %}
+{% else %}
+  {% partial 'collection-chips' %}{{ chips_markup }}{% endpartial %}
+{% endif %}
+
+{%- unless render_panel == false -%}
+  {% render 'filter-panel',
+    page_type: page_type,
+    resource: resource,
+    drawer_id: drawer_id,
+    close_button: close_button,
+    show_results_button: show_results_button,
+    drawer_submit: drawer_submit
+  %}
+{%- endunless -%}
+
+<script type="module" src="{{ 's-live-form.js' | asset_url }}"></script>
+<script type="module" src="{{ 's-dialog.js' | asset_url }}"></script>
+<script type="module" src="{{ 's-sort-dropdown.js' | asset_url }}"></script>

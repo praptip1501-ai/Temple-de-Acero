@@ -1,0 +1,289 @@
+{%- comment -%}
+  Collection. A spec-sheet header (eyebrow with the live product count, the title set large, the description and an
+  optional collection image), then the filter toolbar and an editorial product grid that shares the homepage card.
+  Filtering and sorting refresh in place through named partials (s-live-form);
+  without JavaScript the form submits normally.
+{%- endcomment -%}
+{%- liquid
+  assign scheme = section.settings.color_scheme.id | default: 'scheme-3'
+  assign per_page = section.settings.products_per_page | default: 16
+  if section.settings.columns_desktop == '3'
+    assign grid_cols = 'lg:grid-cols-3'
+    assign product_sizes = '(min-width: 1800px) 575px, (min-width: 1024px) 31vw, (min-width: 640px) 46vw, 92vw'
+  else
+    assign grid_cols = 'lg:grid-cols-4'
+    assign product_sizes = '(min-width: 1800px) 430px, (min-width: 1024px) 23vw, (min-width: 640px) 46vw, 92vw'
+  endif
+  assign filter_style = section.settings.filter_style | default: 'sidebar'
+  assign use_sidebar = false
+  if section.settings.enable_filtering and collection.filters.size > 0 and filter_style != 'drawer'
+    assign use_sidebar = true
+  endif
+  assign start_open = false
+  if use_sidebar and filter_style == 'sidebar_open'
+    assign start_open = true
+  endif
+  assign show_image = false
+  if section.settings.show_image and collection.image != blank
+    assign show_image = true
+  endif
+-%}
+
+{{ 'section-main-collection.css' | asset_url | stylesheet_tag }}
+{%- if use_sidebar -%}
+  <script type="module" src="{{ 'section-main-collection.js' | asset_url }}"></script>
+{%- endif -%}
+
+<s-view-event class="block" view-event-trigger="connect" view-event-payload="{{ collection | standard_event_data: 'view' | escape }}">
+  <section class="collection-page chapter color-{{ scheme }}" aria-labelledby="collection-title-{{ section.id }}">
+    <div class="max-w-page mx-auto px-margin pt-16 md:pt-24 pb-10 md:pb-14 grid gap-10 md:grid-cols-12 md:gap-16 items-end">
+      <header class="flex flex-col gap-6 {% if show_image %} md:col-span-7 {% else %} md:col-span-10 {% endif %}">
+        <p class="m-0 flex items-center gap-3 text-xs uppercase tracking-[0.2em]">
+          <span class="block w-8 h-px bg-current" aria-hidden="true"></span>
+          {{ 'collections.products_count' | t: count: collection.all_products_count }}
+        </p>
+        <h1 id="collection-title-{{ section.id }}" class="m-0 font-heading text-6xl md:text-8xl leading-[0.9] tracking-tight text-balance">{{ collection.title | escape }}</h1>
+        {%- if section.settings.show_description and collection.description != blank -%}
+          <div class="max-w-prose text-base md:text-lg leading-relaxed text-[var(--scheme-muted)] text-pretty [&_p]:m-0 [&_p+p]:mt-3">{{ collection.description }}</div>
+        {%- endif -%}
+      </header>
+      {%- if show_image -%}
+        <div class="md:col-span-5 aspect-[4/5] overflow-hidden">
+          {%- assign collection_focal = 'object-position: ' | append: collection.image.presentation.focal_point -%}
+          {{ collection.image | image_url: width: 1400 | image_tag: widths: '500,700,900,1100,1400', sizes: '(min-width: 768px) 38vw, 92vw', loading: 'eager', fetchpriority: 'high', class: 'collection-page__image size-full object-cover', style: collection_focal }}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <s-live-form
+      class="block pb-20 md:pb-28"
+      partial="collection-count,collection-chips,collection-filters,collection-grid"
+      debounce="300"
+      data-collection-id="{{ collection.id }}"
+      data-collection-handle="{{ collection.handle | escape }}"
+      data-updated-message="{{ 'accessibility.results_updated' | t }}"
+      data-error-message="{{ 'accessibility.update_error' | t }}"
+    >
+      <form action="{{ collection.url }}" method="get" role="search" aria-label="{{ 'collections.filter' | t }}">
+        {%- if section.settings.enable_filtering or section.settings.enable_sorting -%}
+          <div class="border-t border-[var(--scheme-border)] pt-6">
+            {%- capture filter_trigger -%}
+              {%- if section.settings.enable_filtering -%}
+                <button type="button" commandfor="collection-filter-drawer-{{ section.id }}" command="show-modal" aria-controls="collection-filter-drawer-{{ section.id }}"{% if use_sidebar %} aria-expanded="false" data-filter-toggle{% endif %} class="listing-button button-sweep inline-flex items-center gap-3 h-11 px-5 border border-current text-sm font-medium uppercase tracking-[0.14em] bg-transparent text-current cursor-pointer">
+                  <span class="inline-flex size-4" aria-hidden="true">{{- 'icon-filter.svg' | inline_asset_content -}}</span>
+                  {{ 'collections.filter' | t }}
+                </button>
+              {%- endif -%}
+            {%- endcapture -%}
+            {%- capture toolbar_submit -%}
+              <button type="submit" class="listing-button h-11 px-5 border border-current bg-transparent text-current text-sm font-medium">{{ 'collections.show_results' | t }}</button>
+            {%- endcapture -%}
+            {%- capture close_button -%}
+              <button type="button" commandfor="collection-filter-drawer-{{ section.id }}" command="close" autofocus class="listing-button inline-flex items-center justify-center size-11 bg-transparent border-0 text-current cursor-pointer" aria-label="{{ 'general.close' | t }}">
+                <span class="inline-flex size-5" aria-hidden="true">{{- 'icon-x.svg' | inline_asset_content -}}</span>
+              </button>
+            {%- endcapture -%}
+            {%- capture results_button -%}
+              <button type="button" commandfor="collection-filter-drawer-{{ section.id }}" command="close" class="listing-button button-sweep [--sweep-color:var(--color-interactive)] [--sweep-text:var(--color-interactive-text)] w-full h-12 bg-[var(--color-on-surface)] text-[var(--color-surface)] border-0 text-sm font-semibold uppercase tracking-[0.14em] cursor-pointer">{{ 'collections.show_results' | t }}</button>
+            {%- endcapture -%}
+            {%- capture drawer_submit -%}
+              <button type="submit" class="listing-button w-full h-12 mt-2 border border-current bg-transparent text-sm font-medium">{{ 'collections.show_results' | t }}</button>
+            {%- endcapture -%}
+            {%- assign drawer_id = 'collection-filter-drawer-' | append: section.id -%}
+            {%- liquid
+              assign render_drawer = true
+              if use_sidebar
+                assign render_drawer = false
+              endif
+            -%}
+            {% render 'filters',
+              page_type: 'collection',
+              resource: collection,
+              drawer_id: drawer_id,
+              filter_trigger: filter_trigger,
+              toolbar_submit: toolbar_submit,
+              close_button: close_button,
+              show_results_button: results_button,
+              drawer_submit: drawer_submit,
+              show_sort: section.settings.enable_sorting,
+              render_panel: render_drawer
+            %}
+          </div>
+        {%- endif -%}
+
+        {%- comment -%} Desktop sidebar layout: the filter panel opens in a left column and the products move right. {%- endcomment -%}
+        <s-filter-layout class="filter-layout max-w-page mx-auto px-margin block"{% if use_sidebar %} data-sidebar data-panel-id="collection-filter-drawer-{{ section.id }}"{% if filter_style == 'sidebar_open' %} data-default-open data-open data-instant{% endif %}{% endif %}>
+          {%- if use_sidebar -%}
+            <div class="filter-layout__aside">
+              {% render 'filter-panel',
+                page_type: 'collection',
+                resource: collection,
+                drawer_id: drawer_id,
+                close_button: close_button,
+                show_results_button: results_button,
+                drawer_submit: drawer_submit,
+                sidebar: true,
+                start_open: start_open
+              %}
+            </div>
+          {%- endif -%}
+          <div class="filter-layout__main min-w-0">
+        {%- partial 'collection-grid' -%}
+          {%- paginate collection.products by per_page -%}
+            {%- if collection.products.size > 0 -%}
+              <h2 class="sr-only">{{ 'collections.products_heading' | t }}</h2>
+              <div>
+                <ul id="product-grid" role="list" class="m-0 p-0 list-none grid grid-cols-1 sm:grid-cols-2 {{ grid_cols }} gap-x-4 md:gap-x-6 gap-y-12 md:gap-y-16 stagger-fade-in">
+                  {%- for product in collection.products -%}
+                    {%- liquid
+                      if forloop.index <= 4
+                        assign card_loading = 'eager'
+                      else
+                        assign card_loading = 'lazy'
+                      endif
+                      if forloop.first and show_image == false
+                        assign card_priority = 'high'
+                      else
+                        assign card_priority = 'auto'
+                      endif
+                    -%}
+                    <li>
+                      <s-view-event class="block" view-event-trigger="intersect" view-event-payload="{{ product | standard_event_data: 'view', context: 'collection' | escape }}">
+                        {% render 'product-card-editorial', product: product, index: forloop.index, sizes: product_sizes, loading: card_loading, fetchpriority: card_priority, show_vendor: section.settings.show_vendor, quick_actions: section.settings.show_quick_actions %}
+                      </s-view-event>
+                    </li>
+                  {%- endfor -%}
+                </ul>
+                <div class="mt-16">
+                  {% render 'listing-pagination', paginate: paginate %}
+                </div>
+              </div>
+            {%- else -%}
+              <div class="py-16 flex flex-col items-start gap-6">
+                <p class="m-0 font-heading text-3xl md:text-4xl tracking-tight text-balance">{{ 'collections.no_products' | t }}</p>
+                <a href="{{ routes.all_products_collection_url }}" class="listing-link inline-flex items-center gap-3 text-sm font-medium uppercase tracking-[0.16em] text-current no-underline border-b pb-1">
+                  {{ 'cart.continue_shopping' | t }}
+                  <span class="inline-flex rtl:-scale-x-100" aria-hidden="true">{%- render 'icon-line-arrow', length: 28 -%}</span>
+                </a>
+              </div>
+            {%- endif -%}
+          {%- endpaginate -%}
+        {%- endpartial -%}
+          </div>
+        </s-filter-layout>
+      </form>
+    </s-live-form>
+
+  </section>
+</s-view-event>
+
+<script type="application/ld+json">
+  {{ collection | structured_data }}
+</script>
+
+{% schema %}
+{
+  "name": "t:sections.main_collection.name",
+  "tag": "div",
+  "class": "section-main-collection",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.chapter.color_scheme",
+      "default": "scheme-3"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_image",
+      "label": "t:sections.main_collection.show_image",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_description",
+      "label": "t:sections.main_collection.show_description",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:sections.main_collection.grid"
+    },
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "label": "t:sections.main_collection.products_per_page",
+      "min": 8,
+      "max": 48,
+      "step": 4,
+      "default": 16
+    },
+    {
+      "type": "select",
+      "id": "columns_desktop",
+      "label": "t:sections.main_collection.columns_desktop",
+      "default": "4",
+      "options": [
+        {
+          "value": "3",
+          "label": "3"
+        },
+        {
+          "value": "4",
+          "label": "4"
+        }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "show_vendor",
+      "label": "t:sections.main_collection.show_vendor",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_quick_actions",
+      "label": "t:sections.main_collection.show_quick_actions",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:sections.main_collection.filtering"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_filtering",
+      "label": "t:sections.main_collection.enable_filtering",
+      "info": "t:sections.main_collection.enable_filtering_info",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "filter_style",
+      "label": "t:sections.main_collection.filter_style",
+      "info": "t:sections.main_collection.filter_style_info",
+      "default": "sidebar",
+      "options": [
+        {
+          "value": "sidebar",
+          "label": "t:sections.main_collection.filter_style_sidebar"
+        },
+        {
+          "value": "sidebar_open",
+          "label": "t:sections.main_collection.filter_style_sidebar_open"
+        },
+        {
+          "value": "drawer",
+          "label": "t:sections.main_collection.filter_style_drawer"
+        }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_sorting",
+      "label": "t:sections.main_collection.enable_sorting",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

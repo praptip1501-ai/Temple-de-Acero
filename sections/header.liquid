@@ -1,0 +1,151 @@
+{%- comment -%}
+  Header bar, rendered from the header section group (Theme Store requirement).
+  The predictive-search dialog and cart drawer stay in layout/theme.liquid: they are page-wide overlays opened by commandfor ids set here.
+{%- endcomment -%}
+{%- liquid
+  # Mirrors the button block's ghost-icon recipe so these native controls keep the theme's focus ring and press feedback.
+  assign icon_button_class = 'inline-flex items-center justify-center gap-2 font-medium motion-safe:transition-[color,background-color,border-color,opacity,transform] motion-safe:active:scale-[0.97] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent button-ghost size-touch-target rounded hover:bg-transparent hover:opacity-70'
+-%}
+{%- comment -%} s-sticky-header marks its page-level wrapper as the sticky host (see assets/s-sticky-header.js and config/styles.css). {%- endcomment -%}
+<s-sticky-header data-idle-delay="350">
+<header class="relative bg-surface text-on-surface" style="{% if section.settings.background != blank %} background-color: {{ section.settings.background }}; {% endif %}">
+  <div
+    class="flex items-center justify-between min-h-16 px-margin py-2 max-w-page mx-auto w-full"
+    data-header-nav-group
+  >
+    <div class="flex shrink-0 items-center gap-2">
+      <div class="hidden max-md:block ms-[min(0px,calc(var(--safe-area-inset-inline)-0.5rem))]">
+        <button type="button" class="{{ icon_button_class }}" commandfor="mobile-nav-drawer" command="show-modal" aria-label="{{ 'header.menu' | t | escape }}">
+          <span class="inline-flex items-center justify-center shrink-0 size-5" aria-hidden="true">
+            {{- 'icon-menu.svg' | inline_asset_content -}}
+          </span>
+        </button>
+      </div>
+
+      {%- liquid
+        assign logo_image = section.settings.logo | default: shop.brand.logo
+        assign logo_height = section.settings.logo_height | default: 40
+      -%}
+      <a href="{{ routes.root_url }}" class="inline-flex items-center text-lg font-medium no-underline text-on-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-sm">
+        {%- if logo_image != blank -%}
+          {%- liquid
+            assign logo_width = logo_image.width | times: logo_height | divided_by: logo_image.height
+            assign logo_alt = logo_image.alt | default: shop.name
+          -%}
+          {%- comment -%} The logo is above the fold on every page, so it loads eagerly. {%- endcomment -%}
+          {%- assign logo_style = 'height: ' | append: logo_height | append: 'px; width: auto;' -%}
+          {{ logo_image | image_url: width: 600 | image_tag: alt: logo_alt, width: logo_width, height: logo_height, loading: 'eager', widths: '200,400,600', sizes: '200px', style: logo_style }}
+        {%- else -%}
+          {{ shop.name | escape }}
+        {%- endif -%}
+      </a>
+    </div>
+
+    {%- capture mobile_nav_close_button -%}
+      <button type="button" class="{{ icon_button_class }} ms-auto" commandfor="mobile-nav-drawer" command="close" aria-label="{{ 'general.close' | t | escape }}">
+        <span class="inline-flex items-center justify-center shrink-0 size-5" aria-hidden="true">{{- 'icon-x.svg' | inline_asset_content -}}</span>
+      </button>
+    {%- endcapture -%}
+    {%- capture mobile_nav_localization_submit -%}
+      <button type="submit" class="inline-flex items-center justify-center gap-2 font-medium motion-safe:transition-[color,background-color,border-color,opacity,transform] motion-safe:active:scale-[0.97] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent button-secondary button-inline h-11 rounded-button px-3 text-xs">{{ 'localization.update_language' | t }}</button>
+    {%- endcapture -%}
+    {%- comment -%} The block tag wraps the menu in its own element; this flex child lets the desktop nav fill the space between logo and icons. {%- endcomment -%}
+    <div class="flex min-w-0 flex-1 md:*:min-w-0 md:*:flex-1">
+      {% content_for 'block', type: 'main-menu', id: 'main-menu', mobile_nav_close_button: mobile_nav_close_button, mobile_nav_localization_submit: mobile_nav_localization_submit %}
+    </div>
+
+    <div class="flex shrink-0 items-center gap-0">
+      {%- capture header_localization_submit -%}
+        <button type="submit" class="inline-flex items-center justify-center gap-2 font-medium motion-safe:transition-[color,background-color,border-color,opacity,transform] motion-safe:active:scale-[0.97] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent button-secondary button-inline h-11 rounded-button px-3 text-xs">{{ 'localization.update_language' | t }}</button>
+      {%- endcapture -%}
+      {% render 'localization-form', show_country: true, id: 'header-localization', class: 'hidden md:block me-2', submit_button: header_localization_submit %}
+
+      <button type="button" class="{{ icon_button_class }}" commandfor="predictive-search" command="show-modal" aria-label="{{ 'general.search' | t | escape }}">
+        <span class="inline-flex items-center justify-center shrink-0 size-5" aria-hidden="true">
+          {{- 'icon-search.svg' | inline_asset_content -}}
+        </span>
+      </button>
+
+      {% if shop.customer_accounts_enabled %}
+        {%- comment -%} This menu handle matches Shopify customer accounts' default Orders/Profile menu. {%- endcomment -%}
+        <shopify-account
+          menu="customer-account-main-menu"
+          title="{{ 'general.account' | t | escape }}"
+          class="inline-flex h-11 min-w-11 items-center justify-center rounded text-on-surface hover:opacity-70 motion-safe:transition motion-safe:active:scale-[0.97] [--shopify-account-avatar-size:2.75rem] [--shopify-account-signed-in-avatar-size:1.75rem] [--shopify-account-signed-in-avatar-color-background:var(--color-interactive)] [--shopify-account-signed-in-avatar-color-text:var(--color-interactive-text)] [--shopify-account-font-heading:var(--font-heading)] [--shopify-account-font-heading-weight:300] [--shopify-account-font-body:var(--font-body)] [--shopify-account-font-body-weight:400] [--shopify-account-radius-base:var(--radius-card)] [--shopify-account-radius-button:var(--radius-button)] [--shopify-account-radius-button-small:var(--radius-button)] [--shopify-account-radius-input:var(--radius-input)] [--shopify-account-color-background:var(--color-surface)] [--shopify-account-color-text:var(--color-on-surface)] [--shopify-account-color-accent:var(--color-interactive)] [--shopify-account-color-accent-text:var(--color-interactive-text)] [--shopify-account-dialog-position-top:6.5rem] not-[&:defined]:flex not-[&:defined]:h-11 not-[&:defined]:min-w-11 not-[&:defined]:items-center not-[&:defined]:justify-center"
+        >
+          {% if customer %}
+            <div class="size-7 rounded-full bg-interactive" aria-hidden="true"></div>
+          {% else %}
+            <span
+              slot="signed-out-avatar"
+              class="inline-flex size-5 items-center justify-center [&_svg]:size-full"
+              aria-hidden="true"
+            >
+              {{- 'icon-account.svg' | inline_asset_content -}}
+            </span>
+          {% endif %}
+        </shopify-account>
+      {% endif %}
+
+      {%- comment -%}
+        The cart-count partial is swapped by s-cart.js after every cart mutation
+        to keep the header badge count in sync — do not remove or rename this partial.
+      {%- endcomment -%}
+      {% partial 'cart-count' %}
+        {%- comment -%} The label carries the live count so the trigger stays correctly named for assistive tech after each partial swap. {%- endcomment -%}
+        <button type="button" id="header-cart-trigger" class="{{ icon_button_class }}" commandfor="cart-drawer" command="show-modal" aria-label="{{ 'cart.icon_label' | t: count: cart.item_count | escape }}">
+          <span class="relative inline-flex items-center justify-center shrink-0 size-5" aria-hidden="true">
+            {{- 'icon-cart.svg' | inline_asset_content -}}
+            {% if cart.item_count > 0 -%}
+              <span class="absolute top-0 inset-e-0 translate-x-1/2 rtl:-translate-x-1/2 -translate-y-1/2 flex items-center justify-center size-5 text-xs font-medium bg-interactive text-interactive-text rounded-full">
+                {{- cart.item_count -}}
+              </span>
+            {%- endif -%}
+          </span>
+        </button>
+        <span aria-live="polite" aria-atomic="true" class="sr-only">
+          {{ 'cart.item_count' | t: count: cart.item_count }}
+        </span>
+      {% endpartial %}
+    </div>
+  </div>
+</header>
+</s-sticky-header>
+<script type="module" src="{{ 's-sticky-header.js' | asset_url }}"></script>
+
+{% schema %}
+{
+  "name": "t:sections.header.name",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "t:blocks.logo_settings.image",
+      "info": "t:blocks.logo_settings.image_info"
+    },
+    {
+      "type": "range",
+      "id": "logo_height",
+      "label": "t:blocks.logo_settings.height",
+      "min": 20,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "t:general.background"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.header.name"
+    }
+  ],
+  "enabled_on": {
+    "groups": ["header"]
+  }
+}
+{% endschema %}

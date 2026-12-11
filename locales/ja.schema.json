@@ -1,0 +1,739 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "settings": {
+    "motion": "モーション",
+    "motion_enabled": "アニメーションを有効にする",
+    "motion_enabled_info": "オフにすると、ティッカーや表示エフェクトを含むすべての動きが停止します。デバイスで動きを減らす設定をしている訪問者には、アニメーションは表示されません。",
+    "cart": "カート",
+    "free_shipping_threshold": "送料無料のしきい値",
+    "free_shipping_threshold_info": "ストアの通貨で指定します。カートに進捗バーを表示します。実際に提供している送料無料の金額に合わせて設定するか、0のままにすると非表示になります。",
+    "cart_upsell": "一緒におすすめ",
+    "cart_upsell_enabled": "カートドロワーにおすすめを表示",
+    "cart_upsell_heading": "見出し",
+    "cart_upsell_heading_info": "空欄にすると「一緒におすすめ」を使用します。",
+    "cart_upsell_collection": "おすすめ商品",
+    "cart_upsell_collection_info": "このコレクションの商品がカートドロワーでおすすめされます。カート内の商品は除外されます。",
+    "cart_upsell_limit": "表示する商品数",
+    "social_media": "SNS",
+    "social_accounts": "アカウント",
+    "social_instagram": "Instagram",
+    "social_tiktok": "TikTok",
+    "social_youtube": "YouTube",
+    "social_facebook": "Facebook",
+    "social_x": "X (Twitter)",
+    "social_pinterest": "Pinterest",
+    "social_strava": "Strava",
+    "border_radius": "角の丸み",
+    "colors": "色",
+    "fonts": "フォント",
+    "secondary_background": "サブ背景",
+    "accent": "アクセント",
+    "button_label": "ボタンラベル",
+    "background_gradient": "背景のグラデーション"
+  },
+  "sections": {
+    "groups": {
+      "header": "ヘッダー",
+      "footer": "フッター"
+    },
+    "header": {
+      "name": "ヘッダー"
+    },
+    "footer": {
+      "name": "フッター",
+      "brand": "ブランド",
+      "heading": "見出し",
+      "logo": "ロゴ",
+      "logo_height": "ロゴの高さ",
+      "logo_info": "ほかのロゴを選択しない場合は、ブランド設定のロゴが使用されます。",
+      "menu": "メニュー",
+      "menu_heading_info": "メニュー名を使用する場合は空欄のままにします。",
+      "newsletter": "ニュースレター登録",
+      "show_localization": "国と言語のセレクターを表示",
+      "show_localization_info": "複数の国または言語で販売している場合にセレクターが表示されます。",
+      "show_payment_icons": "決済アイコンを表示",
+      "show_policies": "ポリシーへのリンクを表示",
+      "show_social": "SNSへのリンクを表示",
+      "show_social_info": "アカウントはテーマ設定 > SNSで追加します。",
+      "show_wordmark": "ストア名をワードマークとして表示",
+      "text": "テキスト",
+      "text_block": "テキスト",
+      "hide_newsletter_on_home": "ホームページでニュースレター登録を非表示にする",
+      "hide_newsletter_on_home_info": "ホームページの最後にすでに独自の登録チャプターがある場合に使用すると、お客様に表示されるフォームが1つになります。",
+      "wordmark_text": "ワードマークテキスト",
+      "wordmark_text_info": "著作権表示行にも使用されます。ストア名を使用する場合は空欄のままにしてください。",
+      "enable_follow_on_shop": "Enable Follow on Shop"
+    },
+    "custom_liquid": {
+      "name": "カスタムLiquid",
+      "liquid": "Liquidコード",
+      "liquid_info": "アプリのスニペットやその他のLiquidコードを追加して、高度なカスタマイズを行います。",
+      "padding": "上下の余白",
+      "width": "幅",
+      "width_page": "ページ幅",
+      "width_full": "全幅"
+    },
+    "chapter": {
+      "timestamp": "タイムスタンプ",
+      "timestamp_info": "任意の時刻 (例: 05:30)。",
+      "next_label": "次のチャプターへのリンク",
+      "next_label_info": "下のセクションにリンクします。非表示にする場合は空欄のままにします。",
+      "color_scheme": "配色",
+      "scheme_obsidian": "オブシディアン",
+      "scheme_olive": "ディープオリーブ",
+      "scheme_chalk": "チョーク",
+      "scheme_citron": "シトロン"
+    },
+    "hero": {
+      "name": "ヒーロー",
+      "image": "画像",
+      "mobile_image": "モバイル用画像",
+      "mobile_image_info": "任意。幅750px未満の画面に表示されます。",
+      "height": "高さ",
+      "height_medium": "中",
+      "height_large": "大",
+      "height_full": "全画面",
+      "overlay": "オーバーレイの不透明度",
+      "content_position": "コンテンツの位置",
+      "position_bottom_start": "下・始端",
+      "position_center_start": "中央・始端",
+      "position_bottom_center": "下・中央",
+      "heading": "見出し",
+      "heading_size": "見出しのサイズ",
+      "size_large": "大",
+      "size_extra_large": "特大",
+      "text": "テキスト",
+      "button": "ボタン",
+      "button_label": "ラベル",
+      "button_link": "リンク",
+      "button_style": "スタイル",
+      "style_primary": "プライマリ",
+      "style_secondary": "セカンダリ",
+      "button_label_1": "First button label",
+      "button_link_1": "First button link",
+      "button_label_2": "Second button label",
+      "button_link_2": "Second button link"
+    },
+    "ticker": {
+      "name": "ティッカー",
+      "item": "アイテム",
+      "text": "テキスト",
+      "link": "リンク",
+      "speed": "ループの長さ",
+      "speed_info": "1周にかかる秒数。値が大きいほど遅くなります。",
+      "separator": "区切り文字",
+      "show_pause": "一時停止ボタンを表示",
+      "show_pause_info": "オンのままにしてください。5秒以上動くものには、アクセシビリティのガイドラインを満たすために一時停止の操作が必要です。",
+      "scheme_horizon": "ホライズンライン"
+    },
+    "prime": {
+      "name": "固定画像ストーリー",
+      "image": "画像",
+      "image_position": "画像の位置",
+      "position_start": "始端",
+      "position_end": "終端",
+      "heading": "見出し",
+      "intro": "導入文",
+      "step": "ステップ",
+      "step_label": "ラベル",
+      "step_heading": "見出し",
+      "step_text": "テキスト",
+      "button": "ボタン",
+      "button_label": "ラベル",
+      "button_link": "リンク",
+      "step_image": "ホバー時の画像",
+      "step_image_info": "デスクトップでこのステップにカーソルを合わせている間、セクション画像を差し替えます。"
+    },
+    "quick_view": {
+      "name": "クイックビュー",
+      "show_vendor": "販売元を表示",
+      "show_description": "短い説明を表示"
+    },
+    "collection_goals": {
+      "name": "目標ナビゲーター",
+      "eyebrow": "ラベル",
+      "show_count": "商品数を表示",
+      "show_all": "すべての商品へのリンクを表示",
+      "goal": "目標",
+      "collection": "コレクション",
+      "collection_info": "タイルはここにリンクし、画像を選択しない限りコレクションの画像を使用し、お客様が閲覧中はハイライトされます。",
+      "image": "画像",
+      "title": "タイトル",
+      "title_info": "空欄にするとコレクションのタイトルを使用します。",
+      "timestamp": "時間帯",
+      "timestamp_info": "任意（例: 06:00）。"
+    },
+    "goals": {
+      "name": "目的別に購入",
+      "heading": "見出し",
+      "intro": "導入文",
+      "goal": "目的",
+      "collection": "コレクション",
+      "collection_info": "タイルはここにリンクし、下で画像を選択しない限りコレクションの画像を使用します。",
+      "image": "画像",
+      "title": "タイトル",
+      "title_info": "コレクションのタイトルを使用する場合は空欄のままにします。",
+      "text": "短い説明",
+      "show_count": "商品数を表示"
+    },
+    "range": {
+      "name": "商品スライダー",
+      "heading": "見出し",
+      "intro": "導入文",
+      "collection": "コレクション",
+      "collection_info": "このコレクションを独自の並び順で表示します。商品スポットライトセクションと同じ商品を掲載しないようにしてください。",
+      "products_to_show": "表示する商品数",
+      "show_vendor": "販売元を表示",
+      "view_all": "「すべて表示」リンクのラベル"
+    },
+    "spotlight": {
+      "name": "商品スポットライト",
+      "product": "商品",
+      "image_position": "画像の位置",
+      "show_detail": "2枚目の画像を詳細のインセットとして表示",
+      "heading": "アイブロウ見出し",
+      "title": "商品タイトル",
+      "price": "価格",
+      "variant_picker": "バリエーションセレクター",
+      "buy_buttons": "購入ボタン",
+      "show_dynamic_checkout": "動的チェックアウトボタンを表示",
+      "description": "説明",
+      "text": "テキスト",
+      "text_label": "テキスト",
+      "spec": "仕様の行",
+      "spec_label": "ラベル",
+      "spec_value": "値",
+      "custom_liquid": "カスタムLiquid",
+      "custom_liquid_label": "Liquidコード",
+      "custom_liquid_info": "アプリのスニペットやその他のLiquidコードを追加します。"
+    },
+    "label": {
+      "name": "栄養成分表示",
+      "heading": "見出し",
+      "intro": "導入文",
+      "serving": "1回分の表示",
+      "column_ours": "1列目の見出し",
+      "column_other": "2列目の見出し",
+      "show_other": "比較列を表示",
+      "row": "行",
+      "row_label": "栄養素または特性",
+      "row_ours": "1列目の値",
+      "row_other": "2列目の値",
+      "row_emphasis": "この行を強調する",
+      "footnote": "脚注",
+      "footnote_info": "確認できる数値のみを表示してください。"
+    },
+    "stacks": {
+      "name": "商品セット",
+      "heading": "見出し",
+      "intro": "導入文",
+      "stack": "セット",
+      "stack_title": "タイトル",
+      "stack_text": "説明",
+      "stack_products": "商品",
+      "stack_products_info": "商品を3点まで選択してください。",
+      "show_total": "合計金額を表示"
+    },
+    "recover": {
+      "name": "パララックス画像",
+      "image": "画像",
+      "height": "高さ",
+      "overlay": "オーバーレイの不透明度",
+      "heading": "見出し",
+      "text": "テキスト",
+      "button": "ボタン",
+      "button_label": "ラベル",
+      "button_link": "リンク"
+    },
+    "close": {
+      "name": "締めくくりのニュースレター",
+      "heading": "見出し",
+      "text": "テキスト",
+      "show_form": "登録フォームを表示",
+      "form_info": "登録者は、メールマーケティングへの同意付きで顧客リストに追加されます。"
+    },
+    "main_product": {
+      "name": "商品情報",
+      "media": "メディア",
+      "media_ratio": "メディアの縦横比",
+      "ratio_natural": "元の比率 (トリミングなし)",
+      "ratio_portrait": "縦長 (4:5)",
+      "ratio_square": "正方形",
+      "media_numbers": "メディア番号を表示",
+      "enable_zoom": "画像のズームを有効にする",
+      "show_sticky": "固定のカートに追加バーを表示",
+      "vendor": "販売元",
+      "title": "タイトル",
+      "eyebrow": "タイトルの上に商品タイプを表示",
+      "price": "価格",
+      "show_tax": "税に関する注記を表示",
+      "show_installments": "Shop Pay Installmentsを表示",
+      "variant_picker": "バリエーションセレクター",
+      "picker_style": "スタイル",
+      "style_swatch": "スウォッチ",
+      "style_buttons": "ボタン",
+      "style_dropdown": "ドロップダウン",
+      "buy_buttons": "購入ボタン",
+      "show_quantity": "数量セレクターを表示",
+      "show_dynamic_checkout": "動的チェックアウトボタンを表示",
+      "show_gift_card_recipient": "ギフトカード受取人フォームを表示",
+      "gift_info": "お客様がギフトカードを指定した日にほかの人へ送れるようにします。",
+      "pickup": "店舗受取の可否",
+      "description": "説明",
+      "nutrition": "情報パネル",
+      "nutrition_heading": "見出し",
+      "nutrition_serving": "表の注記",
+      "nutrition_rows": "行",
+      "nutrition_rows_info": "1行に1項目を「ラベル | 値」の形式で入力します。栄養成分、お手入れ方法、仕様などに使用できます。行の先頭に*を付けると強調されます。商品ごとの値にはメタフィールドを接続してください。",
+      "nutrition_footnote": "脚注",
+      "spec": "仕様の行",
+      "spec_label": "ラベル",
+      "spec_value": "値",
+      "collapsible": "折りたたみ行",
+      "collapsible_heading": "見出し",
+      "collapsible_content": "コンテンツ",
+      "collapsible_page": "ページのコンテンツ",
+      "collapsible_open": "デフォルトで開く",
+      "text": "テキスト",
+      "custom_liquid": "カスタムLiquid",
+      "collapsible_policy": "ストアポリシー",
+      "collapsible_policy_info": "ポリシーの概要とリンクを表示します。コンテンツがなく、ポリシーも空の場合、この行は非表示になります。",
+      "collapsible_policy_none": "なし",
+      "collapsible_policy_shipping": "配送ポリシー",
+      "collapsible_policy_refund": "返金ポリシー",
+      "collapsible_policy_both": "配送ポリシーと返金ポリシー",
+      "media_layout": "ギャラリーのレイアウト",
+      "layout_thumbnails": "サムネイル付きスライダー",
+      "layout_grid": "積み重ねグリッド",
+      "thumbnail_position": "サムネイルの位置",
+      "thumbnail_position_info": "サムネイル付きスライダーのレイアウトに適用されます。モバイルではサムネイルは常に下に表示されます。",
+      "thumbs_below": "画像の下",
+      "thumbs_left": "画像の左",
+      "info_style": "商品情報のスタイル",
+      "info_plain": "シンプル",
+      "info_boxed": "枠付き",
+      "style_cards": "写真カード",
+      "collapsible_placement": "配置",
+      "collapsible_placement_info": "「ギャラリーの下」はデスクトップではメディアの下に、モバイルでは商品情報の後に表示されます。",
+      "placement_info": "商品情報の列",
+      "placement_media": "ギャラリーの下",
+      "corner_radius": "角の丸み",
+      "corner_radius_info": "画像、サムネイル、バリエーションカード、動画、枠付きの商品情報の角を丸くします。",
+      "video_reel": "動画リール",
+      "reel_heading": "見出し",
+      "reel_text": "テキスト",
+      "reel_videos": "動画",
+      "reel_videos_info": "短い動画を最大6本追加できます。縦向きの動画がおすすめです。",
+      "reel_video": "動画",
+      "reel_video_1": "Video 1",
+      "reel_video_2": "Video 2",
+      "reel_video_3": "Video 3",
+      "reel_video_4": "Video 4",
+      "reel_video_5": "Video 5",
+      "reel_video_6": "Video 6"
+    },
+    "related": {
+      "name": "関連商品",
+      "heading": "見出し",
+      "limit": "表示する商品数",
+      "intent": "おすすめのタイプ",
+      "intent_related": "関連",
+      "intent_complementary": "補完",
+      "info": "おすすめは注文と商品の詳細から生成されます。補完商品はSearch & Discoveryアプリで設定できます。"
+    },
+    "assurance": {
+      "name": "安心ストリップ",
+      "label": "アクセシブルラベル",
+      "label_info": "このストリップの名前としてスクリーンリーダーが読み上げます。",
+      "promise": "約束",
+      "icon": "アイコン",
+      "icon_none": "なし",
+      "icon_truck": "配送",
+      "icon_return": "返品",
+      "icon_lock": "安全",
+      "icon_flask": "テスト済み",
+      "icon_leaf": "ナチュラル",
+      "icon_check": "チェック",
+      "title": "タイトル",
+      "text": "テキスト"
+    },
+    "formula": {
+      "name": "成分",
+      "eyebrow": "アイブロウ",
+      "heading": "見出し",
+      "heading_info": "商品タイトルを使用する場合は空欄のままにします。",
+      "intro": "導入文",
+      "serving": "表の注記",
+      "serving_info": "例: 1回分あたり (10 g)、サイズ (cm)",
+      "rows": "行",
+      "rows_info": "1行に1項目を「名前 | 値 | 注記」の形式で入力します (例: 成分とその量、素材とその割合)。商品ごとに詳細を表示するには商品フィールドを接続してください。空の場合は項目ブロックが使用されます。",
+      "ingredient": "項目",
+      "ingredient_name": "名前",
+      "ingredient_dose": "値",
+      "ingredient_purpose": "注記"
+    },
+    "editorial": {
+      "name": "使用シーン",
+      "image": "画像",
+      "image_info": "商品ごとに異なる写真を表示するには、商品画像フィールドを接続してください。空の場合、商品に画像が3枚以上あれば最後の画像が使用されます。",
+      "height": "高さ",
+      "height_medium": "中",
+      "height_large": "大",
+      "height_full": "全画面",
+      "overlay": "オーバーレイの強さ",
+      "eyebrow": "アイブロウ",
+      "heading": "見出し",
+      "text": "テキスト",
+      "color_scheme_info": "オーバーレイとテキストの色を設定します。"
+    },
+    "timing": {
+      "name": "1日のどこに合うか",
+      "eyebrow": "アイブロウ",
+      "heading": "見出し",
+      "intro": "導入文",
+      "lit_label": "ハイライトのラベル",
+      "hide_unmatched": "一致するタイミングがない場合は非表示",
+      "hide_unmatched_info": "タグやハイライトで一致するタイミングがない商品では、このセクションを非表示にします。",
+      "moment": "タイミング",
+      "time": "時刻",
+      "title": "タイトル",
+      "text": "テキスト",
+      "tags": "商品タグまたは商品タイプ",
+      "tags_info": "カンマ区切り。これらのタグのいずれか、またはこれらの商品タイプのいずれかを持つ商品でタイミングがハイライトされます。",
+      "highlight": "常にハイライト"
+    },
+    "faq": {
+      "name": "よくある質問",
+      "eyebrow": "アイブロウ",
+      "heading": "見出し",
+      "contact_text": "お問い合わせテキスト",
+      "contact_label": "お問い合わせリンクのラベル",
+      "contact_link": "お問い合わせリンク",
+      "question": "質問",
+      "answer": "回答",
+      "open": "デフォルトで開く"
+    },
+    "main_collection": {
+      "name": "コレクション",
+      "show_quick_actions": "商品カードにクイックビューとカートに追加を表示",
+      "show_image": "コレクション画像を表示",
+      "show_description": "コレクションの説明を表示",
+      "grid": "商品グリッド",
+      "products_per_page": "1ページあたりの商品数",
+      "columns_desktop": "デスクトップの列数",
+      "show_vendor": "販売元を表示",
+      "filtering": "絞り込みと並べ替え",
+      "enable_filtering": "絞り込みを有効にする",
+      "enable_filtering_info": "フィルターはSearch & Discoveryアプリでカスタマイズできます。",
+      "enable_sorting": "並べ替えを有効にする",
+      "filter_style": "デスクトップのフィルタースタイル",
+      "filter_style_info": "デスクトップでは、サイドバーが商品の横に開き、商品を右に移動します。モバイルでは常にスライドパネルを使用します。",
+      "filter_style_sidebar": "サイドバー（最初は閉じる）",
+      "filter_style_sidebar_open": "サイドバー（最初から開く）",
+      "filter_style_drawer": "スライドパネル"
+    },
+    "main_search": {
+      "name": "検索結果",
+      "results_per_page": "1ページあたりの結果数"
+    },
+    "main_cart": {
+      "name": "カート",
+      "show_accelerated": "高速チェックアウトボタンを表示",
+      "show_note": "注文メモを表示"
+    },
+    "main_blog": {
+      "name": "ブログ",
+      "eyebrow": "アイブロウ",
+      "intro": "導入文",
+      "show_tags": "トピックフィルターを表示",
+      "feature_first": "最新の記事を目立たせる",
+      "articles_per_page": "1ページあたりの記事数",
+      "show_excerpt": "抜粋を表示",
+      "show_author": "投稿者を表示"
+    },
+    "main_article": {
+      "name": "記事",
+      "show_image": "アイキャッチ画像を表示"
+    },
+    "main_page": {
+      "name": "ページ",
+      "eyebrow": "アイブロウ",
+      "width": "コンテンツの幅",
+      "width_narrow": "読みやすい幅",
+      "width_wide": "全幅"
+    },
+    "main_contact": {
+      "name": "お問い合わせフォーム",
+      "show_phone": "電話番号欄を表示",
+      "show_order_number": "注文番号欄を表示",
+      "detail": "連絡先の詳細",
+      "detail_label": "ラベル",
+      "detail_value": "詳細",
+      "image": "画像",
+      "char_limit": "メッセージ文字数上限",
+      "image_heading": "画像ステートメント",
+      "show_location": "ストアの所在地を表示",
+      "show_store_email": "ストアのメールアドレスを表示",
+      "show_topics": "トピックの選択肢を表示"
+    },
+    "main_list_collections": {
+      "name": "コレクションリスト",
+      "layout": "レイアウト",
+      "layout_index": "インデックス",
+      "layout_grid": "グリッド",
+      "per_page": "1ページあたりのコレクション数",
+      "layout_large": "大",
+      "show_header": "ページ見出しを表示",
+      "show_header_info": "このリストの上にバナーセクションがある場合はオフにしてください。",
+      "show_view_toggle": "購入者が表示を切り替えられるようにする",
+      "show_view_toggle_info": "「グリッド」「リスト」「大」ボタンを表示します。購入者の選択はデバイスに記憶されます。"
+    },
+    "main_404": {
+      "name": "404ページ",
+      "image": "画像"
+    },
+    "main_password": {
+      "name": "パスワードページ",
+      "logo": "ロゴ",
+      "logo_height": "ロゴの高さ",
+      "image": "画像",
+      "image_info": "大きな画面ではメッセージの横に表示されます。ほかの画像を選択しない場合は、ブランドのカバー画像が使用されます。"
+    },
+    "collections_banner": {
+      "eyebrow": "アイブロウ",
+      "heading": "見出し",
+      "text": "導入文",
+      "name": "コレクションバナー"
+    },
+    "main_login": {
+      "name": "Customer login"
+    },
+    "main_register": {
+      "name": "Customer registration"
+    },
+    "main_account": {
+      "name": "Customer account"
+    },
+    "main_order": {
+      "name": "Customer order"
+    },
+    "main_addresses": {
+      "name": "Customer addresses"
+    },
+    "main_activate_account": {
+      "name": "Activate account"
+    },
+    "main_reset_password": {
+      "name": "Reset password"
+    }
+  },
+  "general": {
+    "background": "背景",
+    "buttons": "ボタン",
+    "cards": "カード",
+    "color": "色",
+    "collection": "コレクション",
+    "default": "デフォルト",
+    "forms": "フォーム",
+    "link": "リンク",
+    "pill": "ピル",
+    "rounded": "丸型",
+    "sharp": "シャープ",
+    "size": "サイズ",
+    "small": "小",
+    "style": "スタイル",
+    "text_style": "テキストスタイル",
+    "transparent": "透明",
+    "video": "動画",
+    "alignment": "配置",
+    "none": "なし",
+    "medium": "中",
+    "large": "大",
+    "corner_radius": "角の丸み"
+  },
+  "variants": {
+    "typography_size": {
+      "2xl": "2XL",
+      "xl": "XL",
+      "l": "L",
+      "m": "M",
+      "s": "S"
+    },
+    "text_style": {
+      "display": "ディスプレイ",
+      "heading_xl": "見出し XL",
+      "heading_lg": "見出し LG",
+      "heading_md": "見出し MD",
+      "heading_sm": "見出し SM",
+      "body_lg": "本文 LG",
+      "body": "本文",
+      "body_sm": "本文 Small",
+      "overline": "オーバーライン"
+    },
+    "quantity_selector": {
+      "outlined": "アウトライン",
+      "filled": "塗りつぶし"
+    },
+    "button": {
+      "custom": "カスタム",
+      "outline": "アウトライン",
+      "plain": "プレーン",
+      "primary": "プライマリー",
+      "secondary": "セカンダリー"
+    },
+    "variant_picker": {
+      "style": {
+        "swatch": "スウォッチ",
+        "buttons": "ボタン",
+        "dropdown": "ドロップダウン"
+      }
+    }
+  },
+  "blocks": {
+    "heading": "見出し",
+    "overline": "オーバーライン",
+    "button": "ボタン",
+    "container": "コンテナ",
+    "container_settings": {
+      "fill": "塗りつぶし",
+      "fill_info": "自動では既存の背景が維持されます。",
+      "fill_automatic": "自動",
+      "background_image": "背景画像",
+      "padding": "余白",
+      "padding_small": "小",
+      "padding_medium": "中",
+      "padding_large": "大",
+      "padding_extra_large": "特大"
+    },
+    "featured_collection": "特集コレクション",
+    "image": "画像",
+    "link": "リンク",
+    "image_settings": {
+      "image": "画像",
+      "aspect_ratio": "比率",
+      "auto": "自動",
+      "square": "正方形",
+      "portrait": "ポートレート"
+    },
+    "logo": "ロゴ",
+    "logo_settings": {
+      "image": "ロゴ画像",
+      "image_info": "この配置のカスタムロゴ画像です。",
+      "height_info": "カスタムサイズオプションが選択されている場合にのみ適用されます。",
+      "size": "サイズ",
+      "size_small": "小",
+      "size_medium": "中",
+      "size_large": "大",
+      "size_custom": "カスタム",
+      "height": "ロゴの高さ"
+    },
+    "main_menu": "メインメニュー",
+    "basic_menu": "基本メニュー",
+    "header": "ヘッダー",
+    "footer": "フッター",
+    "menu_settings": {
+      "menu": "メニュー",
+      "menu_info": "表示するメニューを選択します。",
+      "dropdown_color": "ドロップダウンの色",
+      "mega_menu": "メガメニュー",
+      "mega_menu_info": "1階層のサブリンクを持つメニュー項目では、大きな文字とプレビュー画像を含む全幅パネルが開きます。さらに深い階層がある場合は標準のドロップダウンを使用します。"
+    },
+    "card": "カード",
+    "product_card": "商品カード",
+    "collection_card": "コレクションカード",
+    "article_card": "記事カード",
+    "text": "テキスト",
+    "richtext": "リッチテキスト",
+    "video": "動画",
+    "video_settings": {
+      "vimeo_id": "Vimeo ID",
+      "youtube_id": "YouTube ID",
+      "ratio": "比率",
+      "ratio_auto": "自動",
+      "ratio_square": "正方形",
+      "ratio_video": "動画 (16:9)",
+      "ratio_portrait": "ポートレート (3:4)",
+      "autoplay": "自動再生",
+      "loop": "ループ",
+      "muted": "ミュート",
+      "plays_inline": "インライン再生",
+      "pause_on_hover": "ホバー時に一時停止"
+    },
+    "pagination": "ページネーション",
+    "predictive_search": "予測検索",
+    "price": "価格",
+    "quantity_selector": "数量セレクター",
+    "quantity_selector_settings": {
+      "button_color": "ボタンの色"
+    },
+    "variant_picker_settings": {
+      "shape": "形状",
+      "shape_square": "正方形",
+      "shape_rounded": "丸型",
+      "shape_circle": "円形"
+    },
+    "variant_picker": "バリエーションピッカー",
+    "gift_card": "ギフトカード"
+  },
+  "typography": {
+    "primary_font": "プライマリフォント",
+    "secondary_font": "セカンダリフォント"
+  },
+  "direction": {
+    "start": "左",
+    "center": "中央",
+    "end": "右"
+  },
+  "shopify_library": {
+    "blocks": {
+      "_quick_view": "クイックビュー",
+      "article_card": "記事カード",
+      "card": "カード",
+      "collection_card": "コレクションカード",
+      "product_card": "商品カード",
+      "_quick_add_settings": {
+        "primary": "プライマリー",
+        "secondary": "セカンダリー",
+        "outline": "アウトライン",
+        "plain": "プレーン",
+        "custom": "カスタム",
+        "background_color": "背景色",
+        "label": "ボタンラベル",
+        "variant": "ボタンスタイル"
+      },
+      "_quick_view_settings": {
+        "primary": "プライマリー",
+        "secondary": "セカンダリー",
+        "outline": "アウトライン",
+        "plain": "プレーン",
+        "custom": "カスタム",
+        "background_color": "背景色",
+        "label": "ボタンラベル",
+        "variant": "ボタンスタイル"
+      },
+      "_quick_add": "クイック追加"
+    },
+    "direction": {
+      "center": "中央",
+      "end": "右",
+      "start": "左"
+    },
+    "general": {
+      "alignment": "配置",
+      "color": "色",
+      "corner_radius": "角の丸み",
+      "default": "デフォルト",
+      "large": "大",
+      "none": "なし",
+      "rounded": "丸型"
+    }
+  }
+}

@@ -1,0 +1,439 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "height": "large",
+        "content_position": "bottom-start",
+        "overlay": 70,
+        "timestamp": "",
+        "next_label": ""
+      },
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "Built to stay",
+            "size": "xl"
+          }
+        },
+        "text": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Considered essentials designed to work cleanly from morning to night.</p>"
+          }
+        },
+        "buttons": {
+          "type": "buttons",
+          "settings": {
+            "label_1": "Shop the range",
+            "link_1": "/collections/all",
+            "label_2": "Explore collections",
+            "link_2": "/collections"
+          }
+        }
+      },
+      "block_order": [
+        "heading",
+        "text",
+        "buttons"
+      ]
+    },
+    "ticker": {
+      "type": "ticker",
+      "settings": {
+        "color_scheme": "horizon",
+        "speed": 60,
+        "separator": "/",
+        "show_pause": true
+      },
+      "blocks": {
+        "item-1": {
+          "type": "item",
+          "settings": {
+            "text": "Featured collection",
+            "link": ""
+          }
+        },
+        "item-2": {
+          "type": "item",
+          "settings": {
+            "text": "New arrivals",
+            "link": ""
+          }
+        },
+        "item-3": {
+          "type": "item",
+          "settings": {
+            "text": "Everyday essentials",
+            "link": ""
+          }
+        },
+        "item-4": {
+          "type": "item",
+          "settings": {
+            "text": "Curated sets",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "item-1",
+        "item-2",
+        "item-3",
+        "item-4"
+      ]
+    },
+    "prime": {
+      "type": "prime",
+      "settings": {
+        "image_position": "end",
+        "color_scheme": "scheme-1",
+        "timestamp": "",
+        "heading": "Start here",
+        "intro": "<p>Three intentional details that anchor every piece from the start.</p>",
+        "next_label": ""
+      },
+      "blocks": {
+        "step-1": {
+          "type": "step",
+          "settings": {
+            "label": "01",
+            "heading": "Design",
+            "text": "<p>Clean proportions and purposeful construction built for daily use.</p>"
+          }
+        },
+        "step-2": {
+          "type": "step",
+          "settings": {
+            "label": "02",
+            "heading": "Craft",
+            "text": "<p>Finished in small runs with close attention to material weight and touch.</p>"
+          }
+        },
+        "step-3": {
+          "type": "step",
+          "settings": {
+            "label": "03",
+            "heading": "Utility",
+            "text": "<p>Made to pair effortlessly across the rest of your everyday routine.</p>"
+          }
+        },
+        "button": {
+          "type": "button",
+          "settings": {
+            "label": "Shop the collection",
+            "link": "/collections/all"
+          }
+        }
+      },
+      "block_order": [
+        "step-1",
+        "step-2",
+        "step-3",
+        "button"
+      ]
+    },
+    "goals": {
+      "type": "goals",
+      "settings": {
+        "color_scheme": "scheme-2",
+        "timestamp": "",
+        "heading": "Shop by category",
+        "intro": "<p>Start with what fits your routine. Everything else follows.</p>",
+        "show_count": false,
+        "next_label": ""
+      },
+      "blocks": {
+        "goal-1": {
+          "type": "goal",
+          "settings": {
+            "title": "Essentials",
+            "text": "Core pieces designed for dependable everyday use.",
+            "collection": ""
+          }
+        },
+        "goal-2": {
+          "type": "goal",
+          "settings": {
+            "title": "Signature",
+            "text": "Flagship releases defined by form and longevity.",
+            "collection": ""
+          }
+        },
+        "goal-3": {
+          "type": "goal",
+          "settings": {
+            "title": "New Arrivals",
+            "text": "The latest additions to the seasonal collection.",
+            "collection": ""
+          }
+        },
+        "goal-4": {
+          "type": "goal",
+          "settings": {
+            "title": "Accessories",
+            "text": "Practical companions for work, travel and home.",
+            "collection": ""
+          }
+        }
+      },
+      "block_order": [
+        "goal-1",
+        "goal-2",
+        "goal-3",
+        "goal-4"
+      ]
+    },
+    "range": {
+      "type": "range",
+      "settings": {
+        "color_scheme": "scheme-2",
+        "timestamp": "",
+        "heading": "The range",
+        "intro": "<p>Everything we make, laid out in one line.</p>",
+        "collection": "",
+        "products_to_show": 8,
+        "show_vendor": false,
+        "view_all": "View all",
+        "next_label": ""
+      }
+    },
+    "spotlight": {
+      "type": "spotlight",
+      "blocks": {
+        "title": {
+          "type": "title",
+          "settings": {}
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {}
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": true
+          }
+        },
+        "description": {
+          "type": "description",
+          "settings": {}
+        },
+        "spec_1": {
+          "type": "spec",
+          "settings": {
+            "label": "Dimensions",
+            "value": "Compact profile"
+          }
+        },
+        "spec_2": {
+          "type": "spec",
+          "settings": {
+            "label": "Materials",
+            "value": "Durable finish"
+          }
+        },
+        "spec_3": {
+          "type": "spec",
+          "settings": {
+            "label": "Care",
+            "value": "Built to last"
+          }
+        }
+      },
+      "block_order": [
+        "title",
+        "price",
+        "variant_picker",
+        "buy_buttons",
+        "description",
+        "spec_1",
+        "spec_2",
+        "spec_3"
+      ],
+      "settings": {
+        "product": "",
+        "image_position": "start",
+        "show_detail": true,
+        "color_scheme": "scheme-2",
+        "timestamp": "",
+        "heading": "In focus",
+        "next_label": ""
+      }
+    },
+    "label": {
+      "type": "label",
+      "blocks": {
+        "r1": {
+          "type": "row",
+          "settings": {
+            "label": "Materials",
+            "ours": "Natural grain",
+            "other": "Synthetic mix",
+            "emphasis": true
+          }
+        },
+        "r2": {
+          "type": "row",
+          "settings": {
+            "label": "Hardware",
+            "ours": "Machined alloy",
+            "other": "Cast plastic",
+            "emphasis": false
+          }
+        },
+        "r3": {
+          "type": "row",
+          "settings": {
+            "label": "Stitching",
+            "ours": "Reinforced",
+            "other": "Standard",
+            "emphasis": false
+          }
+        },
+        "r4": {
+          "type": "row",
+          "settings": {
+            "label": "Packaging",
+            "ours": "Recyclable",
+            "other": "Mixed film",
+            "emphasis": false
+          }
+        },
+        "r5": {
+          "type": "row",
+          "settings": {
+            "label": "Origin",
+            "ours": "Small-batch",
+            "other": "Mass-market",
+            "emphasis": true
+          }
+        }
+      },
+      "block_order": [
+        "r1",
+        "r2",
+        "r3",
+        "r4",
+        "r5"
+      ],
+      "settings": {
+        "color_scheme": "scheme-3",
+        "timestamp": "",
+        "heading": "Compare details",
+        "intro": "<p>Every detail listed plainly, side by side.</p>",
+        "serving": "Standard specification",
+        "column_ours": "Ours",
+        "show_other": true,
+        "column_other": "Typical",
+        "footnote": "<p>Example comparison values. Replace with your own product specifications.</p>",
+        "next_label": ""
+      }
+    },
+    "stacks": {
+      "type": "stacks",
+      "blocks": {
+        "s1": {
+          "type": "stack",
+          "settings": {
+            "title": "The essentials set",
+            "text": "Core pieces designed to work together.",
+            "products": []
+          }
+        },
+        "s2": {
+          "type": "stack",
+          "settings": {
+            "title": "The daily pair",
+            "text": "Two complementary favorites for a simpler routine.",
+            "products": []
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2"
+      ],
+      "settings": {
+        "color_scheme": "scheme-2",
+        "timestamp": "",
+        "heading": "Curated sets",
+        "intro": "<p>Products that work together, grouped the way you use them.</p>",
+        "show_total": true,
+        "next_label": ""
+      }
+    },
+    "recover": {
+      "type": "recover",
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "Built to last"
+          }
+        },
+        "text": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Made with enduring materials that earn their keep over years of use.</p>"
+          }
+        },
+        "button": {
+          "type": "button",
+          "settings": {
+            "label": "Explore all",
+            "link": "/collections/all"
+          }
+        }
+      },
+      "block_order": [
+        "heading",
+        "text",
+        "button"
+      ],
+      "settings": {
+        "height": "medium",
+        "overlay": 15,
+        "color_scheme": "scheme-1",
+        "timestamp": "",
+        "next_label": ""
+      }
+    },
+    "close": {
+      "type": "close",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "timestamp": "",
+        "heading": "Stay in touch.",
+        "text": "<p>New releases, restocks and studio notes. Unsubscribe any time.</p>",
+        "show_form": true
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "ticker",
+    "prime",
+    "goals",
+    "range",
+    "spotlight",
+    "label",
+    "stacks",
+    "recover",
+    "close"
+  ]
+}

@@ -1,0 +1,739 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "settings": {
+    "motion": "动态效果",
+    "motion_enabled": "启用动画",
+    "motion_enabled_info": "关闭后将停止所有动态效果，包括滚动字幕和入场效果。在设备上设置了减少动态效果的访客永远不会看到动画。",
+    "cart": "购物车",
+    "free_shipping_threshold": "免运费门槛",
+    "free_shipping_threshold_info": "以您商店的货币计算。在购物车中显示进度条。请设置为您实际提供的免运费金额，或保留为 0 以隐藏进度条。",
+    "cart_upsell": "搭配推荐",
+    "cart_upsell_enabled": "在购物车抽屉中显示推荐",
+    "cart_upsell_heading": "标题",
+    "cart_upsell_heading_info": "留空则使用“搭配推荐”。",
+    "cart_upsell_collection": "推荐产品",
+    "cart_upsell_collection_info": "此产品系列中的产品会在购物车抽屉中推荐，已在购物车中的商品会被跳过。",
+    "cart_upsell_limit": "显示的产品数量",
+    "social_media": "社交媒体",
+    "social_accounts": "账户",
+    "social_instagram": "Instagram",
+    "social_tiktok": "TikTok",
+    "social_youtube": "YouTube",
+    "social_facebook": "Facebook",
+    "social_x": "X (Twitter)",
+    "social_pinterest": "Pinterest",
+    "social_strava": "Strava",
+    "border_radius": "边框圆角",
+    "colors": "颜色",
+    "fonts": "字体",
+    "secondary_background": "次要背景",
+    "accent": "强调色",
+    "button_label": "按钮标签",
+    "background_gradient": "背景渐变"
+  },
+  "sections": {
+    "groups": {
+      "header": "页眉",
+      "footer": "页脚"
+    },
+    "header": {
+      "name": "页眉"
+    },
+    "footer": {
+      "name": "页脚",
+      "brand": "品牌",
+      "heading": "标题",
+      "logo": "徽标",
+      "logo_height": "徽标高度",
+      "logo_info": "如果未选择其他徽标，将使用品牌设置中的徽标。",
+      "menu": "菜单",
+      "menu_heading_info": "留空则使用菜单名称。",
+      "newsletter": "订阅简报",
+      "show_localization": "显示国家/地区和语言选择器",
+      "show_localization_info": "当您在多个国家/地区或以多种语言销售时，会显示选择器。",
+      "show_payment_icons": "显示支付图标",
+      "show_policies": "显示政策链接",
+      "show_social": "显示社交媒体链接",
+      "show_social_info": "在“模板设置 > 社交媒体”中添加账户。",
+      "show_wordmark": "将商店名称显示为文字标志",
+      "text": "文本",
+      "text_block": "文本",
+      "hide_newsletter_on_home": "在主页上隐藏订阅简报",
+      "hide_newsletter_on_home_info": "当主页已经以自己的订阅章节结尾时使用，这样顾客只会看到一个表单。",
+      "wordmark_text": "文字标识文本",
+      "wordmark_text_info": "也用于版权行。留空则使用商店名称。",
+      "enable_follow_on_shop": "Enable Follow on Shop"
+    },
+    "custom_liquid": {
+      "name": "自定义 Liquid",
+      "liquid": "Liquid 代码",
+      "liquid_info": "添加应用代码片段或其他 Liquid 代码，以创建高级自定义内容。",
+      "padding": "垂直内边距",
+      "width": "宽度",
+      "width_page": "页面宽度",
+      "width_full": "全宽"
+    },
+    "chapter": {
+      "timestamp": "时间标记",
+      "timestamp_info": "可选的时刻，例如 05:30。",
+      "next_label": "下一章节链接",
+      "next_label_info": "链接到下方的分区。留空则隐藏。",
+      "color_scheme": "配色方案",
+      "scheme_obsidian": "黑曜石",
+      "scheme_olive": "深橄榄",
+      "scheme_chalk": "粉笔白",
+      "scheme_citron": "香橼"
+    },
+    "hero": {
+      "name": "主视觉",
+      "image": "图片",
+      "mobile_image": "移动端图片",
+      "mobile_image_info": "可选。在宽度小于 750px 的屏幕上显示。",
+      "height": "高度",
+      "height_medium": "中",
+      "height_large": "大",
+      "height_full": "全屏",
+      "overlay": "叠加层不透明度",
+      "content_position": "内容位置",
+      "position_bottom_start": "底部起始",
+      "position_center_start": "中部起始",
+      "position_bottom_center": "底部居中",
+      "heading": "标题",
+      "heading_size": "标题大小",
+      "size_large": "大",
+      "size_extra_large": "特大",
+      "text": "文本",
+      "button": "按钮",
+      "button_label": "标签",
+      "button_link": "链接",
+      "button_style": "样式",
+      "style_primary": "主要",
+      "style_secondary": "次要",
+      "button_label_1": "First button label",
+      "button_link_1": "First button link",
+      "button_label_2": "Second button label",
+      "button_link_2": "Second button link"
+    },
+    "ticker": {
+      "name": "滚动字幕",
+      "item": "项目",
+      "text": "文本",
+      "link": "链接",
+      "speed": "循环时长",
+      "speed_info": "完整循环一次所需的秒数。数值越大，速度越慢。",
+      "separator": "分隔符",
+      "show_pause": "显示暂停按钮",
+      "show_pause_info": "请保持开启：任何移动超过五秒的内容都需要暂停控件，才能符合无障碍指南。",
+      "scheme_horizon": "地平线"
+    },
+    "prime": {
+      "name": "固定图片故事",
+      "image": "图片",
+      "image_position": "图片位置",
+      "position_start": "起始",
+      "position_end": "末尾",
+      "heading": "标题",
+      "intro": "简介",
+      "step": "步骤",
+      "step_label": "标签",
+      "step_heading": "标题",
+      "step_text": "文本",
+      "button": "按钮",
+      "button_label": "标签",
+      "button_link": "链接",
+      "step_image": "悬停时显示的图片",
+      "step_image_info": "在桌面端将鼠标悬停在此步骤上时替换分区图片。"
+    },
+    "quick_view": {
+      "name": "快速查看",
+      "show_vendor": "显示厂商",
+      "show_description": "显示简短描述"
+    },
+    "collection_goals": {
+      "name": "目标导航",
+      "eyebrow": "标签",
+      "show_count": "显示产品数量",
+      "show_all": "显示所有产品链接",
+      "goal": "目标",
+      "collection": "产品系列",
+      "collection_info": "图块链接到此处，除非您另选图片，否则使用其图片，并在顾客浏览时高亮显示。",
+      "image": "图片",
+      "title": "标题",
+      "title_info": "留空则使用产品系列标题。",
+      "timestamp": "时段",
+      "timestamp_info": "可选，例如 06:00。"
+    },
+    "goals": {
+      "name": "按目标选购",
+      "heading": "标题",
+      "intro": "简介",
+      "goal": "目标",
+      "collection": "产品系列",
+      "collection_info": "磁贴链接到此处，并使用产品系列的图片，除非您在下方另选一张。",
+      "image": "图片",
+      "title": "标题",
+      "title_info": "留空则使用产品系列标题。",
+      "text": "简短描述",
+      "show_count": "显示产品数量"
+    },
+    "range": {
+      "name": "产品滑块",
+      "heading": "标题",
+      "intro": "简介",
+      "collection": "产品系列",
+      "collection_info": "按此产品系列自身的顺序显示。避免与“产品聚焦”分区展示相同的产品。",
+      "products_to_show": "要显示的产品数",
+      "show_vendor": "显示厂商",
+      "view_all": "“查看全部”链接标签"
+    },
+    "spotlight": {
+      "name": "产品聚焦",
+      "product": "产品",
+      "image_position": "图片位置",
+      "show_detail": "将第二张图片显示为细节嵌入图",
+      "heading": "眉标题",
+      "title": "产品标题",
+      "price": "价格",
+      "variant_picker": "多属性选择器",
+      "buy_buttons": "购买按钮",
+      "show_dynamic_checkout": "显示动态结账按钮",
+      "description": "描述",
+      "text": "文本",
+      "text_label": "文本",
+      "spec": "规格行",
+      "spec_label": "标签",
+      "spec_value": "值",
+      "custom_liquid": "自定义 Liquid",
+      "custom_liquid_label": "Liquid 代码",
+      "custom_liquid_info": "添加应用代码片段或其他 Liquid 代码。"
+    },
+    "label": {
+      "name": "营养标签",
+      "heading": "标题",
+      "intro": "简介",
+      "serving": "每份说明",
+      "column_ours": "第一列标题",
+      "column_other": "第二列标题",
+      "show_other": "显示对比列",
+      "row": "行",
+      "row_label": "营养素或属性",
+      "row_ours": "第一列的值",
+      "row_other": "第二列的值",
+      "row_emphasis": "突出显示此行",
+      "footnote": "脚注",
+      "footnote_info": "仅显示您能核实的数据。"
+    },
+    "stacks": {
+      "name": "产品组合",
+      "heading": "标题",
+      "intro": "简介",
+      "stack": "组合",
+      "stack_title": "标题",
+      "stack_text": "描述",
+      "stack_products": "产品",
+      "stack_products_info": "最多选择 3 个产品。",
+      "show_total": "显示合计价格"
+    },
+    "recover": {
+      "name": "视差图片",
+      "image": "图片",
+      "height": "高度",
+      "overlay": "叠加层不透明度",
+      "heading": "标题",
+      "text": "文本",
+      "button": "按钮",
+      "button_label": "标签",
+      "button_link": "链接"
+    },
+    "close": {
+      "name": "结尾订阅简报",
+      "heading": "标题",
+      "text": "文本",
+      "show_form": "显示订阅表单",
+      "form_info": "订阅者将在同意接收电子邮件营销后添加到您的客户列表中。"
+    },
+    "main_product": {
+      "name": "产品信息",
+      "media": "媒体",
+      "media_ratio": "媒体比例",
+      "ratio_natural": "原始比例（不裁剪）",
+      "ratio_portrait": "纵向 (4:5)",
+      "ratio_square": "方形",
+      "media_numbers": "显示媒体编号",
+      "enable_zoom": "启用图片缩放",
+      "show_sticky": "显示固定的“添加到购物车”栏",
+      "vendor": "厂商",
+      "title": "标题",
+      "eyebrow": "在标题上方显示产品类型",
+      "price": "价格",
+      "show_tax": "显示税费说明",
+      "show_installments": "显示 Shop Pay Installments",
+      "variant_picker": "多属性选择器",
+      "picker_style": "样式",
+      "style_swatch": "色板",
+      "style_buttons": "按钮",
+      "style_dropdown": "下拉菜单",
+      "buy_buttons": "购买按钮",
+      "show_quantity": "显示数量选择器",
+      "show_dynamic_checkout": "显示动态结账按钮",
+      "show_gift_card_recipient": "显示礼品卡收件人表单",
+      "gift_info": "让顾客在选定日期将礼品卡发送给他人。",
+      "pickup": "自提可用性",
+      "description": "描述",
+      "nutrition": "信息面板",
+      "nutrition_heading": "标题",
+      "nutrition_serving": "表格备注",
+      "nutrition_rows": "行",
+      "nutrition_rows_info": "每行一项，格式为“标签 | 值”，可用于营养成分、护理说明或规格。以 * 开头的行会突出显示。如需每个产品使用不同的值，请关联元字段。",
+      "nutrition_footnote": "脚注",
+      "spec": "规格行",
+      "spec_label": "标签",
+      "spec_value": "值",
+      "collapsible": "可折叠行",
+      "collapsible_heading": "标题",
+      "collapsible_content": "内容",
+      "collapsible_page": "页面内容",
+      "collapsible_open": "默认展开",
+      "text": "文本",
+      "custom_liquid": "自定义 Liquid",
+      "collapsible_policy": "商店政策",
+      "collapsible_policy_info": "显示政策摘要及其链接。当此行没有内容且政策为空时，此行会隐藏。",
+      "collapsible_policy_none": "无",
+      "collapsible_policy_shipping": "发货政策",
+      "collapsible_policy_refund": "退款政策",
+      "collapsible_policy_both": "发货和退款政策",
+      "media_layout": "图库布局",
+      "layout_thumbnails": "带缩略图的轮播",
+      "layout_grid": "堆叠网格",
+      "thumbnail_position": "缩略图位置",
+      "thumbnail_position_info": "适用于带缩略图的轮播布局。在移动设备上，缩略图始终显示在下方。",
+      "thumbs_below": "图片下方",
+      "thumbs_left": "图片左侧",
+      "info_style": "产品信息样式",
+      "info_plain": "简洁",
+      "info_boxed": "带边框",
+      "style_cards": "图片卡片",
+      "collapsible_placement": "位置",
+      "collapsible_placement_info": "“图库下方”在桌面端显示在媒体下方，在移动端显示在产品信息之后。",
+      "placement_info": "产品信息栏",
+      "placement_media": "图库下方",
+      "corner_radius": "圆角半径",
+      "corner_radius_info": "让图片、缩略图、多属性卡片、视频和带边框的产品信息呈圆角。",
+      "video_reel": "视频条",
+      "reel_heading": "标题",
+      "reel_text": "文本",
+      "reel_videos": "视频",
+      "reel_videos_info": "最多添加六个短视频。竖屏视频效果最佳。",
+      "reel_video": "视频",
+      "reel_video_1": "Video 1",
+      "reel_video_2": "Video 2",
+      "reel_video_3": "Video 3",
+      "reel_video_4": "Video 4",
+      "reel_video_5": "Video 5",
+      "reel_video_6": "Video 6"
+    },
+    "related": {
+      "name": "相关产品",
+      "heading": "标题",
+      "limit": "要显示的产品数",
+      "intent": "推荐类型",
+      "intent_related": "相关",
+      "intent_complementary": "互补",
+      "info": "推荐基于您的订单和产品详细信息生成。可以在 Search & Discovery 应用中设置互补产品。"
+    },
+    "assurance": {
+      "name": "保障条",
+      "label": "无障碍标签",
+      "label_info": "屏幕阅读器会读出此标签作为此条的名称。",
+      "promise": "承诺",
+      "icon": "图标",
+      "icon_none": "无",
+      "icon_truck": "配送",
+      "icon_return": "退货",
+      "icon_lock": "安全",
+      "icon_flask": "已检测",
+      "icon_leaf": "天然",
+      "icon_check": "勾选",
+      "title": "标题",
+      "text": "文本"
+    },
+    "formula": {
+      "name": "成分",
+      "eyebrow": "眉标题",
+      "heading": "标题",
+      "heading_info": "留空则使用产品标题。",
+      "intro": "简介",
+      "serving": "表格备注",
+      "serving_info": "例如：每份 (10 g)，或尺寸（厘米）。",
+      "rows": "行",
+      "rows_info": "每行一项：名称 | 数值 | 备注，例如成分及其剂量，或材质及其占比。关联产品字段，让每个产品显示自己的详细信息。留空时将使用项目块。",
+      "ingredient": "项目",
+      "ingredient_name": "名称",
+      "ingredient_dose": "数值",
+      "ingredient_purpose": "备注"
+    },
+    "editorial": {
+      "name": "使用场景",
+      "image": "图片",
+      "image_info": "关联产品图片字段，即可在每个产品上显示不同的照片。留空时，如果产品有三张或更多图片，将使用最后一张图片。",
+      "height": "高度",
+      "height_medium": "中",
+      "height_large": "大",
+      "height_full": "全屏",
+      "overlay": "叠加层强度",
+      "eyebrow": "眉标题",
+      "heading": "标题",
+      "text": "文本",
+      "color_scheme_info": "设置叠加层和文本的颜色。"
+    },
+    "timing": {
+      "name": "适合您一天中的哪个时刻",
+      "eyebrow": "眉标题",
+      "heading": "标题",
+      "intro": "简介",
+      "lit_label": "突出显示标签",
+      "hide_unmatched": "没有匹配时刻时隐藏",
+      "hide_unmatched_info": "对于没有通过标签或突出显示匹配任何时刻的产品，隐藏此分区。",
+      "moment": "时刻",
+      "time": "时间",
+      "title": "标题",
+      "text": "文本",
+      "tags": "产品标签或类型",
+      "tags_info": "用逗号分隔。带有其中任一标签或属于其中任一产品类型的产品会突出显示该时刻。",
+      "highlight": "始终突出显示"
+    },
+    "faq": {
+      "name": "常见问题",
+      "eyebrow": "眉标题",
+      "heading": "标题",
+      "contact_text": "联系文本",
+      "contact_label": "联系链接标签",
+      "contact_link": "联系链接",
+      "question": "问题",
+      "answer": "回答",
+      "open": "默认展开"
+    },
+    "main_collection": {
+      "name": "产品系列",
+      "show_quick_actions": "在产品卡片上显示快速查看和加入购物车",
+      "show_image": "显示产品系列图片",
+      "show_description": "显示产品系列描述",
+      "grid": "产品网格",
+      "products_per_page": "每页产品数",
+      "columns_desktop": "桌面端列数",
+      "show_vendor": "显示厂商",
+      "filtering": "筛选和排序",
+      "enable_filtering": "启用筛选",
+      "enable_filtering_info": "在 Search & Discovery 应用中自定义筛选条件。",
+      "enable_sorting": "启用排序",
+      "filter_style": "桌面端筛选样式",
+      "filter_style_info": "在桌面端，侧边栏会在商品旁打开并将商品向右移动。移动端始终使用滑出面板。",
+      "filter_style_sidebar": "侧边栏，默认关闭",
+      "filter_style_sidebar_open": "侧边栏，默认打开",
+      "filter_style_drawer": "滑出面板"
+    },
+    "main_search": {
+      "name": "搜索结果",
+      "results_per_page": "每页结果数"
+    },
+    "main_cart": {
+      "name": "购物车",
+      "show_accelerated": "显示快速结账按钮",
+      "show_note": "显示订单备注"
+    },
+    "main_blog": {
+      "name": "博客",
+      "eyebrow": "眉标题",
+      "intro": "简介",
+      "show_tags": "显示主题筛选",
+      "feature_first": "突出显示最新文章",
+      "articles_per_page": "每页文章数",
+      "show_excerpt": "显示摘录",
+      "show_author": "显示作者"
+    },
+    "main_article": {
+      "name": "文章",
+      "show_image": "显示特色图片"
+    },
+    "main_page": {
+      "name": "页面",
+      "eyebrow": "眉标题",
+      "width": "内容宽度",
+      "width_narrow": "阅读宽度",
+      "width_wide": "全宽"
+    },
+    "main_contact": {
+      "name": "联系表单",
+      "show_phone": "显示电话字段",
+      "show_order_number": "显示订单编号字段",
+      "detail": "联系信息",
+      "detail_label": "标签",
+      "detail_value": "详细信息",
+      "image": "图片",
+      "char_limit": "消息字符限制",
+      "image_heading": "图片声明",
+      "show_location": "显示商店位置",
+      "show_store_email": "显示商店电子邮件",
+      "show_topics": "显示主题选项"
+    },
+    "main_list_collections": {
+      "name": "产品系列列表",
+      "layout": "布局",
+      "layout_index": "索引",
+      "layout_grid": "网格",
+      "per_page": "每页产品系列数",
+      "layout_large": "大",
+      "show_header": "显示页面标题",
+      "show_header_info": "当此列表上方有横幅分区时关闭。",
+      "show_view_toggle": "允许顾客切换视图",
+      "show_view_toggle_info": "显示网格、列表和大图按钮。顾客的选择将保存在其设备上。"
+    },
+    "main_404": {
+      "name": "404 页面",
+      "image": "图片"
+    },
+    "main_password": {
+      "name": "密码页面",
+      "logo": "徽标",
+      "logo_height": "徽标高度",
+      "image": "图片",
+      "image_info": "在大屏幕上显示在消息旁边。如果未选择其他图片，将使用您的品牌封面图片。"
+    },
+    "collections_banner": {
+      "eyebrow": "眉标题",
+      "heading": "标题",
+      "text": "简介",
+      "name": "产品系列横幅"
+    },
+    "main_login": {
+      "name": "Customer login"
+    },
+    "main_register": {
+      "name": "Customer registration"
+    },
+    "main_account": {
+      "name": "Customer account"
+    },
+    "main_order": {
+      "name": "Customer order"
+    },
+    "main_addresses": {
+      "name": "Customer addresses"
+    },
+    "main_activate_account": {
+      "name": "Activate account"
+    },
+    "main_reset_password": {
+      "name": "Reset password"
+    }
+  },
+  "general": {
+    "background": "背景",
+    "buttons": "按钮",
+    "cards": "卡片",
+    "color": "颜色",
+    "collection": "产品系列",
+    "default": "默认",
+    "forms": "表单",
+    "link": "链接",
+    "pill": "胶囊",
+    "rounded": "圆角",
+    "sharp": "直角",
+    "size": "尺寸",
+    "small": "小",
+    "style": "样式",
+    "text_style": "文本样式",
+    "transparent": "透明",
+    "video": "视频",
+    "alignment": "对齐方式",
+    "none": "无",
+    "medium": "中",
+    "large": "大",
+    "corner_radius": "圆角半径"
+  },
+  "variants": {
+    "typography_size": {
+      "2xl": "2XL",
+      "xl": "XL",
+      "l": "L",
+      "m": "M",
+      "s": "S"
+    },
+    "text_style": {
+      "display": "显示",
+      "heading_xl": "标题 XL",
+      "heading_lg": "标题 LG",
+      "heading_md": "标题 MD",
+      "heading_sm": "标题 SM",
+      "body_lg": "正文 LG",
+      "body": "正文",
+      "body_sm": "小号正文",
+      "overline": "上划线"
+    },
+    "quantity_selector": {
+      "outlined": "轮廓",
+      "filled": "填充"
+    },
+    "button": {
+      "custom": "自定义",
+      "outline": "轮廓",
+      "plain": "纯文本",
+      "primary": "主要",
+      "secondary": "次要"
+    },
+    "variant_picker": {
+      "style": {
+        "swatch": "色票",
+        "buttons": "按钮",
+        "dropdown": "下拉菜单"
+      }
+    }
+  },
+  "blocks": {
+    "heading": "标题",
+    "overline": "上划线",
+    "button": "按钮",
+    "container": "容器",
+    "container_settings": {
+      "fill": "填充",
+      "fill_info": "自动会保留现有背景。",
+      "fill_automatic": "自动",
+      "background_image": "背景图片",
+      "padding": "内边距",
+      "padding_small": "小",
+      "padding_medium": "中",
+      "padding_large": "大",
+      "padding_extra_large": "特大"
+    },
+    "featured_collection": "特色产品系列",
+    "image": "图片",
+    "link": "链接",
+    "image_settings": {
+      "image": "图片",
+      "aspect_ratio": "比例",
+      "auto": "自动",
+      "square": "方形",
+      "portrait": "纵向"
+    },
+    "logo": "logo",
+    "logo_settings": {
+      "image": "logo 图片",
+      "image_info": "此展示位置的自定义 logo 图片。",
+      "height_info": "仅在选择自定义尺寸选项时应用。",
+      "size": "尺寸",
+      "size_small": "小",
+      "size_medium": "中",
+      "size_large": "大",
+      "size_custom": "自定义",
+      "height": "logo 高度"
+    },
+    "main_menu": "主菜单",
+    "basic_menu": "基本菜单",
+    "header": "页眉",
+    "footer": "页脚",
+    "menu_settings": {
+      "menu": "菜单",
+      "menu_info": "选择要显示的导航菜单。",
+      "dropdown_color": "下拉菜单颜色",
+      "mega_menu": "超级菜单",
+      "mega_menu_info": "包含一级子链接的菜单项将打开一个全宽面板，显示大号字体和预览图片。更深层级的菜单保持标准下拉菜单。"
+    },
+    "card": "卡片",
+    "product_card": "产品卡片",
+    "collection_card": "产品系列卡片",
+    "article_card": "文章卡片",
+    "text": "文本",
+    "richtext": "富文本",
+    "video": "视频",
+    "video_settings": {
+      "vimeo_id": "Vimeo ID",
+      "youtube_id": "YouTube ID",
+      "ratio": "比例",
+      "ratio_auto": "自动",
+      "ratio_square": "方形",
+      "ratio_video": "视频 (16:9)",
+      "ratio_portrait": "纵向 (3:4)",
+      "autoplay": "自动播放",
+      "loop": "循环播放",
+      "muted": "静音",
+      "plays_inline": "内联播放",
+      "pause_on_hover": "悬停时暂停"
+    },
+    "pagination": "分页",
+    "predictive_search": "预测搜索",
+    "price": "价格",
+    "quantity_selector": "数量选择器",
+    "quantity_selector_settings": {
+      "button_color": "按钮颜色"
+    },
+    "variant_picker_settings": {
+      "shape": "形状",
+      "shape_square": "方形",
+      "shape_rounded": "圆角",
+      "shape_circle": "圆形"
+    },
+    "variant_picker": "多属性选择器",
+    "gift_card": "礼品卡"
+  },
+  "typography": {
+    "primary_font": "主要字体",
+    "secondary_font": "次要字体"
+  },
+  "direction": {
+    "start": "左对齐",
+    "center": "居中",
+    "end": "右对齐"
+  },
+  "shopify_library": {
+    "blocks": {
+      "_quick_view": "快速查看",
+      "article_card": "文章卡片",
+      "card": "卡片",
+      "collection_card": "产品系列卡片",
+      "product_card": "产品卡片",
+      "_quick_add_settings": {
+        "primary": "主要",
+        "secondary": "次要",
+        "outline": "轮廓",
+        "plain": "纯文本",
+        "custom": "自定义",
+        "background_color": "背景颜色",
+        "label": "按钮标签",
+        "variant": "按钮样式"
+      },
+      "_quick_view_settings": {
+        "primary": "主要",
+        "secondary": "次要",
+        "outline": "轮廓",
+        "plain": "纯文本",
+        "custom": "自定义",
+        "background_color": "背景颜色",
+        "label": "按钮标签",
+        "variant": "按钮样式"
+      },
+      "_quick_add": "快速添加"
+    },
+    "direction": {
+      "center": "居中",
+      "end": "右对齐",
+      "start": "左对齐"
+    },
+    "general": {
+      "alignment": "对齐方式",
+      "color": "颜色",
+      "corner_radius": "圆角半径",
+      "default": "默认",
+      "large": "大",
+      "none": "无",
+      "rounded": "圆角"
+    }
+  }
+}

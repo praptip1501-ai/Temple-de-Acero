@@ -1,0 +1,60 @@
+{% doc %}
+  Journal card: image (or a tinted texture with the title when an article has no image), first tag as eyebrow,
+  title, date and an optional excerpt. The whole card is one link target through the title's stretched link.
+
+  @param {object} article - The article. @required
+  @param {number} [index] - Position, used to vary the placeholder texture.
+  @param {boolean} [feature] - Larger, wide treatment for the lead article.
+  @param {string} [sizes] - The image sizes attribute.
+  @param {string} [loading] - 'lazy' (default) or 'eager'.
+  @param {string} [fetchpriority] - Image fetch priority.
+  @param {boolean} [show_excerpt] - Show the excerpt.
+  @param {boolean} [show_author] - Show the author with the date.
+
+  @example
+  {% render 'article-card', article: article, index: forloop.index, show_excerpt: true %}
+{% enddoc %}
+{%- liquid
+  assign index = index | default: 1
+  assign sizes = sizes | default: '(min-width: 1024px) 31vw, (min-width: 640px) 46vw, 92vw'
+  assign card_loading = loading | default: 'lazy'
+  assign card_priority = fetchpriority | default: 'auto'
+  assign article_date = article.published_at | date: format: 'date'
+  assign article_datetime = article.published_at | date: '%Y-%m-%d'
+  if feature
+    assign ratio = 'aspect-[16/10]'
+    assign title_size = 'text-4xl md:text-6xl'
+  else
+    assign ratio = 'aspect-[4/3]'
+    assign title_size = 'text-2xl md:text-3xl'
+  endif
+-%}
+<article class="article-card group/article relative flex flex-col gap-5 {% if feature %} md:grid md:grid-cols-12 md:gap-12 md:items-end {% endif %}">
+  <div class="relative {{ ratio }} overflow-hidden {% if feature %} md:col-span-7 {% endif %}">
+    {%- if article.image != blank -%}
+      {%- assign article_focal = 'object-position: ' | append: article.image.presentation.focal_point -%}
+      {{ article.image | image_url: width: 1600 | image_tag: widths: '400,600,800,1100,1400,1600', sizes: sizes, loading: card_loading, fetchpriority: card_priority, class: 'article-card__image size-full object-cover', style: article_focal, alt: article.image.alt }}
+    {%- else -%}
+      {% render 'placeholder-texture', kind: 'article', seed: index, class: 'article-card__image absolute inset-0 size-full aspect-auto opacity-60' %}
+    {%- endif -%}
+  </div>
+  <div class="flex flex-col gap-3 {% if feature %} md:col-span-5 md:pb-2 {% endif %}">
+    {%- if article.tags.size > 0 -%}
+      <p class="m-0 flex items-center gap-3 text-xs uppercase tracking-[0.2em]"><span class="block w-6 h-px bg-current" aria-hidden="true"></span>{{ article.tags.first | escape }}</p>
+    {%- endif -%}
+    <h3 class="m-0 font-heading {{ title_size }} leading-[1.02] tracking-tight text-balance">
+      <a href="{{ article.url }}" class="text-current no-underline after:absolute after:inset-0 focus-visible:outline-none">{{ article.title | escape }}</a>
+    </h3>
+    <p class="m-0 text-sm text-[var(--scheme-muted)]">
+      {%- if show_author and article.author != blank -%}
+        {%- assign escaped_author = article.author | escape -%}
+        {{ 'blog.article_metadata_html' | t: date: article_date, datetime: article_datetime, author: escaped_author }}
+      {%- else -%}
+        {{ 'blog.article_metadata_no_author_html' | t: date: article_date, datetime: article_datetime }}
+      {%- endif -%}
+    </p>
+    {%- if show_excerpt and article.excerpt_or_content != blank -%}
+      <p class="m-0 max-w-prose text-base text-[var(--scheme-muted)] text-pretty line-clamp-3">{{ article.excerpt_or_content | strip_html | truncatewords: 30 }}</p>
+    {%- endif -%}
+  </div>
+</article>

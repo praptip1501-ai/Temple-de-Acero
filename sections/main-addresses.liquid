@@ -1,0 +1,218 @@
+{%- assign scheme = section.settings.color_scheme.id | default: 'scheme-3' -%}
+{{ 'section-main-blog.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'shopify_common.js' | shopify_asset_url }}" defer="defer"></script>
+<script type="module" src="{{ 'customer-addresses.js' | asset_url }}"></script>
+
+<customer-addresses class="customer-page chapter color-{{ scheme }} block" aria-labelledby="addresses-title-{{ section.id }}">
+  <div class="max-w-page mx-auto px-margin pt-12 md:pt-16 pb-20 md:pb-28">
+    <header class="pb-10 mb-12 border-b-[3px] border-current flex flex-wrap items-end justify-between gap-6">
+      <div class="flex flex-col gap-3">
+        <p class="m-0">
+          <a href="{{ routes.account_url }}" class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-[var(--scheme-muted)] hover:text-current no-underline">
+            <span class="inline-flex rotate-180 rtl:rotate-0" aria-hidden="true">{%- render 'icon-line-arrow', length: 20 -%}</span>
+            {{ 'customer.account.return' | t }}
+          </a>
+        </p>
+        <h1 id="addresses-title-{{ section.id }}" class="m-0 font-heading text-5xl md:text-6xl leading-[0.95] tracking-tight text-balance">
+          {{ 'customer.addresses.title' | t }}
+        </h1>
+      </div>
+
+      <button
+        type="button"
+        data-address-toggle
+        aria-expanded="false"
+        aria-controls="AddAddress"
+        class="h-12 px-6 bg-[var(--scheme-fg)] text-[var(--scheme-bg)] border-0 text-xs font-semibold uppercase tracking-[0.16em] cursor-pointer hover:opacity-85"
+      >
+        {{ 'customer.addresses.add_new' | t }}
+      </button>
+    </header>
+
+    <div id="AddAddress" data-address-panel hidden class="mb-14 p-6 md:p-8 border border-[var(--scheme-border)]">
+      <h2 class="m-0 mb-8 font-heading text-3xl tracking-tight">{{ 'customer.addresses.add_new' | t }}</h2>
+      {%- form 'customer_address', customer.new_address, aria-labelledby: 'AddAddress', class: 'flex flex-col gap-6' -%}
+        <div class="grid gap-6 sm:grid-cols-2">
+          {% render 'form-field', type: 'text', name: 'address[first_name]', id: 'AddressFirstNameNew', label_key: 'customer.addresses.first_name', value: form.first_name, autocomplete: 'given-name' %}
+          {% render 'form-field', type: 'text', name: 'address[last_name]', id: 'AddressLastNameNew', label_key: 'customer.addresses.last_name', value: form.last_name, autocomplete: 'family-name' %}
+        </div>
+        {% render 'form-field', type: 'text', name: 'address[company]', id: 'AddressCompanyNew', label_key: 'customer.addresses.company', value: form.company, autocomplete: 'organization' %}
+        {% render 'form-field', type: 'text', name: 'address[address1]', id: 'AddressAddress1New', label_key: 'customer.addresses.address1', value: form.address1, autocomplete: 'address-line1' %}
+        {% render 'form-field', type: 'text', name: 'address[address2]', id: 'AddressAddress2New', label_key: 'customer.addresses.address2', value: form.address2, autocomplete: 'address-line2' %}
+        <div class="grid gap-6 sm:grid-cols-2">
+          {% render 'form-field', type: 'text', name: 'address[city]', id: 'AddressCityNew', label_key: 'customer.addresses.city', value: form.city, autocomplete: 'address-level2' %}
+          <div class="flex flex-col gap-2">
+            <label for="AddressCountry_New" class="text-xs uppercase tracking-[0.16em]">{{ 'customer.addresses.country' | t }}</label>
+            <select
+              id="AddressCountry_New"
+              name="address[country]"
+              data-address-country-select
+              data-form-id="New"
+              data-default="{{ form.country }}"
+              autocomplete="country"
+              class="w-full h-11 px-3 bg-transparent text-current border border-[var(--scheme-border)] text-sm"
+            >
+              {{ all_country_option_tags }}
+            </select>
+          </div>
+        </div>
+        <div id="AddressProvinceContainer_New" style="display: none;" class="flex flex-col gap-2">
+          <label for="AddressProvince_New" class="text-xs uppercase tracking-[0.16em]">{{ 'customer.addresses.province' | t }}</label>
+          <select
+            id="AddressProvince_New"
+            name="address[province]"
+            data-default="{{ form.province }}"
+            autocomplete="address-level1"
+            class="w-full h-11 px-3 bg-transparent text-current border border-[var(--scheme-border)] text-sm"
+          ></select>
+        </div>
+        <div class="grid gap-6 sm:grid-cols-2">
+          {% render 'form-field', type: 'text', name: 'address[zip]', id: 'AddressZipNew', label_key: 'customer.addresses.zip', value: form.zip, autocomplete: 'postal-code' %}
+          {% render 'form-field', type: 'tel', name: 'address[phone]', id: 'AddressPhoneNew', label_key: 'customer.addresses.phone', value: form.phone, autocomplete: 'tel' %}
+        </div>
+        <label class="inline-flex items-center gap-3 cursor-pointer text-sm">
+          {{ form.set_as_default_checkbox }}
+          <span>{{ 'customer.addresses.set_default' | t }}</span>
+        </label>
+        <div class="flex flex-wrap gap-4 pt-2">
+          <button type="submit" class="form-submit button-sweep [--sweep-color:var(--color-interactive)] [--sweep-text:var(--color-interactive-text)] h-12 px-8 bg-[var(--scheme-fg)] text-[var(--scheme-bg)] border-0 text-xs font-semibold uppercase tracking-[0.16em] cursor-pointer">
+            {{ 'customer.addresses.add' | t }}
+          </button>
+          <button type="button" data-address-cancel class="h-12 px-6 border border-[var(--scheme-border)] bg-transparent text-current text-xs font-medium uppercase tracking-[0.16em] cursor-pointer hover:opacity-75">
+            {{ 'customer.addresses.cancel' | t }}
+          </button>
+        </div>
+      {%- endform -%}
+    </div>
+
+    {%- paginate customer.addresses by 12 -%}
+      <ul role="list" class="m-0 p-0 list-none grid gap-8 md:grid-cols-2">
+        {%- for address in customer.addresses -%}
+          <li class="border-t-[3px] border-current pt-6 flex flex-col gap-5">
+            {%- if address == customer.default_address -%}
+              <p class="m-0 text-xs font-medium uppercase tracking-[0.18em]">{{ 'customer.addresses.default' | t }}</p>
+            {%- endif -%}
+            <div class="text-sm leading-relaxed text-[var(--scheme-muted)] [&_p]:m-0">
+              {{ address | format_address }}
+            </div>
+            <div class="flex flex-wrap items-center gap-4">
+              <button
+                type="button"
+                id="EditFormButton_{{ address.id }}"
+                data-address-toggle
+                aria-expanded="false"
+                aria-controls="EditAddress_{{ address.id }}"
+                aria-label="{{ 'customer.addresses.edit_address' | t }} {{ forloop.index }}"
+                class="h-10 px-5 border border-[var(--scheme-border)] bg-transparent text-current text-xs font-medium uppercase tracking-[0.14em] cursor-pointer hover:border-current"
+              >
+                {{ 'customer.addresses.edit' | t }}
+              </button>
+              <form
+                method="post"
+                action="{{ address.url }}"
+                data-address-delete-form
+                data-confirm-message="{{ 'customer.addresses.delete_confirm' | t | escape }}"
+                class="m-0"
+              >
+                <input type="hidden" name="_method" value="delete">
+                <button
+                  type="submit"
+                  aria-label="{{ 'customer.addresses.delete' | t }} {{ forloop.index }}"
+                  class="h-10 px-5 border border-[var(--scheme-border)] bg-transparent text-[var(--scheme-muted)] text-xs font-medium uppercase tracking-[0.14em] cursor-pointer hover:text-current"
+                >
+                  {{ 'customer.addresses.delete' | t }}
+                </button>
+              </form>
+            </div>
+
+            <div id="EditAddress_{{ address.id }}" data-address-panel hidden class="mt-2 pt-6 border-t border-[var(--scheme-border)]">
+              <h2 class="m-0 mb-6 font-heading text-2xl tracking-tight">{{ 'customer.addresses.edit_address' | t }}</h2>
+              {%- form 'customer_address', address, class: 'flex flex-col gap-6' -%}
+                {%- liquid
+                  assign id_first = 'AddressFirstName_' | append: form.id
+                  assign id_last = 'AddressLastName_' | append: form.id
+                  assign id_company = 'AddressCompany_' | append: form.id
+                  assign id_addr1 = 'AddressAddress1_' | append: form.id
+                  assign id_addr2 = 'AddressAddress2_' | append: form.id
+                  assign id_city = 'AddressCity_' | append: form.id
+                  assign id_zip = 'AddressZip_' | append: form.id
+                  assign id_phone = 'AddressPhone_' | append: form.id
+                -%}
+                <div class="grid gap-6 sm:grid-cols-2">
+                  {% render 'form-field', type: 'text', name: 'address[first_name]', id: id_first, label_key: 'customer.addresses.first_name', value: form.first_name, autocomplete: 'given-name' %}
+                  {% render 'form-field', type: 'text', name: 'address[last_name]', id: id_last, label_key: 'customer.addresses.last_name', value: form.last_name, autocomplete: 'family-name' %}
+                </div>
+                {% render 'form-field', type: 'text', name: 'address[company]', id: id_company, label_key: 'customer.addresses.company', value: form.company, autocomplete: 'organization' %}
+                {% render 'form-field', type: 'text', name: 'address[address1]', id: id_addr1, label_key: 'customer.addresses.address1', value: form.address1, autocomplete: 'address-line1' %}
+                {% render 'form-field', type: 'text', name: 'address[address2]', id: id_addr2, label_key: 'customer.addresses.address2', value: form.address2, autocomplete: 'address-line2' %}
+                <div class="grid gap-6 sm:grid-cols-2">
+                  {% render 'form-field', type: 'text', name: 'address[city]', id: id_city, label_key: 'customer.addresses.city', value: form.city, autocomplete: 'address-level2' %}
+                  <div class="flex flex-col gap-2">
+                    <label for="AddressCountry_{{ form.id }}" class="text-xs uppercase tracking-[0.16em]">{{ 'customer.addresses.country' | t }}</label>
+                    <select
+                      id="AddressCountry_{{ form.id }}"
+                      name="address[country]"
+                      data-address-country-select
+                      data-form-id="{{ form.id }}"
+                      data-default="{{ form.country }}"
+                      autocomplete="country"
+                      class="w-full h-11 px-3 bg-transparent text-current border border-[var(--scheme-border)] text-sm"
+                    >
+                      {{ all_country_option_tags }}
+                    </select>
+                  </div>
+                </div>
+                <div id="AddressProvinceContainer_{{ form.id }}" style="display: none;" class="flex flex-col gap-2">
+                  <label for="AddressProvince_{{ form.id }}" class="text-xs uppercase tracking-[0.16em]">{{ 'customer.addresses.province' | t }}</label>
+                  <select
+                    id="AddressProvince_{{ form.id }}"
+                    name="address[province]"
+                    data-default="{{ form.province }}"
+                    autocomplete="address-level1"
+                    class="w-full h-11 px-3 bg-transparent text-current border border-[var(--scheme-border)] text-sm"
+                  ></select>
+                </div>
+                <div class="grid gap-6 sm:grid-cols-2">
+                  {% render 'form-field', type: 'text', name: 'address[zip]', id: id_zip, label_key: 'customer.addresses.zip', value: form.zip, autocomplete: 'postal-code' %}
+                  {% render 'form-field', type: 'tel', name: 'address[phone]', id: id_phone, label_key: 'customer.addresses.phone', value: form.phone, autocomplete: 'tel' %}
+                </div>
+                <label class="inline-flex items-center gap-3 cursor-pointer text-sm">
+                  {{ form.set_as_default_checkbox }}
+                  <span>{{ 'customer.addresses.set_default' | t }}</span>
+                </label>
+                <div class="flex flex-wrap gap-4 pt-2">
+                  <button type="submit" class="form-submit button-sweep [--sweep-color:var(--color-interactive)] [--sweep-text:var(--color-interactive-text)] h-12 px-8 bg-[var(--scheme-fg)] text-[var(--scheme-bg)] border-0 text-xs font-semibold uppercase tracking-[0.16em] cursor-pointer">
+                    {{ 'customer.addresses.update' | t }}
+                  </button>
+                  <button type="button" data-address-cancel class="h-12 px-6 border border-[var(--scheme-border)] bg-transparent text-current text-xs font-medium uppercase tracking-[0.16em] cursor-pointer hover:opacity-75">
+                    {{ 'customer.addresses.cancel' | t }}
+                  </button>
+                </div>
+              {%- endform -%}
+            </div>
+          </li>
+        {%- endfor -%}
+      </ul>
+
+      <div class="mt-12">
+        {% render 'listing-pagination', paginate: paginate %}
+      </div>
+    {%- endpaginate -%}
+  </div>
+</customer-addresses>
+
+{% schema %}
+{
+  "name": "t:sections.main_addresses.name",
+  "tag": "div",
+  "class": "section-main-addresses",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.chapter.color_scheme",
+      "default": "scheme-3"
+    }
+  ]
+}
+{% endschema %}

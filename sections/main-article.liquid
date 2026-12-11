@@ -1,0 +1,159 @@
+{%- comment -%}
+  Article. A cinematic header (first tag, title set large, date and author), a full-bleed lead image that honours its
+  focal point, then the body at reading width with the theme's editorial rhythm. Tags, previous and next stories and,
+  when the blog allows them, comments with an accessible form follow.
+{%- endcomment -%}
+{%- liquid
+  assign scheme = section.settings.color_scheme.id | default: 'scheme-3'
+  assign article_date = article.published_at | date: format: 'date'
+  assign article_datetime = article.published_at | date: '%Y-%m-%d'
+  assign escaped_author = article.author | escape
+-%}
+
+{{ 'section-main-blog.css' | asset_url | stylesheet_tag }}
+
+<article class="article-page chapter color-{{ scheme }}" aria-labelledby="article-title-{{ section.id }}">
+  <header class="max-w-page mx-auto px-margin pt-16 md:pt-24 pb-10 md:pb-14 flex flex-col gap-6">
+    <p class="m-0 flex flex-wrap items-center gap-3 text-xs uppercase tracking-[0.2em]">
+      <span class="block w-8 h-px bg-current" aria-hidden="true"></span>
+      <a href="{{ blog.url }}" class="text-current no-underline hover:underline underline-offset-4">{{ blog.title | escape }}</a>
+      {%- if article.tags.size > 0 -%}
+        <span aria-hidden="true">/</span><span>{{ article.tags.first | escape }}</span>
+      {%- endif -%}
+    </p>
+    <h1 id="article-title-{{ section.id }}" class="m-0 max-w-5xl font-heading text-5xl md:text-8xl leading-[0.92] tracking-tight text-balance">{{ article.title | escape }}</h1>
+    <p class="m-0 text-sm text-[var(--scheme-muted)]">
+      {%- if section.settings.show_author and article.author != blank -%}
+        {{ 'blog.article_metadata_html' | t: date: article_date, datetime: article_datetime, author: escaped_author }}
+      {%- else -%}
+        {{ 'blog.article_metadata_no_author_html' | t: date: article_date, datetime: article_datetime }}
+      {%- endif -%}
+    </p>
+  </header>
+
+  {%- if article.image != blank and section.settings.show_image -%}
+    {%- assign article_image_alt = article.image.alt | default: article.title -%}
+    {%- assign article_focal = 'object-position: ' | append: article.image.presentation.focal_point -%}
+    <div class="article-page__media max-w-page mx-auto md:px-margin">
+      <div class="aspect-[4/3] md:aspect-[21/9] overflow-hidden">
+        {{ article.image | image_url: width: 2400 | image_tag: widths: '600,900,1200,1600,2000,2400', sizes: '(min-width: 1280px) 1200px, 100vw', loading: 'eager', fetchpriority: 'high', class: 'size-full object-cover', style: article_focal, alt: article_image_alt }}
+      </div>
+    </div>
+  {%- endif -%}
+
+  <div class="max-w-page mx-auto px-margin py-14 md:py-20 grid gap-12 md:grid-cols-12">
+    <div class="article-page__body richtext md:col-start-3 md:col-span-8 text-lg leading-relaxed text-pretty">
+      {{ article.content }}
+    </div>
+
+    {%- if article.tags.size > 0 -%}
+      <nav class="md:col-start-3 md:col-span-8" aria-label="{{ 'blog.tags_label' | t }}">
+        <ul role="list" class="m-0 p-0 list-none flex flex-wrap gap-2">
+          {%- for tag in article.tags -%}
+            <li><a href="{{ blog.url }}/tagged/{{ tag | handleize }}" class="blog-tag inline-flex items-center h-11 px-4 border border-current text-sm text-current no-underline">{{ tag | escape }}</a></li>
+          {%- endfor -%}
+        </ul>
+      </nav>
+    {%- endif -%}
+
+    {%- if blog.previous_article or blog.next_article -%}
+      <nav class="md:col-start-3 md:col-span-8 grid gap-6 sm:grid-cols-2 border-t-[3px] border-current pt-6" aria-label="{{ 'blog.more_stories' | t }}">
+        <div>
+          {%- if blog.previous_article -%}
+            <a href="{{ blog.previous_article }}" class="blog-step inline-flex items-center gap-3 text-sm font-medium uppercase tracking-[0.16em] text-current no-underline">
+              <span class="inline-flex rtl:-scale-x-100" aria-hidden="true">{%- render 'icon-line-arrow', direction: 'left', length: 28 -%}</span>
+              {{ 'blog.previous_article' | t }}
+            </a>
+          {%- endif -%}
+        </div>
+        <div class="sm:text-end">
+          {%- if blog.next_article -%}
+            <a href="{{ blog.next_article }}" class="blog-step inline-flex items-center gap-3 text-sm font-medium uppercase tracking-[0.16em] text-current no-underline">
+              {{ 'blog.next_article' | t }}
+              <span class="inline-flex rtl:-scale-x-100" aria-hidden="true">{%- render 'icon-line-arrow', direction: 'right', length: 28 -%}</span>
+            </a>
+          {%- endif -%}
+        </div>
+      </nav>
+    {%- endif -%}
+
+    {%- if blog.comments_enabled? -%}
+      <section class="md:col-start-3 md:col-span-8 border-t border-[var(--scheme-border)] pt-12" aria-labelledby="comments-{{ section.id }}">
+        <h2 id="comments-{{ section.id }}" class="m-0 mb-8 font-heading text-3xl md:text-4xl tracking-tight">{{ 'blog.comments_count' | t: count: article.comments_count }}</h2>
+        {%- paginate article.comments by 10 -%}
+          {%- if article.comments.size > 0 -%}
+            <ol role="list" class="m-0 p-0 list-none">
+              {%- for comment in article.comments -%}
+                <li class="py-6 border-b border-[var(--scheme-border)]">
+                  <p class="m-0 mb-2 flex flex-wrap items-center gap-2 text-sm">
+                    <span class="font-semibold">{{ comment.author | escape }}</span>
+                    <span class="text-[var(--scheme-muted)]" aria-hidden="true">&middot;</span>
+                    <time datetime="{{ comment.created_at | date: '%Y-%m-%dT%H:%M:%S%z' }}" class="text-[var(--scheme-muted)]">{{ comment.created_at | date: format: 'date' }}</time>
+                  </p>
+                  <div class="text-base text-pretty">{{ comment.content | escape | newline_to_br }}</div>
+                </li>
+              {%- endfor -%}
+            </ol>
+            <div class="mt-8">{% render 'listing-pagination', paginate: paginate %}</div>
+          {%- endif -%}
+        {%- endpaginate -%}
+
+        {%- form 'new_comment', article, class: 'mt-12 flex flex-col gap-5 max-w-xl' -%}
+          <h3 class="m-0 font-heading text-2xl tracking-tight">{{ 'blog.comment_form_title' | t }}</h3>
+          {%- if form.posted_successfully? -%}
+            <p class="m-0 p-4 border border-current text-sm" role="status">
+              {%- if blog.moderated? -%}{{ 'blog.comment_success_moderated' | t }}{%- else -%}{{ 'blog.comment_success' | t }}{%- endif -%}
+            </p>
+          {%- endif -%}
+          {%- if form.errors -%}
+            <div class="p-4 border-s-4 border-s-current bg-current/5 text-sm" role="alert">
+              <p class="m-0 mb-1 font-semibold">{{ 'forms.form_errors_title' | t }}</p>
+              <ul class="m-0 ps-4 list-disc">
+                {%- for field in form.errors -%}
+                  <li>{{ form.errors.translated_fields[field] | escape }} {{ form.errors.messages[field] | escape }}</li>
+                {%- endfor -%}
+              </ul>
+            </div>
+          {%- endif -%}
+          {% render 'form-field', type: 'text', name: 'comment[author]', id: 'comment-name', label_key: 'blog.comment_form_name', value: form.author, autocomplete: 'name', required: true, errors: form.errors, error_field: 'author' %}
+          {% render 'form-field', type: 'email', name: 'comment[email]', id: 'comment-email', label_key: 'blog.comment_form_email', value: form.email, autocomplete: 'email', required: true, errors: form.errors, error_field: 'email' %}
+          {% render 'form-field', type: 'textarea', name: 'comment[body]', id: 'comment-body', label_key: 'blog.comment_form_body', value: form.body, required: true, errors: form.errors, error_field: 'body' %}
+          {%- if blog.moderated? -%}
+            <p class="m-0 text-xs text-[var(--scheme-muted)]">{{ 'blog.moderated_note' | t }}</p>
+          {%- endif -%}
+          <button type="submit" class="form-submit button-sweep [--sweep-color:var(--color-interactive)] [--sweep-text:var(--color-interactive-text)] self-start h-14 px-8 bg-[var(--scheme-fg)] text-[var(--scheme-bg)] border-0 text-sm font-semibold uppercase tracking-[0.16em] cursor-pointer">{{ 'blog.comment_form_submit' | t }}</button>
+        {%- endform -%}
+      </section>
+    {%- endif -%}
+  </div>
+</article>
+
+<script type="application/ld+json">{{ article | structured_data }}</script>
+
+{% schema %}
+{
+  "name": "t:sections.main_article.name",
+  "tag": "div",
+  "class": "section-main-article",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.chapter.color_scheme",
+      "default": "scheme-3"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_image",
+      "label": "t:sections.main_article.show_image",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_author",
+      "label": "t:sections.main_blog.show_author",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

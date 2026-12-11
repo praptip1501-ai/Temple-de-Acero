@@ -1,0 +1,50 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "current": {
+    "color_schemes": {
+      "scheme-1": {
+        "settings": {
+          "background": "#1D2422",
+          "secondary_background": "#343D34",
+          "text": "#F0F0E7",
+          "accent": "#CFD58A",
+          "button": "#CFD58A",
+          "button_label": "#1D2422"
+        }
+      },
+      "scheme-2": {
+        "settings": {
+          "background": "#343D34",
+          "secondary_background": "#1D2422",
+          "text": "#F0F0E7",
+          "accent": "#CFD58A",
+          "button": "#CFD58A",
+          "button_label": "#1D2422"
+        }
+      },
+      "scheme-3": {
+        "settings": {
+          "background": "#F0F0E7",
+          "secondary_background": "#E2E2D8",
+          "text": "#1D2422",
+          "accent": "#1D2422",
+          "button": "#1D2422",
+          "button_label": "#F0F0E7"
+        }
+      }
+    },
+    "type_primary_font": "archivo_n4",
+    "type_heading_font": "archivo_n8",
+    "border_radius_buttons": "sharp",
+    "border_radius_cards": "sharp",
+    "border_radius_forms": "sharp"
+  }
+}

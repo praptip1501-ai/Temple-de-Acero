@@ -1,0 +1,16 @@
+{% doc %}
+  The one timestamp line every homepage chapter opens with, so the day reads as a single script: time, then a hairline.
+  Color comes from the surrounding scheme's --scheme-accent (Citron on dark, Obsidian on Chalk).
+
+  @param {string} timestamp - Time of day, such as 05:30. Renders nothing when blank.
+  @param {string} [class] - Extra classes for the wrapper.
+
+  @example
+  {% render 'chapter-eyebrow', timestamp: section.settings.timestamp %}
+{% enddoc %}
+{%- if timestamp != blank -%}
+  <p class="chapter-eyebrow m-0 flex items-center gap-4 text-sm font-medium uppercase tracking-[0.2em] tabular-nums text-[var(--scheme-accent,var(--color-accent))] {{ class }}">
+    <span>{{ timestamp | escape }}</span>
+    <span class="block h-px w-16 bg-current opacity-60" aria-hidden="true"></span>
+  </p>
+{%- endif -%}

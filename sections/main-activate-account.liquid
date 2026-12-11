@@ -1,0 +1,53 @@
+{%- assign scheme = section.settings.color_scheme.id | default: 'scheme-3' -%}
+{{ 'section-main-blog.css' | asset_url | stylesheet_tag }}
+
+<section class="customer-page chapter color-{{ scheme }}" aria-labelledby="activate-title-{{ section.id }}">
+  <div class="max-w-page mx-auto px-margin pt-12 md:pt-16 pb-20 md:pb-28">
+    <div class="max-w-lg mx-auto">
+      <header class="flex flex-col gap-4 mb-10">
+        <p class="m-0 flex items-center gap-3 text-xs uppercase tracking-[0.2em]">
+          <span class="block w-8 h-px bg-current" aria-hidden="true"></span>{{ 'customer.account_fallback' | t }}
+        </p>
+        <h1 id="activate-title-{{ section.id }}" class="m-0 font-heading text-5xl md:text-6xl leading-[0.92] tracking-tight text-balance">{{ 'customer.activate_account.title' | t }}</h1>
+        <p class="m-0 text-base text-[var(--scheme-muted)] text-pretty">{{ 'customer.activate_account.subtext' | t }}</p>
+      </header>
+
+      {%- form 'activate_customer_password', class: 'flex flex-col gap-7' -%}
+        {%- if form.errors -%}
+          <div class="p-4 border-s-4 border-s-current bg-current/5 text-sm [&_ul]:m-0 [&_ul]:ps-4" role="alert">
+            <p class="m-0 mb-2 font-semibold">{{ 'forms.form_errors_title' | t }}</p>
+            {{ form.errors | default_errors }}
+          </div>
+        {%- endif -%}
+
+        {% render 'form-field', type: 'password', name: 'customer[password]', id: 'ActivatePassword', label_key: 'customer.activate_account.password', autocomplete: 'new-password', required: true, errors: form.errors, error_field: 'password' %}
+        {% render 'form-field', type: 'password', name: 'customer[password_confirmation]', id: 'ActivatePasswordConfirm', label_key: 'customer.activate_account.password_confirm', autocomplete: 'new-password', required: true, errors: form.errors, error_field: 'password_confirmation' %}
+
+        <div class="flex flex-col gap-3">
+          <button type="submit" class="form-submit button-sweep [--sweep-color:var(--color-interactive)] [--sweep-text:var(--color-interactive-text)] w-full h-14 px-8 bg-[var(--scheme-fg)] text-[var(--scheme-bg)] border-0 text-sm font-semibold uppercase tracking-[0.16em] cursor-pointer">
+            {{ 'customer.activate_account.submit' | t }}
+          </button>
+          <button type="submit" name="decline" class="w-full h-12 px-8 border border-[var(--scheme-border)] bg-transparent text-current text-xs font-medium uppercase tracking-[0.16em] cursor-pointer hover:border-current">
+            {{ 'customer.activate_account.cancel' | t }}
+          </button>
+        </div>
+      {%- endform -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.main_activate_account.name",
+  "tag": "div",
+  "class": "section-main-activate-account",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.chapter.color_scheme",
+      "default": "scheme-3"
+    }
+  ]
+}
+{% endschema %}

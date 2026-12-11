@@ -1,0 +1,298 @@
+{%- comment -%}
+  Search. The query field is the headline: a large underlined input on the page's colour scheme. Products return as
+  editorial cards (sold out and sale markers only when true); articles, pages and collections return as ruled text rows,
+  so the grid stays about the range. Filtering, sorting and typing refresh in place through named partials.
+{%- endcomment -%}
+{%- liquid
+  assign scheme = section.settings.color_scheme.id | default: 'scheme-3'
+  assign per_page = section.settings.results_per_page | default: 16
+  assign search_terms_raw = search.terms | strip_html
+  assign search_terms_escaped = search_terms_raw | escape
+  assign product_sizes = '(min-width: 1800px) 430px, (min-width: 1024px) 23vw, (min-width: 640px) 46vw, 92vw'
+  assign drawer_id = 'search-filter-drawer-' | append: section.id
+  assign filter_style = section.settings.filter_style | default: 'sidebar'
+  assign use_sidebar = false
+  if section.settings.enable_filtering and search.filters.size > 0 and filter_style != 'drawer'
+    assign use_sidebar = true
+  endif
+  assign start_open = false
+  if use_sidebar and filter_style == 'sidebar_open'
+    assign start_open = true
+  endif
+  assign results_wrap = 'max-w-page mx-auto px-margin'
+  if use_sidebar
+    assign results_wrap = ''
+  endif
+-%}
+
+{{ 'section-main-collection.css' | asset_url | stylesheet_tag }}
+{%- if use_sidebar -%}<script type="module" src="{{ 'section-main-collection.js' | asset_url }}"></script>{%- endif -%}
+
+<section class="search-page chapter color-{{ scheme }}" aria-labelledby="search-title-{{ section.id }}">
+  <s-live-form
+    class="block pb-20 md:pb-28"
+    partial="search-content,search-toolbar,search-chips,search-filters"
+    debounce="300"
+    data-updated-message="{{ 'accessibility.results_updated' | t }}"
+    data-error-message="{{ 'accessibility.update_error' | t }}"
+  >
+    <form action="{{ routes.search_url }}" method="get" role="search" aria-label="{{ 'search.title' | t }}">
+      <div class="max-w-page mx-auto px-margin pt-16 md:pt-24 pb-10 md:pb-14 flex flex-col gap-8">
+        <p class="m-0 flex items-center gap-3 text-xs uppercase tracking-[0.2em]">
+          <span class="block w-8 h-px bg-current" aria-hidden="true"></span>
+          <span id="search-title-{{ section.id }}">{{ 'search.title' | t }}</span>
+        </p>
+        <div class="relative max-w-4xl">
+          <label for="q-{{ section.id }}" class="sr-only">{{ 'search.label' | t }}</label>
+          <input
+            type="search"
+            name="q"
+            id="q-{{ section.id }}"
+            value="{{ search_terms_raw | escape }}"
+            placeholder="{{ 'search.placeholder' | t | escape }}"
+            autocomplete="off"
+            class="search-page__input peer w-full h-auto py-3 pe-14 ps-0 bg-transparent text-current border-0 border-b-[3px] border-current rounded-none font-heading text-5xl md:text-7xl leading-[1.05] tracking-tight placeholder:text-[var(--scheme-muted)] focus:outline-none focus-visible:outline-none [&::-webkit-search-cancel-button]:hidden"
+          >
+          <button
+            type="button"
+            data-clear-search
+            class="listing-button absolute inset-e-0 top-1/2 -translate-y-1/2 inline-flex items-center justify-center size-11 bg-transparent border-0 text-current cursor-pointer peer-placeholder-shown:hidden"
+            aria-label="{{ 'general.clear' | t }}"
+          >
+            <span class="inline-flex size-5" aria-hidden="true">{{- 'icon-x.svg' | inline_asset_content -}}</span>
+          </button>
+        </div>
+      </div>
+
+      {%- if section.settings.enable_filtering -%}
+        <div>
+        {%- capture filter_trigger -%}
+          <button type="button" commandfor="{{ drawer_id }}" command="show-modal" aria-controls="{{ drawer_id }}"{% if use_sidebar %} aria-expanded="false" data-filter-toggle{% endif %} class="listing-button button-sweep inline-flex items-center gap-3 h-11 px-5 border border-current text-sm font-medium uppercase tracking-[0.14em] bg-transparent text-current cursor-pointer">
+            <span class="inline-flex size-4" aria-hidden="true">{{- 'icon-filter.svg' | inline_asset_content -}}</span>
+            {{ 'collections.filter' | t }}
+          </button>
+        {%- endcapture -%}
+        {%- capture toolbar_submit -%}
+          <button type="submit" class="listing-button h-11 px-5 border border-current bg-transparent text-current text-sm font-medium">{{ 'collections.show_results' | t }}</button>
+        {%- endcapture -%}
+        {%- capture close_button -%}
+          <button type="button" commandfor="{{ drawer_id }}" command="close" autofocus class="listing-button inline-flex items-center justify-center size-11 bg-transparent border-0 text-current cursor-pointer" aria-label="{{ 'general.close' | t }}">
+            <span class="inline-flex size-5" aria-hidden="true">{{- 'icon-x.svg' | inline_asset_content -}}</span>
+          </button>
+        {%- endcapture -%}
+        {%- capture results_button -%}
+          <button type="button" commandfor="{{ drawer_id }}" command="close" class="listing-button button-sweep [--sweep-color:var(--color-interactive)] [--sweep-text:var(--color-interactive-text)] w-full h-12 bg-[var(--color-on-surface)] text-[var(--color-surface)] border-0 text-sm font-semibold uppercase tracking-[0.14em] cursor-pointer">{{ 'collections.show_results' | t }}</button>
+        {%- endcapture -%}
+        {%- capture drawer_submit -%}
+          <button type="submit" class="listing-button w-full h-12 mt-2 border border-current bg-transparent text-sm font-medium">{{ 'collections.show_results' | t }}</button>
+        {%- endcapture -%}
+        {%- liquid
+          assign render_drawer = true
+          if use_sidebar
+            assign render_drawer = false
+          endif
+        -%}
+        {% render 'filters',
+          page_type: 'search',
+          resource: search,
+          drawer_id: drawer_id,
+          filter_trigger: filter_trigger,
+          toolbar_submit: toolbar_submit,
+          close_button: close_button,
+          show_results_button: results_button,
+          drawer_submit: drawer_submit,
+          show_sort: section.settings.enable_sorting,
+          search_terms: search_terms_raw,
+          render_panel: render_drawer,
+          toolbar_rules: 'border-b'
+        %}
+        </div>
+      {%- endif -%}
+
+      {%- comment -%} The query gate keeps a blank editor preview from listing the whole catalog. {%- endcomment -%}
+      {%- comment -%} Desktop sidebar layout, as on the collection page: the filter panel opens in a left column and the results move right. {%- endcomment -%}
+      <s-filter-layout class="filter-layout block{% if use_sidebar %} max-w-page mx-auto px-margin{% endif %}"{% if use_sidebar %} data-sidebar data-panel-id="{{ drawer_id }}"{% if start_open %} data-default-open data-open data-instant{% endif %}{% endif %}>
+        {%- if use_sidebar -%}
+          <div class="filter-layout__aside">
+            {% render 'filter-panel',
+              page_type: 'search',
+              resource: search,
+              drawer_id: drawer_id,
+              close_button: close_button,
+              show_results_button: results_button,
+              drawer_submit: drawer_submit,
+              sidebar: true,
+              start_open: start_open
+            %}
+          </div>
+        {%- endif -%}
+        <div class="filter-layout__main min-w-0">
+      {%- partial 'search-content' -%}
+        <span data-results-count hidden>{{ search.results_count }}</span>
+        {%- if search.performed and search.terms != blank -%}
+          {%- if search.results_count > 0 -%}
+            {%- assign live_announce_text = 'search.live_results_announcement' | t: count: search.results_count, terms: search_terms_escaped -%}
+          {%- else -%}
+            {%- assign live_announce_text = 'search.live_no_results_announcement' | t: terms: search_terms_escaped -%}
+          {%- endif -%}
+          <span class="sr-only" data-live-announce>{{ live_announce_text }}</span>
+
+          {%- if search.results_count > 0 -%}
+            {%- paginate search.results by per_page -%}
+              <div class="{{ results_wrap }}">
+                <h2 class="sr-only">{{ 'search.results_heading' | t }}</h2>
+                {%- assign product_results = search.results | where: 'object_type', 'product' -%}
+                {%- if product_results.size > 0 -%}
+                  <ul id="search-results-grid" role="list" class="m-0 p-0 list-none grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-4 md:gap-x-6 gap-y-12 md:gap-y-16 stagger-fade-in">
+                    {%- for result in product_results -%}
+                      {%- liquid
+                        if forloop.index <= 4
+                          assign card_loading = 'eager'
+                        else
+                          assign card_loading = 'lazy'
+                        endif
+                        if forloop.first
+                          assign card_priority = 'high'
+                        else
+                          assign card_priority = 'auto'
+                        endif
+                      -%}
+                      <li>
+                        <s-view-event class="block" view-event-trigger="intersect" view-event-payload="{{ result | standard_event_data: 'view', context: 'search' | escape }}">
+                          {% render 'product-card-editorial', product: result, index: forloop.index, sizes: product_sizes, loading: card_loading, fetchpriority: card_priority, show_vendor: section.settings.show_vendor, quick_actions: section.settings.show_quick_actions %}
+                        </s-view-event>
+                      </li>
+                    {%- endfor -%}
+                  </ul>
+                {%- endif -%}
+
+                {%- assign other_count = search.results.size | minus: product_results.size -%}
+                {%- if other_count > 0 -%}
+                  <ul role="list" class="m-0 p-0 list-none mt-16 border-t-[3px] border-current">
+                    {%- for result in search.results -%}
+                      {%- if result.object_type == 'product' -%}{%- continue -%}{%- endif -%}
+                      {%- liquid
+                        case result.object_type
+                          when 'article'
+                            assign result_kind = 'search.result_article' | t
+                            assign result_excerpt = result.excerpt_or_content | strip_html | truncatewords: 26
+                          when 'page'
+                            assign result_kind = 'search.result_page' | t
+                            assign result_excerpt = result.content | strip_html | truncatewords: 26
+                          when 'collection'
+                            assign result_kind = 'search.result_collection' | t
+                            assign result_excerpt = result.description | strip_html | truncatewords: 26
+                          else
+                            assign result_kind = ''
+                            assign result_excerpt = ''
+                        endcase
+                      -%}
+                      <li class="relative grid gap-2 md:grid-cols-12 md:gap-8 py-6 border-b border-[var(--scheme-border)]">
+                        <p class="m-0 md:col-span-3 text-xs uppercase tracking-[0.2em] text-[var(--scheme-muted)]">{{ result_kind }}</p>
+                        <div class="md:col-span-9 flex flex-col gap-2">
+                          <h3 class="m-0 font-heading text-2xl md:text-3xl leading-tight tracking-tight text-pretty">
+                            <a href="{{ result.url }}" class="text-current no-underline after:absolute after:inset-0 hover:underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current">{{ result.title | escape }}</a>
+                          </h3>
+                          {%- if result_excerpt != blank -%}
+                            <p class="m-0 max-w-prose text-base text-[var(--scheme-muted)] text-pretty">{{ result_excerpt }}</p>
+                          {%- endif -%}
+                        </div>
+                      </li>
+                    {%- endfor -%}
+                  </ul>
+                {%- endif -%}
+
+                <div class="mt-16">
+                  {% render 'listing-pagination', paginate: paginate %}
+                </div>
+              </div>
+            {%- endpaginate -%}
+          {%- else -%}
+            {%- comment -%} Same empty state as the collection page, plus a hint; the goal band above gives the next step. {%- endcomment -%}
+            <div class="{{ results_wrap }} py-16 flex flex-col items-start gap-6">
+              <p class="m-0 font-heading text-3xl md:text-4xl tracking-tight text-balance">{{ 'search.no_results' | t: terms: search_terms_escaped }}</p>
+              <p class="m-0 max-w-prose text-base md:text-lg text-[var(--scheme-muted)] text-pretty">{{ 'search.no_results_hint' | t }}</p>
+              <a href="{{ routes.all_products_collection_url }}" class="listing-link inline-flex items-center gap-3 text-sm font-medium uppercase tracking-[0.16em] text-current no-underline border-b pb-1">
+                {{ 'cart.continue_shopping' | t }}
+                <span class="inline-flex rtl:-scale-x-100" aria-hidden="true">{%- render 'icon-line-arrow', length: 28 -%}</span>
+              </a>
+            </div>
+          {%- endif -%}
+        {%- endif -%}
+      {%- endpartial -%}
+        </div>
+      </s-filter-layout>
+    </form>
+  </s-live-form>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.main_search.name",
+  "tag": "div",
+  "class": "section-main-search",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.chapter.color_scheme",
+      "default": "scheme-3"
+    },
+    {
+      "type": "range",
+      "id": "results_per_page",
+      "label": "t:sections.main_search.results_per_page",
+      "min": 8,
+      "max": 48,
+      "step": 4,
+      "default": 16
+    },
+    {
+      "type": "checkbox",
+      "id": "show_vendor",
+      "label": "t:sections.main_collection.show_vendor",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_quick_actions",
+      "label": "t:sections.main_collection.show_quick_actions",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_filtering",
+      "label": "t:sections.main_collection.enable_filtering",
+      "info": "t:sections.main_collection.enable_filtering_info",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "filter_style",
+      "label": "t:sections.main_collection.filter_style",
+      "info": "t:sections.main_collection.filter_style_info",
+      "default": "sidebar",
+      "options": [
+        {
+          "value": "sidebar",
+          "label": "t:sections.main_collection.filter_style_sidebar"
+        },
+        {
+          "value": "sidebar_open",
+          "label": "t:sections.main_collection.filter_style_sidebar_open"
+        },
+        {
+          "value": "drawer",
+          "label": "t:sections.main_collection.filter_style_drawer"
+        }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_sorting",
+      "label": "t:sections.main_collection.enable_sorting",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

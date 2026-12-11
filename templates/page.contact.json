@@ -1,0 +1,122 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-contact",
+      "settings": {
+        "image_heading": "Real people behind every detail. Write to us any time."
+      }
+    },
+    "faq": {
+      "type": "product-faq",
+      "blocks": {
+        "where": {
+          "type": "question",
+          "settings": {
+            "question": "Where is my order?",
+            "answer": "<p>Your shipping confirmation email has the tracking link. Still stuck? Send us your order number with the form above.</p>",
+            "open": true
+          }
+        },
+        "change": {
+          "type": "question",
+          "settings": {
+            "question": "Can I change or cancel my order?",
+            "answer": "<p>Contact us as soon as you can. If the order has not shipped yet, we will do our best to help.</p>",
+            "open": false
+          }
+        },
+        "returns": {
+          "type": "question",
+          "settings": {
+            "question": "Can I return a product?",
+            "answer": "<p>Our <a href=\"/policies/refund-policy\">refund policy</a> sets out what can be returned and how to start a return.</p>",
+            "open": false
+          }
+        },
+        "which": {
+          "type": "question",
+          "settings": {
+            "question": "Which product is right for me?",
+            "answer": "<p>Start from our main collections to compare specifications and materials side by side. Still unsure? Write to us above and we will help you choose.</p>",
+            "open": false
+          }
+        }
+      },
+      "block_order": [
+        "where",
+        "change",
+        "returns",
+        "which"
+      ],
+      "settings": {
+        "eyebrow": "Before you write",
+        "heading": "Quick answers",
+        "contact_text": "<p>Most questions are answered here. If yours is not, the form above reaches the team.</p>",
+        "contact_label": "",
+        "contact_link": "",
+        "color_scheme": "scheme-1"
+      }
+    },
+    "assurance": {
+      "type": "assurance",
+      "blocks": {
+        "shipping": {
+          "type": "promise",
+          "settings": {
+            "icon": "truck",
+            "title": "Shipping",
+            "text": "<p>Rates and delivery times are shown at checkout.</p>"
+          }
+        },
+        "returns": {
+          "type": "promise",
+          "settings": {
+            "icon": "return",
+            "title": "Returns",
+            "text": "<p>See our refund policy for what can be returned.</p>"
+          }
+        },
+        "checkout": {
+          "type": "promise",
+          "settings": {
+            "icon": "lock",
+            "title": "Checkout",
+            "text": "<p>Payments are processed over an encrypted connection.</p>"
+          }
+        },
+        "batch": {
+          "type": "promise",
+          "settings": {
+            "icon": "shield",
+            "title": "Quality guarantee",
+            "text": "<p>Every product is crafted and inspected for lasting reliability.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "shipping",
+        "returns",
+        "checkout",
+        "batch"
+      ],
+      "settings": {
+        "label": "Before you buy",
+        "color_scheme": "scheme-3"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "faq",
+    "assurance"
+  ]
+}

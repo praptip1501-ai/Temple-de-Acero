@@ -1,0 +1,120 @@
+{% doc %}
+  Product option pickers for the main product section: one fieldset per option (separate options, Theme Store requirement).
+  Styles: swatch (Shopify swatch color or image via snippets/swatch, square to match the brand), cards (photo cards from each
+  value's variant image, falling back to buttons when a value has no photo), buttons, or dropdown.
+  Every value carries data-variant-id, the variant that value leads to with the other current selections; values with no
+  available variant are marked unavailable but stay selectable so visitors can see sold-out combinations.
+
+  @param {object} product - The product.
+  @param {string} style - swatch | cards | buttons | dropdown.
+  @param {string} section_id - The section id, for unique ids.
+{% enddoc %}
+{%- for option in product.options_with_values -%}
+  {%- liquid
+    assign option_style = style
+    if option_style == 'swatch'
+      for value in option.values
+        if value.swatch == blank
+          assign option_style = 'buttons'
+          break
+        endif
+      endfor
+    endif
+    # Cards need a photo for every value: the variant's own image, else the value's swatch image.
+    if option_style == 'cards'
+      for value in option.values
+        if value.variant.featured_media == blank and value.swatch.image == blank
+          assign option_style = 'buttons'
+          break
+        endif
+      endfor
+    endif
+    assign option_id = 'pdp-option-' | append: section_id | append: '-' | append: forloop.index
+    assign option_name = section_id | append: '-' | append: option.name
+  -%}
+
+  {%- if option_style == 'dropdown' -%}
+    <div class="flex flex-col gap-2">
+      <label for="{{ option_id }}" class="text-xs font-medium uppercase tracking-[0.2em] text-[var(--scheme-muted)]">{{ option.name | escape }}</label>
+      <div class="relative">
+        <select
+          id="{{ option_id }}"
+          name="{{ option_name | escape }}"
+          class="pdp-select w-full min-h-12 appearance-none bg-transparent border border-[var(--scheme-border)] ps-4 pe-12 text-base text-current cursor-pointer"
+        >
+          {%- for value in option.values -%}
+            <option value="{{ value | escape }}" data-variant-id="{{ value.variant.id }}" {% if value.selected %}selected{% endif %}>
+              {{- value | escape }}{% unless value.available %} ({{ 'product.sold_out' | t }}){% endunless -%}
+            </option>
+          {%- endfor -%}
+        </select>
+        <span class="pointer-events-none absolute inset-y-0 end-4 inline-flex items-center size-4 my-auto" aria-hidden="true">{{- 'icon-chevron-down.svg' | inline_asset_content -}}</span>
+      </div>
+    </div>
+  {%- else -%}
+    <fieldset class="m-0 p-0 border-0 flex flex-col gap-3">
+      <legend class="p-0 pb-3 text-xs font-medium uppercase tracking-[0.2em] text-[var(--scheme-muted)]">
+        {{ option.name | escape }}<span class="text-[var(--scheme-fg)] normal-case tracking-normal">: {{ option.selected_value | escape }}</span>
+      </legend>
+      <div class="{% if option_style == 'cards' %}pdp-cards{% else %}flex flex-wrap gap-2{% endif %}">
+        {%- for value in option.values -%}
+          {%- liquid
+            assign value_unavailable = true
+            if value.available
+              assign value_unavailable = false
+            endif
+          -%}
+          {%- if option_style == 'cards' -%}
+            {%- liquid
+              assign value_id = option_id | append: '-' | append: forloop.index
+              assign card_image = value.variant.featured_media.preview_image | default: value.swatch.image
+            -%}
+            <input
+              id="{{ value_id }}"
+              type="radio"
+              class="sr-only pdp-card-input"
+              name="{{ option_name | escape }}"
+              value="{{ value | escape }}"
+              data-variant-id="{{ value.variant.id }}"
+              {% if value.selected %}checked{% endif %}
+            >
+            <label for="{{ value_id }}" class="pdp-card{% unless value.available %} pdp-card--unavailable{% endunless %}">
+              <span class="pdp-card__media" aria-hidden="true">
+                {{ card_image | image_url: width: 240 | image_tag: widths: '120,240', sizes: '64px', loading: 'lazy', alt: '', class: 'size-full object-cover' }}
+              </span>
+              <span class="pdp-card__text">
+                <span class="pdp-card__name">{{ value | escape }}</span>
+                {%- if product.options.size == 1 and value.variant -%}
+                  <span class="pdp-card__meta">{{ value.variant.price | money }}</span>
+                {%- endif -%}
+                {%- unless value.available -%}
+                  <span class="pdp-card__meta">{{ 'product.sold_out' | t }}</span>
+                {%- endunless -%}
+              </span>
+            </label>
+          {%- elsif option_style == 'swatch' -%}
+            {% render 'swatch', swatch: value.swatch, name: option_name, value: value, size: 'swatch-md', shape: 'rounded-none', selected: value.selected, unavailable: value_unavailable, data_variant_id: value.variant.id %}
+          {%- else -%}
+            {%- assign value_id = option_id | append: '-' | append: forloop.index -%}
+            <input
+              id="{{ value_id }}"
+              type="radio"
+              class="peer/pill sr-only pdp-pill-input"
+              name="{{ option_name | escape }}"
+              value="{{ value | escape }}"
+              data-variant-id="{{ value.variant.id }}"
+              {% if value.selected %}checked{% endif %}
+            >
+            <label
+              for="{{ value_id }}"
+              class="pdp-pill {% unless value.available %} pdp-pill--unavailable {% endunless %} inline-flex items-center justify-center min-h-11 min-w-11 px-4 border border-[var(--scheme-border)] text-sm cursor-pointer"
+            >
+              {{- value | escape -}}
+              {%- unless value.available -%}<span class="sr-only">, {{ 'product.sold_out' | t }}</span>{%- endunless -%}
+            </label>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </fieldset>
+  {%- endif -%}
+{%- endfor -%}

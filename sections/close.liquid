@@ -1,0 +1,118 @@
+{%- comment -%}
+  Newsletter close. The script ends by pointing at its own beginning: the heading names tomorrow's first chapter, so the day reads as a loop.
+  The form is Shopify's customer form: it creates a customer with email marketing consent (tag "newsletter"), works without JavaScript,
+  and announces success or errors through a polite live region tied to the field with aria-describedby.
+{%- endcomment -%}
+{{ 'section-close.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign scheme = section.settings.color_scheme.id | default: 'scheme-1'
+  assign form_id = 'close-form-' | append: section.id
+  assign field_id = 'close-email-' | append: section.id
+  assign message_id = 'close-message-' | append: section.id
+-%}
+
+<section
+  id="chapter-{{ section.index }}"
+  class="close chapter color-{{ scheme }}"
+  {% if section.settings.timestamp != blank %}data-chapter-time="{{ section.settings.timestamp | escape }}"{% endif %}
+  aria-labelledby="close-heading-{{ section.id }}"
+>
+  <div class="max-w-page mx-auto px-margin chapter-pad">
+    <div class="grid gap-12 md:grid-cols-12 md:gap-16 items-end">
+      <div class="flex flex-col gap-8 md:col-span-7">
+        {% render 'chapter-eyebrow', timestamp: section.settings.timestamp %}
+        <h2 id="close-heading-{{ section.id }}" class="close__heading m-0 font-heading text-5xl md:text-6xl lg:text-7xl leading-[0.95] tracking-tight text-balance">
+          {{- section.settings.heading | escape -}}
+        </h2>
+      </div>
+
+      <div class="flex flex-col gap-6 md:col-span-5">
+        {%- if section.settings.text != blank -%}
+          <div class="text-lg text-[var(--scheme-muted)] text-pretty [&_p]:m-0">{{ section.settings.text }}</div>
+        {%- endif -%}
+
+        {%- if section.settings.show_form -%}
+          {%- form 'customer', id: form_id, class: 'close__form flex flex-col gap-3', novalidate: 'novalidate' -%}
+            <input type="hidden" name="contact[tags]" value="newsletter">
+            <label for="{{ field_id }}" class="text-xs font-medium uppercase tracking-[0.2em] text-[var(--scheme-muted)]">{{ 'sections.close.email' | t }}</label>
+            <div class="flex items-stretch border-b-2 border-current focus-within:border-[var(--scheme-accent)] motion-safe:transition-colors">
+              <input
+                id="{{ field_id }}"
+                type="email"
+                name="contact[email]"
+                autocomplete="email"
+                autocapitalize="off"
+                spellcheck="false"
+                required
+                value="{{ form.email | escape }}"
+                class="flex-1 min-w-0 min-h-13 bg-transparent border-0 p-0 text-xl text-current placeholder:text-[var(--scheme-muted)] focus:outline-none"
+                {% if form.errors %}aria-invalid="true"{% endif %}
+                aria-describedby="{{ message_id }}"
+              >
+              <button
+                type="submit"
+                class="inline-flex items-center justify-center gap-3 min-h-13 ps-6 text-sm font-medium uppercase tracking-[0.14em] text-current cursor-pointer bg-transparent border-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current motion-safe:active:scale-[0.97] motion-safe:transition-transform"
+              >
+                {{ 'sections.close.subscribe' | t }}
+                <span class="close__arrow inline-flex" aria-hidden="true">{%- render 'icon-line-arrow', length: 28 -%}</span>
+              </button>
+            </div>
+            <p id="{{ message_id }}" class="m-0 min-h-6 text-sm" role="status">
+              {%- if form.posted_successfully? -%}
+                <span class="text-[var(--scheme-accent)]">{{ 'sections.close.success' | t }}</span>
+              {%- elsif form.errors -%}
+                <span>{{ 'sections.close.error' | t }}</span>
+              {%- endif -%}
+            </p>
+          {%- endform -%}
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.close.name",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.chapter.color_scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "text",
+      "id": "timestamp",
+      "label": "t:sections.chapter.timestamp",
+      "info": "t:sections.chapter.timestamp_info"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.close.heading",
+      "default": "Stay in touch."
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:sections.close.text",
+      "default": "<p>New releases, restocks and studio notes. Unsubscribe any time.</p>"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_form",
+      "label": "t:sections.close.show_form",
+      "info": "t:sections.close.form_info",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.close.name"
+    }
+  ]
+}
+{% endschema %}

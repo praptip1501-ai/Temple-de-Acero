@@ -1,0 +1,24 @@
+{% doc %}
+  Line details shared by the cart drawer and cart page: the subscription plan a line was added with, and any
+  line item properties the shopper entered (gift card recipient, personalisation). Properties whose names start
+  with an underscore are private to apps and stay hidden; file uploads show as a link.
+
+  @param {object} item - The cart line item.
+  @param {string} [class] - Classes for each detail row.
+{% enddoc %}
+{%- assign row_class = class | default: 'text-xs text-on-surface-secondary' -%}
+{%- if item.selling_plan_allocation -%}
+  <p class="m-0 {{ row_class }}">{{ item.selling_plan_allocation.selling_plan.name | escape }}</p>
+{%- endif -%}
+{%- for property in item.properties -%}
+  {%- assign property_first_char = property.first | slice: 0 -%}
+  {%- if property.last == blank or property_first_char == '_' -%}{%- continue -%}{%- endif -%}
+  <p class="m-0 {{ row_class }} wrap-anywhere">
+    {{ property.first | escape }}:
+    {% if property.last contains '/uploads/' %}
+      <a href="{{ property.last }}" class="underline underline-offset-2 text-current">{{ property.last | split: '/' | last | escape }}</a>
+    {% else %}
+      {{ property.last | escape }}
+    {% endif %}
+  </p>
+{%- endfor -%}

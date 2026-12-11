@@ -1,0 +1,145 @@
+{% doc %}
+  Editorial product card shared by homepage chapters: a 4:5 image, title and an honest price (compare-at shown only when it is really higher).
+  With no product it renders a placeholder card so empty stores and theme previews still read correctly.
+  No badges: the theme never claims "bestseller" or urgency.
+
+  @param {object} [product] - The product to show. Blank renders a placeholder.
+  @param {number} [index] - Position, used to vary the placeholder texture.
+  @param {string} [sizes] - The image sizes attribute.
+  @param {boolean} [show_vendor] - Show the vendor above the title.
+  @param {string} [class] - Extra classes for the root.
+  @param {string} [loading] - Image loading, 'lazy' (default) or 'eager' for cards in the first visible row.
+  @param {string} [fetchpriority] - Image fetch priority, for the first card of a listing only.
+  @param {boolean} [quick_actions] - Show the quick view and add to cart buttons over the image. Needs the quick-add-modal host on the page.
+  @param {string} [modal_id] - Id of the quick view modal host. Default: 'quick-add-modal'.
+
+  @example
+  {% render 'product-card-editorial', product: product, index: forloop.index, sizes: '(min-width: 768px) 28vw, 78vw' %}
+{% enddoc %}
+{%- liquid
+  assign sizes = sizes | default: '(min-width: 768px) 28vw, 78vw'
+  assign index = index | default: 1
+  assign card_loading = loading | default: 'lazy'
+  assign card_priority = fetchpriority | default: 'auto'
+  assign focal_style = 'object-position: ' | append: product.featured_image.presentation.focal_point
+%}
+<article class="product-card-editorial group/card relative flex flex-col gap-4 {{ class }}">
+  <div class="relative aspect-[4/5] overflow-hidden bg-[var(--scheme-bg,var(--color-surface))]">
+    {%- if product != blank and product.featured_image != blank -%}
+      {{
+        product.featured_image
+        | image_url: width: 1200
+        | image_tag:
+          widths: '300,450,600,800,1000,1200',
+          sizes: sizes,
+          loading: card_loading,
+          fetchpriority: card_priority,
+          class: 'product-card-editorial__image size-full object-cover',
+          style: focal_style,
+          alt: product.featured_image.alt
+      }}
+    {%- elsif product != blank -%}
+      {%- comment -%} A real product without photography: its name set large on the tile, never a blank box. {%- endcomment -%}
+      {% render 'placeholder-texture', kind: 'product', seed: index, class: 'product-card-editorial__image absolute inset-0 size-full aspect-auto opacity-60' %}
+      <span class="absolute inset-0 flex items-end p-5 font-heading text-3xl leading-[0.95] tracking-tight text-balance" aria-hidden="true">{{ product.title | escape }}</span>
+    {%- else -%}
+      {% render 'placeholder-texture', kind: 'product', seed: index, class: 'product-card-editorial__image absolute inset-0 size-full aspect-auto' %}
+    {%- endif -%}
+    {%- if product != blank -%}
+      {%- assign marker_variant = product.selected_or_first_available_variant -%}
+      {%- if product.available == false -%}
+        <span class="product-card-editorial__marker absolute top-3 start-3 px-2 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] bg-[var(--scheme-fg,#111)] text-[var(--scheme-bg,#fff)]">{{ 'products.sold_out' | t }}</span>
+      {%- elsif marker_variant.compare_at_price > marker_variant.price -%}
+        <span class="product-card-editorial__marker absolute top-3 start-3 px-2 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] bg-[var(--scheme-fg,#111)] text-[var(--scheme-bg,#fff)]">{{ 'products.sale' | t }}</span>
+      {%- endif -%}
+    {%- endif -%}
+    {%- if quick_actions and product != blank -%}
+      {%- liquid
+        assign qa_modal = modal_id | default: 'quick-add-modal'
+        assign qa_dialog = qa_modal | append: '-dialog'
+        assign qa_url = product.url | append: '?view=quick-view'
+        assign qa_variant = product.selected_or_first_available_variant
+        assign direct_add = false
+        if product.available and product.requires_selling_plan == false
+          assign direct_add = true
+        endif
+        assign quick_view_label = 'product.quick_view' | t
+      -%}
+      <div class="product-card-editorial__actions absolute bottom-3 end-3 z-20 flex items-center gap-2 md:[@media(hover:hover)]:translate-y-2 md:[@media(hover:hover)]:opacity-0 md:group-hover/card:translate-y-0 md:group-hover/card:opacity-100 md:group-focus-within/card:translate-y-0 md:group-focus-within/card:opacity-100 motion-safe:transition-[opacity,translate] motion-safe:duration-300 motion-safe:ease-out">
+        {%- assign quick_view_aria = quick_view_label | append: ': ' | append: product.title -%}
+        <button
+          type="button"
+          commandfor="{{ qa_modal }}"
+          command="--open-product"
+          aria-haspopup="dialog"
+          aria-controls="{{ qa_dialog }}"
+          aria-label="{{ quick_view_aria | escape }}"
+          title="{{ quick_view_label | escape }}"
+          data-product-url="{{ qa_url | escape }}"
+          class="inline-flex size-11 shrink-0 items-center justify-center rounded-full cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent motion-safe:transition-[opacity,transform,background-color] motion-safe:duration-200 motion-safe:hover:scale-105 motion-safe:active:scale-[0.94] bg-[var(--scheme-bg,var(--color-surface))] text-[var(--scheme-fg,var(--color-on-surface))] hover:opacity-90"
+        >
+          <span class="inline-flex size-5" aria-hidden="true">{{- 'icon-eye.svg' | inline_asset_content -}}</span>
+        </button>
+        {%- if direct_add -%}
+          {%- assign add_label = 'product.add_to_cart' | t -%}
+          {%- assign add_aria = add_label | append: ': ' | append: product.title -%}
+          <s-card-add class="relative flex" data-variant-id="{{ qa_variant.id }}" data-product-id="{{ product.id }}" data-product-url="{{ product.url }}" data-cart-add-url="{{ routes.cart_add_url }}" data-error-message="{{ 'cart.update_error' | t | escape }}">
+            <button type="button" data-card-add-button aria-label="{{ add_aria | escape }}" title="{{ add_label | escape }}" class="button-primary inline-flex size-11 shrink-0 items-center justify-center rounded-full cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent motion-safe:transition-[opacity,transform,background-color] motion-safe:duration-200 motion-safe:hover:scale-105 motion-safe:active:scale-[0.94]">
+              <span class="inline-flex size-5" aria-hidden="true">{{- 'icon-cart.svg' | inline_asset_content -}}</span>
+            </button>
+            <p data-card-add-status role="alert" hidden class="absolute bottom-full end-0 mb-2 w-max max-w-56 m-0 rounded-lg bg-[var(--scheme-bg,var(--color-surface))] px-3 py-2 text-xs text-[var(--scheme-fg,var(--color-on-surface))]"></p>
+          </s-card-add>
+        {%- elsif product.available -%}
+          {%- assign options_label = 'product.choose_options' | t -%}
+          {%- assign options_aria = options_label | append: ': ' | append: product.title -%}
+          <button
+            type="button"
+            commandfor="{{ qa_modal }}"
+            command="--open-product"
+            aria-haspopup="dialog"
+            aria-controls="{{ qa_dialog }}"
+            aria-label="{{ options_aria | escape }}"
+            title="{{ options_label | escape }}"
+            data-product-url="{{ qa_url | escape }}"
+            class="button-primary inline-flex size-11 shrink-0 items-center justify-center rounded-full cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent motion-safe:transition-[opacity,transform,background-color] motion-safe:duration-200 motion-safe:hover:scale-105 motion-safe:active:scale-[0.94]"
+          >
+            <span class="inline-flex size-5" aria-hidden="true">{{- 'icon-cart.svg' | inline_asset_content -}}</span>
+          </button>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+
+  <div class="flex flex-col gap-2">
+    <div class="flex min-w-0 flex-col gap-1">
+      {%- if show_vendor and product.vendor != blank -%}
+        <p class="m-0 text-xs uppercase tracking-[0.18em] text-[var(--scheme-muted,var(--color-on-surface-secondary))]">{{ product.vendor | escape }}</p>
+      {%- endif -%}
+      <h3 class="m-0 text-base font-medium leading-snug text-pretty">
+        {%- if product != blank -%}
+          <a href="{{ product.url }}" class="no-underline text-current after:absolute after:inset-0 focus-visible:outline-none">{{ product.title | escape }}</a>
+        {%- else -%}
+          {{ 'sections.range.placeholder_title' | t }}
+        {%- endif -%}
+      </h3>
+    </div>
+
+    <p class="m-0 flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm font-medium tabular-nums">
+      {%- if product != blank -%}
+        {%- assign card_variant = product.selected_or_first_available_variant -%}
+        {%- if card_variant.compare_at_price > card_variant.price -%}
+          <span class="sr-only">{{ 'products.price.sale_price' | t }}</span>
+          <bdi>{{ card_variant.price | money }}</bdi>
+          <span class="sr-only">{{ 'products.price.regular_price' | t }}</span>
+          <s class="text-xs font-normal text-[var(--scheme-muted,var(--color-on-surface-secondary))]"><bdi>{{ card_variant.compare_at_price | money }}</bdi></s>
+        {%- elsif product.price_varies -%}
+          {%- assign range_min = product.price_min | money -%}{%- assign range_max = product.price_max | money -%}
+          {{ 'products.price.price_range_html' | t: min: range_min, max: range_max }}
+        {%- else -%}
+          <bdi>{{ card_variant.price | money }}</bdi>
+        {%- endif -%}
+        {% render 'unit-price', variant: card_variant, class: 'basis-full text-xs font-normal text-[var(--scheme-muted,var(--color-on-surface-secondary))]' %}
+      {%- endif -%}
+    </p>
+  </div>
+</article>

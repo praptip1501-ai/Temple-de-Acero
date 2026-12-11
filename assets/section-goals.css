@@ -1,0 +1,77 @@
+/* Shop by goal: an editorial mosaic. The lead goal is double size; the rest step down beside it, so the grid never reads as a row of equal boxes. */
+.goals__tile {
+  aspect-ratio: 4 / 5;
+}
+
+.goals__tile:first-child {
+  grid-column: 1 / -1;
+  aspect-ratio: 4 / 5;
+}
+
+.goals__grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (min-width: 768px) {
+  .goals__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: minmax(16rem, 1fr);
+  }
+
+  .goals__tile,
+  .goals__tile:first-child {
+    aspect-ratio: auto;
+  }
+
+  /* Lead goal: two columns, two rows. */
+  .goals__tile:first-child {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+
+  /* Four goals: one wide tile on top right, two below it. */
+  .goals__grid--4 .goals__tile:nth-child(2) { grid-column: span 2; }
+
+  /* Three goals: both followers run wide. */
+  .goals__grid--3 .goals__tile:not(:first-child) { grid-column: span 2; }
+
+  /* Two goals: equal halves. */
+  .goals__grid--2 .goals__tile:nth-child(2) { grid-column: span 2; grid-row: span 2; }
+}
+
+.goals__arrow {
+  transform-origin: right center;
+}
+
+[dir='rtl'] .goals__arrow { transform-origin: left center; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-motion='on'] .goals__image {
+    transition: transform 900ms var(--ease-ui);
+  }
+
+  html[data-motion='on'] .goals__arrow {
+    transition: transform 300ms var(--ease-ui);
+  }
+
+  html[data-motion='on'] .goals__link:hover .goals__image,
+  html[data-motion='on'] .goals__link:focus-visible .goals__image {
+    transform: scale(1.04);
+  }
+
+  html[data-motion='on'] .goals__link:hover .goals__arrow,
+  html[data-motion='on'] .goals__link:focus-visible .goals__arrow {
+    transform: scaleX(1.75);
+  }
+
+  /* Exit faster than entry. */
+  html[data-motion='on'] .goals__link:not(:hover):not(:focus-visible) .goals__image { transition-duration: 500ms; }
+}
+
+/* Mobile: after the full-width lead, followers pair up; a leftover last one runs full width instead of leaving a hole. */
+@media (max-width: 767px) {
+  .goals__tile:not(:first-child):last-child:nth-child(even) {
+    grid-column: 1 / -1;
+    aspect-ratio: 16 / 9;
+  }
+}

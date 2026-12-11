@@ -1,0 +1,27 @@
+{% doc %}
+  The theme's one arrow: a thin rule with an open arrowhead, matching the product gallery's line arrows.
+  Inherits currentColor. Callers keep their own rtl:-scale-x-100 wrapper for right-to-left languages.
+
+  @param {string} [direction] - 'right' or 'left'. Default: 'right'.
+  @param {number} [length] - Arrow length in px. Default: 28.
+
+  @example
+  <span class="inline-flex shrink-0 rtl:-scale-x-100" aria-hidden="true">{% render 'icon-line-arrow', direction: 'left', length: 24 %}</span>
+{% enddoc %}
+{%- liquid
+  assign arrow_length = length | default: 28
+  assign line_end = arrow_length | minus: 0.5
+  assign head_start = arrow_length | minus: 5.5
+-%}
+<svg
+  width="{{ arrow_length }}"
+  height="12"
+  viewBox="0 0 {{ arrow_length }} 12"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+  aria-hidden="true"
+  focusable="false"
+  {% if direction == 'left' %}style="transform: scaleX(-1);"{% endif %}
+>
+  <path d="M0.5 6H{{ line_end }}M{{ head_start }} 1L{{ line_end }} 6L{{ head_start }} 11" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+</svg>

@@ -1,0 +1,739 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "settings": {
+    "motion": "Bevægelse",
+    "motion_enabled": "Aktivér animationer",
+    "motion_enabled_info": "Slå fra for at stoppe al bevægelse, herunder rullebåndet og indgangseffekter. Besøgende, der har bedt deres enhed om reduceret bevægelse, ser aldrig animationer.",
+    "cart": "Indkøbskurv",
+    "free_shipping_threshold": "Grænse for gratis fragt",
+    "free_shipping_threshold_info": "I din butiks valuta. Viser en statuslinje i indkøbskurven. Angiv beløbet for en gratis fragtpris, du faktisk tilbyder, eller lad den stå på 0 for at skjule den.",
+    "cart_upsell": "Passer godt med",
+    "cart_upsell_enabled": "Vis forslag i kurvskuffen",
+    "cart_upsell_heading": "Overskrift",
+    "cart_upsell_heading_info": "Lad stå tomt for at bruge “Passer godt med”.",
+    "cart_upsell_collection": "Foreslåede produkter",
+    "cart_upsell_collection_info": "Produkter fra denne kollektion foreslås i kurvskuffen. Varer, der allerede er i kurven, springes over.",
+    "cart_upsell_limit": "Antal produkter",
+    "social_media": "Sociale medier",
+    "social_accounts": "Konti",
+    "social_instagram": "Instagram",
+    "social_tiktok": "TikTok",
+    "social_youtube": "YouTube",
+    "social_facebook": "Facebook",
+    "social_x": "X (Twitter)",
+    "social_pinterest": "Pinterest",
+    "social_strava": "Strava",
+    "border_radius": "Kantradius",
+    "colors": "Farver",
+    "fonts": "Skrifttyper",
+    "secondary_background": "Sekundær baggrund",
+    "accent": "Accent",
+    "button_label": "Knaptekst",
+    "background_gradient": "Baggrundsgradient"
+  },
+  "sections": {
+    "groups": {
+      "header": "Sidehoved",
+      "footer": "Sidefod"
+    },
+    "header": {
+      "name": "Sidehoved"
+    },
+    "footer": {
+      "name": "Sidefod",
+      "brand": "Brand",
+      "heading": "Overskrift",
+      "logo": "Logo",
+      "logo_height": "Logohøjde",
+      "logo_info": "Bruger logoet fra dine brandindstillinger, hvis du ikke vælger et andet.",
+      "menu": "Menu",
+      "menu_heading_info": "Lad feltet være tomt for at bruge menuens navn.",
+      "newsletter": "Tilmelding til nyhedsbrev",
+      "show_localization": "Vis vælgere for land og sprog",
+      "show_localization_info": "Vælgerne vises, når du sælger i mere end ét land eller på mere end ét sprog.",
+      "show_payment_icons": "Vis betalingsikoner",
+      "show_policies": "Vis links til politikker",
+      "show_social": "Vis links til sociale medier",
+      "show_social_info": "Tilføj konti under Temaindstillinger > Sociale medier.",
+      "show_wordmark": "Vis butiksnavnet som ordmærke",
+      "text": "Tekst",
+      "text_block": "Tekst",
+      "hide_newsletter_on_home": "Skjul tilmelding til nyhedsbrev på forsiden",
+      "hide_newsletter_on_home_info": "Brug denne, når forsiden allerede slutter med sit eget tilmeldingskapitel, så kunderne kun ser én formular.",
+      "wordmark_text": "Ordmaerke-tekst",
+      "wordmark_text_info": "Bruges også i copyright-linjen. Lad feltet være tomt for at bruge butiksnavnet.",
+      "enable_follow_on_shop": "Enable Follow on Shop"
+    },
+    "custom_liquid": {
+      "name": "Tilpasset Liquid",
+      "liquid": "Liquid-kode",
+      "liquid_info": "Tilføj appuddrag eller anden Liquid-kode for at lave avancerede tilpasninger.",
+      "padding": "Lodret afstand",
+      "width": "Bredde",
+      "width_page": "Sidebredde",
+      "width_full": "Fuld bredde"
+    },
+    "chapter": {
+      "timestamp": "Tidsstempel",
+      "timestamp_info": "Valgfrit tidspunkt på dagen, f.eks. 05:30.",
+      "next_label": "Link til næste kapitel",
+      "next_label_info": "Linker til afsnittet nedenfor. Lad feltet være tomt for at skjule det.",
+      "color_scheme": "Farveskema",
+      "scheme_obsidian": "Obsidian",
+      "scheme_olive": "Dyb oliven",
+      "scheme_chalk": "Kridt",
+      "scheme_citron": "Citron"
+    },
+    "hero": {
+      "name": "Hero",
+      "image": "Billede",
+      "mobile_image": "Mobilbillede",
+      "mobile_image_info": "Valgfrit. Vises på skærme, der er smallere end 750 px.",
+      "height": "Højde",
+      "height_medium": "Mellem",
+      "height_large": "Stor",
+      "height_full": "Fuld skærm",
+      "overlay": "Overlejringens gennemsigtighed",
+      "content_position": "Indholdets placering",
+      "position_bottom_start": "Nederst i starten",
+      "position_center_start": "Midt i starten",
+      "position_bottom_center": "Nederst i midten",
+      "heading": "Overskrift",
+      "heading_size": "Overskriftens størrelse",
+      "size_large": "Stor",
+      "size_extra_large": "Ekstra stor",
+      "text": "Tekst",
+      "button": "Knap",
+      "button_label": "Etiket",
+      "button_link": "Link",
+      "button_style": "Stil",
+      "style_primary": "Primær",
+      "style_secondary": "Sekundær",
+      "button_label_1": "First button label",
+      "button_link_1": "First button link",
+      "button_label_2": "Second button label",
+      "button_link_2": "Second button link"
+    },
+    "ticker": {
+      "name": "Rullebånd",
+      "item": "Element",
+      "text": "Tekst",
+      "link": "Link",
+      "speed": "Varighed af løkke",
+      "speed_info": "Sekunder for én hel omgang. Højere er langsommere.",
+      "separator": "Skilletegn",
+      "show_pause": "Vis pauseknap",
+      "show_pause_info": "Lad denne være slået til: Alt, der bevæger sig i mere end fem sekunder, skal kunne sættes på pause for at opfylde retningslinjerne for tilgængelighed.",
+      "scheme_horizon": "Horisontlinje"
+    },
+    "prime": {
+      "name": "Historie med fastgjort billede",
+      "image": "Billede",
+      "image_position": "Billedplacering",
+      "position_start": "Start",
+      "position_end": "Slut",
+      "heading": "Overskrift",
+      "intro": "Introduktion",
+      "step": "Trin",
+      "step_label": "Etiket",
+      "step_heading": "Overskrift",
+      "step_text": "Tekst",
+      "button": "Knap",
+      "button_label": "Etiket",
+      "button_link": "Link",
+      "step_image": "Billede ved markør",
+      "step_image_info": "Erstatter sektionsbilledet, mens markøren holdes over dette trin på computer."
+    },
+    "quick_view": {
+      "name": "Hurtig visning",
+      "show_vendor": "Vis forhandler",
+      "show_description": "Vis kort beskrivelse"
+    },
+    "collection_goals": {
+      "name": "Målnavigator",
+      "eyebrow": "Etiket",
+      "show_count": "Vis antal produkter",
+      "show_all": "Vis link til alle produkter",
+      "goal": "Mål",
+      "collection": "Kollektion",
+      "collection_info": "Feltet linker hertil, bruger dens billede, medmindre du vælger et, og fremhæves, mens kunderne browser den.",
+      "image": "Billede",
+      "title": "Titel",
+      "title_info": "Lad stå tomt for at bruge kollektionens titel.",
+      "timestamp": "Tidspunkt på dagen",
+      "timestamp_info": "Valgfrit, f.eks. 06:00."
+    },
+    "goals": {
+      "name": "Køb efter mål",
+      "heading": "Overskrift",
+      "intro": "Introduktion",
+      "goal": "Mål",
+      "collection": "Kollektion",
+      "collection_info": "Feltet linker hertil og bruger kollektionens billede, medmindre du vælger et nedenfor.",
+      "image": "Billede",
+      "title": "Titel",
+      "title_info": "Lad feltet være tomt for at bruge kollektionens titel.",
+      "text": "Kort beskrivelse",
+      "show_count": "Vis antal produkter"
+    },
+    "range": {
+      "name": "Produktslider",
+      "heading": "Overskrift",
+      "intro": "Introduktion",
+      "collection": "Kollektion",
+      "collection_info": "Viser denne kollektion i dens egen rækkefølge. Undgå at fremhæve de samme produkter som i afsnittet Produkt i fokus.",
+      "products_to_show": "Produkter, der skal vises",
+      "show_vendor": "Vis forhandler",
+      "view_all": "Etiket for linket Se alle"
+    },
+    "spotlight": {
+      "name": "Produkt i fokus",
+      "product": "Produkt",
+      "image_position": "Billedplacering",
+      "show_detail": "Vis andet billede som detaljeindsæt",
+      "heading": "Overrubrik",
+      "title": "Produkttitel",
+      "price": "Pris",
+      "variant_picker": "Variantvælger",
+      "buy_buttons": "Købsknapper",
+      "show_dynamic_checkout": "Vis knapper til dynamisk betaling",
+      "description": "Beskrivelse",
+      "text": "Tekst",
+      "text_label": "Tekst",
+      "spec": "Specifikationsrække",
+      "spec_label": "Etiket",
+      "spec_value": "Værdi",
+      "custom_liquid": "Tilpasset Liquid",
+      "custom_liquid_label": "Liquid-kode",
+      "custom_liquid_info": "Tilføj appuddrag eller anden Liquid-kode."
+    },
+    "label": {
+      "name": "Næringsdeklaration",
+      "heading": "Overskrift",
+      "intro": "Introduktion",
+      "serving": "Portionslinje",
+      "column_ours": "Overskrift for første kolonne",
+      "column_other": "Overskrift for anden kolonne",
+      "show_other": "Vis sammenligningskolonne",
+      "row": "Række",
+      "row_label": "Næringsstof eller egenskab",
+      "row_ours": "Værdi i første kolonne",
+      "row_other": "Værdi i anden kolonne",
+      "row_emphasis": "Fremhæv denne række",
+      "footnote": "Fodnote",
+      "footnote_info": "Vis kun tal, du kan dokumentere."
+    },
+    "stacks": {
+      "name": "Produktpakker",
+      "heading": "Overskrift",
+      "intro": "Introduktion",
+      "stack": "Pakke",
+      "stack_title": "Titel",
+      "stack_text": "Beskrivelse",
+      "stack_products": "Produkter",
+      "stack_products_info": "Vælg op til 3 produkter.",
+      "show_total": "Vis samlet pris"
+    },
+    "recover": {
+      "name": "Parallaksebillede",
+      "image": "Billede",
+      "height": "Højde",
+      "overlay": "Overlejringens gennemsigtighed",
+      "heading": "Overskrift",
+      "text": "Tekst",
+      "button": "Knap",
+      "button_label": "Etiket",
+      "button_link": "Link"
+    },
+    "close": {
+      "name": "Afsluttende nyhedsbrev",
+      "heading": "Overskrift",
+      "text": "Tekst",
+      "show_form": "Vis tilmeldingsformular",
+      "form_info": "Tilmeldinger føjes til din kundeliste med samtykke til e-mailmarkedsføring."
+    },
+    "main_product": {
+      "name": "Produktoplysninger",
+      "media": "Medier",
+      "media_ratio": "Medieformat",
+      "ratio_natural": "Naturligt (ingen beskæring)",
+      "ratio_portrait": "Portræt (4:5)",
+      "ratio_square": "Kvadratisk",
+      "media_numbers": "Vis medienumre",
+      "enable_zoom": "Aktivér billedzoom",
+      "show_sticky": "Vis fastgjort bjælke til at lægge i kurv",
+      "vendor": "Forhandler",
+      "title": "Titel",
+      "eyebrow": "Vis produkttype over titlen",
+      "price": "Pris",
+      "show_tax": "Vis momsnote",
+      "show_installments": "Vis Shop Pay Installments",
+      "variant_picker": "Variantvælger",
+      "picker_style": "Stil",
+      "style_swatch": "Farveprøver",
+      "style_buttons": "Knapper",
+      "style_dropdown": "Rullemenu",
+      "buy_buttons": "Købsknapper",
+      "show_quantity": "Vis antalsvælger",
+      "show_dynamic_checkout": "Vis knapper til dynamisk betaling",
+      "show_gift_card_recipient": "Vis formular til gavekortmodtager",
+      "gift_info": "Lader kunder sende gavekort til en anden person på en valgt dato.",
+      "pickup": "Mulighed for afhentning",
+      "description": "Beskrivelse",
+      "nutrition": "Faktapanel",
+      "nutrition_heading": "Overskrift",
+      "nutrition_serving": "Tabelnote",
+      "nutrition_rows": "Rækker",
+      "nutrition_rows_info": "Én række pr. linje som Etiket | Værdi, til næringsindhold, plejeanvisninger eller specifikationer. Start en linje med * for at fremhæve den. Tilknyt et metafelt for værdier pr. produkt.",
+      "nutrition_footnote": "Fodnote",
+      "spec": "Specifikationsrække",
+      "spec_label": "Etiket",
+      "spec_value": "Værdi",
+      "collapsible": "Sammenklappelig række",
+      "collapsible_heading": "Overskrift",
+      "collapsible_content": "Indhold",
+      "collapsible_page": "Sideindhold",
+      "collapsible_open": "Åben som standard",
+      "text": "Tekst",
+      "custom_liquid": "Tilpasset Liquid",
+      "collapsible_policy": "Butikspolitik",
+      "collapsible_policy_info": "Viser et resumé af politikken med et link til den. Rækken skjules, når den ikke har indhold, og politikken er tom.",
+      "collapsible_policy_none": "Ingen",
+      "collapsible_policy_shipping": "Fragtpolitik",
+      "collapsible_policy_refund": "Refusionspolitik",
+      "collapsible_policy_both": "Fragt- og refusionspolitikker",
+      "media_layout": "Gallerilayout",
+      "layout_thumbnails": "Slider med miniaturer",
+      "layout_grid": "Stablet gitter",
+      "thumbnail_position": "Placering af miniaturer",
+      "thumbnail_position_info": "Gælder for layoutet slider med miniaturer. På mobil er miniaturerne altid nederst.",
+      "thumbs_below": "Under billedet",
+      "thumbs_left": "Til venstre for billedet",
+      "info_style": "Stil for produktoplysninger",
+      "info_plain": "Enkel",
+      "info_boxed": "I boks",
+      "style_cards": "Fotokort",
+      "collapsible_placement": "Placering",
+      "collapsible_placement_info": "Under galleriet vises under medierne på computer og efter produktoplysningerne på mobil.",
+      "placement_info": "Kolonne med produktoplysninger",
+      "placement_media": "Under galleriet",
+      "corner_radius": "Hjørneradius",
+      "corner_radius_info": "Runder billeder, miniaturer, variantkort, videoer og produktoplysninger i boks.",
+      "video_reel": "Videorække",
+      "reel_heading": "Overskrift",
+      "reel_text": "Tekst",
+      "reel_videos": "Videoer",
+      "reel_videos_info": "Tilføj op til seks korte videoer. Videoer i portrætformat fungerer bedst.",
+      "reel_video": "Video",
+      "reel_video_1": "Video 1",
+      "reel_video_2": "Video 2",
+      "reel_video_3": "Video 3",
+      "reel_video_4": "Video 4",
+      "reel_video_5": "Video 5",
+      "reel_video_6": "Video 6"
+    },
+    "related": {
+      "name": "Relaterede produkter",
+      "heading": "Overskrift",
+      "limit": "Produkter, der skal vises",
+      "intent": "Anbefalingstype",
+      "intent_related": "Relaterede",
+      "intent_complementary": "Supplerende",
+      "info": "Anbefalinger genereres ud fra dine ordrer og produktoplysninger. Supplerende produkter kan angives i appen Search & Discovery."
+    },
+    "assurance": {
+      "name": "Garantibånd",
+      "label": "Tilgængelig etiket",
+      "label_info": "Læses op af skærmlæsere for at navngive dette bånd.",
+      "promise": "Løfte",
+      "icon": "Ikon",
+      "icon_none": "Ingen",
+      "icon_truck": "Levering",
+      "icon_return": "Returnering",
+      "icon_lock": "Sikker",
+      "icon_flask": "Testet",
+      "icon_leaf": "Naturlig",
+      "icon_check": "Flueben",
+      "title": "Titel",
+      "text": "Tekst"
+    },
+    "formula": {
+      "name": "Hvad er indeni",
+      "eyebrow": "Overrubrik",
+      "heading": "Overskrift",
+      "heading_info": "Lad feltet være tomt for at bruge produkttitlen.",
+      "intro": "Introduktion",
+      "serving": "Tabelnote",
+      "serving_info": "For eksempel: Pr. portion (10 g) eller Mål i cm.",
+      "rows": "Rækker",
+      "rows_info": "Ét element pr. linje: Navn | Værdi | Note, f.eks. en ingrediens og dens dosis eller et materiale og dets andel. Tilknyt et produktfelt, så hvert produkt viser sine egne detaljer. Når feltet er tomt, bruges elementblokkene.",
+      "ingredient": "Element",
+      "ingredient_name": "Navn",
+      "ingredient_dose": "Værdi",
+      "ingredient_purpose": "Note"
+    },
+    "editorial": {
+      "name": "I brug",
+      "image": "Billede",
+      "image_info": "Tilknyt et produktbilledfelt for at vise et andet foto på hvert produkt. Når feltet er tomt, bruges produktets sidste billede, hvis det har tre eller flere.",
+      "height": "Højde",
+      "height_medium": "Mellem",
+      "height_large": "Stor",
+      "height_full": "Fuld skærm",
+      "overlay": "Overlejringens styrke",
+      "eyebrow": "Overrubrik",
+      "heading": "Overskrift",
+      "text": "Tekst",
+      "color_scheme_info": "Angiver farverne for overlejring og tekst."
+    },
+    "timing": {
+      "name": "Hvor det passer ind i din dag",
+      "eyebrow": "Overrubrik",
+      "heading": "Overskrift",
+      "intro": "Introduktion",
+      "lit_label": "Etiket for fremhævning",
+      "hide_unmatched": "Skjul, når intet øjeblik passer",
+      "hide_unmatched_info": "Skjuler afsnittet på produkter, der ikke matcher noget øjeblik via tag eller fremhævning.",
+      "moment": "Øjeblik",
+      "time": "Tidspunkt",
+      "title": "Titel",
+      "text": "Tekst",
+      "tags": "Produkttags eller -typer",
+      "tags_info": "Kommasepareret. Øjeblikket fremhæves på produkter med et af disse tags eller en af disse produkttyper.",
+      "highlight": "Fremhæv altid"
+    },
+    "faq": {
+      "name": "Spørgsmål",
+      "eyebrow": "Overrubrik",
+      "heading": "Overskrift",
+      "contact_text": "Kontakttekst",
+      "contact_label": "Etiket for kontaktlink",
+      "contact_link": "Kontaktlink",
+      "question": "Spørgsmål",
+      "answer": "Svar",
+      "open": "Åben som standard"
+    },
+    "main_collection": {
+      "name": "Kollektion",
+      "show_quick_actions": "Vis hurtig visning og læg i kurv på produktkort",
+      "show_image": "Vis kollektionsbillede",
+      "show_description": "Vis kollektionsbeskrivelse",
+      "grid": "Produktgitter",
+      "products_per_page": "Produkter pr. side",
+      "columns_desktop": "Kolonner på computer",
+      "show_vendor": "Vis forhandler",
+      "filtering": "Filtrering og sortering",
+      "enable_filtering": "Aktivér filtrering",
+      "enable_filtering_info": "Tilpas filtre i appen Search & Discovery.",
+      "enable_sorting": "Aktivér sortering",
+      "filter_style": "Filterstil på computer",
+      "filter_style_info": "På computer åbner sidepanelet ved siden af produkterne og flytter dem til højre. Mobil bruger altid det udskydelige panel.",
+      "filter_style_sidebar": "Sidepanel, starter lukket",
+      "filter_style_sidebar_open": "Sidepanel, starter åbent",
+      "filter_style_drawer": "Udskydeligt panel"
+    },
+    "main_search": {
+      "name": "Søgeresultater",
+      "results_per_page": "Resultater pr. side"
+    },
+    "main_cart": {
+      "name": "Indkøbskurv",
+      "show_accelerated": "Vis knapper til hurtig betaling",
+      "show_note": "Vis ordrebemærkning"
+    },
+    "main_blog": {
+      "name": "Blog",
+      "eyebrow": "Overrubrik",
+      "intro": "Introduktion",
+      "show_tags": "Vis emnefiltre",
+      "feature_first": "Fremhæv den nyeste historie",
+      "articles_per_page": "Historier pr. side",
+      "show_excerpt": "Vis uddrag",
+      "show_author": "Vis forfatter"
+    },
+    "main_article": {
+      "name": "Artikel",
+      "show_image": "Vis udvalgt billede"
+    },
+    "main_page": {
+      "name": "Side",
+      "eyebrow": "Overrubrik",
+      "width": "Indholdsbredde",
+      "width_narrow": "Læsebredde",
+      "width_wide": "Fuld bredde"
+    },
+    "main_contact": {
+      "name": "Kontaktformular",
+      "show_phone": "Vis telefonfelt",
+      "show_order_number": "Vis felt til ordrenummer",
+      "detail": "Kontaktoplysning",
+      "detail_label": "Etiket",
+      "detail_value": "Oplysning",
+      "image": "Billede",
+      "char_limit": "Tegngrænse for besked",
+      "image_heading": "Billedtekst",
+      "show_location": "Vis butiksplacering",
+      "show_store_email": "Vis butikkens e-mail",
+      "show_topics": "Vis emnevalg"
+    },
+    "main_list_collections": {
+      "name": "Kollektionsliste",
+      "layout": "Layout",
+      "layout_index": "Indeks",
+      "layout_grid": "Gitter",
+      "per_page": "Kollektioner pr. side",
+      "layout_large": "Stor",
+      "show_header": "Vis sideoverskrift",
+      "show_header_info": "Slå fra, når en bannersektion ligger over denne liste.",
+      "show_view_toggle": "Lad kunder skifte visning",
+      "show_view_toggle_info": "Viser knapperne Gitter, Liste og Stor. Kundens valg huskes på deres enhed."
+    },
+    "main_404": {
+      "name": "404-side",
+      "image": "Billede"
+    },
+    "main_password": {
+      "name": "Adgangskodeside",
+      "logo": "Logo",
+      "logo_height": "Logohøjde",
+      "image": "Billede",
+      "image_info": "Vises ved siden af beskeden på store skærme. Bruger dit brands forsidebillede, hvis du ikke vælger et andet."
+    },
+    "collections_banner": {
+      "eyebrow": "Overrubrik",
+      "heading": "Overskrift",
+      "text": "Introduktion",
+      "name": "Kollektionsbanner"
+    },
+    "main_login": {
+      "name": "Customer login"
+    },
+    "main_register": {
+      "name": "Customer registration"
+    },
+    "main_account": {
+      "name": "Customer account"
+    },
+    "main_order": {
+      "name": "Customer order"
+    },
+    "main_addresses": {
+      "name": "Customer addresses"
+    },
+    "main_activate_account": {
+      "name": "Activate account"
+    },
+    "main_reset_password": {
+      "name": "Reset password"
+    }
+  },
+  "general": {
+    "background": "Baggrund",
+    "buttons": "Knapper",
+    "cards": "Kort",
+    "color": "Farve",
+    "collection": "Kollektion",
+    "default": "Standard",
+    "forms": "Formularer",
+    "link": "Link",
+    "pill": "Pille",
+    "rounded": "Afrundet",
+    "sharp": "Skarp",
+    "size": "Størrelse",
+    "small": "Lille",
+    "style": "Stil",
+    "text_style": "Tekststil",
+    "transparent": "Gennemsigtig",
+    "video": "Video",
+    "alignment": "Justering",
+    "none": "Ingen",
+    "medium": "Mellem",
+    "large": "Stor",
+    "corner_radius": "Hjørneradius"
+  },
+  "variants": {
+    "typography_size": {
+      "2xl": "2XL",
+      "xl": "XL",
+      "l": "L",
+      "m": "M",
+      "s": "S"
+    },
+    "text_style": {
+      "display": "Display",
+      "heading_xl": "Overskrift XL",
+      "heading_lg": "Overskrift LG",
+      "heading_md": "Overskrift MD",
+      "heading_sm": "Overskrift SM",
+      "body_lg": "Brødtekst stor",
+      "body": "Brødtekst",
+      "body_sm": "Brødtekst lille",
+      "overline": "Overlinje"
+    },
+    "quantity_selector": {
+      "outlined": "Med kontur",
+      "filled": "Udfyldt"
+    },
+    "button": {
+      "custom": "Tilpasset",
+      "outline": "Kontur",
+      "plain": "Almindelig",
+      "primary": "Primær",
+      "secondary": "Sekundær"
+    },
+    "variant_picker": {
+      "style": {
+        "swatch": "Farvepalet",
+        "buttons": "Knapper",
+        "dropdown": "Rullemenu"
+      }
+    }
+  },
+  "blocks": {
+    "heading": "Overskrift",
+    "overline": "Overlinje",
+    "button": "Knap",
+    "container": "Beholder",
+    "container_settings": {
+      "fill": "Fyld",
+      "fill_info": "Automatisk bevarer den eksisterende baggrund.",
+      "fill_automatic": "Automatisk",
+      "background_image": "Baggrundsbillede",
+      "padding": "Udfyldning",
+      "padding_small": "Lille",
+      "padding_medium": "Mellem",
+      "padding_large": "Stor",
+      "padding_extra_large": "Ekstra stor"
+    },
+    "featured_collection": "Udvalgt kollektion",
+    "image": "Billede",
+    "link": "Link",
+    "image_settings": {
+      "image": "Billede",
+      "aspect_ratio": "Format",
+      "auto": "Auto",
+      "square": "Kvadratisk",
+      "portrait": "Stående"
+    },
+    "logo": "Logo",
+    "logo_settings": {
+      "image": "Logobillede",
+      "image_info": "Tilpasset logobillede til denne placering.",
+      "height_info": "Anvendes kun, når indstillingen for tilpasset størrelse er valgt.",
+      "size": "Størrelse",
+      "size_small": "Lille",
+      "size_medium": "Mellem",
+      "size_large": "Stor",
+      "size_custom": "Tilpasset",
+      "height": "Logohøjde"
+    },
+    "main_menu": "Hovedmenu",
+    "basic_menu": "Grundlæggende menu",
+    "header": "Sidehoved",
+    "footer": "Sidefod",
+    "menu_settings": {
+      "menu": "Menu",
+      "menu_info": "Vælg, hvilken navigationsmenu der skal vises.",
+      "dropdown_color": "Farve på rullemenu",
+      "mega_menu": "Megamenu",
+      "mega_menu_info": "Menupunkter med ét niveau af underlinks åbner et panel i fuld bredde med stor skrift og et forhåndsvisningsbillede. Dybere menuer beholder standardrullemenuen."
+    },
+    "card": "Kort",
+    "product_card": "Produktkort",
+    "collection_card": "Kollektionskort",
+    "article_card": "Artikelkort",
+    "text": "Tekst",
+    "richtext": "Formateret tekst",
+    "video": "Video",
+    "video_settings": {
+      "vimeo_id": "Vimeo-id",
+      "youtube_id": "YouTube-id",
+      "ratio": "Format",
+      "ratio_auto": "Auto",
+      "ratio_square": "Kvadratisk",
+      "ratio_video": "Video (16:9)",
+      "ratio_portrait": "Stående (3:4)",
+      "autoplay": "Automatisk afspilning",
+      "loop": "Sløjfe",
+      "muted": "Lydløs",
+      "plays_inline": "Afspilles indlejret",
+      "pause_on_hover": "Sæt på pause, når markøren holdes over"
+    },
+    "pagination": "Sideinddeling",
+    "predictive_search": "Forudsigende søgning",
+    "price": "Pris",
+    "quantity_selector": "Antalsvælger",
+    "quantity_selector_settings": {
+      "button_color": "Knapfarve"
+    },
+    "variant_picker_settings": {
+      "shape": "Form",
+      "shape_square": "Kvadratisk",
+      "shape_rounded": "Afrundet",
+      "shape_circle": "Cirkel"
+    },
+    "variant_picker": "Variantvælger",
+    "gift_card": "Gavekort"
+  },
+  "typography": {
+    "primary_font": "Primær skrifttype",
+    "secondary_font": "Sekundær skrifttype"
+  },
+  "direction": {
+    "start": "Venstre",
+    "center": "Centreret",
+    "end": "Højre"
+  },
+  "shopify_library": {
+    "blocks": {
+      "_quick_view": "Hurtig visning",
+      "article_card": "Artikelkort",
+      "card": "Kort",
+      "collection_card": "Kollektionskort",
+      "product_card": "Produktkort",
+      "_quick_add_settings": {
+        "primary": "Primær",
+        "secondary": "Sekundær",
+        "outline": "Kontur",
+        "plain": "Almindelig",
+        "custom": "Tilpasset",
+        "background_color": "Baggrundsfarve",
+        "label": "Knaptekst",
+        "variant": "Knapstil"
+      },
+      "_quick_view_settings": {
+        "primary": "Primær",
+        "secondary": "Sekundær",
+        "outline": "Kontur",
+        "plain": "Almindelig",
+        "custom": "Tilpasset",
+        "background_color": "Baggrundsfarve",
+        "label": "Knaptekst",
+        "variant": "Knapstil"
+      },
+      "_quick_add": "Hurtig tilføjelse"
+    },
+    "direction": {
+      "center": "Centreret",
+      "end": "Højre",
+      "start": "Venstre"
+    },
+    "general": {
+      "alignment": "Justering",
+      "color": "Farve",
+      "corner_radius": "Hjørneradius",
+      "default": "Standard",
+      "large": "Stor",
+      "none": "Ingen",
+      "rounded": "Afrundet"
+    }
+  }
+}

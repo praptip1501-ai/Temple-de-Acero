@@ -1,0 +1,195 @@
+{%- comment -%}
+  Journal. The blog title set large with an optional intro, then the newest article as a wide lead story and the rest
+  in a grid. Tag links filter the blog (blog.tags), so readers can narrow to training, nutrition or recovery.
+{%- endcomment -%}
+{%- liquid
+  assign scheme = section.settings.color_scheme.id | default: 'scheme-3'
+  assign per_page = section.settings.articles_per_page | default: 9
+-%}
+
+{{ 'section-main-blog.css' | asset_url | stylesheet_tag }}
+
+<section class="blog-page chapter color-{{ scheme }}" aria-labelledby="blog-title-{{ section.id }}">
+  <div class="max-w-page mx-auto px-margin pt-16 md:pt-24 pb-20 md:pb-28">
+    {%- comment -%} Header in the collection page's spec-sheet layout: title on the left, intro and topics on the right. {%- endcomment -%}
+    <header class="grid gap-8 md:grid-cols-12 md:gap-16 items-end pb-10 md:pb-14 border-b-[3px] border-current">
+      <div class="md:col-span-7 flex flex-col gap-6">
+        <p class="m-0 flex items-center gap-3 text-xs uppercase tracking-[0.2em]">
+          <span class="block w-8 h-px bg-current" aria-hidden="true"></span>
+          {{- section.settings.eyebrow | escape -}}
+          {%- if blog.articles_count > 0 -%}
+            <span class="text-[var(--scheme-muted)]" aria-hidden="true">/</span>
+            <span class="tabular-nums text-[var(--scheme-muted)]">{{ 'blog.articles_count' | t: count: blog.articles_count }}</span>
+          {%- endif -%}
+        </p>
+        <h1 id="blog-title-{{ section.id }}" class="m-0 font-heading text-6xl md:text-8xl leading-[0.9] tracking-tight text-balance">
+          {%- if current_tags -%}{{ current_tags.first | escape }}{%- else -%}{{ blog.title | escape }}{%- endif -%}
+        </h1>
+      </div>
+      <div class="md:col-span-5 flex flex-col gap-6">
+        {%- if section.settings.intro != blank -%}
+          <div class="max-w-prose text-base md:text-lg leading-relaxed text-[var(--scheme-muted)] text-pretty [&_p]:m-0">{{ section.settings.intro }}</div>
+        {%- endif -%}
+        {%- if section.settings.show_tags and blog.all_tags.size > 0 -%}
+          <nav aria-label="{{ 'blog.tags_label' | t }}">
+            <ul role="list" class="m-0 p-0 list-none flex flex-wrap gap-2">
+              <li>
+                <a href="{{ blog.url }}" class="blog-tag inline-flex items-center h-11 px-4 border border-current text-sm uppercase tracking-[0.12em] no-underline {% if current_tags == blank %} bg-[var(--scheme-fg)] text-[var(--scheme-bg)] {% else %} text-current {% endif %}" {% if current_tags == blank %} aria-current="page"{% endif %} >{{ 'blog.all_articles' | t }}</a>
+              </li>
+              {%- for tag in blog.all_tags -%}
+                {%- assign tag_active = false -%}
+                {%- if current_tags contains tag -%}{%- assign tag_active = true -%}{%- endif -%}
+                <li>
+                  <a href="{{ blog.url }}/tagged/{{ tag | handleize }}" class="blog-tag inline-flex items-center h-11 px-4 border border-current text-sm uppercase tracking-[0.12em] no-underline {% if tag_active %} bg-[var(--scheme-fg)] text-[var(--scheme-bg)] {% else %} text-current {% endif %}" {% if tag_active %} aria-current="page"{% endif %} >{{ tag | escape }}</a>
+                </li>
+              {%- endfor -%}
+            </ul>
+          </nav>
+        {%- endif -%}
+      </div>
+    </header>
+
+    <h2 class="sr-only">{{ 'blog.articles_heading' | t }}</h2>
+    {%- paginate blog.articles by per_page -%}
+      {%- if blog.articles.size > 0 -%}
+        <ul role="list" class="m-0 p-0 list-none grid gap-x-6 gap-y-16 sm:grid-cols-2 lg:grid-cols-3 pt-12 md:pt-16 stagger-fade-in">
+          {%- for article in blog.articles -%}
+            {%- liquid
+              assign is_feature = false
+              if forloop.first and paginate.current_page == 1 and section.settings.feature_first
+                assign is_feature = true
+              endif
+              if forloop.index <= 3
+                assign card_loading = 'eager'
+              else
+                assign card_loading = 'lazy'
+              endif
+              if forloop.first
+                assign card_priority = 'high'
+              else
+                assign card_priority = 'auto'
+              endif
+            -%}
+            <li class="{% if is_feature %} sm:col-span-2 lg:col-span-3 pb-4 md:pb-8 border-b border-[var(--scheme-border)] {% endif %}">
+              {%- if is_feature -%}
+                {% render 'article-card', article: article, index: forloop.index, feature: true, sizes: '(min-width: 768px) 58vw, 92vw', loading: card_loading, fetchpriority: card_priority, show_excerpt: true, show_author: section.settings.show_author %}
+              {%- else -%}
+                {% render 'article-card', article: article, index: forloop.index, loading: card_loading, fetchpriority: card_priority, show_excerpt: section.settings.show_excerpt, show_author: section.settings.show_author %}
+              {%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+        <div class="mt-16">
+          {% render 'listing-pagination', paginate: paginate %}
+        </div>
+      {%- else -%}
+        {%- comment -%}
+          Empty journal: a statement, a way into the range, and the three topics the journal will cover, each on a ruled
+          card with its time of day, so the page reads as "coming soon" rather than broken.
+        {%- endcomment -%}
+        <div class="pt-12 md:pt-16 flex flex-col gap-14 md:gap-20">
+          <div class="grid gap-8 md:grid-cols-12 md:gap-16 items-end">
+            <p class="m-0 md:col-span-7 font-heading text-4xl md:text-6xl leading-[0.95] tracking-tight text-balance">{{ 'blog.empty_heading' | t }}</p>
+            <div class="md:col-span-5 flex flex-col items-start gap-6">
+              <p class="m-0 max-w-prose text-base md:text-lg leading-relaxed text-[var(--scheme-muted)] text-pretty">{{ 'blog.empty_text' | t }}</p>
+              <a href="{{ routes.all_products_collection_url }}" class="listing-link inline-flex items-center gap-3 text-sm font-medium uppercase tracking-[0.16em] text-current no-underline border-b pb-1">
+                {{ 'blog.empty_cta' | t }}
+                <span class="inline-flex rtl:-scale-x-100" aria-hidden="true">{%- render 'icon-line-arrow', length: 28 -%}</span>
+              </a>
+            </div>
+          </div>
+          <ul role="list" class="m-0 p-0 list-none grid gap-x-6 gap-y-12 sm:grid-cols-3 stagger-fade-in">
+            {%- liquid
+              assign topic_keys = 'training,nutrition,recovery' | split: ','
+              assign topic_times = '01,02,03' | split: ','
+            -%}
+            {%- for topic in topic_keys -%}
+              {%- liquid
+                assign topic_title_key = 'blog.empty_topic_' | append: topic
+                assign topic_text_key = topic_title_key | append: '_text'
+                assign topic_time = topic_times[forloop.index0]
+              -%}
+              <li class="flex flex-col gap-5 border-t-[3px] border-current pt-5">
+                {%- comment -%} Dark tile with the topic's time and an outlined numeral, in the footer wordmark's style. {%- endcomment -%}
+                <div class="blog-topic relative aspect-[4/3] overflow-hidden bg-[var(--scheme-fg)] text-[var(--scheme-bg)]" aria-hidden="true">
+                  <span class="absolute top-0 inset-x-0 p-5 flex items-center gap-3 text-xs uppercase tracking-[0.2em] tabular-nums">
+                    <span class="block w-6 h-px bg-current"></span>{{ topic_time }}
+                  </span>
+                  <span class="blog-topic__num font-heading">0{{ forloop.index }}</span>
+                  <span class="blog-topic__dot"></span>
+                </div>
+                <div class="flex flex-col gap-2">
+                  <h3 class="m-0 font-heading text-2xl md:text-3xl leading-tight tracking-tight">{{ topic_title_key | t }}</h3>
+                  <p class="m-0 text-base text-[var(--scheme-muted)] text-pretty">{{ topic_text_key | t }}</p>
+                </div>
+                <p class="m-0 mt-auto inline-flex items-center gap-3 text-xs font-medium uppercase tracking-[0.2em] text-[var(--scheme-muted)]">
+                  <span class="block w-6 h-px bg-current" aria-hidden="true"></span>{{ 'blog.coming_soon' | t }}
+                </p>
+              </li>
+            {%- endfor -%}
+          </ul>
+        </div>
+      {%- endif -%}
+    {%- endpaginate -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.main_blog.name",
+  "tag": "div",
+  "class": "section-main-blog",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.chapter.color_scheme",
+      "default": "scheme-3"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:sections.main_blog.eyebrow",
+      "default": "Journal"
+    },
+    {
+      "type": "richtext",
+      "id": "intro",
+      "label": "t:sections.main_blog.intro"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_tags",
+      "label": "t:sections.main_blog.show_tags",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "feature_first",
+      "label": "t:sections.main_blog.feature_first",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "articles_per_page",
+      "label": "t:sections.main_blog.articles_per_page",
+      "min": 3,
+      "max": 24,
+      "step": 3,
+      "default": 9
+    },
+    {
+      "type": "checkbox",
+      "id": "show_excerpt",
+      "label": "t:sections.main_blog.show_excerpt",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_author",
+      "label": "t:sections.main_blog.show_author",
+      "default": false
+    }
+  ]
+}
+{% endschema %}

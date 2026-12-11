@@ -1,0 +1,57 @@
+{%- assign scheme = section.settings.color_scheme.id | default: 'scheme-3' -%}
+{{ 'section-main-blog.css' | asset_url | stylesheet_tag }}
+
+<section class="customer-page chapter color-{{ scheme }}" aria-labelledby="register-title-{{ section.id }}">
+  <div class="max-w-page mx-auto px-margin pt-12 md:pt-16 pb-20 md:pb-28">
+    <div class="max-w-lg mx-auto">
+      <header class="flex flex-col gap-4 mb-10">
+        <p class="m-0 flex items-center gap-3 text-xs uppercase tracking-[0.2em]">
+          <span class="block w-8 h-px bg-current" aria-hidden="true"></span>{{ 'customer.account_fallback' | t }}
+        </p>
+        <h1 id="register-title-{{ section.id }}" class="m-0 font-heading text-5xl md:text-6xl leading-[0.92] tracking-tight text-balance">{{ 'customer.register.title' | t }}</h1>
+      </header>
+
+      {%- form 'create_customer', novalidate: 'novalidate', class: 'flex flex-col gap-7' -%}
+        {%- if form.errors -%}
+          <div class="p-4 border-s-4 border-s-current bg-current/5 text-sm [&_ul]:m-0 [&_ul]:ps-4" role="alert">
+            <p class="m-0 mb-2 font-semibold">{{ 'forms.form_errors_title' | t }}</p>
+            {{ form.errors | default_errors }}
+          </div>
+        {%- endif -%}
+
+        <div class="grid gap-6 sm:grid-cols-2">
+          {% render 'form-field', type: 'text', name: 'customer[first_name]', id: 'RegisterForm-FirstName', label_key: 'customer.register.first_name', value: form.first_name, autocomplete: 'given-name' %}
+          {% render 'form-field', type: 'text', name: 'customer[last_name]', id: 'RegisterForm-LastName', label_key: 'customer.register.last_name', value: form.last_name, autocomplete: 'family-name' %}
+        </div>
+
+        {% render 'form-field', type: 'email', name: 'customer[email]', id: 'RegisterForm-email', label_key: 'customer.register.email', value: form.email, autocomplete: 'email', required: true, errors: form.errors, error_field: 'email' %}
+        {% render 'form-field', type: 'password', name: 'customer[password]', id: 'RegisterForm-password', label_key: 'customer.register.password', autocomplete: 'new-password', required: true, errors: form.errors, error_field: 'password' %}
+
+        <button type="submit" class="form-submit button-sweep [--sweep-color:var(--color-interactive)] [--sweep-text:var(--color-interactive-text)] w-full inline-flex items-center justify-center gap-4 h-14 px-8 bg-[var(--scheme-fg)] text-[var(--scheme-bg)] border-0 text-sm font-semibold uppercase tracking-[0.16em] cursor-pointer">
+          {{ 'customer.register.submit' | t }}
+          <span class="inline-flex rtl:-scale-x-100" aria-hidden="true">{%- render 'icon-line-arrow', length: 24 -%}</span>
+        </button>
+
+        <p class="m-0 text-center text-sm text-[var(--scheme-muted)]">
+          <a href="{{ routes.account_login_url }}" class="text-current underline underline-offset-4 hover:opacity-75">{{ 'customer.login_page.sign_in' | t }}</a>
+        </p>
+      {%- endform -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.main_register.name",
+  "tag": "div",
+  "class": "section-main-register",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.chapter.color_scheme",
+      "default": "scheme-3"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,739 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "settings": {
+    "motion": "תנועה",
+    "motion_enabled": "הפעלת אנימציות",
+    "motion_enabled_info": "יש לכבות כדי לעצור כל תנועה, כולל הסרט הנע ואפקטי הכניסה. מבקרים שביקשו מהמכשיר שלהם להפחית תנועה לעולם לא רואים אנימציה.",
+    "cart": "עגלת קניות",
+    "free_shipping_threshold": "סף למשלוח חינם",
+    "free_shipping_threshold_info": "במטבע של החנות. מציג סרגל התקדמות בעגלת הקניות. יש להגדיר סכום שתואם תעריף משלוח חינם שבאמת מוצע, או להשאיר 0 כדי להסתיר אותו.",
+    "cart_upsell": "משתלב היטב עם",
+    "cart_upsell_enabled": "הצגת הצעות במגירת העגלה",
+    "cart_upsell_heading": "כותרת",
+    "cart_upsell_heading_info": "השאירו ריק כדי להשתמש ב„משתלב היטב עם“.",
+    "cart_upsell_collection": "מוצרים מוצעים",
+    "cart_upsell_collection_info": "מוצרים מקולקציה זו מוצעים במגירת העגלה. פריטים שכבר בעגלה מדולגים.",
+    "cart_upsell_limit": "מספר מוצרים להצגה",
+    "social_media": "רשתות חברתיות",
+    "social_accounts": "חשבונות",
+    "social_instagram": "Instagram",
+    "social_tiktok": "TikTok",
+    "social_youtube": "YouTube",
+    "social_facebook": "Facebook",
+    "social_x": "X (Twitter)",
+    "social_pinterest": "Pinterest",
+    "social_strava": "Strava",
+    "border_radius": "Border radius",
+    "colors": "Colors",
+    "fonts": "Fonts",
+    "secondary_background": "רקע משני",
+    "accent": "צבע הדגשה",
+    "button_label": "תווית כפתור",
+    "background_gradient": "מעבר צבע ברקע"
+  },
+  "sections": {
+    "groups": {
+      "header": "כותרת עליונה",
+      "footer": "כותרת תחתונה"
+    },
+    "header": {
+      "name": "כותרת עליונה"
+    },
+    "footer": {
+      "name": "כותרת תחתונה",
+      "brand": "מותג",
+      "heading": "כותרת",
+      "logo": "לוגו",
+      "logo_height": "גובה הלוגו",
+      "logo_info": "אם לא נבחר לוגו אחר, ייעשה שימוש בלוגו מהגדרות המותג.",
+      "menu": "תפריט",
+      "menu_heading_info": "יש להשאיר ריק כדי להשתמש בשם התפריט.",
+      "newsletter": "הרשמה לניוזלטר",
+      "show_localization": "הצגת בוררי מדינה ושפה",
+      "show_localization_info": "הבוררים מופיעים כשמוכרים ביותר ממדינה או שפה אחת.",
+      "show_payment_icons": "הצגת סמלי תשלום",
+      "show_policies": "הצגת קישורים למדיניות",
+      "show_social": "הצגת קישורים לרשתות חברתיות",
+      "show_social_info": "אפשר להוסיף חשבונות בהגדרות ערכת העיצוב > רשתות חברתיות.",
+      "show_wordmark": "הצגת שם החנות כסמליל טקסט",
+      "text": "טקסט",
+      "text_block": "טקסט",
+      "hide_newsletter_on_home": "הסתרת ההרשמה לניוזלטר בדף הבית",
+      "hide_newsletter_on_home_info": "כדאי להשתמש באפשרות זו כשדף הבית כבר מסתיים בפרק הרשמה משלו, כדי שהלקוחות יראו טופס אחד בלבד.",
+      "wordmark_text": "טקסט לוגו מילולי",
+      "wordmark_text_info": "משמש גם בשורת זכויות היוצרים. השאר ריק כדי להשתמש בשם החנות.",
+      "enable_follow_on_shop": "Enable Follow on Shop"
+    },
+    "custom_liquid": {
+      "name": "Liquid מותאם אישית",
+      "liquid": "קוד Liquid",
+      "liquid_info": "אפשר להוסיף קטעי קוד של אפליקציות או קוד Liquid אחר כדי ליצור התאמות אישיות מתקדמות.",
+      "padding": "ריווח אנכי",
+      "width": "רוחב",
+      "width_page": "רוחב הדף",
+      "width_full": "רוחב מלא"
+    },
+    "chapter": {
+      "timestamp": "חותמת זמן",
+      "timestamp_info": "שעה ביום (לא חובה), למשל 05:30.",
+      "next_label": "קישור לפרק הבא",
+      "next_label_info": "מקשר לסקשן שמתחת. יש להשאיר ריק כדי להסתיר.",
+      "color_scheme": "ערכת צבעים",
+      "scheme_obsidian": "אובסידיאן",
+      "scheme_olive": "זית עמוק",
+      "scheme_chalk": "גיר",
+      "scheme_citron": "אתרוג"
+    },
+    "hero": {
+      "name": "באנר ראשי",
+      "image": "תמונה",
+      "mobile_image": "תמונה לנייד",
+      "mobile_image_info": "לא חובה. מוצגת במסכים צרים מ-750px.",
+      "height": "גובה",
+      "height_medium": "בינוני",
+      "height_large": "גדול",
+      "height_full": "מסך מלא",
+      "overlay": "אטימות שכבת העל",
+      "content_position": "מיקום התוכן",
+      "position_bottom_start": "למטה בהתחלה",
+      "position_center_start": "באמצע בהתחלה",
+      "position_bottom_center": "למטה במרכז",
+      "heading": "כותרת",
+      "heading_size": "גודל הכותרת",
+      "size_large": "גדול",
+      "size_extra_large": "גדול מאוד",
+      "text": "טקסט",
+      "button": "לחצן",
+      "button_label": "תווית",
+      "button_link": "קישור",
+      "button_style": "סגנון",
+      "style_primary": "ראשי",
+      "style_secondary": "משני",
+      "button_label_1": "First button label",
+      "button_link_1": "First button link",
+      "button_label_2": "Second button label",
+      "button_link_2": "Second button link"
+    },
+    "ticker": {
+      "name": "סרט נע",
+      "item": "פריט",
+      "text": "טקסט",
+      "link": "קישור",
+      "speed": "משך הלולאה",
+      "speed_info": "מספר השניות ללולאה מלאה אחת. ערך גבוה יותר איטי יותר.",
+      "separator": "מפריד",
+      "show_pause": "הצגת לחצן השהיה",
+      "show_pause_info": "יש להשאיר מופעל: כל דבר שזז יותר מחמש שניות צריך פקד השהיה כדי לעמוד בהנחיות הנגישות.",
+      "scheme_horizon": "קו אופק"
+    },
+    "prime": {
+      "name": "סיפור עם תמונה נעוצה",
+      "image": "תמונה",
+      "image_position": "מיקום התמונה",
+      "position_start": "התחלה",
+      "position_end": "סוף",
+      "heading": "כותרת",
+      "intro": "מבוא",
+      "step": "שלב",
+      "step_label": "תווית",
+      "step_heading": "כותרת",
+      "step_text": "טקסט",
+      "button": "לחצן",
+      "button_label": "תווית",
+      "button_link": "קישור",
+      "step_image": "תמונה בריחוף",
+      "step_image_info": "מחליפה את תמונת המקטע בזמן ריחוף מעל שלב זה במחשב."
+    },
+    "quick_view": {
+      "name": "תצוגה מהירה",
+      "show_vendor": "הצגת ספק",
+      "show_description": "הצגת תיאור קצר"
+    },
+    "collection_goals": {
+      "name": "ניווט יעדים",
+      "eyebrow": "תווית",
+      "show_count": "הצגת מספר המוצרים",
+      "show_all": "הצגת קישור לכל המוצרים",
+      "goal": "יעד",
+      "collection": "קולקציה",
+      "collection_info": "האריח מקשר לכאן, משתמש בתמונה שלה אלא אם תבחרו אחרת, ומודגש בזמן שלקוחות גולשים בה.",
+      "image": "תמונה",
+      "title": "כותרת",
+      "title_info": "השאירו ריק כדי להשתמש בכותרת הקולקציה.",
+      "timestamp": "שעה ביום",
+      "timestamp_info": "אופציונלי, למשל 06:00."
+    },
+    "goals": {
+      "name": "קנייה לפי מטרה",
+      "heading": "כותרת",
+      "intro": "מבוא",
+      "goal": "מטרה",
+      "collection": "קולקציה",
+      "collection_info": "האריח מקשר לכאן ומשתמש בתמונת הקולקציה, אלא אם בוחרים תמונה למטה.",
+      "image": "תמונה",
+      "title": "שם",
+      "title_info": "יש להשאיר ריק כדי להשתמש בשם הקולקציה.",
+      "text": "תיאור קצר",
+      "show_count": "הצגת מספר המוצרים"
+    },
+    "range": {
+      "name": "סליידר מוצרים",
+      "heading": "כותרת",
+      "intro": "מבוא",
+      "collection": "קולקציה",
+      "collection_info": "מציג את הקולקציה הזו בסדר שלה. מומלץ לא להציג את אותם מוצרים שמופיעים בסקשן מוצר בזרקור.",
+      "products_to_show": "מוצרים להצגה",
+      "show_vendor": "הצגת הספק",
+      "view_all": "תווית הקישור הצגת הכול"
+    },
+    "spotlight": {
+      "name": "מוצר בזרקור",
+      "product": "מוצר",
+      "image_position": "מיקום התמונה",
+      "show_detail": "הצגת התמונה השנייה כתמונת פרט משובצת",
+      "heading": "כותרת משנה עליונה",
+      "title": "שם המוצר",
+      "price": "מחיר",
+      "variant_picker": "בורר וריאציות",
+      "buy_buttons": "לחצני קנייה",
+      "show_dynamic_checkout": "הצגת לחצני תשלום דינמיים",
+      "description": "תיאור",
+      "text": "טקסט",
+      "text_label": "טקסט",
+      "spec": "שורת מפרט",
+      "spec_label": "תווית",
+      "spec_value": "ערך",
+      "custom_liquid": "Liquid מותאם אישית",
+      "custom_liquid_label": "קוד Liquid",
+      "custom_liquid_info": "אפשר להוסיף קטעי קוד של אפליקציות או קוד Liquid אחר."
+    },
+    "label": {
+      "name": "תווית תזונתית",
+      "heading": "כותרת",
+      "intro": "מבוא",
+      "serving": "שורת מנה",
+      "column_ours": "כותרת העמודה הראשונה",
+      "column_other": "כותרת העמודה השנייה",
+      "show_other": "הצגת עמודת השוואה",
+      "row": "שורה",
+      "row_label": "רכיב תזונתי או מאפיין",
+      "row_ours": "ערך בעמודה הראשונה",
+      "row_other": "ערך בעמודה השנייה",
+      "row_emphasis": "הדגשת השורה הזו",
+      "footnote": "הערת שוליים",
+      "footnote_info": "יש להציג רק נתונים שאפשר לאמת."
+    },
+    "stacks": {
+      "name": "ערכות מוצרים",
+      "heading": "כותרת",
+      "intro": "מבוא",
+      "stack": "ערכה",
+      "stack_title": "שם",
+      "stack_text": "תיאור",
+      "stack_products": "מוצרים",
+      "stack_products_info": "אפשר לבחור עד 3 מוצרים.",
+      "show_total": "הצגת מחיר משולב"
+    },
+    "recover": {
+      "name": "תמונת פרלקסה",
+      "image": "תמונה",
+      "height": "גובה",
+      "overlay": "אטימות שכבת העל",
+      "heading": "כותרת",
+      "text": "טקסט",
+      "button": "לחצן",
+      "button_label": "תווית",
+      "button_link": "קישור"
+    },
+    "close": {
+      "name": "ניוזלטר מסכם",
+      "heading": "כותרת",
+      "text": "טקסט",
+      "show_form": "הצגת טופס הרשמה",
+      "form_info": "הנרשמים מתווספים לרשימת הלקוחות עם הסכמה לשיווק בדוא\"ל."
+    },
+    "main_product": {
+      "name": "פרטי המוצר",
+      "media": "מדיה",
+      "media_ratio": "יחס המדיה",
+      "ratio_natural": "טבעי (ללא חיתוך)",
+      "ratio_portrait": "לאורך (4:5)",
+      "ratio_square": "ריבוע",
+      "media_numbers": "הצגת מספור המדיה",
+      "enable_zoom": "הפעלת הגדלת תמונה",
+      "show_sticky": "הצגת סרגל נעוץ להוספה לעגלה",
+      "vendor": "ספק",
+      "title": "שם",
+      "eyebrow": "הצגת סוג המוצר מעל השם",
+      "price": "מחיר",
+      "show_tax": "הצגת הערת מס",
+      "show_installments": "הצגת Shop Pay Installments",
+      "variant_picker": "בורר וריאציות",
+      "picker_style": "סגנון",
+      "style_swatch": "דוגמיות צבע",
+      "style_buttons": "לחצנים",
+      "style_dropdown": "תפריט נפתח",
+      "buy_buttons": "לחצני קנייה",
+      "show_quantity": "הצגת בורר כמות",
+      "show_dynamic_checkout": "הצגת לחצני תשלום דינמיים",
+      "show_gift_card_recipient": "הצגת טופס מקבל כרטיס המתנה",
+      "gift_info": "מאפשר ללקוחות לשלוח כרטיסי מתנה לאדם אחר בתאריך שנבחר.",
+      "pickup": "זמינות לאיסוף",
+      "description": "תיאור",
+      "nutrition": "לוח מידע",
+      "nutrition_heading": "כותרת",
+      "nutrition_serving": "הערת טבלה",
+      "nutrition_rows": "שורות",
+      "nutrition_rows_info": "שורה אחת לכל פריט בפורמט תווית | ערך, לערכים תזונתיים, הוראות טיפול או מפרט. כדי להדגיש שורה, יש להתחיל אותה ב-*. אפשר לקשר שדה מטא לערכים שונים לכל מוצר.",
+      "nutrition_footnote": "הערת שוליים",
+      "spec": "שורת מפרט",
+      "spec_label": "תווית",
+      "spec_value": "ערך",
+      "collapsible": "שורה מתקפלת",
+      "collapsible_heading": "כותרת",
+      "collapsible_content": "תוכן",
+      "collapsible_page": "תוכן הדף",
+      "collapsible_open": "פתוח כברירת מחדל",
+      "text": "טקסט",
+      "custom_liquid": "Liquid מותאם אישית",
+      "collapsible_policy": "מדיניות החנות",
+      "collapsible_policy_info": "מציג סיכום של המדיניות עם קישור אליה. השורה מוסתרת כשאין בה תוכן והמדיניות ריקה.",
+      "collapsible_policy_none": "ללא",
+      "collapsible_policy_shipping": "מדיניות משלוחים",
+      "collapsible_policy_refund": "מדיניות החזרים כספיים",
+      "collapsible_policy_both": "מדיניות משלוחים והחזרים כספיים",
+      "media_layout": "פריסת גלריה",
+      "layout_thumbnails": "מחוון עם תמונות ממוזערות",
+      "layout_grid": "רשת מוערמת",
+      "thumbnail_position": "מיקום התמונות הממוזערות",
+      "thumbnail_position_info": "חל על פריסת המחוון עם תמונות ממוזערות. בנייד, התמונות הממוזערות תמיד מופיעות למטה.",
+      "thumbs_below": "מתחת לתמונה",
+      "thumbs_left": "משמאל לתמונה",
+      "info_style": "סגנון פרטי המוצר",
+      "info_plain": "פשוט",
+      "info_boxed": "בתוך מסגרת",
+      "style_cards": "כרטיסים עם תמונה",
+      "collapsible_placement": "מיקום",
+      "collapsible_placement_info": "האפשרות 'מתחת לגלריה' מוצגת במחשב מתחת למדיה, ובנייד אחרי פרטי המוצר.",
+      "placement_info": "עמודת פרטי המוצר",
+      "placement_media": "מתחת לגלריה",
+      "corner_radius": "רדיוס פינות",
+      "corner_radius_info": "מעגל את התמונות, התמונות הממוזערות, כרטיסי הווריאציות, הסרטונים ופרטי המוצר שבמסגרת.",
+      "video_reel": "רצועת סרטונים",
+      "reel_heading": "כותרת",
+      "reel_text": "טקסט",
+      "reel_videos": "סרטונים",
+      "reel_videos_info": "אפשר להוסיף עד שישה סרטונים קצרים. סרטונים לאורך עובדים הכי טוב.",
+      "reel_video": "סרטון",
+      "reel_video_1": "Video 1",
+      "reel_video_2": "Video 2",
+      "reel_video_3": "Video 3",
+      "reel_video_4": "Video 4",
+      "reel_video_5": "Video 5",
+      "reel_video_6": "Video 6"
+    },
+    "related": {
+      "name": "מוצרים קשורים",
+      "heading": "כותרת",
+      "limit": "מוצרים להצגה",
+      "intent": "סוג ההמלצה",
+      "intent_related": "קשורים",
+      "intent_complementary": "משלימים",
+      "info": "ההמלצות נוצרות על סמך ההזמנות ופרטי המוצרים. אפשר להגדיר מוצרים משלימים באפליקציה Search & Discovery."
+    },
+    "assurance": {
+      "name": "פס התחייבויות",
+      "label": "תווית נגישות",
+      "label_info": "קוראי מסך מקריאים אותה כשם הפס הזה.",
+      "promise": "התחייבות",
+      "icon": "סמל",
+      "icon_none": "ללא",
+      "icon_truck": "משלוח",
+      "icon_return": "החזרות",
+      "icon_lock": "מאובטח",
+      "icon_flask": "נבדק",
+      "icon_leaf": "טבעי",
+      "icon_check": "סימן וי",
+      "title": "שם",
+      "text": "טקסט"
+    },
+    "formula": {
+      "name": "מה בפנים",
+      "eyebrow": "כותרת משנה עליונה",
+      "heading": "כותרת",
+      "heading_info": "יש להשאיר ריק כדי להשתמש בשם המוצר.",
+      "intro": "מבוא",
+      "serving": "הערת טבלה",
+      "serving_info": "לדוגמה: למנה (10 גרם), או מידות בס\"מ.",
+      "rows": "שורות",
+      "rows_info": "פריט אחד בכל שורה: שם | ערך | הערה, למשל רכיב והמינון שלו או חומר והחלק שלו. אפשר לקשר שדה מוצר כדי שכל מוצר יציג את הפרטים שלו. כשהשדה ריק, נעשה שימוש בבלוקים של הפריטים.",
+      "ingredient": "פריט",
+      "ingredient_name": "שם",
+      "ingredient_dose": "ערך",
+      "ingredient_purpose": "הערה"
+    },
+    "editorial": {
+      "name": "בשימוש",
+      "image": "תמונה",
+      "image_info": "אפשר לקשר שדה תמונת מוצר כדי להציג תמונה שונה בכל מוצר. כשהשדה ריק, נעשה שימוש בתמונה האחרונה של המוצר אם יש לו שלוש תמונות או יותר.",
+      "height": "גובה",
+      "height_medium": "בינוני",
+      "height_large": "גדול",
+      "height_full": "מסך מלא",
+      "overlay": "עוצמת שכבת העל",
+      "eyebrow": "כותרת משנה עליונה",
+      "heading": "כותרת",
+      "text": "טקסט",
+      "color_scheme_info": "קובע את הצבעים של שכבת העל והטקסט."
+    },
+    "timing": {
+      "name": "איפה זה משתלב ביום שלך",
+      "eyebrow": "כותרת משנה עליונה",
+      "heading": "כותרת",
+      "intro": "מבוא",
+      "lit_label": "תווית ההדגשה",
+      "hide_unmatched": "הסתרה כשאין רגע תואם",
+      "hide_unmatched_info": "מסתיר את הסקשן במוצרים שלא תואמים לאף רגע לפי תגית או הדגשה.",
+      "moment": "רגע",
+      "time": "שעה",
+      "title": "שם",
+      "text": "טקסט",
+      "tags": "תגיות או סוגי מוצרים",
+      "tags_info": "מופרדים בפסיקים. הרגע מודגש במוצרים שיש להם אחת מהתגיות האלה או אחד מסוגי המוצרים האלה.",
+      "highlight": "הדגשה תמיד"
+    },
+    "faq": {
+      "name": "שאלות",
+      "eyebrow": "כותרת משנה עליונה",
+      "heading": "כותרת",
+      "contact_text": "טקסט ליצירת קשר",
+      "contact_label": "תווית קישור ליצירת קשר",
+      "contact_link": "קישור ליצירת קשר",
+      "question": "שאלה",
+      "answer": "תשובה",
+      "open": "פתוח כברירת מחדל"
+    },
+    "main_collection": {
+      "name": "קולקציה",
+      "show_quick_actions": "הצגת תצוגה מהירה והוספה לעגלה בכרטיסי מוצר",
+      "show_image": "הצגת תמונת הקולקציה",
+      "show_description": "הצגת תיאור הקולקציה",
+      "grid": "רשת מוצרים",
+      "products_per_page": "מוצרים בכל דף",
+      "columns_desktop": "עמודות במחשב",
+      "show_vendor": "הצגת הספק",
+      "filtering": "סינון ומיון",
+      "enable_filtering": "הפעלת סינון",
+      "enable_filtering_info": "אפשר להתאים את המסננים באפליקציה Search & Discovery.",
+      "enable_sorting": "הפעלת מיון",
+      "filter_style": "סגנון מסנן במחשב",
+      "filter_style_info": "במחשב, הסרגל הצדדי נפתח לצד המוצרים ומזיז אותם הצידה. בנייד תמיד נעשה שימוש בחלונית הנשלפת.",
+      "filter_style_sidebar": "סרגל צדדי, סגור בהתחלה",
+      "filter_style_sidebar_open": "סרגל צדדי, פתוח בהתחלה",
+      "filter_style_drawer": "חלונית נשלפת"
+    },
+    "main_search": {
+      "name": "תוצאות חיפוש",
+      "results_per_page": "תוצאות בכל דף"
+    },
+    "main_cart": {
+      "name": "עגלת קניות",
+      "show_accelerated": "הצגת לחצני תשלום מהיר",
+      "show_note": "הצגת הערה להזמנה"
+    },
+    "main_blog": {
+      "name": "בלוג",
+      "eyebrow": "כותרת משנה עליונה",
+      "intro": "מבוא",
+      "show_tags": "הצגת מסנני נושאים",
+      "feature_first": "הבלטת הסיפור החדש ביותר",
+      "articles_per_page": "סיפורים בכל דף",
+      "show_excerpt": "הצגת תקציר",
+      "show_author": "הצגת הכותב"
+    },
+    "main_article": {
+      "name": "מאמר",
+      "show_image": "הצגת תמונה ראשית"
+    },
+    "main_page": {
+      "name": "דף",
+      "eyebrow": "כותרת משנה עליונה",
+      "width": "רוחב התוכן",
+      "width_narrow": "רוחב קריאה",
+      "width_wide": "רוחב מלא"
+    },
+    "main_contact": {
+      "name": "טופס יצירת קשר",
+      "show_phone": "הצגת שדה טלפון",
+      "show_order_number": "הצגת שדה מספר הזמנה",
+      "detail": "פרט ליצירת קשר",
+      "detail_label": "תווית",
+      "detail_value": "פרט",
+      "image": "תמונה",
+      "char_limit": "מגבלת תווים להודעה",
+      "image_heading": "כיתוב תמונה",
+      "show_location": "הצג מיקום חנות",
+      "show_store_email": "הצג אימייל חנות",
+      "show_topics": "הצג אפשרויות נושא"
+    },
+    "main_list_collections": {
+      "name": "רשימת קולקציות",
+      "layout": "פריסה",
+      "layout_index": "אינדקס",
+      "layout_grid": "רשת",
+      "per_page": "קולקציות בכל דף",
+      "layout_large": "Large",
+      "show_header": "הצג כותרת עמוד",
+      "show_header_info": "כבה כאשר מקטע באנר מופיע מעל רשימה זו.",
+      "show_view_toggle": "אפשר לקונים להחליף תצוגות",
+      "show_view_toggle_info": "מציג לחצני רשת, רשימה וגדול. בחירת הקונה נשמרת במכשיר שלו."
+    },
+    "main_404": {
+      "name": "דף 404",
+      "image": "תמונה"
+    },
+    "main_password": {
+      "name": "דף סיסמה",
+      "logo": "לוגו",
+      "logo_height": "גובה הלוגו",
+      "image": "תמונה",
+      "image_info": "מוצגת לצד ההודעה במסכים גדולים. אם לא נבחרה תמונה אחרת, ייעשה שימוש בתמונת השער של המותג."
+    },
+    "collections_banner": {
+      "eyebrow": "כותרת משנה עליונה",
+      "heading": "כותרת",
+      "text": "מבוא",
+      "name": "באנר קולקציות"
+    },
+    "main_login": {
+      "name": "Customer login"
+    },
+    "main_register": {
+      "name": "Customer registration"
+    },
+    "main_account": {
+      "name": "Customer account"
+    },
+    "main_order": {
+      "name": "Customer order"
+    },
+    "main_addresses": {
+      "name": "Customer addresses"
+    },
+    "main_activate_account": {
+      "name": "Activate account"
+    },
+    "main_reset_password": {
+      "name": "Reset password"
+    }
+  },
+  "general": {
+    "background": "Background",
+    "buttons": "Buttons",
+    "cards": "Cards",
+    "color": "Color",
+    "collection": "Collection",
+    "default": "Default",
+    "forms": "Forms",
+    "link": "Link",
+    "pill": "Pill",
+    "rounded": "Rounded",
+    "sharp": "Sharp",
+    "size": "Size",
+    "small": "Small",
+    "style": "Style",
+    "text_style": "Text style",
+    "transparent": "Transparent",
+    "video": "Video",
+    "alignment": "יישור",
+    "none": "None",
+    "medium": "Medium",
+    "large": "Large",
+    "corner_radius": "Corner radius"
+  },
+  "direction": {
+    "start": "התחלה",
+    "center": "אמצע",
+    "end": "סוף"
+  },
+  "variants": {
+    "typography_size": {
+      "2xl": "2XL",
+      "xl": "XL",
+      "l": "L",
+      "m": "M",
+      "s": "S"
+    },
+    "text_style": {
+      "display": "Display",
+      "heading_xl": "Heading extra large",
+      "heading_lg": "Heading large",
+      "heading_md": "Heading medium",
+      "heading_sm": "Heading small",
+      "body_lg": "Body large",
+      "body": "Body",
+      "body_sm": "Body small",
+      "overline": "Overline"
+    },
+    "quantity_selector": {
+      "outlined": "Outlined",
+      "filled": "Filled"
+    },
+    "button": {
+      "custom": "Custom",
+      "outline": "Outline",
+      "plain": "Plain",
+      "primary": "Primary",
+      "secondary": "Secondary"
+    },
+    "variant_picker": {
+      "style": {
+        "swatch": "Swatch",
+        "buttons": "Buttons",
+        "dropdown": "Dropdown"
+      }
+    }
+  },
+  "blocks": {
+    "heading": "כותרת",
+    "overline": "Overline",
+    "button": "Button",
+    "container": "Container",
+    "container_settings": {
+      "fill": "Fill",
+      "fill_info": "Automatic keeps the existing background.",
+      "fill_automatic": "Automatic",
+      "background_image": "Background image",
+      "padding": "Padding",
+      "padding_small": "Small",
+      "padding_medium": "Medium",
+      "padding_large": "Large",
+      "padding_extra_large": "Extra large"
+    },
+    "featured_collection": "Featured collection",
+    "image": "Image",
+    "link": "Link",
+    "image_settings": {
+      "image": "Image",
+      "aspect_ratio": "Ratio",
+      "auto": "Auto",
+      "square": "Square",
+      "portrait": "Portrait"
+    },
+    "logo": "Logo",
+    "logo_settings": {
+      "image": "Logo image",
+      "image_info": "Custom logo image for this placement.",
+      "height_info": "Only applied when the custom size option is selected.",
+      "size": "Size",
+      "size_small": "Small",
+      "size_medium": "Medium",
+      "size_large": "Large",
+      "size_custom": "Custom",
+      "height": "Logo height"
+    },
+    "main_menu": "תפריט ראשי",
+    "basic_menu": "תפריט בסיסי",
+    "header": "Header",
+    "footer": "Footer",
+    "menu_settings": {
+      "menu": "Menu",
+      "menu_info": "Pick which navigation menu to display.",
+      "dropdown_color": "Dropdown color",
+      "mega_menu": "מגה-תפריט",
+      "mega_menu_info": "פריטי תפריט עם רמה אחת של קישורי משנה פותחים חלונית ברוחב מלא עם טיפוגרפיה גדולה ותמונת תצוגה מקדימה. תפריטים עמוקים יותר שומרים על התפריט הנפתח הרגיל."
+    },
+    "card": "Card",
+    "product_card": "Product Card",
+    "collection_card": "Collection Card",
+    "article_card": "Article Card",
+    "text": "Text",
+    "richtext": "טקסט עשיר",
+    "video": "Video",
+    "video_settings": {
+      "vimeo_id": "Vimeo ID",
+      "youtube_id": "YouTube ID",
+      "ratio": "Ratio",
+      "ratio_auto": "Auto",
+      "ratio_square": "Square",
+      "ratio_video": "Video (16:9)",
+      "ratio_portrait": "Portrait (3:4)",
+      "autoplay": "Autoplay",
+      "loop": "Loop",
+      "muted": "Muted",
+      "plays_inline": "Plays inline",
+      "pause_on_hover": "Pause on hover"
+    },
+    "pagination": "Pagination",
+    "predictive_search": "Predictive search",
+    "price": "Price",
+    "quantity_selector": "Quantity selector",
+    "quantity_selector_settings": {
+      "button_color": "Button color"
+    },
+    "variant_picker_settings": {
+      "shape": "Shape",
+      "shape_square": "Square",
+      "shape_rounded": "Rounded",
+      "shape_circle": "Circle"
+    },
+    "variant_picker": "Variant picker",
+    "gift_card": "כרטיס מתנה"
+  },
+  "typography": {
+    "primary_font": "Primary font",
+    "secondary_font": "Secondary font"
+  },
+  "shopify_library": {
+    "blocks": {
+      "_quick_view": "תצוגה מהירה",
+      "article_card": "Article Card",
+      "card": "Card",
+      "collection_card": "Collection Card",
+      "product_card": "Product Card",
+      "_quick_add_settings": {
+        "primary": "Primary",
+        "secondary": "Secondary",
+        "outline": "Outline",
+        "plain": "Plain",
+        "custom": "Custom",
+        "background_color": "צבע רקע",
+        "label": "תווית כפתור",
+        "variant": "סגנון כפתור"
+      },
+      "_quick_view_settings": {
+        "primary": "Primary",
+        "secondary": "Secondary",
+        "outline": "Outline",
+        "plain": "Plain",
+        "custom": "Custom",
+        "background_color": "צבע רקע",
+        "label": "תווית כפתור",
+        "variant": "סגנון כפתור"
+      },
+      "_quick_add": "הוספה מהירה"
+    },
+    "direction": {
+      "center": "אמצע",
+      "end": "סוף",
+      "start": "התחלה"
+    },
+    "general": {
+      "alignment": "יישור",
+      "color": "Color",
+      "corner_radius": "Corner radius",
+      "default": "Default",
+      "large": "Large",
+      "none": "None",
+      "rounded": "Rounded"
+    }
+  }
+}

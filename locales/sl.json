@@ -1,0 +1,544 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "general": {
+    "social": {
+      "instagram": "Instagram (odpre se v novem oknu)",
+      "tiktok": "TikTok (odpre se v novem oknu)",
+      "youtube": "YouTube (odpre se v novem oknu)",
+      "facebook": "Facebook (odpre se v novem oknu)",
+      "x": "X (odpre se v novem oknu)",
+      "pinterest": "Pinterest (odpre se v novem oknu)",
+      "strava": "Strava (odpre se v novem oknu)"
+    },
+    "skip_to_content": "Preskoči na vsebino",
+    "play_video": "Predvajaj videoposnetek",
+    "video_player": "Predvajalnik videoposnetkov",
+    "captions": "Podnapisi",
+    "clear": "Počisti",
+    "back": "Nazaj",
+    "close": "Zapri",
+    "dismiss": "Opusti",
+    "drawer": "Stranski meni",
+    "placeholder_image": "Nadomestna slika",
+    "account": "Račun",
+    "search": "Išči",
+    "pagination": {
+      "label": "Oštevilčenje strani",
+      "previous_page": "Prejšnja stran",
+      "next_page": "Naslednja stran",
+      "page": "Stran {{ number }}",
+      "current_page": "Stran {{ number }}, trenutna stran"
+    },
+    "meta": {
+      "tagged": "z oznako »{{ tags }}«",
+      "page": "Stran {{ number }}"
+    }
+  },
+  "blog": {
+    "all_articles": "Vse zgodbe",
+    "comment_success": "Vaš komentar je objavljen.",
+    "comment_success_moderated": "Hvala. Vaš komentar bo prikazan po odobritvi.",
+    "moderated_note": "Komentarje pregledamo pred objavo.",
+    "more_stories": "Več zgodb",
+    "next_article": "Naslednja zgodba",
+    "previous_article": "Prejšnja zgodba",
+    "tags_label": "Teme",
+    "articles_heading": "Članki",
+    "article_metadata_html": "<time datetime=\"{{ datetime }}\">{{ date }}</time> · {{ author }}",
+    "article_metadata_no_author_html": "<time datetime=\"{{ datetime }}\">{{ date }}</time>",
+    "comment_form_body": "Komentar",
+    "comment_form_email": "E-pošta",
+    "comment_form_name": "Ime",
+    "comment_form_submit": "Objavi",
+    "comment_form_title": "Dodaj komentar",
+    "comments_count": {
+      "one": "1 komentar",
+      "other": "Komentarji: {{ count }}"
+    },
+    "no_articles": "Ni še nobenih člankov.",
+    "articles_count": {
+      "one": "1 zgodba",
+      "other": "{{ count }} zgodb"
+    },
+    "coming_soon": "Kmalu",
+    "empty_cta": "Raziščite ponudbo",
+    "empty_heading": "Prve zgodbe so na poti.",
+    "empty_text": "Zapiski s treningov, razčlenitve formul in rutine okrevanja naše ekipe. Do takrat je ponudba odprta.",
+    "empty_topic_nutrition": "Prehrana",
+    "empty_topic_nutrition_text": "Kaj je v posamezni formuli in kdaj jo vzeti.",
+    "empty_topic_recovery": "Okrevanje",
+    "empty_topic_recovery_text": "Spanec, gibljivost in delo po treningu.",
+    "empty_topic_training": "Trening",
+    "empty_topic_training_text": "Vadbe, napredovanje in kako razporediti tempo v napornem jutru."
+  },
+  "cart": {
+    "select_item": "Vključi {{ title }} v to naročilo",
+    "held_heading": "Ni v tem naročilu",
+    "held_hint": "Označite izdelek, da ga vrnete v košarico.",
+    "pairs_well_with": "Se dobro poda k",
+    "free_shipping_remaining_html": "Do brezplačne dostave vam manjka še <strong>{{ amount }}</strong>.",
+    "free_shipping_unlocked": "Vaše naročilo bo dostavljeno brezplačno.",
+    "items_heading": "Izdelki v košarici",
+    "summary_heading": "Povzetek naročila",
+    "checkout": "Na blagajno",
+    "title": "Košarica",
+    "remove": "Odstrani: {{ title }}",
+    "empty": "Vaša košarica je prazna.",
+    "empty_description": "Videti je, da v košarico še niste dodali nobenega izdelka.",
+    "icon_label": {
+      "one": "Košarica (1 kos)",
+      "other": "Košarica (število kosov: {{ count }})"
+    },
+    "item_count": {
+      "one": "1 kos v košarici",
+      "other": "Število kosov v košarici: {{ count }}"
+    },
+    "item_removed": "Kos je odstranjen iz košarice",
+    "updated": "Košarica je posodobljena",
+    "note_label": "Opombe k naročilu",
+    "note_placeholder": "Dodajte posebna navodila za vaše naročilo",
+    "taxes_and_shipping_at_checkout": "Davki in stroški dostave se izračunajo na blagajni",
+    "discount_list": "Uveljavljeni popusti",
+    "discount_savings": "(-{{ amount }})",
+    "discount_code": "Koda za popust",
+    "discount_title": "Popust: {{ title }}",
+    "update_error": "Košarice ni bilo mogoče posodobiti. Poskusite znova.",
+    "refresh_error": "Košarica je posodobljena, vendar prikaz morda ni posodobljen. Osvežite stran, da si ogledate najnovejše stanje košarice.",
+    "continue_shopping": "Nadaljuj z nakupovanjem",
+    "checkout_description": "Nadaljevanje na varno blagajno",
+    "discount_placeholder": "Vnesite kodo",
+    "discount_apply": "Uporabi",
+    "note_accordion_label": "Posebna navodila",
+    "total_label": "Ocenjeni znesek",
+    "drawer_count_unit": {
+      "one": "izdelek",
+      "other": "izdelkov"
+    }
+  },
+  "contact": {
+    "order_number": "Številka naročila (neobvezno)",
+    "name": "Ime",
+    "email": "E-pošta",
+    "phone": "Telefon (neobvezno)",
+    "message": "Sporočilo",
+    "submit": "Pošlji sporočilo",
+    "success": "Hvala za vaše sporočilo. Kmalu bomo stopili v stik z vami.",
+    "email_label": "E-pošta",
+    "details_heading": "Stopite v stik",
+    "email_prompt": "Raje pošljete e-pošto?",
+    "intro": "Vprašanja o formuli, naročilu ali kaj in kdaj vzeti? Pošljite nam sporočilo.",
+    "location_label": "Sedež",
+    "order_tip": "Pišete glede naročila? Dodajte številko naročila, da ga hitro najdemo.",
+    "topic_field": "Tema",
+    "topic_legend": "Za kaj gre?",
+    "topic_order": "Naročilo",
+    "topic_other": "Nekaj drugega",
+    "topic_product": "Izdelek",
+    "topic_training": "Trening"
+  },
+  "footer": {
+    "payment_methods": "Načini plačila, ki jih sprejemamo",
+    "quick_links": "Hitre povezave",
+    "policies": "Pravilniki"
+  },
+  "gift_card": {
+    "code_label": "Koda darilne kartice",
+    "qr_label": "Koda QR te darilne kartice",
+    "qr_instructions": "To kodo pokažite na blagajni, da jo skenirajo in uporabite stanje v trgovini.",
+    "print": "Natisni darilno kartico",
+    "message_from": "Od: {{ name }}",
+    "add_to_apple_wallet": "Dodaj v denarnico Apple",
+    "card": "Darilna kartica",
+    "expired": "Ta darilna kartica je potekla.",
+    "expires_on": "Poteka {{ expires_on }}",
+    "use_at_checkout": "Uporabi to darilno kartico na blagajni",
+    "a_gift_for_you": "Darilo za vas",
+    "available": "Na voljo: {{ amount }}",
+    "a_little_something": "Majhna pozornost za vas",
+    "card_label": "Darilna kartica trgovine {{ shop }}",
+    "copy_code": "Kopiraj kodo",
+    "copied": "Koda je kopirana",
+    "copy_error": "Kode ni bilo mogoče samodejno kopirati. Kopirajte jo ročno.",
+    "disabled": "Ta darilna kartica ni več veljavna",
+    "start_shopping": "Začnite nakupovati"
+  },
+  "product": {
+    "unavailable": "Ni na voljo",
+    "unit_price_label": "Cena na enoto",
+    "unit_price_separator": "na",
+    "taxes_included": "DDV vključen.",
+    "media_counter": "{{ current }} od {{ total }}",
+    "media_gallery": "Galerija medijev",
+    "media_number": "Medij {{ number }}",
+    "view_in_space": "Ogled v vašem prostoru",
+    "zoom_close": "Zapri povečavo",
+    "zoom_title": "Povečane slike: {{ title }}",
+    "sticky_label": "Hitro dodajanje v košarico",
+    "pickup_available": "Prevzem je mogoč na lokaciji {{ location }}",
+    "pickup_unavailable": "Prevzem trenutno ni mogoč na lokaciji {{ location }}",
+    "pickup_check_other": "Preverite razpoložljivost v drugih trgovinah",
+    "pickup_title": "Možnosti prevzema: {{ title }}",
+    "pickup_close": "Zapri",
+    "pickup_available_short": "Prevzem je mogoč",
+    "pickup_unavailable_short": "Prevzem trenutno ni mogoč",
+    "gift_toggle": "To želim poslati kot darilo",
+    "gift_email": "E-pošta prejemnika",
+    "gift_name": "Ime prejemnika (neobvezno)",
+    "gift_message": "Sporočilo (neobvezno)",
+    "gift_message_limit": "Največ 200 znakov",
+    "gift_send_on": "Datum pošiljanja (neobvezno)",
+    "gift_send_on_help": "Pustite prazno za takojšnje pošiljanje. Do 90 dni vnaprej.",
+    "gift_errors": "Preverite podatke prejemnika.",
+    "read_policy": "Preberite celoten dokument: {{ title }}",
+    "purchase_options": "Možnosti nakupa",
+    "one_time_purchase": "Enkratni nakup",
+    "plan_saving": "Prihranite {{ percent }} %",
+    "plan_per_delivery": "{{ price }} na dostavo",
+    "details": "Podrobnosti o izdelku",
+    "placeholder_title": "Ime izdelka",
+    "quantity": "Količina",
+    "quantity_decrease": "Zmanjšaj količino: {{ title }}",
+    "quantity_increase": "Povečaj količino: {{ title }}",
+    "quantity_input": "Količina za {{ title }}",
+    "quick_view": "Hitri ogled",
+    "choose_options": "Izberite možnosti",
+    "view_full_details": "Oglejte si vse podrobnosti",
+    "quick_view_loading": "Nalaganje…",
+    "quick_view_error": "Prišlo je do napake. Poskusite znova.",
+    "add_to_cart": "Dodaj v košarico",
+    "added_to_cart": "Dodano v košarico",
+    "sold_out": "Razprodano",
+    "description": "Opis",
+    "view_image": "View image: {{ title }}",
+    "image_zoom": "Expanded product image",
+    "previous_media": "Prejšnja slika",
+    "next_media": "Naslednja slika",
+    "previous_video": "Prejšnji videoposnetek",
+    "next_video": "Naslednji videoposnetek"
+  },
+  "products": {
+    "sale": "Akcija",
+    "sold_out": "Razprodano",
+    "price": {
+      "price": "Cena",
+      "price_range_html": "{{ min }}–{{ max }}",
+      "price_range_label": "Cenovni razpon",
+      "regular_price": "Redna cena",
+      "sale_price": "Prodajna cena",
+      "savings": "Prihranek: {{ amount }}"
+    },
+    "quantity": {
+      "decrease": "Zmanjšaj količino",
+      "increase": "Povečaj količino",
+      "input_label": "Količina"
+    }
+  },
+  "search": {
+    "result_article": "Dnevnik",
+    "result_collection": "Zbirka",
+    "result_page": "Stran",
+    "submit": "Iskanje",
+    "title": "Iskanje",
+    "label": "Iskanje",
+    "placeholder": "Išči",
+    "products_heading": "Izdelki",
+    "results_heading": "Rezultati iskanja",
+    "view_all_results": "Prikaži vse rezultate",
+    "results_count_announcement": {
+      "one": "Na voljo je 1 rezultat",
+      "other": "Število rezultatov na voljo: {{ count }}"
+    },
+    "no_results_announcement": "Za »{{ terms }}« ni rezultatov.",
+    "results_for": "Število najdenih rezultatov za »{{ terms }}«: {{ count }}",
+    "no_results": "Za »{{ terms }}« ni rezultatov.",
+    "live_results_announcement": {
+      "one": "{{ count }} result found for {{ terms }}",
+      "other": "{{ count }} results found for {{ terms }}"
+    },
+    "live_no_results_announcement": "No results found for {{ terms }}",
+    "browse_heading": "Nakupujte po cilju",
+    "no_results_hint": "Preverite črkovanje, poskusite s širšo besedo ali začnite pri cilju.",
+    "articles_heading": "Journal",
+    "pages_heading": "Pages",
+    "collections_heading": "Collections"
+  },
+  "sections": {
+    "chapter": {
+      "next": "Naslednje poglavje: {{ label }}"
+    },
+    "ticker": {
+      "label": "Poudarki",
+      "pause": "Zaustavi trak",
+      "play": "Predvajaj trak"
+    },
+    "collection_goals": {
+      "current": "Trenutno gledate",
+      "view_all": "Vsi izdelki"
+    },
+    "goals": {
+      "products_count": {
+        "one": "{{ count }} izdelek",
+        "other": "{{ count }} izdelkov"
+      }
+    },
+    "range": {
+      "previous": "Prejšnji izdelki",
+      "next": "Naslednji izdelki",
+      "track_label": "{{ title }}, drsni seznam",
+      "placeholder_title": "Ime vašega izdelka"
+    },
+    "spotlight": {
+      "options": "Možnosti",
+      "unavailable": "Ni na voljo",
+      "placeholder_text": "V urejevalniku teme izberite izdelek, da ga izpostavite tukaj."
+    },
+    "label": {
+      "caption": "Hranilne vrednosti"
+    },
+    "stacks": {
+      "together": "Skupaj",
+      "add_stack": "Dodaj komplet",
+      "and": "plus"
+    },
+    "close": {
+      "email": "E-pošta",
+      "subscribe": "Naroči se",
+      "success": "Ste na seznamu. Se vidimo ob 05:30.",
+      "error": "Vnesite veljaven e-poštni naslov."
+    },
+    "timing": {
+      "this_product": "ta izdelek"
+    }
+  },
+  "newsletter": {
+    "label": "E-poštni naslov",
+    "submit": "Prijava",
+    "success": "Hvala za prijavo.",
+    "consent": "S prijavo se strinjate s prejemanjem trženjskih e-poštnih sporočil. Odjavite se lahko kadar koli."
+  },
+  "404": {
+    "title": "404",
+    "title_accessible": "404 — Strani ni bilo mogoče najti",
+    "not_found": "Strani ni bilo mogoče najti.",
+    "back_to_shopping": "Raziščite kolekcijo",
+    "suggestions_heading": "Drugačna pot naprej.",
+    "recovery_body": "Te strani ni bilo mogoče najti. Še vedno lahko odkrijete veliko."
+  },
+  "accessibility": {
+    "results_updated": "Rezultati so posodobljeni",
+    "variant_updated": "Izbira je posodobljena",
+    "update_error": "Prišlo je do napake. Poskusite znova."
+  },
+  "collections": {
+    "all_collections": "Vse zbirke",
+    "browse_heading": "Prebrskaj zbirke",
+    "products_heading": "Izdelki",
+    "placeholder_title": "Ime zbirke",
+    "no_collections": "Ni bilo mogoče najti nobenih zbirk.",
+    "no_products": "Noben izdelek se ne ujema z izbranimi filtri.",
+    "products_count": {
+      "one": "1 izdelek",
+      "other": "Izdelki: {{ count }}"
+    },
+    "filter": "Filtriraj",
+    "filters": "Filtri",
+    "active_filters": "Aktivni filtri",
+    "clear_all": "Počisti vse",
+    "remove_filter": "Odstrani: {{ filter }}",
+    "show_results": "Prikaži rezultate",
+    "value_unavailable": "Unavailable",
+    "price_min": "Najnižja cena",
+    "price_max": "Najvišja cena",
+    "price_to": "do",
+    "sort_by": "Razvrsti po",
+    "filtering": {
+      "show_more": "Prikaži več"
+    },
+    "view_all": "Prikaži vse",
+    "view_grid": "Mreža",
+    "view_label": "Izberite postavitev",
+    "view_large": "Veliko",
+    "view_list": "Seznam"
+  },
+  "header": {
+    "menu": "Meni",
+    "mobile_navigation": "Mobilna navigacija",
+    "navigation": "Glavna navigacija",
+    "show_submenu": "Prikaži podmeni {{ title }}",
+    "view_all": "Prikaži vse: {{ title }}"
+  },
+  "page": {
+    "content_heading": "Vsebina strani"
+  },
+  "password": {
+    "title": "Ta trgovina je zasebna",
+    "eyebrow": "Kmalu odpiramo",
+    "launch_description": "Med prvimi si oglejte, kaj prihaja.",
+    "enter": "Vstopi",
+    "enter_with_password": "Vstopi z geslom",
+    "enter_store": "Vstopi v trgovino",
+    "show": "Prikaži",
+    "hide": "Skrij",
+    "error": "Nepravilno geslo. Poskusite znova.",
+    "field_label": "Geslo",
+    "placeholder": "Vnesite geslo",
+    "get_updates": "Prejemaj novice o odprtju",
+    "updates_description": "Med prvimi izvedite, kdaj odpremo.",
+    "updates_submit": "Obvesti me",
+    "updates_success": "Hvala za naročnino."
+  },
+  "filters": {
+    "active_count": {
+      "one": "1 aktiven filter",
+      "other": "Aktivni filtri: {{ count }}"
+    }
+  },
+  "forms": {
+    "required": "obvezno",
+    "form_errors_title": "Odpravite naslednje napake:",
+    "char_count": "{{ count }} / {{ limit }} znakov",
+    "char_limit_reached": "{{ limit }} / {{ limit }} znakov. To je omejitev za eno sporočilo."
+  },
+  "localization": {
+    "form_label": "Region and language",
+    "language": "Language",
+    "country_region_currency": "Country/region and currency",
+    "update_language": "Posodobi"
+  },
+  "home": {
+    "hero": {
+      "title": "Novosti",
+      "subtitle": "Raziščite kolekcijo"
+    }
+  },
+  "shopify_library": {
+    "accessibility": {
+      "loading_results": "Nalaganje…",
+      "update_error": "Prišlo je do napake. Poskusite znova."
+    },
+    "general": {
+      "close": "Zapri"
+    },
+    "product": {
+      "add_to_cart": "Dodaj v košarico"
+    },
+    "quick_view": {
+      "view": "Hitri ogled"
+    },
+    "quick_add": {
+      "add": "Hitro dodajanje"
+    }
+  },
+  "customer": {
+    "account_fallback": "Account",
+    "log_out": "Log out",
+    "login_page": {
+      "cancel": "Cancel",
+      "create_account": "Create account",
+      "email": "Email",
+      "forgot_password": "Forgot your password?",
+      "guest_continue": "Continue",
+      "guest_title": "Continue as a guest",
+      "password": "Password",
+      "sign_in": "Sign in",
+      "submit": "Submit",
+      "title": "Login"
+    },
+    "recover_password": {
+      "title": "Reset your password",
+      "subtext": "We will send you an email to reset your password",
+      "success": "We've sent you an email with a link to update your password."
+    },
+    "register": {
+      "title": "Create account",
+      "first_name": "First name",
+      "last_name": "Last name",
+      "email": "Email",
+      "password": "Password",
+      "submit": "Create"
+    },
+    "account": {
+      "title": "Account",
+      "details": "Account details",
+      "view_addresses": "View addresses",
+      "return": "Return to Account details"
+    },
+    "orders": {
+      "title": "Order history",
+      "order_number": "Order",
+      "order_number_link": "Order number {{ number }}",
+      "date": "Date",
+      "payment_status": "Payment status",
+      "fulfillment_status": "Fulfillment status",
+      "total": "Total",
+      "none": "You haven't placed any orders yet."
+    },
+    "order": {
+      "title": "Order {{ name }}",
+      "date_html": "Placed on {{ date }}",
+      "cancelled_html": "Order Cancelled on {{ date }}",
+      "cancelled_reason": "Reason: {{ reason }}",
+      "billing_address": "Billing Address",
+      "payment_status": "Payment Status",
+      "shipping_address": "Shipping Address",
+      "fulfillment_status": "Fulfillment Status",
+      "discount": "Discount",
+      "shipping": "Shipping",
+      "tax": "Tax",
+      "product": "Product",
+      "sku": "SKU",
+      "price": "Price",
+      "quantity": "Quantity",
+      "total": "Total",
+      "fulfilled_at_html": "Fulfilled {{ date }}",
+      "track_shipment": "Track shipment",
+      "subtotal": "Subtotal"
+    },
+    "addresses": {
+      "title": "Addresses",
+      "default": "Default",
+      "add_new": "Add a new address",
+      "edit_address": "Edit address",
+      "first_name": "First name",
+      "last_name": "Last name",
+      "company": "Company",
+      "address1": "Address 1",
+      "address2": "Address 2",
+      "city": "City",
+      "country": "Country/region",
+      "province": "Province",
+      "zip": "Postal/ZIP code",
+      "phone": "Phone",
+      "set_default": "Set as default address",
+      "add": "Add address",
+      "update": "Update address",
+      "cancel": "Cancel",
+      "edit": "Edit",
+      "delete": "Delete",
+      "delete_confirm": "Are you sure you wish to delete this address?"
+    },
+    "activate_account": {
+      "title": "Activate account",
+      "subtext": "Create your password to activate your account.",
+      "password": "Password",
+      "password_confirm": "Confirm password",
+      "submit": "Activate account",
+      "cancel": "Decline invitation"
+    },
+    "reset_password": {
+      "title": "Reset account password",
+      "subtext": "Enter a new password",
+      "password": "Password",
+      "password_confirm": "Confirm password",
+      "submit": "Reset password"
+    }
+  }
+}

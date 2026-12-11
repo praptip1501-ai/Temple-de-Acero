@@ -1,0 +1,98 @@
+{%- comment -%}
+  404. "Off the programme": the page sits in Obsidian with 404 set as a poster numeral, a short recovery line, a search
+  field and a way back to the range. An optional image fills the right column; without one the column shows a ruled
+  loaded barbell making a missed lift, so the page never reads empty.
+{%- endcomment -%}
+{%- assign scheme = section.settings.color_scheme.id | default: 'scheme-1' -%}
+
+{{ 'section-main-blog.css' | asset_url | stylesheet_tag }}
+
+<section class="not-found chapter color-{{ scheme }}" aria-labelledby="not-found-title-{{ section.id }}">
+  <div class="max-w-page mx-auto px-margin min-h-[80svh] py-16 md:py-24 grid gap-12 md:grid-cols-12 md:gap-16 items-center">
+    <div class="md:col-span-7 flex flex-col gap-8">
+      <p class="m-0 flex items-center gap-3 text-xs uppercase tracking-[0.2em]"><span class="block w-8 h-px bg-current" aria-hidden="true"></span>{{ '404.not_found' | t }}</p>
+      <h1 id="not-found-title-{{ section.id }}" class="m-0 font-heading text-[clamp(7rem,22vw,16rem)] leading-[0.8] tracking-[-0.05em]" aria-label="{{ '404.title_accessible' | t | escape }}">{{ '404.title' | t }}</h1>
+      <div class="flex flex-col gap-4 pt-6 border-t-[3px] border-current">
+        <h2 class="m-0 font-heading text-2xl md:text-3xl tracking-tight text-balance">{{ '404.suggestions_heading' | t }}</h2>
+        <p class="m-0 max-w-prose text-base text-[var(--scheme-muted)] text-pretty">{{ '404.recovery_body' | t }}</p>
+      </div>
+      <form action="{{ routes.search_url }}" method="get" role="search" class="flex items-end gap-4 max-w-xl">
+        <div class="flex-1 flex flex-col gap-2">
+          <label for="not-found-search-{{ section.id }}" class="text-xs uppercase tracking-[0.16em]">{{ 'search.label' | t }}</label>
+          <input type="search" name="q" id="not-found-search-{{ section.id }}" placeholder="{{ 'search.placeholder' | t | escape }}" class="w-full h-12 px-0 bg-transparent text-current border-0 border-b-2 border-current rounded-none text-base placeholder:text-[var(--scheme-muted)]">
+        </div>
+        <button type="submit" class="form-submit inline-flex items-center justify-center size-12 border border-current bg-transparent text-current cursor-pointer" aria-label="{{ 'search.submit' | t }}">
+          <span class="inline-flex size-5" aria-hidden="true">{{- 'icon-search.svg' | inline_asset_content -}}</span>
+        </button>
+      </form>
+      <a href="{{ routes.all_products_collection_url }}" class="form-submit button-sweep [--sweep-color:var(--color-interactive)] [--sweep-text:var(--color-interactive-text)] self-start inline-flex items-center gap-4 h-14 px-8 bg-[var(--scheme-fg)] text-[var(--scheme-bg)] no-underline text-sm font-semibold uppercase tracking-[0.16em]">
+        {{ '404.back_to_shopping' | t }}
+        <span class="inline-flex rtl:-scale-x-100" aria-hidden="true">{%- render 'icon-line-arrow', length: 28 -%}</span>
+      </a>
+    </div>
+
+    <div class="md:col-span-5 relative aspect-[4/5] overflow-hidden">
+      {%- if section.settings.image != blank -%}
+        {%- assign nf_focal = 'object-position: ' | append: section.settings.image.presentation.focal_point -%}
+        {{ section.settings.image | image_url: width: 1400 | image_tag: widths: '500,800,1100,1400', sizes: '(min-width: 768px) 38vw, 92vw', loading: 'lazy', class: 'size-full object-cover', style: nf_focal }}
+      {%- else -%}
+        {%- comment -%}
+          Geometric Horizon compass / balance arch on a ruled datum platform. With motion on,
+          the dial needle eases slightly off-center and settles back onto the ruled baseline.
+        {%- endcomment -%}
+        <div class="nf-lift absolute inset-0 flex items-center justify-center" aria-hidden="true">
+          <svg viewBox="0 0 200 250" class="w-4/5 text-current overflow-visible" fill="none" stroke="currentColor" stroke-linejoin="round">
+            <line x1="6" y1="196" x2="194" y2="196" stroke-width="1.5"/>
+            <line x1="6" y1="204" x2="194" y2="204" stroke-width="1" opacity="0.3"/>
+            <line x1="70" y1="196" x2="70" y2="204" stroke-width="1" opacity="0.3"/>
+            <line x1="130" y1="196" x2="130" y2="204" stroke-width="1" opacity="0.3"/>
+            <g class="nf-lift__bar">
+              <circle cx="100" cy="134" r="52" stroke-width="1.5"/>
+              <circle cx="100" cy="134" r="36" stroke-width="0.85" stroke-dasharray="3 4" opacity="0.5"/>
+              <line x1="100" y1="68" x2="100" y2="196" stroke-width="1" opacity="0.45"/>
+              <line x1="34" y1="134" x2="166" y2="134" stroke-width="1" opacity="0.45"/>
+              <line x1="100" y1="134" x2="136" y2="98" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="100" cy="134" r="5" fill="var(--scheme-accent, var(--color-accent))" stroke="none"/>
+            </g>
+          </svg>
+        </div>
+        {% style %}
+          @media (prefers-reduced-motion: no-preference) {
+            html[data-motion='on'] .nf-lift__bar {
+              transform-box: view-box;
+              transform-origin: 100px 134px;
+              animation: nf-lift-attempt 6s cubic-bezier(0.45, 0, 0.2, 1) infinite;
+            }
+          }
+          @keyframes nf-lift-attempt {
+            0%, 20% { transform: rotate(0deg); }
+            45% { transform: rotate(-18deg); }
+            65% { transform: rotate(10deg); }
+            80%, 100% { transform: rotate(0deg); }
+          }
+        {% endstyle %}
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.main_404.name",
+  "tag": "div",
+  "class": "section-main-404",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.chapter.color_scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:sections.main_404.image"
+    }
+  ]
+}
+{% endschema %}

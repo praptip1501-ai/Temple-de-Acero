@@ -1,0 +1,43 @@
+{% doc %}
+  The filter panel: a native dialog holding the filter groups and their named partial.
+  As a drawer it slides over the page as a modal. With `sidebar`, the collection page's
+  filter layout opens it in place on desktop, beside the products, and it stays a drawer on mobile.
+
+  @param {string} page_type - 'collection' or 'search'. @required
+  @param {object} resource - The collection or search drop. @required
+  @param {string} drawer_id - Stable ID targeted by the captured command buttons. @required
+  @param {string} close_button - Captured dialog close button block. @required
+  @param {string} show_results_button - Captured dialog show-results button block. @required
+  @param {string} drawer_submit - Captured no-JavaScript dialog submit button. @required
+  @param {boolean} [sidebar] - Let the desktop filter layout open the panel as a sidebar. Default: false.
+  @param {boolean} [start_open] - With `sidebar`, render the panel already open beside the products on desktop. Default: false.
+
+  @example
+  {% render 'filter-panel', page_type: 'collection', resource: collection, drawer_id: drawer_id, close_button: close_button, show_results_button: results_button, drawer_submit: drawer_submit, sidebar: true %}
+{% enddoc %}
+{% capture filter_groups %}
+  {% for filter in resource.filters %}
+    {% render 'filter-group', filter: filter %}
+  {% endfor %}
+{% endcapture %}
+<s-dialog class="block">
+  <dialog id="{{ drawer_id | escape }}" aria-labelledby="{{ drawer_id | escape }}-title" {% if sidebar and start_open %}open {% endif %}class="overlay-panel{% if sidebar %} filter-panel--sidebar{% endif %} [--panel-closed-transform:translateX(-100%)] rtl:[--panel-closed-transform:translateX(100%)] [:where(&)]:fixed [:where(&)]:inset-y-0 [:where(&)]:inset-s-0 [:where(&)]:inset-e-auto [:where(&)]:w-screen [:where(&)]:h-full [:where(&)]:pt-(--safe-area-inset-top) [:where(&)]:pb-(--safe-area-inset-bottom) [:where(&)]:ps-(--safe-area-inset-inline-start) [:where(&)]:pe-0 min-[480px]:[:where(&)]:w-drawer-width text-on-surface">
+    <div class="flex flex-col h-full">
+      <div class="flex items-center shrink-0 ps-4 py-2">
+        <h2 id="{{ drawer_id | escape }}-title" class="text-lg font-medium text-on-surface flex-1">{{ 'collections.filters' | t }}</h2>
+        {{ close_button }}
+      </div>
+      <div class="flex-1 overflow-y-auto p-4">
+        {% if page_type == 'search' %}
+          {% partial 'search-filters' %}{{ filter_groups }}{% endpartial %}
+        {% else %}
+          {% partial 'collection-filters' %}{{ filter_groups }}{% endpartial %}
+        {% endif %}
+      </div>
+      <div class="filter-panel__footer shrink-0 border-t border-border p-4">
+        {{ show_results_button }}
+        <noscript>{{ drawer_submit }}</noscript>
+      </div>
+    </div>
+  </dialog>
+</s-dialog>

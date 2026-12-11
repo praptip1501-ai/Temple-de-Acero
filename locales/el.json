@@ -1,0 +1,544 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "general": {
+    "social": {
+      "instagram": "Instagram (ανοίγει σε νέο παράθυρο)",
+      "tiktok": "TikTok (ανοίγει σε νέο παράθυρο)",
+      "youtube": "YouTube (ανοίγει σε νέο παράθυρο)",
+      "facebook": "Facebook (ανοίγει σε νέο παράθυρο)",
+      "x": "X (ανοίγει σε νέο παράθυρο)",
+      "pinterest": "Pinterest (ανοίγει σε νέο παράθυρο)",
+      "strava": "Strava (ανοίγει σε νέο παράθυρο)"
+    },
+    "skip_to_content": "Μετάβαση στο περιεχόμενο",
+    "play_video": "Αναπαραγωγή βίντεο",
+    "video_player": "Πρόγραμμα αναπαραγωγής βίντεο",
+    "captions": "Λεζάντες",
+    "clear": "Εκκαθάριση",
+    "back": "Πίσω",
+    "close": "Κλείσιμο",
+    "dismiss": "Απόρριψη",
+    "drawer": "Συρτάρι",
+    "placeholder_image": "Εικόνα συμβόλου υποκατάστασης",
+    "account": "Λογαριασμός",
+    "search": "Αναζήτηση",
+    "pagination": {
+      "label": "Σελιδοποίηση",
+      "previous_page": "Προηγούμενη σελίδα",
+      "next_page": "Επόμενη σελίδα",
+      "page": "Σελίδα {{ number }}",
+      "current_page": "Σελίδα {{ number }}, τρέχουσα σελίδα"
+    },
+    "meta": {
+      "tagged": "με ετικέτα «{{ tags }}»",
+      "page": "Σελίδα {{ number }}"
+    }
+  },
+  "blog": {
+    "all_articles": "Όλες οι ιστορίες",
+    "comment_success": "Το σχόλιό σας δημοσιεύτηκε.",
+    "comment_success_moderated": "Ευχαριστούμε. Το σχόλιό σας θα εμφανιστεί μετά την έγκριση.",
+    "moderated_note": "Τα σχόλια ελέγχονται πριν δημοσιευτούν.",
+    "more_stories": "Περισσότερες ιστορίες",
+    "next_article": "Επόμενη ιστορία",
+    "previous_article": "Προηγούμενη ιστορία",
+    "tags_label": "Θέματα",
+    "articles_heading": "Άρθρα",
+    "article_metadata_html": "<time datetime=\"{{ datetime }}\">{{ date }}</time> · {{ author }}",
+    "article_metadata_no_author_html": "<time datetime=\"{{ datetime }}\">{{ date }}</time>",
+    "comment_form_body": "Σχόλιο",
+    "comment_form_email": "Email",
+    "comment_form_name": "Όνομα",
+    "comment_form_submit": "Δημοσίευση",
+    "comment_form_title": "Προσθήκη σχολίου",
+    "comments_count": {
+      "one": "1 σχόλιο",
+      "other": "{{ count }} σχόλια"
+    },
+    "no_articles": "Δεν υπάρχουν άρθρα ακόμα.",
+    "articles_count": {
+      "one": "1 άρθρο",
+      "other": "{{ count }} άρθρα"
+    },
+    "coming_soon": "Σύντομα κοντά σας",
+    "empty_cta": "Δείτε τη συλλογή",
+    "empty_heading": "Τα πρώτα άρθρα έρχονται σύντομα.",
+    "empty_text": "Σημειώσεις προπόνησης, αναλύσεις συνθέσεων και ρουτίνες αποκατάστασης από την ομάδα. Μέχρι να δημοσιευτούν, η συλλογή είναι διαθέσιμη.",
+    "empty_topic_nutrition": "Διατροφή",
+    "empty_topic_nutrition_text": "Τι περιέχει κάθε σύνθεση και πότε να τη λαμβάνετε.",
+    "empty_topic_recovery": "Αποκατάσταση",
+    "empty_topic_recovery_text": "Ύπνος, κινητικότητα και η φροντίδα μετά την προπόνηση.",
+    "empty_topic_training": "Προπόνηση",
+    "empty_topic_training_text": "Συνεδρίες, πρόοδος και πώς να ρυθμίζετε τον ρυθμό σε ένα απαιτητικό πρωινό."
+  },
+  "cart": {
+    "select_item": "Συμπερίληψη του {{ title }} σε αυτή την παραγγελία",
+    "held_heading": "Εκτός αυτής της παραγγελίας",
+    "held_hint": "Επιλέξτε ένα προϊόν για να το επαναφέρετε στο καλάθι.",
+    "pairs_well_with": "Ταιριάζει με",
+    "free_shipping_remaining_html": "Σας λείπουν <strong>{{ amount }}</strong> για δωρεάν αποστολή.",
+    "free_shipping_unlocked": "Η παραγγελία σας αποστέλλεται δωρεάν.",
+    "items_heading": "Προϊόντα στο καλάθι σας",
+    "summary_heading": "Σύνοψη παραγγελίας",
+    "checkout": "Ολοκλήρωση αγοράς",
+    "title": "Καλάθι",
+    "remove": "Αφαίρεση: {{ title }}",
+    "empty": "Το καλάθι σας είναι άδειο.",
+    "empty_description": "Φαίνεται ότι δεν έχετε προσθέσει τίποτα στο καλάθι σας ακόμα.",
+    "icon_label": {
+      "one": "Καλάθι (1 κομμάτι)",
+      "other": "Καλάθι ({{ count }} κομμάτια)"
+    },
+    "item_count": {
+      "one": "1 κομμάτι στο καλάθι",
+      "other": "{{ count }} κομμάτια στο καλάθι"
+    },
+    "item_removed": "Το κομμάτι αφαιρέθηκε από το καλάθι",
+    "updated": "Το καλάθι ενημερώθηκε",
+    "note_label": "Σημειώσεις παραγγελίας",
+    "note_placeholder": "Προσθέστε ειδικές οδηγίες για την παραγγελία σας",
+    "taxes_and_shipping_at_checkout": "Οι φόροι και τα έξοδα αποστολής υπολογίζονται κατά την ολοκλήρωση αγοράς",
+    "discount_list": "Εφαρμοσμένες εκπτώσεις",
+    "discount_savings": "(-{{ amount }})",
+    "discount_code": "Κωδικός έκπτωσης",
+    "discount_title": "Έκπτωση: {{ title }}",
+    "update_error": "Δεν ήταν δυνατή η ενημέρωση του καλαθιού. Δοκιμάστε ξανά.",
+    "refresh_error": "Το καλάθι ενημερώθηκε, αλλά η προβολή ενδέχεται να μην είναι ενημερωμένη. Ανανεώστε τη σελίδα για να δείτε το πιο πρόσφατο καλάθι.",
+    "continue_shopping": "Συνέχεια αγορών",
+    "checkout_description": "Συνέχεια στην ασφαλή ολοκλήρωση αγοράς",
+    "discount_placeholder": "Εισαγωγή κωδικού",
+    "discount_apply": "Εφαρμογή",
+    "note_accordion_label": "Ειδικές οδηγίες",
+    "total_label": "Εκτιμώμενο σύνολο",
+    "drawer_count_unit": {
+      "one": "είδος",
+      "other": "είδη"
+    }
+  },
+  "contact": {
+    "order_number": "Αριθμός παραγγελίας (προαιρετικό)",
+    "name": "Όνομα",
+    "email": "Email",
+    "phone": "Τηλέφωνο (προαιρετικό)",
+    "message": "Μήνυμα",
+    "submit": "Αποστολή μηνύματος",
+    "success": "Ευχαριστούμε για την επικοινωνία. Θα επικοινωνήσουμε μαζί σας σύντομα.",
+    "email_label": "Email",
+    "details_heading": "Επικοινωνήστε μαζί μας",
+    "email_prompt": "Προτιμάτε email;",
+    "intro": "Έχετε ερωτήσεις για μια σύνθεση, μια παραγγελία ή τι να πάρετε και πότε; Στείλτε μας μήνυμα.",
+    "location_label": "Έδρα",
+    "order_tip": "Γράφετε για παραγγελία; Προσθέστε τον αριθμό παραγγελίας σας για να τη βρούμε γρήγορα.",
+    "topic_field": "Θέμα",
+    "topic_legend": "Τι αφορά;",
+    "topic_order": "Μια παραγγελία",
+    "topic_other": "Κάτι άλλο",
+    "topic_product": "Ένα προϊόν",
+    "topic_training": "Προπόνηση"
+  },
+  "footer": {
+    "payment_methods": "Τρόποι πληρωμής που δεχόμαστε",
+    "quick_links": "Γρήγοροι σύνδεσμοι",
+    "policies": "Πολιτικές"
+  },
+  "gift_card": {
+    "code_label": "Κωδικός δωροκάρτας",
+    "qr_label": "Κωδικός QR αυτής της δωροκάρτας",
+    "qr_instructions": "Δείξτε αυτόν τον κωδικό στο ταμείο για να σαρωθεί και να χρησιμοποιήσετε το υπόλοιπό σας στο κατάστημα.",
+    "print": "Εκτύπωση δωροκάρτας",
+    "message_from": "Από {{ name }}",
+    "add_to_apple_wallet": "Προσθήκη στο Πορτοφόλι Apple",
+    "card": "Δωροκάρτα",
+    "expired": "Αυτή η δωροκάρτα έχει λήξει",
+    "expires_on": "Λήγει στις {{ expires_on }}",
+    "use_at_checkout": "Χρησιμοποιήστε αυτήν τη δωροκάρτα κατά την ολοκλήρωση αγοράς",
+    "a_gift_for_you": "Ένα δώρο για εσάς",
+    "available": "{{ amount }} διαθέσιμα",
+    "a_little_something": "Κάτι μικρό για εσάς",
+    "card_label": "Δωροκάρτα {{ shop }}",
+    "copy_code": "Αντιγραφή κωδικού",
+    "copied": "Ο κωδικός αντιγράφηκε",
+    "copy_error": "Δεν ήταν δυνατή η αυτόματη αντιγραφή. Αντιγράψτε τον κωδικό χειροκίνητα.",
+    "disabled": "Αυτή η δωροκάρτα δεν είναι πλέον έγκυρη",
+    "start_shopping": "Έναρξη αγορών"
+  },
+  "product": {
+    "unavailable": "Μη διαθέσιμο",
+    "unit_price_label": "Τιμή μονάδας",
+    "unit_price_separator": "ανά",
+    "taxes_included": "Συμπεριλαμβάνεται ο φόρος.",
+    "media_counter": "{{ current }} από {{ total }}",
+    "media_gallery": "Συλλογή πολυμέσων",
+    "media_number": "Πολυμέσο {{ number }}",
+    "view_in_space": "Δείτε το στον χώρο σας",
+    "zoom_close": "Κλείσιμο μεγέθυνσης",
+    "zoom_title": "Μεγεθυμένες εικόνες: {{ title }}",
+    "sticky_label": "Γρήγορη προσθήκη στο καλάθι",
+    "pickup_available": "Παραλαβή διαθέσιμη στο {{ location }}",
+    "pickup_unavailable": "Η παραλαβή δεν είναι διαθέσιμη αυτή τη στιγμή στο {{ location }}",
+    "pickup_check_other": "Ελέγξτε τη διαθεσιμότητα σε άλλα καταστήματα",
+    "pickup_title": "Διαθεσιμότητα παραλαβής για {{ title }}",
+    "pickup_close": "Κλείσιμο",
+    "pickup_available_short": "Παραλαβή διαθέσιμη",
+    "pickup_unavailable_short": "Η παραλαβή δεν είναι διαθέσιμη αυτή τη στιγμή",
+    "gift_toggle": "Θέλω να το στείλω ως δώρο",
+    "gift_email": "Email παραλήπτη",
+    "gift_name": "Όνομα παραλήπτη (προαιρετικό)",
+    "gift_message": "Μήνυμα (προαιρετικό)",
+    "gift_message_limit": "Έως 200 χαρακτήρες",
+    "gift_send_on": "Ημερομηνία αποστολής (προαιρετικό)",
+    "gift_send_on_help": "Αφήστε το κενό για άμεση αποστολή. Έως 90 ημέρες νωρίτερα.",
+    "gift_errors": "Ελέγξτε τα στοιχεία του παραλήπτη.",
+    "read_policy": "Διαβάστε ολόκληρη την ενότητα {{ title }}",
+    "purchase_options": "Επιλογές αγοράς",
+    "one_time_purchase": "Εφάπαξ αγορά",
+    "plan_saving": "Εξοικονομήστε {{ percent }}%",
+    "plan_per_delivery": "{{ price }} ανά παράδοση",
+    "details": "Λεπτομέρειες προϊόντος",
+    "placeholder_title": "Τίτλος προϊόντος",
+    "quantity": "Ποσότητα",
+    "quantity_decrease": "Μείωση ποσότητας: {{ title }}",
+    "quantity_increase": "Αύξηση ποσότητας: {{ title }}",
+    "quantity_input": "Ποσότητα για: {{ title }}",
+    "quick_view": "Γρήγορη προβολή",
+    "choose_options": "Επιλέξτε επιλογές",
+    "view_full_details": "Δείτε όλες τις λεπτομέρειες",
+    "quick_view_loading": "Φόρτωση…",
+    "quick_view_error": "Κάτι πήγε στραβά. Δοκιμάστε ξανά.",
+    "add_to_cart": "Προσθήκη στο καλάθι",
+    "added_to_cart": "Προστέθηκε στο καλάθι",
+    "sold_out": "Εξαντλήθηκε",
+    "description": "Περιγραφή",
+    "view_image": "View image: {{ title }}",
+    "image_zoom": "Expanded product image",
+    "previous_media": "Προηγούμενη εικόνα",
+    "next_media": "Επόμενη εικόνα",
+    "previous_video": "Προηγούμενο βίντεο",
+    "next_video": "Επόμενο βίντεο"
+  },
+  "products": {
+    "sale": "Έκπτωση",
+    "sold_out": "Εξαντλήθηκε",
+    "price": {
+      "price": "Τιμή",
+      "price_range_html": "{{ min }} – {{ max }}",
+      "price_range_label": "Εύρος τιμών",
+      "regular_price": "Κανονική τιμή",
+      "sale_price": "Τιμή πώλησης",
+      "savings": "Εξοικονόμηση {{ amount }}"
+    },
+    "quantity": {
+      "decrease": "Μείωση ποσότητας",
+      "increase": "Αύξηση ποσότητας",
+      "input_label": "Ποσότητα"
+    }
+  },
+  "search": {
+    "result_article": "Ημερολόγιο",
+    "result_collection": "Συλλογή",
+    "result_page": "Σελίδα",
+    "submit": "Αναζήτηση",
+    "title": "Αναζήτηση",
+    "label": "Αναζήτηση",
+    "placeholder": "Αναζήτηση",
+    "products_heading": "Προϊόντα",
+    "results_heading": "Αποτελέσματα αναζήτησης",
+    "view_all_results": "Προβολή όλων των αποτελεσμάτων",
+    "results_count_announcement": {
+      "one": "1 διαθέσιμο αποτέλεσμα",
+      "other": "{{ count }} διαθέσιμα αποτελέσματα"
+    },
+    "no_results_announcement": "Δεν βρέθηκαν αποτελέσματα για: {{ terms }}",
+    "results_for": "Βρέθηκαν {{ count }} αποτελέσματα για: {{ terms }}",
+    "no_results": "Δεν βρέθηκαν αποτελέσματα για: {{ terms }}",
+    "live_results_announcement": {
+      "one": "{{ count }} result found for {{ terms }}",
+      "other": "{{ count }} results found for {{ terms }}"
+    },
+    "live_no_results_announcement": "No results found for {{ terms }}",
+    "browse_heading": "Αγορά ανά στόχο",
+    "no_results_hint": "Ελέγξτε την ορθογραφία, δοκιμάστε μια πιο γενική λέξη ή ξεκινήστε από έναν στόχο.",
+    "articles_heading": "Journal",
+    "pages_heading": "Pages",
+    "collections_heading": "Collections"
+  },
+  "sections": {
+    "chapter": {
+      "next": "Επόμενο κεφάλαιο: {{ label }}"
+    },
+    "ticker": {
+      "label": "Στιγμιότυπα",
+      "pause": "Παύση ταινίας",
+      "play": "Αναπαραγωγή ταινίας"
+    },
+    "collection_goals": {
+      "current": "Προβάλλετε τώρα",
+      "view_all": "Όλα τα προϊόντα"
+    },
+    "goals": {
+      "products_count": {
+        "one": "{{ count }} προϊόν",
+        "other": "{{ count }} προϊόντα"
+      }
+    },
+    "range": {
+      "previous": "Προηγούμενα προϊόντα",
+      "next": "Επόμενα προϊόντα",
+      "track_label": "{{ title }}, λίστα με κύλιση",
+      "placeholder_title": "Το όνομα του προϊόντος σας"
+    },
+    "spotlight": {
+      "options": "Επιλογές",
+      "unavailable": "Μη διαθέσιμο",
+      "placeholder_text": "Επιλέξτε ένα προϊόν στο πρόγραμμα επεξεργασίας θέματος για να το προβάλετε εδώ."
+    },
+    "label": {
+      "caption": "Διατροφικά στοιχεία"
+    },
+    "stacks": {
+      "together": "Μαζί",
+      "add_stack": "Προσθήκη σετ",
+      "and": "συν"
+    },
+    "close": {
+      "email": "Email",
+      "subscribe": "Εγγραφή",
+      "success": "Είστε στη λίστα. Τα λέμε στις 05:30.",
+      "error": "Εισαγάγετε έγκυρη διεύθυνση email."
+    },
+    "timing": {
+      "this_product": "αυτό το προϊόν"
+    }
+  },
+  "newsletter": {
+    "label": "Διεύθυνση email",
+    "submit": "Εγγραφή",
+    "success": "Ευχαριστούμε για την εγγραφή.",
+    "consent": "Με την εγγραφή αποδέχεστε να λαμβάνετε email μάρκετινγκ. Μπορείτε να διαγραφείτε οποιαδήποτε στιγμή."
+  },
+  "404": {
+    "title": "404",
+    "title_accessible": "404 — Η σελίδα δεν βρέθηκε",
+    "not_found": "Η σελίδα δεν βρέθηκε.",
+    "back_to_shopping": "Εξερευνήστε τη συλλογή",
+    "suggestions_heading": "Ένας άλλος δρόμος προς τα εμπρός.",
+    "recovery_body": "Αυτή η σελίδα δεν βρέθηκε. Υπάρχουν ακόμα πολλά να ανακαλύψετε."
+  },
+  "accessibility": {
+    "results_updated": "Τα αποτελέσματα ενημερώθηκαν",
+    "variant_updated": "Η επιλογή ενημερώθηκε",
+    "update_error": "Παρουσιάστηκε σφάλμα. Δοκιμάστε ξανά."
+  },
+  "collections": {
+    "all_collections": "Όλες οι συλλογές",
+    "browse_heading": "Περιήγηση στις συλλογές",
+    "products_heading": "Προϊόντα",
+    "placeholder_title": "Τίτλος συλλογής",
+    "no_collections": "Δεν βρέθηκαν συλλογές.",
+    "no_products": "Κανένα προϊόν δεν αντιστοιχεί στα επιλεγμένα φίλτρα.",
+    "products_count": {
+      "one": "1 προϊόν",
+      "other": "{{ count }} προϊόντα"
+    },
+    "filter": "Φίλτρο",
+    "filters": "Φίλτρα",
+    "active_filters": "Ενεργά φίλτρα",
+    "clear_all": "Εκκαθάριση όλων",
+    "remove_filter": "Αφαίρεση: {{ filter }}",
+    "show_results": "Εμφάνιση αποτελεσμάτων",
+    "value_unavailable": "Unavailable",
+    "price_min": "Ελάχιστη τιμή",
+    "price_max": "Μέγιστη τιμή",
+    "price_to": "έως",
+    "sort_by": "Ταξινόμηση ανά",
+    "filtering": {
+      "show_more": "Εμφάνιση περισσότερων"
+    },
+    "view_all": "Προβολή όλων",
+    "view_grid": "Πλέγμα",
+    "view_label": "Επιλέξτε διάταξη",
+    "view_large": "Μεγάλο",
+    "view_list": "Λίστα"
+  },
+  "header": {
+    "menu": "Μενού",
+    "mobile_navigation": "Πλοήγηση σε κινητά",
+    "navigation": "Κύρια πλοήγηση",
+    "show_submenu": "Εμφάνιση υπομενού {{ title }}",
+    "view_all": "Προβολή όλων: {{ title }}"
+  },
+  "page": {
+    "content_heading": "Περιεχόμενο σελίδας"
+  },
+  "password": {
+    "title": "Αυτό το κατάστημα είναι ιδιωτικό",
+    "eyebrow": "Ανοίγουμε σύντομα",
+    "launch_description": "Ρίξτε μια πρώτη ματιά σε ό,τι έρχεται.",
+    "enter": "Είσοδος",
+    "enter_with_password": "Είσοδος με κωδικό πρόσβασης",
+    "enter_store": "Είσοδος στο κατάστημα",
+    "show": "Εμφάνιση",
+    "hide": "Απόκρυψη",
+    "error": "Λανθασμένος κωδικός πρόσβασης. Δοκιμάστε ξανά.",
+    "field_label": "Κωδικός πρόσβασης",
+    "placeholder": "Εισαγωγή κωδικού πρόσβασης",
+    "get_updates": "Λάβετε ενημερώσεις για το άνοιγμα",
+    "updates_description": "Μάθετε πρώτοι πότε ανοίγουμε.",
+    "updates_submit": "Ειδοποιήστε με",
+    "updates_success": "Ευχαριστούμε για την εγγραφή σας."
+  },
+  "filters": {
+    "active_count": {
+      "one": "1 ενεργό φίλτρο",
+      "other": "{{ count }} ενεργά φίλτρα"
+    }
+  },
+  "forms": {
+    "required": "απαιτείται",
+    "form_errors_title": "Παρακαλούμε διορθώστε τα ακόλουθα σφάλματα:",
+    "char_count": "{{ count }} / {{ limit }} χαρακτήρες",
+    "char_limit_reached": "{{ limit }} / {{ limit }} χαρακτήρες. Αυτό είναι το όριο για ένα μήνυμα."
+  },
+  "localization": {
+    "form_label": "Region and language",
+    "language": "Language",
+    "country_region_currency": "Country/region and currency",
+    "update_language": "Ενημέρωση"
+  },
+  "home": {
+    "hero": {
+      "title": "Νέες αφίξεις",
+      "subtitle": "Εξερευνήστε τη συλλογή"
+    }
+  },
+  "shopify_library": {
+    "accessibility": {
+      "loading_results": "Φόρτωση…",
+      "update_error": "Παρουσιάστηκε σφάλμα. Δοκιμάστε ξανά."
+    },
+    "general": {
+      "close": "Κλείσιμο"
+    },
+    "product": {
+      "add_to_cart": "Προσθήκη στο καλάθι"
+    },
+    "quick_view": {
+      "view": "Γρήγορη προβολή"
+    },
+    "quick_add": {
+      "add": "Γρήγορη προσθήκη"
+    }
+  },
+  "customer": {
+    "account_fallback": "Account",
+    "log_out": "Log out",
+    "login_page": {
+      "cancel": "Cancel",
+      "create_account": "Create account",
+      "email": "Email",
+      "forgot_password": "Forgot your password?",
+      "guest_continue": "Continue",
+      "guest_title": "Continue as a guest",
+      "password": "Password",
+      "sign_in": "Sign in",
+      "submit": "Submit",
+      "title": "Login"
+    },
+    "recover_password": {
+      "title": "Reset your password",
+      "subtext": "We will send you an email to reset your password",
+      "success": "We've sent you an email with a link to update your password."
+    },
+    "register": {
+      "title": "Create account",
+      "first_name": "First name",
+      "last_name": "Last name",
+      "email": "Email",
+      "password": "Password",
+      "submit": "Create"
+    },
+    "account": {
+      "title": "Account",
+      "details": "Account details",
+      "view_addresses": "View addresses",
+      "return": "Return to Account details"
+    },
+    "orders": {
+      "title": "Order history",
+      "order_number": "Order",
+      "order_number_link": "Order number {{ number }}",
+      "date": "Date",
+      "payment_status": "Payment status",
+      "fulfillment_status": "Fulfillment status",
+      "total": "Total",
+      "none": "You haven't placed any orders yet."
+    },
+    "order": {
+      "title": "Order {{ name }}",
+      "date_html": "Placed on {{ date }}",
+      "cancelled_html": "Order Cancelled on {{ date }}",
+      "cancelled_reason": "Reason: {{ reason }}",
+      "billing_address": "Billing Address",
+      "payment_status": "Payment Status",
+      "shipping_address": "Shipping Address",
+      "fulfillment_status": "Fulfillment Status",
+      "discount": "Discount",
+      "shipping": "Shipping",
+      "tax": "Tax",
+      "product": "Product",
+      "sku": "SKU",
+      "price": "Price",
+      "quantity": "Quantity",
+      "total": "Total",
+      "fulfilled_at_html": "Fulfilled {{ date }}",
+      "track_shipment": "Track shipment",
+      "subtotal": "Subtotal"
+    },
+    "addresses": {
+      "title": "Addresses",
+      "default": "Default",
+      "add_new": "Add a new address",
+      "edit_address": "Edit address",
+      "first_name": "First name",
+      "last_name": "Last name",
+      "company": "Company",
+      "address1": "Address 1",
+      "address2": "Address 2",
+      "city": "City",
+      "country": "Country/region",
+      "province": "Province",
+      "zip": "Postal/ZIP code",
+      "phone": "Phone",
+      "set_default": "Set as default address",
+      "add": "Add address",
+      "update": "Update address",
+      "cancel": "Cancel",
+      "edit": "Edit",
+      "delete": "Delete",
+      "delete_confirm": "Are you sure you wish to delete this address?"
+    },
+    "activate_account": {
+      "title": "Activate account",
+      "subtext": "Create your password to activate your account.",
+      "password": "Password",
+      "password_confirm": "Confirm password",
+      "submit": "Activate account",
+      "cancel": "Decline invitation"
+    },
+    "reset_password": {
+      "title": "Reset account password",
+      "subtext": "Enter a new password",
+      "password": "Password",
+      "password_confirm": "Confirm password",
+      "submit": "Reset password"
+    }
+  }
+}

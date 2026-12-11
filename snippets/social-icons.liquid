@@ -1,0 +1,38 @@
+{% doc %}
+  Social account links from Theme settings > Social media. Renders only the accounts the merchant has filled in, and
+  nothing at all when none are set. Each link has an accessible name and a 44px target.
+
+  @param {string} [class] - Extra classes for the list.
+
+  @example
+  {% render 'social-icons', class: 'mt-6' %}
+{% enddoc %}
+{%- liquid
+  assign networks = 'instagram,tiktok,youtube,facebook,x,pinterest,strava' | split: ','
+  assign has_social = false
+  for network in networks
+    assign setting_key = 'social_' | append: network | append: '_link'
+    if settings[setting_key] != blank
+      assign has_social = true
+      break
+    endif
+  endfor
+-%}
+{%- if has_social -%}
+  <ul class="social-icons m-0 p-0 list-none flex flex-wrap gap-1 {{ class }}" role="list">
+    {%- for network in networks -%}
+      {%- assign setting_key = 'social_' | append: network | append: '_link' -%}
+      {%- assign social_url = settings[setting_key] -%}
+      {%- if social_url != blank -%}
+        {%- assign label_key = 'general.social.' | append: network -%}
+        {%- assign icon_file = 'icon-social-' | append: network | append: '.svg' -%}
+        <li>
+          <a href="{{ social_url | escape }}" class="social-icons__link inline-flex items-center justify-center size-11 text-current" target="_blank" rel="noopener">
+            <span class="inline-flex size-5" aria-hidden="true">{{- icon_file | inline_asset_content -}}</span>
+            <span class="sr-only">{{ label_key | t }}</span>
+          </a>
+        </li>
+      {%- endif -%}
+    {%- endfor -%}
+  </ul>
+{%- endif -%}

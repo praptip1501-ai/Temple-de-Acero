@@ -1,0 +1,33 @@
+/* Hero chapter. The scrim reaches solid Obsidian at the base so the next chapter continues the scene instead of starting a new one.
+   Entrance runs once on load; reduced motion and the theme's motion setting turn it off. */
+.hero__scrim {
+  background: linear-gradient(
+    to top,
+    var(--color-surface) 0%,
+    color-mix(in srgb, var(--color-surface) var(--hero-scrim, 70%), transparent) 18%,
+    color-mix(in srgb, var(--color-surface) calc(var(--hero-scrim, 70%) * 0.5), transparent) 55%,
+    transparent 100%
+  );
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-motion='on'] .hero__reveal {
+    animation: hero-rise 900ms var(--ease-ui, cubic-bezier(0.16, 1, 0.3, 1)) both;
+  }
+
+  html[data-motion='on'] .hero__reveal:nth-child(2) { animation-delay: 80ms; }
+  html[data-motion='on'] .hero__reveal:nth-child(3) { animation-delay: 160ms; }
+  html[data-motion='on'] .hero__reveal:nth-child(4) { animation-delay: 240ms; }
+}
+
+/* Opacity starts above zero so the heading still counts as painted content for LCP. */
+@keyframes hero-rise {
+  from {
+    opacity: 0.01;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

@@ -1,0 +1,339 @@
+{%- comment -%}
+  Footer: the night end of the training day. Obsidian by default. A row of merchant blocks (brand with social links,
+  link menus, newsletter sign-up, free text) sits over the store name set as a full-width wordmark, then a ruled base
+  line with country and language selectors, payment icons, policy links, copyright and the platform link.
+  Offscreen rendering can be skipped; the intrinsic size hint reserves space until the real height is known.
+{%- endcomment -%}
+{%- assign scheme = section.settings.color_scheme.id | default: 'scheme-1' -%}
+
+{{ 'section-footer.css' | asset_url | stylesheet_tag }}
+
+<footer class="site-footer chapter color-{{ scheme }} border-t border-[var(--scheme-border)] [content-visibility:auto] [contain-intrinsic-block-size:auto_720px]">
+  <div class="max-w-page mx-auto px-margin pt-14 md:pt-20 lg:pt-28 pb-8">
+    {%- if section.blocks.size > 0 -%}
+      <div class="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-12 md:gap-x-8 md:gap-y-12 lg:gap-10 pb-10 md:pb-14 lg:pb-20">
+        {%- for block in section.blocks -%}
+          {%- case block.type -%}
+            {%- when 'brand' -%}
+              <div class="col-span-2 md:col-span-6 lg:col-span-4 flex flex-col gap-6" {{ block.shopify_attributes }}>
+                {%- assign brand_logo = block.settings.logo | default: shop.brand.logo -%}
+                {%- if brand_logo != blank -%}
+                  {%- assign brand_height = block.settings.logo_height | default: 48 -%}
+                  {%- assign brand_width = brand_logo.width | times: brand_height | divided_by: brand_logo.height -%}
+                  {%- assign brand_alt = brand_logo.alt | default: shop.name -%}
+                  {{ brand_logo | image_url: height: 192 | image_tag: height: brand_height, width: brand_width, alt: brand_alt, loading: 'lazy', class: 'block w-auto' }}
+                {%- endif -%}
+                {%- if block.settings.text != blank -%}
+                  <div class="max-w-sm text-base text-[var(--scheme-muted)] text-pretty [&_p]:m-0 [&_a]:text-current">{{ block.settings.text }}</div>
+                {%- endif -%}
+                {%- if block.settings.show_social -%}
+                  {% render 'social-icons', class: '-ms-3' %}
+                {%- endif -%}
+              </div>
+
+            {%- when 'menu' -%}
+              {%- assign footer_menu = block.settings.menu -%}
+              <nav class="md:col-span-3 lg:col-span-2 flex flex-col gap-2 lg:gap-5" aria-labelledby="footer-menu-{{ block.id }}" {{ block.shopify_attributes }}>
+                <h2 id="footer-menu-{{ block.id }}" class="m-0 text-xs uppercase tracking-[0.2em] text-[var(--scheme-muted)]">
+                  {{- block.settings.heading | default: footer_menu.title | escape -}}
+                </h2>
+                {%- if footer_menu.links.size > 0 -%}
+                  <ul class="m-0 p-0 list-none flex flex-col" role="list">
+                    {%- for link in footer_menu.links -%}
+                      <li>
+                        <a href="{{ link.url }}" class="footer-link inline-flex items-center min-h-11 text-base text-current no-underline" {% if link.current %} aria-current="page"{% endif %} >{{ link.title | escape }}</a>
+                      </li>
+                    {%- endfor -%}
+                  </ul>
+                {%- endif -%}
+              </nav>
+
+            {%- when 'newsletter' -%}
+              {%- comment -%} The homepage closes on its own sign-up chapter, so the footer can skip its form there. {%- endcomment -%}
+              {%- if section.settings.hide_newsletter_on_home and template.name == 'index' -%}{%- continue -%}{%- endif -%}
+              <div class="col-span-2 md:col-span-12 lg:col-span-4 flex flex-col gap-5" {{ block.shopify_attributes }}>
+                <h2 class="m-0 font-heading text-3xl md:text-4xl leading-[1] tracking-tight text-balance">{{ block.settings.heading | escape }}</h2>
+                {%- if block.settings.text != blank -%}
+                  <div class="max-w-sm text-base text-[var(--scheme-muted)] text-pretty [&_p]:m-0">{{ block.settings.text }}</div>
+                {%- endif -%}
+                {%- assign newsletter_form_id = 'footer-newsletter-' | append: block.id -%}
+                {%- form 'customer', id: newsletter_form_id, class: 'flex flex-col gap-3 md:max-w-xl lg:max-w-none' -%}
+                  <input type="hidden" name="contact[tags]" value="newsletter">
+                  {%- if form.posted_successfully? -%}
+                    <p class="m-0 text-base font-medium" role="status" tabindex="-1" autofocus>{{ 'newsletter.success' | t }}</p>
+                  {%- else -%}
+                    <div class="footer-field flex items-stretch border-b-2 border-current">
+                      <label for="{{ newsletter_form_id }}-email" class="sr-only">{{ 'newsletter.label' | t }}</label>
+                      <input
+                        type="email"
+                        name="contact[email]"
+                        id="{{ newsletter_form_id }}-email"
+                        value="{{ form.email | escape }}"
+                        placeholder="{{ 'newsletter.label' | t | escape }}"
+                        autocomplete="email"
+                        autocapitalize="off"
+                        spellcheck="false"
+                        required
+                        aria-required="true"
+                        class="footer-input outline-none focus:outline-none focus-visible:outline-none flex-1 min-w-0 h-12 px-0 bg-transparent text-current border-0 rounded-none text-base placeholder:text-[var(--scheme-muted)]"
+                        {% if form.errors %}aria-invalid="true" aria-describedby="{{ newsletter_form_id }}-error"{% endif %}
+                      >
+                      <button type="submit" class="footer-submit inline-flex items-center gap-3 h-12 ps-4 bg-transparent border-0 text-current text-sm font-semibold uppercase tracking-[0.16em] cursor-pointer">
+                        {{ 'newsletter.submit' | t }}
+                        <span class="inline-flex rtl:-scale-x-100" aria-hidden="true">{%- render 'icon-line-arrow', length: 28 -%}</span>
+                      </button>
+                    </div>
+                    {%- if form.errors -%}
+                      <p id="{{ newsletter_form_id }}-error" class="m-0 text-sm font-medium" role="alert">{{ form.errors.translated_fields.email | escape }} {{ form.errors.messages.email | escape }}</p>
+                    {%- endif -%}
+                    <p class="m-0 text-xs text-[var(--scheme-muted)]">{{ 'newsletter.consent' | t }}</p>
+                  {%- endif -%}
+                {%- endform -%}
+              </div>
+
+            {%- when 'text' -%}
+              <div class="col-span-2 md:col-span-6 lg:col-span-3 flex flex-col gap-3 lg:gap-5" {{ block.shopify_attributes }}>
+                {%- if block.settings.heading != blank -%}
+                  <h2 class="m-0 text-xs uppercase tracking-[0.2em] text-[var(--scheme-muted)]">{{ block.settings.heading | escape }}</h2>
+                {%- endif -%}
+                <div class="text-base text-pretty [&_p]:m-0 [&_p+p]:mt-3 [&_a]:text-current">{{ block.settings.text }}</div>
+              </div>
+          {%- endcase -%}
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+    {%- if section.settings.show_wordmark -%}
+      {%- assign wordmark = section.settings.wordmark_text | strip | default: shop.name -%}
+      {%- assign wordmark_letters = wordmark | split: '' -%}
+      {%- comment -%} Each letter is its own span so s-wordmark-reveal can stagger them in; --i sets each letter's delay. {%- endcomment -%}
+      <s-wordmark-reveal>
+        <p style="--chars: {{ wordmark.size }};" class="site-footer__wordmark m-0 font-heading leading-[0.8] tracking-[-0.045em] uppercase whitespace-nowrap overflow-hidden" aria-hidden="true">
+          {%- for letter in wordmark_letters -%}
+            <span class="site-footer__letter" style="--i: {{ forloop.index0 }};">{% if letter == ' ' %}&nbsp;{% else %}{{ letter | escape }}{% endif %}</span>
+          {%- endfor -%}
+        </p>
+      </s-wordmark-reveal>
+      <script type="module" src="{{ 's-wordmark-reveal.js' | asset_url }}"></script>
+    {%- endif -%}
+
+    <div class="mt-10 pt-6 border-t border-[var(--scheme-border)] flex flex-col gap-6 lg:flex-row lg:flex-wrap lg:items-center lg:justify-between text-xs text-[var(--scheme-muted)]">
+      {%- if section.settings.show_localization -%}
+        {%- capture footer_localization_submit -%}
+          <button type="submit" class="footer-submit h-11 px-4 border border-current bg-transparent text-current text-xs font-medium cursor-pointer">{{ 'localization.update_language' | t }}</button>
+        {%- endcapture -%}
+        {% render 'localization-form', show_country: true, id: 'footer-localization', class: 'site-footer__localization', submit_button: footer_localization_submit %}
+      {%- endif -%}
+
+      {%- if shop.features.follow_on_shop? and section.settings.enable_follow_on_shop -%}
+        <div class="shrink-0">
+          {{ shop | login_button: action: 'follow' }}
+        </div>
+      {%- endif -%}
+
+      {%- if section.settings.show_payment_icons and shop.enabled_payment_types.size > 0 -%}
+        <div>
+          <h2 class="sr-only">{{ 'footer.payment_methods' | t }}</h2>
+          <ul class="m-0 p-0 list-none flex flex-wrap gap-2" role="list">
+            {%- for type in shop.enabled_payment_types -%}
+              <li>{{ type | payment_type_svg_tag: class: 'site-footer__payment block h-6 w-auto' }}</li>
+            {%- endfor -%}
+          </ul>
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="mt-6 flex flex-col gap-3 text-xs text-[var(--scheme-muted)] md:flex-row md:flex-wrap md:items-center md:justify-between">
+      {%- assign copyright_name = section.settings.wordmark_text | strip | default: shop.name -%}
+      <p class="m-0">&copy; {{ 'now' | date: '%Y' }} {{ copyright_name | escape }}</p>
+
+      {%- if section.settings.show_policies and shop.policies.size > 0 -%}
+        <nav aria-label="{{ 'footer.policies' | t | escape }}">
+          <ul class="m-0 p-0 list-none flex flex-wrap gap-x-5" role="list">
+            {%- for policy in shop.policies -%}
+              {%- if policy != blank -%}
+                <li><a href="{{ policy.url }}" class="footer-link inline-flex items-center min-h-11 text-current no-underline">{{ policy.title | escape }}</a></li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+        </nav>
+      {%- endif -%}
+
+      <p class="m-0 [&_a]:text-current [&_a]:no-underline">{{ powered_by_link }}</p>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "t:sections.footer.name",
+  "tag": "div",
+  "class": "section-footer",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.chapter.color_scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_wordmark",
+      "label": "t:sections.footer.show_wordmark",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "wordmark_text",
+      "label": "t:sections.footer.wordmark_text",
+      "info": "t:sections.footer.wordmark_text_info"
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_newsletter_on_home",
+      "label": "t:sections.footer.hide_newsletter_on_home",
+      "info": "t:sections.footer.hide_newsletter_on_home_info",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_localization",
+      "label": "t:sections.footer.show_localization",
+      "info": "t:sections.footer.show_localization_info",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_payment_icons",
+      "label": "t:sections.footer.show_payment_icons",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_policies",
+      "label": "t:sections.footer.show_policies",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_follow_on_shop",
+      "label": "t:sections.footer.enable_follow_on_shop",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "brand",
+      "name": "t:sections.footer.brand",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "logo",
+          "label": "t:sections.footer.logo",
+          "info": "t:sections.footer.logo_info"
+        },
+        {
+          "type": "range",
+          "id": "logo_height",
+          "label": "t:sections.footer.logo_height",
+          "min": 24,
+          "max": 120,
+          "step": 4,
+          "unit": "px",
+          "default": 48
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "t:sections.footer.text",
+          "default": "<p>Thoughtfully crafted essentials built for everyday clarity and lasting utility.</p>"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_social",
+          "label": "t:sections.footer.show_social",
+          "info": "t:sections.footer.show_social_info",
+          "default": true
+        }
+      ]
+    },
+    {
+      "type": "menu",
+      "name": "t:sections.footer.menu",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "t:sections.footer.heading",
+          "info": "t:sections.footer.menu_heading_info"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "t:sections.footer.menu",
+          "default": "footer"
+        }
+      ]
+    },
+    {
+      "type": "newsletter",
+      "name": "t:sections.footer.newsletter",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "t:sections.footer.heading",
+          "default": "Notes from the studio"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "t:sections.footer.text",
+          "default": "<p>New releases, restocks and journal updates. Unsubscribe any time.</p>"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "t:sections.footer.text_block",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "t:sections.footer.heading"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "t:sections.footer.text",
+          "default": "<p>Share your store hours, support details or a short note.</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.footer.name",
+      "blocks": [
+        {
+          "type": "brand"
+        },
+        {
+          "type": "menu"
+        },
+        {
+          "type": "newsletter"
+        }
+      ]
+    }
+  ],
+  "enabled_on": {
+    "groups": [
+      "footer"
+    ]
+  }
+}
+{% endschema %}

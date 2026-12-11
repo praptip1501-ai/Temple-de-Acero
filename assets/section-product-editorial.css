@@ -1,0 +1,26 @@
+/* In use: a bottom-weighted scrim keeps the caption legible over any photograph. */
+.editorial__scrim {
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--scheme-bg) calc(var(--editorial-overlay, 0.55) * 100%), transparent) 0%,
+    color-mix(in srgb, var(--scheme-bg) calc(var(--editorial-overlay, 0.55) * 60%), transparent) 45%,
+    transparent 100%
+  );
+}
+
+/* A slow drift against the scroll; the image is oversized just enough to never show an edge. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    html[data-motion='on'] .editorial__image {
+      scale: 1.08;
+      animation: editorial-drift linear both;
+      animation-timeline: view();
+      animation-range: cover;
+    }
+  }
+}
+
+@keyframes editorial-drift {
+  from { translate: 0 -3%; }
+  to { translate: 0 3%; }
+}

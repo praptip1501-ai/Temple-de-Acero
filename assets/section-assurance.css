@@ -1,0 +1,36 @@
+/* Assurance strip: hairline dividers between promises, like the ruled footer of a spec sheet. */
+.assurance__item + .assurance__item {
+  border-block-start: 1px solid var(--scheme-border);
+}
+
+@media (min-width: 640px) {
+  .assurance__item + .assurance__item {
+    border-block-start: 0;
+  }
+
+  .assurance__item:nth-child(2n) {
+    border-inline-start: 1px solid var(--scheme-border);
+  }
+
+  .assurance__item:nth-child(n + 3) {
+    border-block-start: 1px solid var(--scheme-border);
+  }
+}
+
+@media (min-width: 1024px) {
+  .assurance__item:nth-child(n + 3) {
+    border-block-start: 0;
+  }
+
+  .assurance__item + .assurance__item {
+    border-inline-start: 1px solid var(--scheme-border);
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .assurance__item:nth-child(2n + 1) { padding-inline-start: 0; }
+}
+
+@media (min-width: 1024px) {
+  .assurance__item:first-child { padding-inline-start: 0; }
+}

@@ -1,0 +1,739 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "settings": {
+    "motion": "Hareket",
+    "motion_enabled": "Animasyonları etkinleştir",
+    "motion_enabled_info": "Kayan bant ve giriş efektleri dahil tüm hareketi durdurmak için kapatın. Cihazından hareketin azaltılmasını isteyen ziyaretçiler hiçbir zaman animasyon görmez.",
+    "cart": "Sepet",
+    "free_shipping_threshold": "Ücretsiz kargo eşiği",
+    "free_shipping_threshold_info": "Mağazanızın para biriminde. Sepette bir ilerleme çubuğu gösterir. Gerçekten sunduğunuz bir ücretsiz kargo tutarına göre ayarlayın veya gizlemek için 0 bırakın.",
+    "cart_upsell": "Şununla iyi gider",
+    "cart_upsell_enabled": "Sepet çekmecesinde öneriler göster",
+    "cart_upsell_heading": "Başlık",
+    "cart_upsell_heading_info": "“Şununla iyi gider” kullanmak için boş bırakın.",
+    "cart_upsell_collection": "Önerilen ürünler",
+    "cart_upsell_collection_info": "Bu koleksiyondaki ürünler sepet çekmecesinde önerilir. Sepetteki ürünler atlanır.",
+    "cart_upsell_limit": "Gösterilecek ürün sayısı",
+    "social_media": "Sosyal medya",
+    "social_accounts": "Hesaplar",
+    "social_instagram": "Instagram",
+    "social_tiktok": "TikTok",
+    "social_youtube": "YouTube",
+    "social_facebook": "Facebook",
+    "social_x": "X (Twitter)",
+    "social_pinterest": "Pinterest",
+    "social_strava": "Strava",
+    "border_radius": "Kenarlık yarıçapı",
+    "colors": "Renkler",
+    "fonts": "Yazı tipleri",
+    "secondary_background": "İkincil arka plan",
+    "accent": "Vurgu",
+    "button_label": "Düğme etiketi",
+    "background_gradient": "Arka plan gradyanı"
+  },
+  "sections": {
+    "groups": {
+      "header": "Üst bilgi",
+      "footer": "Alt bilgi"
+    },
+    "header": {
+      "name": "Üst bilgi"
+    },
+    "footer": {
+      "name": "Alt bilgi",
+      "brand": "Marka",
+      "heading": "Başlık",
+      "logo": "Logo",
+      "logo_height": "Logo yüksekliği",
+      "logo_info": "Başka bir logo seçmezseniz marka ayarlarınızdaki logo kullanılır.",
+      "menu": "Menü",
+      "menu_heading_info": "Menü adını kullanmak için boş bırakın.",
+      "newsletter": "Bülten kaydı",
+      "show_localization": "Ülke ve dil seçicilerini göster",
+      "show_localization_info": "Seçiciler, birden fazla ülkede veya dilde satış yaptığınızda görünür.",
+      "show_payment_icons": "Ödeme simgelerini göster",
+      "show_policies": "Politika bağlantılarını göster",
+      "show_social": "Sosyal medya bağlantılarını göster",
+      "show_social_info": "Hesapları Tema ayarları > Sosyal medya bölümünden ekleyin.",
+      "show_wordmark": "Mağaza adını yazı logosu olarak göster",
+      "text": "Metin",
+      "text_block": "Metin",
+      "hide_newsletter_on_home": "Ana sayfada bülten kaydını gizle",
+      "hide_newsletter_on_home_info": "Ana sayfa zaten kendi kayıt bölümüyle bitiyorsa kullanın; böylece müşteriler iki değil, tek bir form görür.",
+      "wordmark_text": "Kelime işareti metni",
+      "wordmark_text_info": "Telif hakkı satırında da kullanılır. Mağaza adını kullanmak için boş bırakın.",
+      "enable_follow_on_shop": "Enable Follow on Shop"
+    },
+    "custom_liquid": {
+      "name": "Özel Liquid",
+      "liquid": "Liquid kodu",
+      "liquid_info": "Gelişmiş özelleştirmeler oluşturmak için uygulama kod parçacıkları veya başka Liquid kodu ekleyin.",
+      "padding": "Dikey dolgu",
+      "width": "Genişlik",
+      "width_page": "Sayfa genişliği",
+      "width_full": "Tam genişlik"
+    },
+    "chapter": {
+      "timestamp": "Zaman damgası",
+      "timestamp_info": "İsteğe bağlı günün saati, örneğin 05:30.",
+      "next_label": "Sonraki bölüm bağlantısı",
+      "next_label_info": "Aşağıdaki bölüme bağlanır. Gizlemek için boş bırakın.",
+      "color_scheme": "Renk şeması",
+      "scheme_obsidian": "Obsidyen",
+      "scheme_olive": "Koyu zeytin",
+      "scheme_chalk": "Tebeşir",
+      "scheme_citron": "Ağaç kavunu"
+    },
+    "hero": {
+      "name": "Hero",
+      "image": "Görsel",
+      "mobile_image": "Mobil görsel",
+      "mobile_image_info": "İsteğe bağlı. 750 px'den dar ekranlarda gösterilir.",
+      "height": "Yükseklik",
+      "height_medium": "Orta",
+      "height_large": "Büyük",
+      "height_full": "Tam ekran",
+      "overlay": "Kaplama opaklığı",
+      "content_position": "İçerik konumu",
+      "position_bottom_start": "Altta başta",
+      "position_center_start": "Ortada başta",
+      "position_bottom_center": "Altta ortada",
+      "heading": "Başlık",
+      "heading_size": "Başlık boyutu",
+      "size_large": "Büyük",
+      "size_extra_large": "Çok büyük",
+      "text": "Metin",
+      "button": "Düğme",
+      "button_label": "Etiket",
+      "button_link": "Bağlantı",
+      "button_style": "Stil",
+      "style_primary": "Birincil",
+      "style_secondary": "İkincil",
+      "button_label_1": "First button label",
+      "button_link_1": "First button link",
+      "button_label_2": "Second button label",
+      "button_link_2": "Second button link"
+    },
+    "ticker": {
+      "name": "Kayan bant",
+      "item": "Öğe",
+      "text": "Metin",
+      "link": "Bağlantı",
+      "speed": "Döngü süresi",
+      "speed_info": "Tam bir döngü için saniye. Daha yüksek değer daha yavaştır.",
+      "separator": "Ayırıcı",
+      "show_pause": "Duraklat düğmesini göster",
+      "show_pause_info": "Açık tutun: beş saniyeden uzun süre hareket eden her şeyin, erişilebilirlik yönergelerini karşılamak için bir duraklatma kontrolüne ihtiyacı vardır.",
+      "scheme_horizon": "Ufuk çizgisi"
+    },
+    "prime": {
+      "name": "Sabit görselli hikâye",
+      "image": "Görsel",
+      "image_position": "Görsel konumu",
+      "position_start": "Başlangıç",
+      "position_end": "Son",
+      "heading": "Başlık",
+      "intro": "Giriş",
+      "step": "Adım",
+      "step_label": "Etiket",
+      "step_heading": "Başlık",
+      "step_text": "Metin",
+      "button": "Düğme",
+      "button_label": "Etiket",
+      "button_link": "Bağlantı",
+      "step_image": "Üzerine gelindiğinde görsel",
+      "step_image_info": "Masaüstünde bu adımın üzerine gelindiğinde bölüm görselini değiştirir."
+    },
+    "quick_view": {
+      "name": "Hızlı bakış",
+      "show_vendor": "Satıcıyı göster",
+      "show_description": "Kısa açıklamayı göster"
+    },
+    "collection_goals": {
+      "name": "Hedef gezgini",
+      "eyebrow": "Etiket",
+      "show_count": "Ürün sayısını göster",
+      "show_all": "Tüm ürünler bağlantısını göster",
+      "goal": "Hedef",
+      "collection": "Koleksiyon",
+      "collection_info": "Kutucuk buraya bağlanır, siz seçmedikçe koleksiyonun görselini kullanır ve müşteriler göz atarken vurgulanır.",
+      "image": "Görsel",
+      "title": "Başlık",
+      "title_info": "Koleksiyon başlığını kullanmak için boş bırakın.",
+      "timestamp": "Günün saati",
+      "timestamp_info": "İsteğe bağlı, örneğin 06:00."
+    },
+    "goals": {
+      "name": "Hedefe göre alışveriş",
+      "heading": "Başlık",
+      "intro": "Giriş",
+      "goal": "Hedef",
+      "collection": "Koleksiyon",
+      "collection_info": "Kutucuk buraya bağlanır ve aşağıdan başka bir görsel seçmediğiniz sürece koleksiyonun görselini kullanır.",
+      "image": "Görsel",
+      "title": "Başlık",
+      "title_info": "Koleksiyon başlığını kullanmak için boş bırakın.",
+      "text": "Kısa açıklama",
+      "show_count": "Ürün sayısını göster"
+    },
+    "range": {
+      "name": "Ürün kaydırıcısı",
+      "heading": "Başlık",
+      "intro": "Giriş",
+      "collection": "Koleksiyon",
+      "collection_info": "Bu koleksiyonu kendi sıralamasıyla gösterir. Öne çıkan ürün bölümündeki ürünlerin aynısını göstermekten kaçının.",
+      "products_to_show": "Gösterilecek ürünler",
+      "show_vendor": "Satıcıyı göster",
+      "view_all": "Tümünü görüntüle bağlantı etiketi"
+    },
+    "spotlight": {
+      "name": "Öne çıkan ürün",
+      "product": "Ürün",
+      "image_position": "Görsel konumu",
+      "show_detail": "İkinci görseli detay eki olarak göster",
+      "heading": "Üst başlık",
+      "title": "Ürün başlığı",
+      "price": "Fiyat",
+      "variant_picker": "Varyasyon seçici",
+      "buy_buttons": "Satın alma düğmeleri",
+      "show_dynamic_checkout": "Dinamik ödeme düğmelerini göster",
+      "description": "Açıklama",
+      "text": "Metin",
+      "text_label": "Metin",
+      "spec": "Özellik satırı",
+      "spec_label": "Etiket",
+      "spec_value": "Değer",
+      "custom_liquid": "Özel Liquid",
+      "custom_liquid_label": "Liquid kodu",
+      "custom_liquid_info": "Uygulama kod parçacıkları veya başka Liquid kodu ekleyin."
+    },
+    "label": {
+      "name": "Besin değeri etiketi",
+      "heading": "Başlık",
+      "intro": "Giriş",
+      "serving": "Porsiyon satırı",
+      "column_ours": "İlk sütun başlığı",
+      "column_other": "İkinci sütun başlığı",
+      "show_other": "Karşılaştırma sütununu göster",
+      "row": "Satır",
+      "row_label": "Besin öğesi veya özellik",
+      "row_ours": "İlk sütun değeri",
+      "row_other": "İkinci sütun değeri",
+      "row_emphasis": "Bu satırı vurgula",
+      "footnote": "Dipnot",
+      "footnote_info": "Yalnızca doğrulayabileceğiniz değerleri gösterin."
+    },
+    "stacks": {
+      "name": "Ürün setleri",
+      "heading": "Başlık",
+      "intro": "Giriş",
+      "stack": "Set",
+      "stack_title": "Başlık",
+      "stack_text": "Açıklama",
+      "stack_products": "Ürünler",
+      "stack_products_info": "En fazla 3 ürün seçin.",
+      "show_total": "Toplam fiyatı göster"
+    },
+    "recover": {
+      "name": "Paralaks görsel",
+      "image": "Görsel",
+      "height": "Yükseklik",
+      "overlay": "Kaplama opaklığı",
+      "heading": "Başlık",
+      "text": "Metin",
+      "button": "Düğme",
+      "button_label": "Etiket",
+      "button_link": "Bağlantı"
+    },
+    "close": {
+      "name": "Kapanış bülteni",
+      "heading": "Başlık",
+      "text": "Metin",
+      "show_form": "Kayıt formunu göster",
+      "form_info": "Kayıt olanlar, e-posta pazarlama onayıyla müşteri listenize eklenir."
+    },
+    "main_product": {
+      "name": "Ürün bilgileri",
+      "media": "Medya",
+      "media_ratio": "Medya oranı",
+      "ratio_natural": "Doğal (kırpma yok)",
+      "ratio_portrait": "Dikey (4:5)",
+      "ratio_square": "Kare",
+      "media_numbers": "Medya numaralarını göster",
+      "enable_zoom": "Görsel yakınlaştırmayı etkinleştir",
+      "show_sticky": "Sabit sepete ekle çubuğunu göster",
+      "vendor": "Satıcı",
+      "title": "Başlık",
+      "eyebrow": "Ürün türünü başlığın üstünde göster",
+      "price": "Fiyat",
+      "show_tax": "Vergi notunu göster",
+      "show_installments": "Shop Pay Installments'ı göster",
+      "variant_picker": "Varyasyon seçici",
+      "picker_style": "Stil",
+      "style_swatch": "Renk örnekleri",
+      "style_buttons": "Düğmeler",
+      "style_dropdown": "Açılır menü",
+      "buy_buttons": "Satın alma düğmeleri",
+      "show_quantity": "Adet seçiciyi göster",
+      "show_dynamic_checkout": "Dinamik ödeme düğmelerini göster",
+      "show_gift_card_recipient": "Hediye kartı alıcı formunu göster",
+      "gift_info": "Müşterilerin hediye kartlarını seçilen bir tarihte başka birine göndermesini sağlar.",
+      "pickup": "Mağazadan teslim alma durumu",
+      "description": "Açıklama",
+      "nutrition": "Bilgi paneli",
+      "nutrition_heading": "Başlık",
+      "nutrition_serving": "Tablo notu",
+      "nutrition_rows": "Satırlar",
+      "nutrition_rows_info": "Her satıra bir öğe, Etiket | Değer biçiminde; besin değerleri, bakım bilgileri veya teknik özellikler için. Vurgulamak için satırı * ile başlatın. Ürüne özel değerler için bir meta alan bağlayın.",
+      "nutrition_footnote": "Dipnot",
+      "spec": "Özellik satırı",
+      "spec_label": "Etiket",
+      "spec_value": "Değer",
+      "collapsible": "Daraltılabilir satır",
+      "collapsible_heading": "Başlık",
+      "collapsible_content": "İçerik",
+      "collapsible_page": "Sayfa içeriği",
+      "collapsible_open": "Varsayılan olarak açık",
+      "text": "Metin",
+      "custom_liquid": "Özel Liquid",
+      "collapsible_policy": "Mağaza politikası",
+      "collapsible_policy_info": "Politikanın bir özetini ve bağlantısını gösterir. İçeriği olmadığında ve politika boş olduğunda satır gizlenir.",
+      "collapsible_policy_none": "Yok",
+      "collapsible_policy_shipping": "Kargo politikası",
+      "collapsible_policy_refund": "Para iadesi politikası",
+      "collapsible_policy_both": "Kargo ve para iadesi politikaları",
+      "media_layout": "Galeri düzeni",
+      "layout_thumbnails": "Küçük resimli kaydırıcı",
+      "layout_grid": "Yığılmış ızgara",
+      "thumbnail_position": "Küçük resim konumu",
+      "thumbnail_position_info": "Küçük resimli kaydırıcı düzeni için geçerlidir. Mobilde küçük resimler her zaman altta yer alır.",
+      "thumbs_below": "Görselin altında",
+      "thumbs_left": "Görselin solunda",
+      "info_style": "Ürün bilgisi stili",
+      "info_plain": "Sade",
+      "info_boxed": "Çerçeveli",
+      "style_cards": "Fotoğraflı kartlar",
+      "collapsible_placement": "Konum",
+      "collapsible_placement_info": "Galerinin altı seçeneği masaüstünde medyanın altında, mobilde ürün bilgilerinden sonra gösterilir.",
+      "placement_info": "Ürün bilgisi sütunu",
+      "placement_media": "Galerinin altı",
+      "corner_radius": "Köşe yarıçapı",
+      "corner_radius_info": "Görselleri, küçük resimleri, varyant kartlarını, videoları ve çerçeveli ürün bilgilerini yuvarlatır.",
+      "video_reel": "Video şeridi",
+      "reel_heading": "Başlık",
+      "reel_text": "Metin",
+      "reel_videos": "Videolar",
+      "reel_videos_info": "En fazla altı kısa video ekleyin. Dikey videolar en iyi sonucu verir.",
+      "reel_video": "Video",
+      "reel_video_1": "Video 1",
+      "reel_video_2": "Video 2",
+      "reel_video_3": "Video 3",
+      "reel_video_4": "Video 4",
+      "reel_video_5": "Video 5",
+      "reel_video_6": "Video 6"
+    },
+    "related": {
+      "name": "İlgili ürünler",
+      "heading": "Başlık",
+      "limit": "Gösterilecek ürünler",
+      "intent": "Öneri türü",
+      "intent_related": "İlgili",
+      "intent_complementary": "Tamamlayıcı",
+      "info": "Öneriler siparişlerinizden ve ürün ayrıntılarınızdan oluşturulur. Tamamlayıcı ürünler Search & Discovery uygulamasında ayarlanabilir."
+    },
+    "assurance": {
+      "name": "Güvence şeridi",
+      "label": "Erişilebilir etiket",
+      "label_info": "Bu şeridi adlandırmak için ekran okuyucular tarafından okunur.",
+      "promise": "Güvence",
+      "icon": "Simge",
+      "icon_none": "Yok",
+      "icon_truck": "Teslimat",
+      "icon_return": "İadeler",
+      "icon_lock": "Güvenli",
+      "icon_flask": "Test edildi",
+      "icon_leaf": "Doğal",
+      "icon_check": "Onay işareti",
+      "title": "Başlık",
+      "text": "Metin"
+    },
+    "formula": {
+      "name": "İçinde ne var",
+      "eyebrow": "Üst başlık",
+      "heading": "Başlık",
+      "heading_info": "Ürün başlığını kullanmak için boş bırakın.",
+      "intro": "Giriş",
+      "serving": "Tablo notu",
+      "serving_info": "Örneğin: Porsiyon başına (10 g) veya cm cinsinden ölçüler.",
+      "rows": "Satırlar",
+      "rows_info": "Her satıra bir öğe: Ad | Değer | Not; örneğin bir içerik ve dozu ya da bir malzeme ve oranı. Her ürünün kendi ayrıntılarını göstermesi için bir ürün alanı bağlayın. Boş olduğunda öğe blokları kullanılır.",
+      "ingredient": "Öğe",
+      "ingredient_name": "Ad",
+      "ingredient_dose": "Değer",
+      "ingredient_purpose": "Not"
+    },
+    "editorial": {
+      "name": "Kullanımda",
+      "image": "Görsel",
+      "image_info": "Her üründe farklı bir fotoğraf göstermek için bir ürün görseli alanı bağlayın. Boş olduğunda, üç veya daha fazla görseli varsa ürünün son görseli kullanılır.",
+      "height": "Yükseklik",
+      "height_medium": "Orta",
+      "height_large": "Büyük",
+      "height_full": "Tam ekran",
+      "overlay": "Kaplama yoğunluğu",
+      "eyebrow": "Üst başlık",
+      "heading": "Başlık",
+      "text": "Metin",
+      "color_scheme_info": "Kaplama ve metin renklerini belirler."
+    },
+    "timing": {
+      "name": "Gününüzde nereye uyar",
+      "eyebrow": "Üst başlık",
+      "heading": "Başlık",
+      "intro": "Giriş",
+      "lit_label": "Vurgu etiketi",
+      "hide_unmatched": "Hiçbir an eşleşmediğinde gizle",
+      "hide_unmatched_info": "Etiket veya vurguya göre hiçbir anla eşleşmeyen ürünlerde bölümü gizler.",
+      "moment": "An",
+      "time": "Saat",
+      "title": "Başlık",
+      "text": "Metin",
+      "tags": "Ürün etiketleri veya türleri",
+      "tags_info": "Virgülle ayrılmış. An, bu etiketlerden herhangi birine veya bu ürün türlerinden birine sahip ürünlerde vurgulanır.",
+      "highlight": "Her zaman vurgula"
+    },
+    "faq": {
+      "name": "Sorular",
+      "eyebrow": "Üst başlık",
+      "heading": "Başlık",
+      "contact_text": "İletişim metni",
+      "contact_label": "İletişim bağlantısı etiketi",
+      "contact_link": "İletişim bağlantısı",
+      "question": "Soru",
+      "answer": "Cevap",
+      "open": "Varsayılan olarak açık"
+    },
+    "main_collection": {
+      "name": "Koleksiyon",
+      "show_quick_actions": "Ürün kartlarında hızlı bakış ve sepete ekle göster",
+      "show_image": "Koleksiyon görselini göster",
+      "show_description": "Koleksiyon açıklamasını göster",
+      "grid": "Ürün ızgarası",
+      "products_per_page": "Sayfa başına ürün",
+      "columns_desktop": "Masaüstünde sütun sayısı",
+      "show_vendor": "Satıcıyı göster",
+      "filtering": "Filtreleme ve sıralama",
+      "enable_filtering": "Filtrelemeyi etkinleştir",
+      "enable_filtering_info": "Filtreleri Search & Discovery uygulamasında özelleştirin.",
+      "enable_sorting": "Sıralamayı etkinleştir",
+      "filter_style": "Masaüstü filtre stili",
+      "filter_style_info": "Masaüstünde kenar çubuğu ürünlerin yanında açılır ve ürünleri sağa kaydırır. Mobilde her zaman kayan panel kullanılır.",
+      "filter_style_sidebar": "Kenar çubuğu, kapalı başlar",
+      "filter_style_sidebar_open": "Kenar çubuğu, açık başlar",
+      "filter_style_drawer": "Kayan panel"
+    },
+    "main_search": {
+      "name": "Arama sonuçları",
+      "results_per_page": "Sayfa başına sonuç"
+    },
+    "main_cart": {
+      "name": "Sepet",
+      "show_accelerated": "Hızlı ödeme düğmelerini göster",
+      "show_note": "Sipariş notunu göster"
+    },
+    "main_blog": {
+      "name": "Blog",
+      "eyebrow": "Üst başlık",
+      "intro": "Giriş",
+      "show_tags": "Konu filtrelerini göster",
+      "feature_first": "En yeni yazıyı öne çıkar",
+      "articles_per_page": "Sayfa başına yazı",
+      "show_excerpt": "Alıntıyı göster",
+      "show_author": "Yazarı göster"
+    },
+    "main_article": {
+      "name": "Makale",
+      "show_image": "Öne çıkan görseli göster"
+    },
+    "main_page": {
+      "name": "Sayfa",
+      "eyebrow": "Üst başlık",
+      "width": "İçerik genişliği",
+      "width_narrow": "Okuma genişliği",
+      "width_wide": "Tam genişlik"
+    },
+    "main_contact": {
+      "name": "İletişim formu",
+      "show_phone": "Telefon alanını göster",
+      "show_order_number": "Sipariş numarası alanını göster",
+      "detail": "İletişim bilgisi",
+      "detail_label": "Etiket",
+      "detail_value": "Bilgi",
+      "image": "Görsel",
+      "char_limit": "Mesaj karakter sınırı",
+      "image_heading": "Görsel ifadesi",
+      "show_location": "Mağaza konumunu göster",
+      "show_store_email": "Mağaza e-postasını göster",
+      "show_topics": "Konu seçeneklerini göster"
+    },
+    "main_list_collections": {
+      "name": "Koleksiyon listesi",
+      "layout": "Düzen",
+      "layout_index": "Dizin",
+      "layout_grid": "Izgara",
+      "per_page": "Sayfa başına koleksiyon",
+      "layout_large": "Büyük",
+      "show_header": "Sayfa başlığını göster",
+      "show_header_info": "Bu listenin üzerinde bir banner bölümü olduğunda kapatın.",
+      "show_view_toggle": "Müşterilerin görünümü değiştirmesine izin ver",
+      "show_view_toggle_info": "Izgara, Liste ve Büyük düğmelerini gösterir. Müşterinin seçimi cihazında hatırlanır."
+    },
+    "main_404": {
+      "name": "404 sayfası",
+      "image": "Görsel"
+    },
+    "main_password": {
+      "name": "Şifre sayfası",
+      "logo": "Logo",
+      "logo_height": "Logo yüksekliği",
+      "image": "Görsel",
+      "image_info": "Büyük ekranlarda mesajın yanında gösterilir. Başka bir görsel seçmezseniz markanızın kapak görseli kullanılır."
+    },
+    "collections_banner": {
+      "eyebrow": "Üst başlık",
+      "heading": "Başlık",
+      "text": "Giriş",
+      "name": "Koleksiyonlar banner'ı"
+    },
+    "main_login": {
+      "name": "Customer login"
+    },
+    "main_register": {
+      "name": "Customer registration"
+    },
+    "main_account": {
+      "name": "Customer account"
+    },
+    "main_order": {
+      "name": "Customer order"
+    },
+    "main_addresses": {
+      "name": "Customer addresses"
+    },
+    "main_activate_account": {
+      "name": "Activate account"
+    },
+    "main_reset_password": {
+      "name": "Reset password"
+    }
+  },
+  "general": {
+    "background": "Arka plan",
+    "buttons": "Düğmeler",
+    "cards": "Kartlar",
+    "color": "Renk",
+    "collection": "Koleksiyon",
+    "default": "Varsayılan",
+    "forms": "Formlar",
+    "link": "Bağlantı",
+    "pill": "Hap",
+    "rounded": "Yuvarlak",
+    "sharp": "Keskin",
+    "size": "Boyut",
+    "small": "Küçük",
+    "style": "Stil",
+    "text_style": "Metin stili",
+    "transparent": "Şeffaf",
+    "video": "Video",
+    "alignment": "Hizalama",
+    "none": "Yok",
+    "medium": "Orta",
+    "large": "Büyük",
+    "corner_radius": "Köşe yarıçapı"
+  },
+  "variants": {
+    "typography_size": {
+      "2xl": "2XL",
+      "xl": "XL",
+      "l": "L",
+      "m": "M",
+      "s": "S"
+    },
+    "text_style": {
+      "display": "Görüntüleme",
+      "heading_xl": "Başlık XL",
+      "heading_lg": "Başlık LG",
+      "heading_md": "Başlık MD",
+      "heading_sm": "Başlık SM",
+      "body_lg": "Gövde LG",
+      "body": "Gövde",
+      "body_sm": "Gövde küçük",
+      "overline": "Üst çizgi"
+    },
+    "quantity_selector": {
+      "outlined": "Dış hatlı",
+      "filled": "Dolgulu"
+    },
+    "button": {
+      "custom": "Özel",
+      "outline": "Dış hat",
+      "plain": "Düz",
+      "primary": "Birincil",
+      "secondary": "İkincil"
+    },
+    "variant_picker": {
+      "style": {
+        "swatch": "Renk örneği",
+        "buttons": "Düğmeler",
+        "dropdown": "Açılır menü"
+      }
+    }
+  },
+  "blocks": {
+    "heading": "Başlık",
+    "overline": "Üst çizgi",
+    "button": "Düğme",
+    "container": "Kapsayıcı",
+    "container_settings": {
+      "fill": "Dolgu",
+      "fill_info": "Otomatik, mevcut arka planı korur.",
+      "fill_automatic": "Otomatik",
+      "background_image": "Arka plan görseli",
+      "padding": "İç boşluk",
+      "padding_small": "Küçük",
+      "padding_medium": "Orta",
+      "padding_large": "Büyük",
+      "padding_extra_large": "Ekstra büyük"
+    },
+    "featured_collection": "Öne çıkan koleksiyon",
+    "image": "Görsel",
+    "link": "Bağlantı",
+    "image_settings": {
+      "image": "Görsel",
+      "aspect_ratio": "Oran",
+      "auto": "Otomatik",
+      "square": "Kare",
+      "portrait": "Dikey"
+    },
+    "logo": "Logo",
+    "logo_settings": {
+      "image": "Logo görseli",
+      "image_info": "Bu yerleşim için özel logo görseli.",
+      "height_info": "Yalnızca özel boyut seçeneği seçildiğinde uygulanır.",
+      "size": "Boyut",
+      "size_small": "Küçük",
+      "size_medium": "Orta",
+      "size_large": "Büyük",
+      "size_custom": "Özel",
+      "height": "Logo yüksekliği"
+    },
+    "main_menu": "Ana menü",
+    "basic_menu": "Temel menü",
+    "header": "Üst bilgi",
+    "footer": "Alt bilgi",
+    "menu_settings": {
+      "menu": "Menü",
+      "menu_info": "Hangi gezinme menüsünün görüntüleneceğini seçin.",
+      "dropdown_color": "Açılır menü rengi",
+      "mega_menu": "Mega menü",
+      "mega_menu_info": "Tek düzey alt bağlantıya sahip menü öğeleri büyük yazı tipi ve önizleme görseliyle tam genişlikte bir panel açar. Daha derin menüler standart açılır menüyü korur."
+    },
+    "card": "Kart",
+    "product_card": "Ürün kartı",
+    "collection_card": "Koleksiyon kartı",
+    "article_card": "Makale kartı",
+    "text": "Metin",
+    "richtext": "Zengin metin",
+    "video": "Video",
+    "video_settings": {
+      "vimeo_id": "Vimeo kimliği",
+      "youtube_id": "YouTube kimliği",
+      "ratio": "Oran",
+      "ratio_auto": "Otomatik",
+      "ratio_square": "Kare",
+      "ratio_video": "Video (16:9)",
+      "ratio_portrait": "Dikey (3:4)",
+      "autoplay": "Otomatik oynatma",
+      "loop": "Döngü",
+      "muted": "Sessiz",
+      "plays_inline": "Satır içi oynatılır",
+      "pause_on_hover": "Üzerine gelindiğinde duraklat"
+    },
+    "pagination": "Sayfalara ayırma",
+    "predictive_search": "Tahmini arama",
+    "price": "Fiyat",
+    "quantity_selector": "Adet seçici",
+    "quantity_selector_settings": {
+      "button_color": "Düğme rengi"
+    },
+    "variant_picker_settings": {
+      "shape": "Şekil",
+      "shape_square": "Kare",
+      "shape_rounded": "Yuvarlak",
+      "shape_circle": "Daire"
+    },
+    "variant_picker": "Varyasyon seçici",
+    "gift_card": "Hediye kartı"
+  },
+  "typography": {
+    "primary_font": "Birincil yazı tipi",
+    "secondary_font": "İkincil yazı tipi"
+  },
+  "direction": {
+    "start": "Sol",
+    "center": "Orta",
+    "end": "Sağ"
+  },
+  "shopify_library": {
+    "blocks": {
+      "_quick_view": "Hızlı bakış",
+      "article_card": "Makale kartı",
+      "card": "Kart",
+      "collection_card": "Koleksiyon kartı",
+      "product_card": "Ürün kartı",
+      "_quick_add_settings": {
+        "primary": "Birincil",
+        "secondary": "İkincil",
+        "outline": "Dış hat",
+        "plain": "Düz",
+        "custom": "Özel",
+        "background_color": "Arka plan rengi",
+        "label": "Düğme etiketi",
+        "variant": "Düğme stili"
+      },
+      "_quick_view_settings": {
+        "primary": "Birincil",
+        "secondary": "İkincil",
+        "outline": "Dış hat",
+        "plain": "Düz",
+        "custom": "Özel",
+        "background_color": "Arka plan rengi",
+        "label": "Düğme etiketi",
+        "variant": "Düğme stili"
+      },
+      "_quick_add": "Hızlı ekle"
+    },
+    "direction": {
+      "center": "Orta",
+      "end": "Sağ",
+      "start": "Sol"
+    },
+    "general": {
+      "alignment": "Hizalama",
+      "color": "Renk",
+      "corner_radius": "Köşe yarıçapı",
+      "default": "Varsayılan",
+      "large": "Büyük",
+      "none": "Yok",
+      "rounded": "Yuvarlak"
+    }
+  }
+}

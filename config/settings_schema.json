@@ -1,0 +1,201 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Acero",
+    "theme_version": "1.0.0",
+    "theme_author": "Acero",
+    "theme_documentation_url": "https://example.com/acero/docs",
+    "theme_support_url": "https://example.com/acero/support"
+  },
+  {
+    "name": "t:settings.colors",
+    "settings": [
+      {
+        "type": "color_scheme_group",
+        "id": "color_schemes",
+        "definition": [
+          {
+            "type": "color",
+            "id": "background",
+            "label": "t:general.background",
+            "default": "#1D2422"
+          },
+          {
+            "type": "color_background",
+            "id": "background_gradient",
+            "label": "t:settings.background_gradient"
+          },
+          {
+            "type": "color",
+            "id": "secondary_background",
+            "label": "t:settings.secondary_background",
+            "default": "#343D34"
+          },
+          {
+            "type": "color",
+            "id": "text",
+            "label": "t:blocks.text",
+            "default": "#F0F0E7"
+          },
+          {
+            "type": "color",
+            "id": "accent",
+            "label": "t:settings.accent",
+            "default": "#CFD58A"
+          },
+          {
+            "type": "color",
+            "id": "button",
+            "label": "t:general.buttons",
+            "default": "#CFD58A"
+          },
+          {
+            "type": "color",
+            "id": "button_label",
+            "label": "t:settings.button_label",
+            "default": "#1D2422"
+          }
+        ],
+        "role": {
+          "text": "text",
+          "background": {
+            "solid": "background",
+            "gradient": "background_gradient"
+          },
+          "links": "accent",
+          "icons": "text",
+          "primary_button": "button",
+          "on_primary_button": "button_label",
+          "primary_button_border": "button",
+          "secondary_button": "secondary_background",
+          "on_secondary_button": "text",
+          "secondary_button_border": "text"
+        }
+      }
+    ]
+  },
+  {
+    "name": "t:settings.fonts",
+    "settings": [
+      {
+        "type": "font_picker",
+        "id": "type_primary_font",
+        "default": "archivo_n4",
+        "label": "t:typography.primary_font"
+      },
+      {
+        "type": "font_picker",
+        "id": "type_heading_font",
+        "default": "archivo_n8",
+        "label": "t:typography.secondary_font"
+      }
+    ]
+  },
+  {
+    "name": "t:settings.border_radius",
+    "settings": [
+      {
+        "type": "select",
+        "id": "border_radius_buttons",
+        "label": "t:general.buttons",
+        "default": "sharp",
+        "options": [
+          {
+            "value": "sharp",
+            "label": "t:general.sharp"
+          },
+          {
+            "value": "rounded",
+            "label": "t:general.rounded"
+          },
+          {
+            "value": "pill",
+            "label": "t:general.pill"
+          }
+        ]
+      },
+      {
+        "type": "select",
+        "id": "border_radius_cards",
+        "label": "t:general.cards",
+        "default": "sharp",
+        "options": [
+          {
+            "value": "sharp",
+            "label": "t:general.sharp"
+          },
+          {
+            "value": "rounded",
+            "label": "t:general.rounded"
+          },
+          {
+            "value": "pill",
+            "label": "t:general.pill"
+          }
+        ]
+      },
+      {
+        "type": "select",
+        "id": "border_radius_forms",
+        "label": "t:general.forms",
+        "default": "sharp",
+        "options": [
+          {
+            "value": "sharp",
+            "label": "t:general.sharp"
+          },
+          {
+            "value": "rounded",
+            "label": "t:general.rounded"
+          },
+          {
+            "value": "pill",
+            "label": "t:general.pill"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "t:settings.motion",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "animations_enabled",
+        "label": "t:settings.motion_enabled",
+        "info": "t:settings.motion_enabled_info",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "t:settings.cart",
+    "settings": [
+      {
+        "type": "number",
+        "id": "free_shipping_threshold",
+        "label": "t:settings.free_shipping_threshold",
+        "info": "t:settings.free_shipping_threshold_info",
+        "default": 0
+      },
+      { "type": "header", "content": "t:settings.cart_upsell" },
+      { "type": "checkbox", "id": "cart_upsell_enabled", "label": "t:settings.cart_upsell_enabled", "default": true },
+      { "type": "text", "id": "cart_upsell_heading", "label": "t:settings.cart_upsell_heading", "info": "t:settings.cart_upsell_heading_info" },
+      { "type": "collection", "id": "cart_upsell_collection", "label": "t:settings.cart_upsell_collection", "info": "t:settings.cart_upsell_collection_info" },
+      { "type": "range", "id": "cart_upsell_limit", "label": "t:settings.cart_upsell_limit", "min": 2, "max": 10, "step": 1, "default": 6 }
+    ]
+  },
+  {
+    "name": "t:settings.social_media",
+    "settings": [
+      { "type": "header", "content": "t:settings.social_accounts" },
+      { "type": "text", "id": "social_instagram_link", "label": "t:settings.social_instagram" },
+      { "type": "text", "id": "social_tiktok_link", "label": "t:settings.social_tiktok" },
+      { "type": "text", "id": "social_youtube_link", "label": "t:settings.social_youtube" },
+      { "type": "text", "id": "social_facebook_link", "label": "t:settings.social_facebook" },
+      { "type": "text", "id": "social_x_link", "label": "t:settings.social_x" },
+      { "type": "text", "id": "social_pinterest_link", "label": "t:settings.social_pinterest" },
+      { "type": "text", "id": "social_strava_link", "label": "t:settings.social_strava" }
+    ]
+  }
+]

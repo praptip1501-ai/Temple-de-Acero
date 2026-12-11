@@ -1,0 +1,739 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "settings": {
+    "motion": "Movimento",
+    "motion_enabled": "Ativar animações",
+    "motion_enabled_info": "Desative para interromper todo o movimento, incluindo o letreiro e os efeitos de entrada. Visitantes que pedem ao dispositivo para reduzir o movimento nunca veem animações.",
+    "cart": "Carrinho",
+    "free_shipping_threshold": "Limite para frete grátis",
+    "free_shipping_threshold_info": "Na moeda da sua loja. Mostra uma barra de progresso no carrinho. Use o valor de uma tarifa de frete grátis que você realmente oferece ou deixe 0 para ocultar.",
+    "cart_upsell": "Combina com",
+    "cart_upsell_enabled": "Mostrar sugestões na gaveta do carrinho",
+    "cart_upsell_heading": "Título",
+    "cart_upsell_heading_info": "Deixe em branco para usar “Combina com”.",
+    "cart_upsell_collection": "Produtos sugeridos",
+    "cart_upsell_collection_info": "Produtos desta coleção são sugeridos na gaveta do carrinho. Itens já no carrinho são ignorados.",
+    "cart_upsell_limit": "Produtos a mostrar",
+    "social_media": "Redes sociais",
+    "social_accounts": "Contas",
+    "social_instagram": "Instagram",
+    "social_tiktok": "TikTok",
+    "social_youtube": "YouTube",
+    "social_facebook": "Facebook",
+    "social_x": "X (Twitter)",
+    "social_pinterest": "Pinterest",
+    "social_strava": "Strava",
+    "border_radius": "Raio da borda",
+    "colors": "Cores",
+    "fonts": "Fontes",
+    "secondary_background": "Fundo secundário",
+    "accent": "Destaque",
+    "button_label": "Rótulo do botão",
+    "background_gradient": "Gradiente de fundo"
+  },
+  "sections": {
+    "groups": {
+      "header": "Cabeçalho",
+      "footer": "Rodapé"
+    },
+    "header": {
+      "name": "Cabeçalho"
+    },
+    "footer": {
+      "name": "Rodapé",
+      "brand": "Marca",
+      "heading": "Título",
+      "logo": "Logo",
+      "logo_height": "Altura do logo",
+      "logo_info": "Usa o logo das configurações da marca se nenhum outro for escolhido.",
+      "menu": "Menu",
+      "menu_heading_info": "Deixe em branco para usar o nome do menu.",
+      "newsletter": "Inscrição na newsletter",
+      "show_localization": "Mostrar seletores de país e idioma",
+      "show_localization_info": "Os seletores aparecem quando você vende em mais de um país ou idioma.",
+      "show_payment_icons": "Mostrar ícones de pagamento",
+      "show_policies": "Mostrar links das políticas",
+      "show_social": "Mostrar links das redes sociais",
+      "show_social_info": "Adicione contas em Configurações do tema > Redes sociais.",
+      "show_wordmark": "Mostrar o nome da loja como logotipo",
+      "text": "Texto",
+      "text_block": "Texto",
+      "hide_newsletter_on_home": "Ocultar inscrição na newsletter na página inicial",
+      "hide_newsletter_on_home_info": "Use quando a página inicial já termina com um capítulo próprio de inscrição, para que os clientes vejam só um formulário.",
+      "wordmark_text": "Texto do logotipo",
+      "wordmark_text_info": "Também usado na linha de direitos autorais. Deixe em branco para usar o nome da loja.",
+      "enable_follow_on_shop": "Enable Follow on Shop"
+    },
+    "custom_liquid": {
+      "name": "Liquid personalizado",
+      "liquid": "Código Liquid",
+      "liquid_info": "Adicione snippets de apps ou outro código Liquid para criar personalizações avançadas.",
+      "padding": "Espaçamento vertical",
+      "width": "Largura",
+      "width_page": "Largura da página",
+      "width_full": "Largura total"
+    },
+    "chapter": {
+      "timestamp": "Horário",
+      "timestamp_info": "Hora do dia opcional, como 05:30.",
+      "next_label": "Link do próximo capítulo",
+      "next_label_info": "Leva à seção abaixo. Deixe em branco para ocultar.",
+      "color_scheme": "Esquema de cores",
+      "scheme_obsidian": "Obsidiana",
+      "scheme_olive": "Oliva escuro",
+      "scheme_chalk": "Giz",
+      "scheme_citron": "Cidra"
+    },
+    "hero": {
+      "name": "Hero",
+      "image": "Imagem",
+      "mobile_image": "Imagem para dispositivos móveis",
+      "mobile_image_info": "Opcional. Exibida em telas com menos de 750 px de largura.",
+      "height": "Altura",
+      "height_medium": "Média",
+      "height_large": "Grande",
+      "height_full": "Tela cheia",
+      "overlay": "Opacidade da sobreposição",
+      "content_position": "Posição do conteúdo",
+      "position_bottom_start": "Embaixo no início",
+      "position_center_start": "No meio no início",
+      "position_bottom_center": "Embaixo no centro",
+      "heading": "Título",
+      "heading_size": "Tamanho do título",
+      "size_large": "Grande",
+      "size_extra_large": "Extragrande",
+      "text": "Texto",
+      "button": "Botão",
+      "button_label": "Rótulo",
+      "button_link": "Link",
+      "button_style": "Estilo",
+      "style_primary": "Principal",
+      "style_secondary": "Secundário",
+      "button_label_1": "First button label",
+      "button_link_1": "First button link",
+      "button_label_2": "Second button label",
+      "button_link_2": "Second button link"
+    },
+    "ticker": {
+      "name": "Letreiro",
+      "item": "Item",
+      "text": "Texto",
+      "link": "Link",
+      "speed": "Duração do ciclo",
+      "speed_info": "Segundos para um ciclo completo. Quanto maior, mais lento.",
+      "separator": "Separador",
+      "show_pause": "Mostrar botão de pausa",
+      "show_pause_info": "Mantenha ativado: tudo o que se move por mais de cinco segundos precisa de um controle de pausa para atender às diretrizes de acessibilidade.",
+      "scheme_horizon": "Linha do horizonte"
+    },
+    "prime": {
+      "name": "História com imagem fixa",
+      "image": "Imagem",
+      "image_position": "Posição da imagem",
+      "position_start": "Início",
+      "position_end": "Fim",
+      "heading": "Título",
+      "intro": "Introdução",
+      "step": "Etapa",
+      "step_label": "Rótulo",
+      "step_heading": "Título",
+      "step_text": "Texto",
+      "button": "Botão",
+      "button_label": "Rótulo",
+      "button_link": "Link",
+      "step_image": "Imagem ao passar o mouse",
+      "step_image_info": "Substitui a imagem da seção enquanto o cursor está sobre esta etapa no computador."
+    },
+    "quick_view": {
+      "name": "Visualização rápida",
+      "show_vendor": "Mostrar fornecedor",
+      "show_description": "Mostrar descrição curta"
+    },
+    "collection_goals": {
+      "name": "Navegador de objetivos",
+      "eyebrow": "Rótulo",
+      "show_count": "Mostrar contagem de produtos",
+      "show_all": "Mostrar link para todos os produtos",
+      "goal": "Objetivo",
+      "collection": "Coleção",
+      "collection_info": "O bloco leva até aqui, usa a imagem dela, a menos que você escolha outra, e fica destacado enquanto os clientes a navegam.",
+      "image": "Imagem",
+      "title": "Título",
+      "title_info": "Deixe em branco para usar o título da coleção.",
+      "timestamp": "Hora do dia",
+      "timestamp_info": "Opcional, como 06:00."
+    },
+    "goals": {
+      "name": "Comprar por objetivo",
+      "heading": "Título",
+      "intro": "Introdução",
+      "goal": "Objetivo",
+      "collection": "Coleção",
+      "collection_info": "O bloco leva até aqui e usa a imagem da coleção, a menos que você escolha uma abaixo.",
+      "image": "Imagem",
+      "title": "Título",
+      "title_info": "Deixe em branco para usar o título da coleção.",
+      "text": "Descrição curta",
+      "show_count": "Mostrar quantidade de produtos"
+    },
+    "range": {
+      "name": "Carrossel de produtos",
+      "heading": "Título",
+      "intro": "Introdução",
+      "collection": "Coleção",
+      "collection_info": "Mostra esta coleção na ordem dela. Evite destacar os mesmos produtos da seção Produto em destaque.",
+      "products_to_show": "Produtos a exibir",
+      "show_vendor": "Mostrar fornecedor",
+      "view_all": "Rótulo do link Ver tudo"
+    },
+    "spotlight": {
+      "name": "Produto em destaque",
+      "product": "Produto",
+      "image_position": "Posição da imagem",
+      "show_detail": "Mostrar a segunda imagem como detalhe inserido",
+      "heading": "Sobretítulo",
+      "title": "Título do produto",
+      "price": "Preço",
+      "variant_picker": "Seletor de variantes",
+      "buy_buttons": "Botões de compra",
+      "show_dynamic_checkout": "Mostrar botões de checkout dinâmico",
+      "description": "Descrição",
+      "text": "Texto",
+      "text_label": "Texto",
+      "spec": "Linha de especificação",
+      "spec_label": "Rótulo",
+      "spec_value": "Valor",
+      "custom_liquid": "Liquid personalizado",
+      "custom_liquid_label": "Código Liquid",
+      "custom_liquid_info": "Adicione snippets de apps ou outro código Liquid."
+    },
+    "label": {
+      "name": "Tabela nutricional",
+      "heading": "Título",
+      "intro": "Introdução",
+      "serving": "Linha da porção",
+      "column_ours": "Título da primeira coluna",
+      "column_other": "Título da segunda coluna",
+      "show_other": "Mostrar coluna de comparação",
+      "row": "Linha",
+      "row_label": "Nutriente ou atributo",
+      "row_ours": "Valor da primeira coluna",
+      "row_other": "Valor da segunda coluna",
+      "row_emphasis": "Destacar esta linha",
+      "footnote": "Nota de rodapé",
+      "footnote_info": "Mostre apenas valores que você pode comprovar."
+    },
+    "stacks": {
+      "name": "Kits de produtos",
+      "heading": "Título",
+      "intro": "Introdução",
+      "stack": "Kit",
+      "stack_title": "Título",
+      "stack_text": "Descrição",
+      "stack_products": "Produtos",
+      "stack_products_info": "Escolha até 3 produtos.",
+      "show_total": "Mostrar preço combinado"
+    },
+    "recover": {
+      "name": "Imagem com paralaxe",
+      "image": "Imagem",
+      "height": "Altura",
+      "overlay": "Opacidade da sobreposição",
+      "heading": "Título",
+      "text": "Texto",
+      "button": "Botão",
+      "button_label": "Rótulo",
+      "button_link": "Link"
+    },
+    "close": {
+      "name": "Encerramento com newsletter",
+      "heading": "Título",
+      "text": "Texto",
+      "show_form": "Mostrar formulário de inscrição",
+      "form_info": "As inscrições são adicionadas à sua lista de clientes com consentimento para marketing por e-mail."
+    },
+    "main_product": {
+      "name": "Informações do produto",
+      "media": "Mídia",
+      "media_ratio": "Proporção da mídia",
+      "ratio_natural": "Natural (sem corte)",
+      "ratio_portrait": "Retrato (4:5)",
+      "ratio_square": "Quadrada",
+      "media_numbers": "Mostrar numeração da mídia",
+      "enable_zoom": "Ativar zoom da imagem",
+      "show_sticky": "Mostrar barra fixa de adicionar ao carrinho",
+      "vendor": "Fornecedor",
+      "title": "Título",
+      "eyebrow": "Mostrar tipo de produto acima do título",
+      "price": "Preço",
+      "show_tax": "Mostrar aviso de tributos",
+      "show_installments": "Mostrar Shop Pay Installments",
+      "variant_picker": "Seletor de variantes",
+      "picker_style": "Estilo",
+      "style_swatch": "Amostras",
+      "style_buttons": "Botões",
+      "style_dropdown": "Menu suspenso",
+      "buy_buttons": "Botões de compra",
+      "show_quantity": "Mostrar seletor de quantidade",
+      "show_dynamic_checkout": "Mostrar botões de checkout dinâmico",
+      "show_gift_card_recipient": "Mostrar formulário do destinatário do cartão-presente",
+      "gift_info": "Permite que os clientes enviem cartões-presente a outra pessoa em uma data escolhida.",
+      "pickup": "Disponibilidade de retirada",
+      "description": "Descrição",
+      "nutrition": "Painel de informações",
+      "nutrition_heading": "Título",
+      "nutrition_serving": "Observação da tabela",
+      "nutrition_rows": "Linhas",
+      "nutrition_rows_info": "Uma linha por item no formato Rótulo | Valor, para informações nutricionais, cuidados ou especificações. Comece uma linha com * para destacá-la. Conecte um metacampo para valores específicos de cada produto.",
+      "nutrition_footnote": "Nota de rodapé",
+      "spec": "Linha de especificação",
+      "spec_label": "Rótulo",
+      "spec_value": "Valor",
+      "collapsible": "Linha recolhível",
+      "collapsible_heading": "Título",
+      "collapsible_content": "Conteúdo",
+      "collapsible_page": "Conteúdo da página",
+      "collapsible_open": "Aberta por padrão",
+      "text": "Texto",
+      "custom_liquid": "Liquid personalizado",
+      "collapsible_policy": "Política da loja",
+      "collapsible_policy_info": "Mostra um resumo da política com um link para ela. A linha fica oculta quando não tem conteúdo e a política está vazia.",
+      "collapsible_policy_none": "Nenhuma",
+      "collapsible_policy_shipping": "Política de frete",
+      "collapsible_policy_refund": "Política de reembolso",
+      "collapsible_policy_both": "Políticas de frete e reembolso",
+      "media_layout": "Layout da galeria",
+      "layout_thumbnails": "Carrossel com miniaturas",
+      "layout_grid": "Grade empilhada",
+      "thumbnail_position": "Posição das miniaturas",
+      "thumbnail_position_info": "Aplica-se ao layout de carrossel com miniaturas. No celular, as miniaturas sempre ficam abaixo.",
+      "thumbs_below": "Abaixo da imagem",
+      "thumbs_left": "À esquerda da imagem",
+      "info_style": "Estilo das informações do produto",
+      "info_plain": "Simples",
+      "info_boxed": "Em caixa",
+      "style_cards": "Cartões com foto",
+      "collapsible_placement": "Posição",
+      "collapsible_placement_info": "Abaixo da galeria aparece sob a mídia no computador e depois das informações do produto no celular.",
+      "placement_info": "Coluna de informações do produto",
+      "placement_media": "Abaixo da galeria",
+      "corner_radius": "Raio dos cantos",
+      "corner_radius_info": "Arredonda imagens, miniaturas, cartões de variantes, vídeos e as informações do produto em caixa.",
+      "video_reel": "Faixa de vídeos",
+      "reel_heading": "Título",
+      "reel_text": "Texto",
+      "reel_videos": "Vídeos",
+      "reel_videos_info": "Adicione até seis vídeos curtos. Vídeos na vertical funcionam melhor.",
+      "reel_video": "Vídeo",
+      "reel_video_1": "Video 1",
+      "reel_video_2": "Video 2",
+      "reel_video_3": "Video 3",
+      "reel_video_4": "Video 4",
+      "reel_video_5": "Video 5",
+      "reel_video_6": "Video 6"
+    },
+    "related": {
+      "name": "Produtos relacionados",
+      "heading": "Título",
+      "limit": "Produtos a exibir",
+      "intent": "Tipo de recomendação",
+      "intent_related": "Relacionados",
+      "intent_complementary": "Complementares",
+      "info": "As recomendações são geradas com base nos seus pedidos e nos detalhes dos produtos. Os produtos complementares podem ser definidos no app Search & Discovery."
+    },
+    "assurance": {
+      "name": "Faixa de garantias",
+      "label": "Rótulo acessível",
+      "label_info": "Lido por leitores de tela para nomear esta faixa.",
+      "promise": "Garantia",
+      "icon": "Ícone",
+      "icon_none": "Nenhum",
+      "icon_truck": "Entrega",
+      "icon_return": "Devoluções",
+      "icon_lock": "Seguro",
+      "icon_flask": "Testado",
+      "icon_leaf": "Natural",
+      "icon_check": "Marca de seleção",
+      "title": "Título",
+      "text": "Texto"
+    },
+    "formula": {
+      "name": "O que tem dentro",
+      "eyebrow": "Sobretítulo",
+      "heading": "Título",
+      "heading_info": "Deixe vazio para usar o título do produto.",
+      "intro": "Introdução",
+      "serving": "Observação da tabela",
+      "serving_info": "Por exemplo: Por porção (10 g) ou Medidas em cm.",
+      "rows": "Linhas",
+      "rows_info": "Um item por linha: Nome | Valor | Observação, como um ingrediente e sua dose ou um material e sua proporção. Conecte um campo do produto para que cada produto mostre os próprios detalhes. Se estiver vazio, os blocos de itens serão usados.",
+      "ingredient": "Item",
+      "ingredient_name": "Nome",
+      "ingredient_dose": "Valor",
+      "ingredient_purpose": "Observação"
+    },
+    "editorial": {
+      "name": "Em uso",
+      "image": "Imagem",
+      "image_info": "Conecte um campo de imagem do produto para mostrar uma foto diferente em cada produto. Se estiver vazio, a última imagem do produto será usada caso ele tenha três ou mais.",
+      "height": "Altura",
+      "height_medium": "Média",
+      "height_large": "Grande",
+      "height_full": "Tela cheia",
+      "overlay": "Intensidade da sobreposição",
+      "eyebrow": "Sobretítulo",
+      "heading": "Título",
+      "text": "Texto",
+      "color_scheme_info": "Define as cores da sobreposição e do texto."
+    },
+    "timing": {
+      "name": "Onde se encaixa no seu dia",
+      "eyebrow": "Sobretítulo",
+      "heading": "Título",
+      "intro": "Introdução",
+      "lit_label": "Rótulo de destaque",
+      "hide_unmatched": "Ocultar quando nenhum momento corresponder",
+      "hide_unmatched_info": "Oculta a seção em produtos que não correspondem a nenhum momento por tag ou destaque.",
+      "moment": "Momento",
+      "time": "Horário",
+      "title": "Título",
+      "text": "Texto",
+      "tags": "Tags ou tipos de produto",
+      "tags_info": "Separados por vírgula. O momento é destacado em produtos com qualquer uma dessas tags ou com um desses tipos de produto.",
+      "highlight": "Sempre destacar"
+    },
+    "faq": {
+      "name": "Perguntas",
+      "eyebrow": "Sobretítulo",
+      "heading": "Título",
+      "contact_text": "Texto de contato",
+      "contact_label": "Rótulo do link de contato",
+      "contact_link": "Link de contato",
+      "question": "Pergunta",
+      "answer": "Resposta",
+      "open": "Aberta por padrão"
+    },
+    "main_collection": {
+      "name": "Coleção",
+      "show_quick_actions": "Mostrar visualização rápida e adicionar ao carrinho nos cards de produto",
+      "show_image": "Mostrar imagem da coleção",
+      "show_description": "Mostrar descrição da coleção",
+      "grid": "Grade de produtos",
+      "products_per_page": "Produtos por página",
+      "columns_desktop": "Colunas no desktop",
+      "show_vendor": "Mostrar fornecedor",
+      "filtering": "Filtragem e ordenação",
+      "enable_filtering": "Ativar filtragem",
+      "enable_filtering_info": "Personalize os filtros no app Search & Discovery.",
+      "enable_sorting": "Ativar ordenação",
+      "filter_style": "Estilo do filtro no computador",
+      "filter_style_info": "No computador, a barra lateral abre ao lado dos produtos e os move para a direita. No celular, o painel deslizante é sempre usado.",
+      "filter_style_sidebar": "Barra lateral, começa fechada",
+      "filter_style_sidebar_open": "Barra lateral, começa aberta",
+      "filter_style_drawer": "Painel deslizante"
+    },
+    "main_search": {
+      "name": "Resultados da pesquisa",
+      "results_per_page": "Resultados por página"
+    },
+    "main_cart": {
+      "name": "Carrinho",
+      "show_accelerated": "Mostrar botões de checkout acelerado",
+      "show_note": "Mostrar observação do pedido"
+    },
+    "main_blog": {
+      "name": "Blog",
+      "eyebrow": "Sobretítulo",
+      "intro": "Introdução",
+      "show_tags": "Mostrar filtros por tema",
+      "feature_first": "Destacar a história mais recente",
+      "articles_per_page": "Histórias por página",
+      "show_excerpt": "Mostrar resumo",
+      "show_author": "Mostrar autor"
+    },
+    "main_article": {
+      "name": "Artigo",
+      "show_image": "Mostrar imagem em destaque"
+    },
+    "main_page": {
+      "name": "Página",
+      "eyebrow": "Sobretítulo",
+      "width": "Largura do conteúdo",
+      "width_narrow": "Largura de leitura",
+      "width_wide": "Largura total"
+    },
+    "main_contact": {
+      "name": "Formulário de contato",
+      "show_phone": "Mostrar campo de telefone",
+      "show_order_number": "Mostrar campo de número do pedido",
+      "detail": "Informação de contato",
+      "detail_label": "Rótulo",
+      "detail_value": "Detalhe",
+      "image": "Imagem",
+      "char_limit": "Limite de caracteres da mensagem",
+      "image_heading": "Frase da imagem",
+      "show_location": "Mostrar localização da loja",
+      "show_store_email": "Mostrar e-mail da loja",
+      "show_topics": "Mostrar opções de assunto"
+    },
+    "main_list_collections": {
+      "name": "Lista de coleções",
+      "layout": "Layout",
+      "layout_index": "Índice",
+      "layout_grid": "Grade",
+      "per_page": "Coleções por página",
+      "layout_large": "Grande",
+      "show_header": "Mostrar título da página",
+      "show_header_info": "Desative quando uma seção de banner estiver acima desta lista.",
+      "show_view_toggle": "Permitir que os clientes alternem visualizações",
+      "show_view_toggle_info": "Mostra os botões Grade, Lista e Grande. A escolha do cliente fica salva no dispositivo."
+    },
+    "main_404": {
+      "name": "Página 404",
+      "image": "Imagem"
+    },
+    "main_password": {
+      "name": "Página de senha",
+      "logo": "Logo",
+      "logo_height": "Altura do logo",
+      "image": "Imagem",
+      "image_info": "Exibida ao lado da mensagem em telas grandes. Usa a imagem de capa da marca se nenhuma outra for escolhida."
+    },
+    "collections_banner": {
+      "eyebrow": "Sobretítulo",
+      "heading": "Título",
+      "text": "Introdução",
+      "name": "Banner de coleções"
+    },
+    "main_login": {
+      "name": "Customer login"
+    },
+    "main_register": {
+      "name": "Customer registration"
+    },
+    "main_account": {
+      "name": "Customer account"
+    },
+    "main_order": {
+      "name": "Customer order"
+    },
+    "main_addresses": {
+      "name": "Customer addresses"
+    },
+    "main_activate_account": {
+      "name": "Activate account"
+    },
+    "main_reset_password": {
+      "name": "Reset password"
+    }
+  },
+  "general": {
+    "background": "Plano de fundo",
+    "buttons": "Botões",
+    "cards": "Cartões",
+    "color": "Cor",
+    "collection": "Coleção",
+    "default": "Padrão",
+    "forms": "Formulários",
+    "link": "Link",
+    "pill": "Pílula",
+    "rounded": "Arredondado",
+    "sharp": "Reto",
+    "size": "Tamanho",
+    "small": "Pequeno",
+    "style": "Estilo",
+    "text_style": "Estilo do texto",
+    "transparent": "Transparente",
+    "video": "Vídeo",
+    "alignment": "Alinhamento",
+    "none": "Nenhum",
+    "medium": "Médio",
+    "large": "Grande",
+    "corner_radius": "Raio do canto"
+  },
+  "variants": {
+    "typography_size": {
+      "2xl": "2XL",
+      "xl": "XL",
+      "l": "L",
+      "m": "M",
+      "s": "S"
+    },
+    "text_style": {
+      "display": "Exibição",
+      "heading_xl": "Título XL",
+      "heading_lg": "Título LG",
+      "heading_md": "Título MD",
+      "heading_sm": "Título SM",
+      "body_lg": "Corpo LG",
+      "body": "Corpo",
+      "body_sm": "Corpo pequeno",
+      "overline": "Sobrelinha"
+    },
+    "quantity_selector": {
+      "outlined": "Com contorno",
+      "filled": "Preenchido"
+    },
+    "button": {
+      "custom": "Personalizado",
+      "outline": "Contorno",
+      "plain": "Simples",
+      "primary": "Primário",
+      "secondary": "Secundário"
+    },
+    "variant_picker": {
+      "style": {
+        "swatch": "Amostra",
+        "buttons": "Botões",
+        "dropdown": "Menu suspenso"
+      }
+    }
+  },
+  "blocks": {
+    "heading": "Título",
+    "overline": "Sobrelinha",
+    "button": "Botão",
+    "container": "Contêiner",
+    "container_settings": {
+      "fill": "Preenchimento",
+      "fill_info": "Automático mantém o fundo existente.",
+      "fill_automatic": "Automático",
+      "background_image": "Imagem de fundo",
+      "padding": "Preenchimento",
+      "padding_small": "Pequeno",
+      "padding_medium": "Médio",
+      "padding_large": "Grande",
+      "padding_extra_large": "Extra grande"
+    },
+    "featured_collection": "Coleção em destaque",
+    "image": "Imagem",
+    "link": "Link",
+    "image_settings": {
+      "image": "Imagem",
+      "aspect_ratio": "Proporção",
+      "auto": "Automático",
+      "square": "Quadrado",
+      "portrait": "Retrato"
+    },
+    "logo": "Logo",
+    "logo_settings": {
+      "image": "Imagem do logo",
+      "image_info": "Imagem personalizada do logo para este posicionamento.",
+      "height_info": "Aplicado apenas quando a opção de tamanho personalizado for selecionada.",
+      "size": "Tamanho",
+      "size_small": "Pequeno",
+      "size_medium": "Médio",
+      "size_large": "Grande",
+      "size_custom": "Personalizado",
+      "height": "Altura do logo"
+    },
+    "main_menu": "Menu principal",
+    "basic_menu": "Menu básico",
+    "header": "Cabeçalho",
+    "footer": "Rodapé",
+    "menu_settings": {
+      "menu": "Menu",
+      "menu_info": "Selecione qual menu de navegação exibir.",
+      "dropdown_color": "Cor do menu suspenso",
+      "mega_menu": "Megamenu",
+      "mega_menu_info": "Itens de menu com um nível de sublinks abrem um painel de largura total com tipografia grande e uma imagem de pré-visualização. Menus mais profundos mantêm o menu suspenso padrão."
+    },
+    "card": "Cartão",
+    "product_card": "Cartão de produto",
+    "collection_card": "Cartão de coleção",
+    "article_card": "Cartão de artigo",
+    "text": "Texto",
+    "richtext": "Rich text",
+    "video": "Vídeo",
+    "video_settings": {
+      "vimeo_id": "ID do Vimeo",
+      "youtube_id": "ID do YouTube",
+      "ratio": "Proporção",
+      "ratio_auto": "Automático",
+      "ratio_square": "Quadrado",
+      "ratio_video": "Vídeo (16:9)",
+      "ratio_portrait": "Retrato (3:4)",
+      "autoplay": "Reprodução automática",
+      "loop": "Loop",
+      "muted": "Silenciado",
+      "plays_inline": "Reproduzir inline",
+      "pause_on_hover": "Pausar ao passar o mouse"
+    },
+    "pagination": "Paginação",
+    "predictive_search": "Pesquisa preditiva",
+    "price": "Preço",
+    "quantity_selector": "Seletor de quantidade",
+    "quantity_selector_settings": {
+      "button_color": "Cor do botão"
+    },
+    "variant_picker_settings": {
+      "shape": "Formato",
+      "shape_square": "Quadrado",
+      "shape_rounded": "Arredondado",
+      "shape_circle": "Círculo"
+    },
+    "variant_picker": "Seletor de variante",
+    "gift_card": "Cartão-presente"
+  },
+  "typography": {
+    "primary_font": "Fonte principal",
+    "secondary_font": "Fonte secundária"
+  },
+  "direction": {
+    "start": "Esquerda",
+    "center": "Centro",
+    "end": "Direita"
+  },
+  "shopify_library": {
+    "blocks": {
+      "_quick_view": "Visualização rápida",
+      "article_card": "Cartão de artigo",
+      "card": "Cartão",
+      "collection_card": "Cartão de coleção",
+      "product_card": "Cartão de produto",
+      "_quick_add_settings": {
+        "primary": "Primário",
+        "secondary": "Secundário",
+        "outline": "Contorno",
+        "plain": "Simples",
+        "custom": "Personalizado",
+        "background_color": "Cor de fundo",
+        "label": "Rótulo do botão",
+        "variant": "Estilo do botão"
+      },
+      "_quick_view_settings": {
+        "primary": "Primário",
+        "secondary": "Secundário",
+        "outline": "Contorno",
+        "plain": "Simples",
+        "custom": "Personalizado",
+        "background_color": "Cor de fundo",
+        "label": "Rótulo do botão",
+        "variant": "Estilo do botão"
+      },
+      "_quick_add": "Compra rápida"
+    },
+    "direction": {
+      "center": "Centro",
+      "end": "Direita",
+      "start": "Esquerda"
+    },
+    "general": {
+      "alignment": "Alinhamento",
+      "color": "Cor",
+      "corner_radius": "Raio do canto",
+      "default": "Padrão",
+      "large": "Grande",
+      "none": "Nenhum",
+      "rounded": "Arredondado"
+    }
+  }
+}

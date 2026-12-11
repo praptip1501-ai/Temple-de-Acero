@@ -1,0 +1,544 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "general": {
+    "social": {
+      "instagram": "Instagram(새 창에서 열림)",
+      "tiktok": "TikTok(새 창에서 열림)",
+      "youtube": "YouTube(새 창에서 열림)",
+      "facebook": "Facebook(새 창에서 열림)",
+      "x": "X(새 창에서 열림)",
+      "pinterest": "Pinterest(새 창에서 열림)",
+      "strava": "Strava(새 창에서 열림)"
+    },
+    "skip_to_content": "콘텐츠로 건너뛰기",
+    "play_video": "동영상 재생",
+    "video_player": "동영상 플레이어",
+    "captions": "자막",
+    "clear": "지우기",
+    "back": "뒤로",
+    "close": "닫기",
+    "dismiss": "닫기",
+    "drawer": "드로어",
+    "placeholder_image": "플레이스 홀더 이미지",
+    "account": "계정",
+    "search": "검색",
+    "pagination": {
+      "label": "페이지 매김",
+      "previous_page": "이전 페이지",
+      "next_page": "다음 페이지",
+      "page": "{{ number }}페이지",
+      "current_page": "현재 페이지, {{ number }}페이지"
+    },
+    "meta": {
+      "tagged": "\"{{ tags }}\" 태그 지정됨",
+      "page": "{{ number }}페이지"
+    }
+  },
+  "blog": {
+    "all_articles": "모든 이야기",
+    "comment_success": "댓글이 게시되었습니다.",
+    "comment_success_moderated": "감사합니다. 승인 후 댓글이 표시됩니다.",
+    "moderated_note": "댓글은 게시 전에 검토됩니다.",
+    "more_stories": "더 많은 이야기",
+    "next_article": "다음 이야기",
+    "previous_article": "이전 이야기",
+    "tags_label": "주제",
+    "articles_heading": "게시물",
+    "article_metadata_html": "<time datetime=\"{{ datetime }}\">{{ date }}</time> · {{ author }}",
+    "article_metadata_no_author_html": "<time datetime=\"{{ datetime }}\">{{ date }}</time>",
+    "comment_form_body": "댓글",
+    "comment_form_email": "이메일",
+    "comment_form_name": "이름",
+    "comment_form_submit": "게시",
+    "comment_form_title": "댓글 추가",
+    "comments_count": {
+      "one": "댓글 1개",
+      "other": "댓글 {{ count }}개"
+    },
+    "no_articles": "아직 게시물이 없습니다.",
+    "articles_count": {
+      "one": "1개의 스토리",
+      "other": "{{ count }}개의 스토리"
+    },
+    "coming_soon": "곧 공개",
+    "empty_cta": "제품 보기",
+    "empty_heading": "첫 번째 스토리가 곧 올라옵니다.",
+    "empty_text": "팀이 전하는 트레이닝 노트, 포뮬러 분석, 회복 루틴. 공개 전까지 전체 제품군을 둘러보세요.",
+    "empty_topic_nutrition": "영양",
+    "empty_topic_nutrition_text": "각 포뮬러에 담긴 성분과 섭취 시기.",
+    "empty_topic_recovery": "회복",
+    "empty_topic_recovery_text": "수면, 모빌리티, 그리고 운동 후의 관리.",
+    "empty_topic_training": "트레이닝",
+    "empty_topic_training_text": "세션, 단계별 성장, 그리고 힘든 아침의 페이스 조절."
+  },
+  "cart": {
+    "select_item": "이 주문에 {{ title }} 포함",
+    "held_heading": "이번 주문에서 제외됨",
+    "held_hint": "항목을 선택하면 장바구니에 다시 담깁니다.",
+    "pairs_well_with": "함께 잘 어울리는 상품",
+    "free_shipping_remaining_html": "<strong>{{ amount }}</strong> 더 구매하면 무료 배송입니다.",
+    "free_shipping_unlocked": "주문이 무료로 배송됩니다.",
+    "items_heading": "장바구니 상품",
+    "summary_heading": "주문 요약",
+    "checkout": "체크아웃",
+    "title": "카트",
+    "remove": "제거: {{ title }}",
+    "empty": "카트가 비어 있습니다.",
+    "empty_description": "아직 카트에 담은 항목이 없는 것 같습니다.",
+    "icon_label": {
+      "one": "카트(품목 1개)",
+      "other": "카트(품목 {{ count }}개)"
+    },
+    "item_count": {
+      "one": "카트에 품목 1개",
+      "other": "카트에 품목 {{ count }}개"
+    },
+    "item_removed": "카트에서 품목이 제거됨",
+    "updated": "카트 업데이트됨",
+    "note_label": "주문 참고 사항",
+    "note_placeholder": "주문에 대한 특별 지침 추가",
+    "taxes_and_shipping_at_checkout": "세금 및 배송비는 체크아웃 시 계산됩니다.",
+    "discount_list": "적용된 할인",
+    "discount_savings": "(-{{ amount }})",
+    "discount_code": "할인 코드",
+    "discount_title": "할인: {{ title }}",
+    "update_error": "카트를 업데이트할 수 없습니다. 다시 시도하십시오.",
+    "refresh_error": "카트가 업데이트되었지만 표시된 내용이 최신이 아닐 수 있습니다. 페이지를 새로 고쳐 최신 카트를 확인하세요.",
+    "continue_shopping": "쇼핑 계속하기",
+    "checkout_description": "안전 체크아웃 진행",
+    "discount_placeholder": "코드 입력",
+    "discount_apply": "적용",
+    "note_accordion_label": "특별 지침",
+    "total_label": "예상 합계",
+    "drawer_count_unit": {
+      "one": "개",
+      "other": "개"
+    }
+  },
+  "contact": {
+    "order_number": "주문 번호(선택 사항)",
+    "name": "이름",
+    "email": "이메일",
+    "phone": "전화번호(선택 사항)",
+    "message": "메시지",
+    "submit": "메시지 보내기",
+    "success": "문의해 주셔서 감사합니다. 곧 연락드리겠습니다.",
+    "email_label": "이메일",
+    "details_heading": "문의처",
+    "email_prompt": "이메일이 편하신가요?",
+    "intro": "포뮬러, 주문 또는 언제 무엇을 섭취해야 할지 궁금하신가요? 메시지를 보내주세요.",
+    "location_label": "위치",
+    "order_tip": "주문에 관한 문의인가요? 빠르게 찾을 수 있도록 주문 번호를 함께 적어주세요.",
+    "topic_field": "주제",
+    "topic_legend": "어떤 내용인가요?",
+    "topic_order": "주문",
+    "topic_other": "기타",
+    "topic_product": "제품",
+    "topic_training": "트레이닝"
+  },
+  "footer": {
+    "payment_methods": "결제 수단",
+    "quick_links": "빠른 링크",
+    "policies": "정책"
+  },
+  "gift_card": {
+    "code_label": "기프트 카드 코드",
+    "qr_label": "이 기프트 카드의 QR 코드",
+    "qr_instructions": "계산대에서 이 코드를 보여주시면 스캔하여 매장에서 잔액을 사용할 수 있습니다.",
+    "print": "기프트 카드 인쇄",
+    "message_from": "보낸 사람: {{ name }}",
+    "add_to_apple_wallet": "Apple Wallet에 추가",
+    "card": "기프트 카드",
+    "expired": "이 기프트 카드는 만료되었습니다.",
+    "expires_on": "만료일: {{ expires_on }}",
+    "use_at_checkout": "체크아웃 시 이 기프트 카드 사용",
+    "a_gift_for_you": "당신을 위한 선물",
+    "available": "{{ amount }} 사용 가능",
+    "a_little_something": "당신을 위한 작은 선물",
+    "card_label": "{{ shop }} 기프트 카드",
+    "copy_code": "코드 복사",
+    "copied": "코드가 복사되었습니다",
+    "copy_error": "자동으로 복사할 수 없습니다. 코드를 직접 복사하세요.",
+    "disabled": "이 기프트 카드는 더 이상 유효하지 않습니다",
+    "start_shopping": "쇼핑 시작"
+  },
+  "product": {
+    "unavailable": "구매 불가",
+    "unit_price_label": "단가",
+    "unit_price_separator": "당",
+    "taxes_included": "세금 포함.",
+    "media_counter": "{{ current }}/{{ total }}",
+    "media_gallery": "미디어 갤러리",
+    "media_number": "미디어 {{ number }}",
+    "view_in_space": "내 공간에서 보기",
+    "zoom_close": "확대 닫기",
+    "zoom_title": "{{ title }} 확대 이미지",
+    "sticky_label": "장바구니에 빠르게 추가",
+    "pickup_available": "{{ location }}에서 픽업 가능",
+    "pickup_unavailable": "현재 {{ location }}에서 픽업 불가",
+    "pickup_check_other": "다른 매장 재고 확인",
+    "pickup_title": "{{ title }} 픽업 가능 여부",
+    "pickup_close": "닫기",
+    "pickup_available_short": "픽업 가능",
+    "pickup_unavailable_short": "현재 픽업 불가",
+    "gift_toggle": "선물로 보내고 싶어요",
+    "gift_email": "받는 사람 이메일",
+    "gift_name": "받는 사람 이름(선택 사항)",
+    "gift_message": "메시지(선택 사항)",
+    "gift_message_limit": "최대 200자",
+    "gift_send_on": "보낼 날짜(선택 사항)",
+    "gift_send_on_help": "비워 두면 바로 보내집니다. 최대 90일 후까지 지정할 수 있습니다.",
+    "gift_errors": "받는 사람 정보를 확인해 주세요.",
+    "read_policy": "{{ title }} 전체 읽기",
+    "purchase_options": "구매 옵션",
+    "one_time_purchase": "1회 구매",
+    "plan_saving": "{{ percent }}% 절약",
+    "plan_per_delivery": "배송당 {{ price }}",
+    "details": "제품 세부 정보",
+    "placeholder_title": "제품 이름",
+    "quantity": "수량",
+    "quantity_decrease": "수량 감소: {{ title }}",
+    "quantity_increase": "수량 증가: {{ title }}",
+    "quantity_input": "{{ title }}의 수량",
+    "quick_view": "빠른 보기",
+    "choose_options": "옵션 선택",
+    "view_full_details": "전체 상세 정보 보기",
+    "quick_view_loading": "로드 중…",
+    "quick_view_error": "문제가 발생했습니다. 다시 시도해 주세요.",
+    "add_to_cart": "카트에 담기",
+    "added_to_cart": "카트에 추가됨",
+    "sold_out": "품절",
+    "description": "설명",
+    "view_image": "View image: {{ title }}",
+    "image_zoom": "Expanded product image",
+    "previous_media": "이전 이미지",
+    "next_media": "다음 이미지",
+    "previous_video": "이전 동영상",
+    "next_video": "다음 동영상"
+  },
+  "products": {
+    "sale": "세일",
+    "sold_out": "품절",
+    "price": {
+      "price": "가격",
+      "price_range_html": "{{ min }} – {{ max }}",
+      "price_range_label": "가격 범위",
+      "regular_price": "정상가",
+      "sale_price": "할인가",
+      "savings": "{{ amount }} 절약"
+    },
+    "quantity": {
+      "decrease": "수량 감소",
+      "increase": "수량 증가",
+      "input_label": "수량"
+    }
+  },
+  "search": {
+    "result_article": "저널",
+    "result_collection": "컬렉션",
+    "result_page": "페이지",
+    "submit": "검색",
+    "title": "검색",
+    "label": "검색",
+    "placeholder": "검색",
+    "products_heading": "제품",
+    "results_heading": "검색 결과",
+    "view_all_results": "모든 결과 보기",
+    "results_count_announcement": {
+      "one": "1개의 결과가 있습니다.",
+      "other": "{{ count }}개의 결과가 있습니다."
+    },
+    "no_results_announcement": "{{ terms }}에 대한 검색 결과가 없습니다.",
+    "results_for": "{{ terms }}에 대한 검색 결과 {{ count }}개",
+    "no_results": "{{ terms }}에 대한 검색 결과가 없습니다.",
+    "live_results_announcement": {
+      "one": "{{ count }} result found for {{ terms }}",
+      "other": "{{ count }} results found for {{ terms }}"
+    },
+    "live_no_results_announcement": "No results found for {{ terms }}",
+    "browse_heading": "목표별 쇼핑",
+    "no_results_hint": "철자를 확인하거나 더 넓은 검색어를 입력하거나 목표에서 시작해 보세요.",
+    "articles_heading": "Journal",
+    "pages_heading": "Pages",
+    "collections_heading": "Collections"
+  },
+  "sections": {
+    "chapter": {
+      "next": "다음 장: {{ label }}"
+    },
+    "ticker": {
+      "label": "하이라이트",
+      "pause": "티커 일시 정지",
+      "play": "티커 재생"
+    },
+    "collection_goals": {
+      "current": "현재 보는 중",
+      "view_all": "전체 상품"
+    },
+    "goals": {
+      "products_count": {
+        "one": "상품 {{ count }}개",
+        "other": "상품 {{ count }}개"
+      }
+    },
+    "range": {
+      "previous": "이전 상품",
+      "next": "다음 상품",
+      "track_label": "{{ title }}, 스크롤 가능한 목록",
+      "placeholder_title": "상품 이름"
+    },
+    "spotlight": {
+      "options": "옵션",
+      "unavailable": "구매 불가",
+      "placeholder_text": "테마 편집기에서 상품을 선택하면 여기에 소개됩니다."
+    },
+    "label": {
+      "caption": "영양 정보"
+    },
+    "stacks": {
+      "together": "함께",
+      "add_stack": "세트 담기",
+      "and": "+"
+    },
+    "close": {
+      "email": "이메일",
+      "subscribe": "구독",
+      "success": "목록에 등록되었습니다. 05:30에 만나요.",
+      "error": "유효한 이메일 주소를 입력해 주세요."
+    },
+    "timing": {
+      "this_product": "이 상품"
+    }
+  },
+  "newsletter": {
+    "label": "이메일 주소",
+    "submit": "가입",
+    "success": "가입해 주셔서 감사합니다.",
+    "consent": "가입하면 마케팅 이메일 수신에 동의하게 됩니다. 언제든지 수신을 거부할 수 있습니다."
+  },
+  "404": {
+    "title": "404",
+    "title_accessible": "404 — 페이지를 찾을 수 없습니다",
+    "not_found": "페이지를 찾을 수 없습니다.",
+    "back_to_shopping": "컬렉션 둘러보기",
+    "suggestions_heading": "앞으로 나아가는 또 다른 길.",
+    "recovery_body": "이 페이지를 찾을 수 없습니다. 아직 둘러볼 것이 많이 있습니다."
+  },
+  "accessibility": {
+    "results_updated": "결과 업데이트됨",
+    "variant_updated": "선택 항목 업데이트됨",
+    "update_error": "오류가 발생했습니다. 다시 시도하십시오."
+  },
+  "collections": {
+    "all_collections": "모든 컬렉션",
+    "browse_heading": "컬렉션 찾아보기",
+    "products_heading": "제품",
+    "placeholder_title": "컬렉션 이름",
+    "no_collections": "컬렉션을 찾을 수 없습니다.",
+    "no_products": "선택한 필터와 일치하는 제품이 없습니다.",
+    "products_count": {
+      "one": "제품 1개",
+      "other": "제품 {{ count }}개"
+    },
+    "filter": "필터",
+    "filters": "필터",
+    "active_filters": "활성 필터",
+    "clear_all": "모두 지우기",
+    "remove_filter": "{{ filter }} 제거",
+    "show_results": "결과 표시",
+    "value_unavailable": "Unavailable",
+    "price_min": "최소 가격",
+    "price_max": "최대 가격",
+    "price_to": "~",
+    "sort_by": "정렬 기준",
+    "filtering": {
+      "show_more": "더 보기"
+    },
+    "view_all": "모두 보기",
+    "view_grid": "그리드",
+    "view_label": "레이아웃 선택",
+    "view_large": "크게",
+    "view_list": "목록"
+  },
+  "header": {
+    "menu": "메뉴",
+    "mobile_navigation": "모바일 탐색",
+    "navigation": "기본 탐색",
+    "show_submenu": "{{ title }} 하위 메뉴 표시",
+    "view_all": "{{ title }} 전체 보기"
+  },
+  "page": {
+    "content_heading": "페이지 콘텐츠"
+  },
+  "password": {
+    "title": "이 스토어는 비공개입니다.",
+    "eyebrow": "곧 오픈합니다",
+    "launch_description": "새롭게 선보일 내용을 미리 만나보세요.",
+    "enter": "입장",
+    "enter_with_password": "비밀번호로 입장",
+    "enter_store": "스토어 입장",
+    "show": "표시",
+    "hide": "숨기기",
+    "error": "비밀번호가 올바르지 않습니다. 다시 시도하십시오.",
+    "field_label": "비밀번호",
+    "placeholder": "비밀번호 입력",
+    "get_updates": "오픈 소식 받기",
+    "updates_description": "오픈 소식을 가장 먼저 받아보세요.",
+    "updates_submit": "알림 받기",
+    "updates_success": "구독해 주셔서 감사합니다."
+  },
+  "filters": {
+    "active_count": {
+      "one": "활성 필터 1개",
+      "other": "활성 필터 {{ count }}개"
+    }
+  },
+  "forms": {
+    "required": "필수",
+    "form_errors_title": "다음 오류를 수정하십시오.",
+    "char_count": "{{ count }} / {{ limit }}자",
+    "char_limit_reached": "{{ limit }} / {{ limit }}자. 한 메시지의 최대 글자 수입니다."
+  },
+  "localization": {
+    "form_label": "Region and language",
+    "language": "Language",
+    "country_region_currency": "Country/region and currency",
+    "update_language": "업데이트"
+  },
+  "home": {
+    "hero": {
+      "title": "신상품",
+      "subtitle": "컬렉션 둘러보기"
+    }
+  },
+  "shopify_library": {
+    "accessibility": {
+      "loading_results": "로드 중…",
+      "update_error": "오류가 발생했습니다. 다시 시도하십시오."
+    },
+    "general": {
+      "close": "닫기"
+    },
+    "product": {
+      "add_to_cart": "카트에 담기"
+    },
+    "quick_view": {
+      "view": "빠른 보기"
+    },
+    "quick_add": {
+      "add": "빠른 추가"
+    }
+  },
+  "customer": {
+    "account_fallback": "Account",
+    "log_out": "Log out",
+    "login_page": {
+      "cancel": "Cancel",
+      "create_account": "Create account",
+      "email": "Email",
+      "forgot_password": "Forgot your password?",
+      "guest_continue": "Continue",
+      "guest_title": "Continue as a guest",
+      "password": "Password",
+      "sign_in": "Sign in",
+      "submit": "Submit",
+      "title": "Login"
+    },
+    "recover_password": {
+      "title": "Reset your password",
+      "subtext": "We will send you an email to reset your password",
+      "success": "We've sent you an email with a link to update your password."
+    },
+    "register": {
+      "title": "Create account",
+      "first_name": "First name",
+      "last_name": "Last name",
+      "email": "Email",
+      "password": "Password",
+      "submit": "Create"
+    },
+    "account": {
+      "title": "Account",
+      "details": "Account details",
+      "view_addresses": "View addresses",
+      "return": "Return to Account details"
+    },
+    "orders": {
+      "title": "Order history",
+      "order_number": "Order",
+      "order_number_link": "Order number {{ number }}",
+      "date": "Date",
+      "payment_status": "Payment status",
+      "fulfillment_status": "Fulfillment status",
+      "total": "Total",
+      "none": "You haven't placed any orders yet."
+    },
+    "order": {
+      "title": "Order {{ name }}",
+      "date_html": "Placed on {{ date }}",
+      "cancelled_html": "Order Cancelled on {{ date }}",
+      "cancelled_reason": "Reason: {{ reason }}",
+      "billing_address": "Billing Address",
+      "payment_status": "Payment Status",
+      "shipping_address": "Shipping Address",
+      "fulfillment_status": "Fulfillment Status",
+      "discount": "Discount",
+      "shipping": "Shipping",
+      "tax": "Tax",
+      "product": "Product",
+      "sku": "SKU",
+      "price": "Price",
+      "quantity": "Quantity",
+      "total": "Total",
+      "fulfilled_at_html": "Fulfilled {{ date }}",
+      "track_shipment": "Track shipment",
+      "subtotal": "Subtotal"
+    },
+    "addresses": {
+      "title": "Addresses",
+      "default": "Default",
+      "add_new": "Add a new address",
+      "edit_address": "Edit address",
+      "first_name": "First name",
+      "last_name": "Last name",
+      "company": "Company",
+      "address1": "Address 1",
+      "address2": "Address 2",
+      "city": "City",
+      "country": "Country/region",
+      "province": "Province",
+      "zip": "Postal/ZIP code",
+      "phone": "Phone",
+      "set_default": "Set as default address",
+      "add": "Add address",
+      "update": "Update address",
+      "cancel": "Cancel",
+      "edit": "Edit",
+      "delete": "Delete",
+      "delete_confirm": "Are you sure you wish to delete this address?"
+    },
+    "activate_account": {
+      "title": "Activate account",
+      "subtext": "Create your password to activate your account.",
+      "password": "Password",
+      "password_confirm": "Confirm password",
+      "submit": "Activate account",
+      "cancel": "Decline invitation"
+    },
+    "reset_password": {
+      "title": "Reset account password",
+      "subtext": "Enter a new password",
+      "password": "Password",
+      "password_confirm": "Confirm password",
+      "submit": "Reset password"
+    }
+  }
+}

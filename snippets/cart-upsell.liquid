@@ -1,0 +1,79 @@
+{% doc %}
+  "Pairs well with" row for the cart drawer. Suggests available products from the collection chosen in
+  Theme settings > Cart, skipping anything already in the cart. Rendered inside the cart-drawer partial,
+  so it re-renders after every cart change. Each tile adds its first available variant through <s-card-add>.
+
+  @param {object} cart - The cart. @required
+
+  @example
+  {% render 'cart-upsell', cart: cart %}
+{% enddoc %}
+{%- liquid
+  assign upsell_collection = settings.cart_upsell_collection
+  assign upsell_limit = settings.cart_upsell_limit | default: 6
+  assign upsell_heading = settings.cart_upsell_heading
+  if upsell_heading == blank
+    assign upsell_heading = 'cart.pairs_well_with' | t
+  endif
+  assign cart_product_ids = cart.items | map: 'product_id'
+  assign upsell_count = 0
+-%}
+
+{%- if settings.cart_upsell_enabled and upsell_collection != blank -%}
+  {%- capture upsell_tiles -%}
+    {%- for product in upsell_collection.products limit: 40 -%}
+      {%- if upsell_count >= upsell_limit -%}{%- break -%}{%- endif -%}
+      {%- if product.available == false or cart_product_ids contains product.id -%}{%- continue -%}{%- endif -%}
+      {%- liquid
+        assign upsell_count = upsell_count | plus: 1
+        assign upsell_variant = product.selected_or_first_available_variant
+        assign add_label = 'product.add_to_cart' | t
+        assign add_aria = add_label | append: ': ' | append: product.title
+      -%}
+      <li class="w-36 shrink-0 snap-start">
+        <article class="relative flex flex-col gap-2">
+          <div class="relative aspect-[4/5] overflow-hidden rounded-lg bg-surface-secondary">
+            {%- if product.featured_image != blank -%}
+              {%- assign upsell_focal = 'object-position: ' | append: product.featured_image.presentation.focal_point -%}
+              {{ product.featured_image | image_url: width: 300 | image_tag: widths: '144,288', sizes: '144px', loading: 'lazy', class: 'size-full object-cover', style: upsell_focal, alt: '' }}
+            {%- else -%}
+              {% render 'placeholder-texture', kind: 'product', seed: upsell_count, class: 'absolute inset-0 size-full aspect-auto opacity-60' %}
+            {%- endif -%}
+            {%- if product.requires_selling_plan == false -%}
+              <s-card-add class="absolute bottom-2 end-2 z-20 flex" data-variant-id="{{ upsell_variant.id }}" data-product-id="{{ product.id }}" data-product-url="{{ product.url }}" data-cart-add-url="{{ routes.cart_add_url }}" data-error-message="{{ 'cart.update_error' | t | escape }}">
+                <button type="button" data-card-add-button aria-label="{{ add_aria | escape }}" title="{{ add_label | escape }}" class="button-primary inline-flex size-9 items-center justify-center rounded-full cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent motion-safe:transition-transform motion-safe:duration-200 motion-safe:hover:scale-105 motion-safe:active:scale-[0.94]">
+                  <span class="inline-flex size-4" aria-hidden="true">{{- 'icon-cart.svg' | inline_asset_content -}}</span>
+                </button>
+                <p data-card-add-status role="alert" hidden class="absolute bottom-full end-0 mb-2 w-max max-w-40 m-0 rounded-lg bg-surface px-2 py-1 text-xs text-on-surface"></p>
+              </s-card-add>
+            {%- endif -%}
+          </div>
+          <div class="flex flex-col gap-1">
+            <h4 class="m-0 text-xs font-medium leading-snug text-on-surface line-clamp-2">
+              <a href="{{ product.url }}" class="no-underline text-current after:absolute after:inset-0 focus-visible:outline-none">{{ product.title | escape }}</a>
+            </h4>
+            <p class="m-0 flex flex-wrap items-baseline gap-x-1.5 text-xs tabular-nums text-on-surface-secondary">
+              <bdi>{{ upsell_variant.price | money }}</bdi>
+              {%- if upsell_variant.compare_at_price > upsell_variant.price -%}
+                <span class="sr-only">{{ 'products.price.regular_price' | t }}</span>
+                <s><bdi>{{ upsell_variant.compare_at_price | money }}</bdi></s>
+              {%- endif -%}
+            </p>
+          </div>
+        </article>
+      </li>
+    {%- endfor -%}
+  {%- endcapture -%}
+
+  {%- if upsell_count > 0 -%}
+    <div class="mt-6 border-t border-border pt-5" role="region" aria-labelledby="cart-upsell-title">
+      <h3 id="cart-upsell-title" class="m-0 pb-4 flex items-center gap-3 text-xs font-medium uppercase tracking-[0.2em] text-on-surface-secondary">
+        <span class="block h-px w-6 bg-current" aria-hidden="true"></span>
+        {{ upsell_heading | escape }}
+      </h3>
+      <ul role="list" class="m-0 -mx-4 flex list-none gap-3 overflow-x-auto snap-x snap-mandatory px-4 pb-3 scroll-px-4 [scrollbar-width:thin]">
+        {{ upsell_tiles }}
+      </ul>
+    </div>
+  {%- endif -%}
+{%- endif -%}

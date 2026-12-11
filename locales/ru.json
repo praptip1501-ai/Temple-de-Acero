@@ -1,0 +1,544 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "general": {
+    "social": {
+      "instagram": "Instagram (откроется в новом окне)",
+      "tiktok": "TikTok (откроется в новом окне)",
+      "youtube": "YouTube (откроется в новом окне)",
+      "facebook": "Facebook (откроется в новом окне)",
+      "x": "X (откроется в новом окне)",
+      "pinterest": "Pinterest (откроется в новом окне)",
+      "strava": "Strava (откроется в новом окне)"
+    },
+    "skip_to_content": "Перейти к контенту",
+    "play_video": "Воспроизвести видео",
+    "video_player": "Видеоплеер",
+    "captions": "Субтитры",
+    "clear": "Очистить",
+    "back": "Назад",
+    "close": "Закрыть",
+    "dismiss": "Закрыть",
+    "drawer": "Выдвижная панель",
+    "placeholder_image": "Изображение-заполнитель",
+    "account": "Аккаунт",
+    "search": "Поиск",
+    "pagination": {
+      "label": "Постраничная навигация",
+      "previous_page": "Предыдущая страница",
+      "next_page": "Следующая страница",
+      "page": "Страница {{ number }}",
+      "current_page": "Страница {{ number }}, текущая страница"
+    },
+    "meta": {
+      "tagged": "с тегом «{{ tags }}»",
+      "page": "Страница {{ number }}"
+    }
+  },
+  "blog": {
+    "all_articles": "Все статьи",
+    "comment_success": "Ваш комментарий опубликован.",
+    "comment_success_moderated": "Спасибо. Комментарий появится после проверки.",
+    "moderated_note": "Комментарии проверяются перед публикацией.",
+    "more_stories": "Другие статьи",
+    "next_article": "Следующая статья",
+    "previous_article": "Предыдущая статья",
+    "tags_label": "Темы",
+    "articles_heading": "Статьи",
+    "article_metadata_html": "<time datetime=\"{{ datetime }}\">{{ date }}</time> · {{ author }}",
+    "article_metadata_no_author_html": "<time datetime=\"{{ datetime }}\">{{ date }}</time>",
+    "comment_form_body": "Комментарий",
+    "comment_form_email": "Электронная почта",
+    "comment_form_name": "Имя",
+    "comment_form_submit": "Опубликовать",
+    "comment_form_title": "Добавить комментарий",
+    "comments_count": {
+      "one": "1 комментарий",
+      "other": "Комментариев: {{ count }}"
+    },
+    "no_articles": "Пока нет статей.",
+    "articles_count": {
+      "one": "1 статья",
+      "other": "{{ count }} статей"
+    },
+    "coming_soon": "Скоро",
+    "empty_cta": "Смотреть ассортимент",
+    "empty_heading": "Первые материалы уже в пути.",
+    "empty_text": "Тренировочные заметки, разборы формул и программы восстановления от нашей команды. Пока они готовятся, весь ассортимент открыт.",
+    "empty_topic_nutrition": "Питание",
+    "empty_topic_nutrition_text": "Что входит в каждую формулу и когда её принимать.",
+    "empty_topic_recovery": "Восстановление",
+    "empty_topic_recovery_text": "Сон, мобильность и работа после нагрузки.",
+    "empty_topic_training": "Тренировки",
+    "empty_topic_training_text": "Сессии, прогрессии и как распределить силы на тяжёлое утро."
+  },
+  "cart": {
+    "select_item": "Включить {{ title }} в этот заказ",
+    "held_heading": "Не в этом заказе",
+    "held_hint": "Отметьте товар, чтобы вернуть его в корзину.",
+    "pairs_well_with": "Хорошо сочетается с",
+    "free_shipping_remaining_html": "До бесплатной доставки осталось <strong>{{ amount }}</strong>.",
+    "free_shipping_unlocked": "Ваш заказ будет доставлен бесплатно.",
+    "items_heading": "Товары в корзине",
+    "summary_heading": "Сводка заказа",
+    "checkout": "Оформление заказа",
+    "title": "Корзина",
+    "remove": "Удалить: {{ title }}",
+    "empty": "Ваша корзина пуста.",
+    "empty_description": "Похоже, вы ещё ничего не добавили в корзину.",
+    "icon_label": {
+      "one": "Корзина (1 товар)",
+      "other": "Корзина (товаров: {{ count }})"
+    },
+    "item_count": {
+      "one": "1 товар в корзине",
+      "other": "Товаров в корзине: {{ count }}"
+    },
+    "item_removed": "Товар удалён из корзины",
+    "updated": "Корзина обновлена",
+    "note_label": "Примечания к заказу",
+    "note_placeholder": "Добавьте специальные инструкции к заказу",
+    "taxes_and_shipping_at_checkout": "Налоги и стоимость доставки рассчитываются при оформлении заказа",
+    "discount_list": "Применённые скидки",
+    "discount_savings": "(-{{ amount }})",
+    "discount_code": "Код скидки",
+    "discount_title": "Скидка: {{ title }}",
+    "update_error": "Не удалось обновить корзину. Повторите попытку.",
+    "refresh_error": "Корзина обновлена, но отображаемые данные могут быть устаревшими. Обновите страницу, чтобы увидеть актуальную корзину.",
+    "continue_shopping": "Продолжить покупки",
+    "checkout_description": "Переход к безопасному оформлению заказа",
+    "discount_placeholder": "Введите код",
+    "discount_apply": "Применить",
+    "note_accordion_label": "Специальные инструкции",
+    "total_label": "Предварительный итог",
+    "drawer_count_unit": {
+      "one": "товар",
+      "other": "товаров"
+    }
+  },
+  "contact": {
+    "order_number": "Номер заказа (необязательно)",
+    "name": "Имя",
+    "email": "Электронная почта",
+    "phone": "Телефон (необязательно)",
+    "message": "Сообщение",
+    "submit": "Отправить сообщение",
+    "success": "Спасибо за обращение. Мы скоро с вами свяжемся.",
+    "email_label": "Электронная почта",
+    "details_heading": "Свяжитесь с нами",
+    "email_prompt": "Предпочитаете эл. почту?",
+    "intro": "Вопросы о формуле, заказе или о том, что и когда принимать? Напишите нам.",
+    "location_label": "Где мы находимся",
+    "order_tip": "Пишете по поводу заказа? Укажите номер заказа, чтобы мы быстрее его нашли.",
+    "topic_field": "Тема",
+    "topic_legend": "О чём речь?",
+    "topic_order": "Заказ",
+    "topic_other": "Другое",
+    "topic_product": "Товар",
+    "topic_training": "Тренировки"
+  },
+  "footer": {
+    "payment_methods": "Принимаемые способы оплаты",
+    "quick_links": "Быстрые ссылки",
+    "policies": "Политики"
+  },
+  "gift_card": {
+    "code_label": "Код подарочной карты",
+    "qr_label": "QR-код этой подарочной карты",
+    "qr_instructions": "Покажите этот код на кассе: его отсканируют, и баланс можно будет использовать в магазине.",
+    "print": "Распечатать подарочную карту",
+    "message_from": "От: {{ name }}",
+    "add_to_apple_wallet": "Добавить в Apple Wallet",
+    "card": "Подарочная карта",
+    "expired": "Срок действия этой подарочной карты истёк",
+    "expires_on": "Действительна до {{ expires_on }}",
+    "use_at_checkout": "Используйте эту подарочную карту при оформлении заказа",
+    "a_gift_for_you": "Подарок для вас",
+    "available": "Доступно: {{ amount }}",
+    "a_little_something": "Небольшой подарок для вас",
+    "card_label": "Подарочная карта {{ shop }}",
+    "copy_code": "Копировать код",
+    "copied": "Код скопирован",
+    "copy_error": "Не удалось скопировать автоматически. Скопируйте код вручную.",
+    "disabled": "Эта подарочная карта больше недействительна",
+    "start_shopping": "Начать покупки"
+  },
+  "product": {
+    "unavailable": "Недоступно",
+    "unit_price_label": "Цена за единицу",
+    "unit_price_separator": "за",
+    "taxes_included": "Налоги включены.",
+    "media_counter": "{{ current }} из {{ total }}",
+    "media_gallery": "Медиагалерея",
+    "media_number": "Медиафайл {{ number }}",
+    "view_in_space": "Посмотреть в своем пространстве",
+    "zoom_close": "Закрыть увеличение",
+    "zoom_title": "Увеличенные изображения: {{ title }}",
+    "sticky_label": "Быстро добавить в корзину",
+    "pickup_available": "Самовывоз доступен: {{ location }}",
+    "pickup_unavailable": "Самовывоз сейчас недоступен: {{ location }}",
+    "pickup_check_other": "Проверить наличие в других магазинах",
+    "pickup_title": "Варианты самовывоза: {{ title }}",
+    "pickup_close": "Закрыть",
+    "pickup_available_short": "Самовывоз доступен",
+    "pickup_unavailable_short": "Самовывоз сейчас недоступен",
+    "gift_toggle": "Я хочу отправить это в подарок",
+    "gift_email": "Эл. почта получателя",
+    "gift_name": "Имя получателя (необязательно)",
+    "gift_message": "Сообщение (необязательно)",
+    "gift_message_limit": "Не более 200 символов",
+    "gift_send_on": "Дата отправки (необязательно)",
+    "gift_send_on_help": "Оставьте пустым, чтобы отправить сразу. Не более чем за 90 дней.",
+    "gift_errors": "Проверьте данные получателя.",
+    "read_policy": "Прочитать полностью: {{ title }}",
+    "purchase_options": "Варианты покупки",
+    "one_time_purchase": "Разовая покупка",
+    "plan_saving": "Экономия {{ percent }}%",
+    "plan_per_delivery": "{{ price }} за доставку",
+    "details": "Детали товара",
+    "placeholder_title": "Название товара",
+    "quantity": "Количество",
+    "quantity_decrease": "Уменьшить количество: {{ title }}",
+    "quantity_increase": "Увеличить количество: {{ title }}",
+    "quantity_input": "Количество для {{ title }}",
+    "quick_view": "Быстрый просмотр",
+    "choose_options": "Выбрать параметры",
+    "view_full_details": "Посмотреть все подробности",
+    "quick_view_loading": "Загрузка…",
+    "quick_view_error": "Что-то пошло не так. Попробуйте ещё раз.",
+    "add_to_cart": "Добавить в корзину",
+    "added_to_cart": "Добавлено в корзину",
+    "sold_out": "Распродано",
+    "description": "Описание",
+    "view_image": "View image: {{ title }}",
+    "image_zoom": "Expanded product image",
+    "previous_media": "Предыдущее изображение",
+    "next_media": "Следующее изображение",
+    "previous_video": "Предыдущее видео",
+    "next_video": "Следующее видео"
+  },
+  "products": {
+    "sale": "Скидка",
+    "sold_out": "Распродано",
+    "price": {
+      "price": "Цена",
+      "price_range_html": "{{ min }} — {{ max }}",
+      "price_range_label": "Ценовой диапазон",
+      "regular_price": "Обычная цена",
+      "sale_price": "Цена со скидкой",
+      "savings": "Экономия {{ amount }}"
+    },
+    "quantity": {
+      "decrease": "Уменьшить количество",
+      "increase": "Увеличить количество",
+      "input_label": "Количество"
+    }
+  },
+  "search": {
+    "result_article": "Журнал",
+    "result_collection": "Коллекция",
+    "result_page": "Страница",
+    "submit": "Поиск",
+    "title": "Поиск",
+    "label": "Поиск",
+    "placeholder": "Поиск",
+    "products_heading": "Товары",
+    "results_heading": "Результаты поиска",
+    "view_all_results": "Смотреть все результаты",
+    "results_count_announcement": {
+      "one": "Доступен 1 результат",
+      "other": "Доступно результатов: {{ count }}"
+    },
+    "no_results_announcement": "Нет результатов по запросу «{{ terms }}»",
+    "results_for": "Результатов по запросу «{{ terms }}»: {{ count }}",
+    "no_results": "Нет результатов по запросу «{{ terms }}»",
+    "live_results_announcement": {
+      "one": "{{ count }} result found for {{ terms }}",
+      "other": "{{ count }} results found for {{ terms }}"
+    },
+    "live_no_results_announcement": "No results found for {{ terms }}",
+    "browse_heading": "Покупки по цели",
+    "no_results_hint": "Проверьте орфографию, попробуйте более общее слово или начните с цели.",
+    "articles_heading": "Journal",
+    "pages_heading": "Pages",
+    "collections_heading": "Collections"
+  },
+  "sections": {
+    "chapter": {
+      "next": "Следующая глава: {{ label }}"
+    },
+    "ticker": {
+      "label": "Главное",
+      "pause": "Приостановить ленту",
+      "play": "Запустить ленту"
+    },
+    "collection_goals": {
+      "current": "Сейчас открыто",
+      "view_all": "Все товары"
+    },
+    "goals": {
+      "products_count": {
+        "one": "{{ count }} товар",
+        "other": "{{ count }} товаров"
+      }
+    },
+    "range": {
+      "previous": "Предыдущие товары",
+      "next": "Следующие товары",
+      "track_label": "{{ title }}, прокручиваемый список",
+      "placeholder_title": "Название вашего товара"
+    },
+    "spotlight": {
+      "options": "Варианты",
+      "unavailable": "Недоступно",
+      "placeholder_text": "Выберите товар в редакторе темы, чтобы показать его здесь."
+    },
+    "label": {
+      "caption": "Пищевая ценность"
+    },
+    "stacks": {
+      "together": "Вместе",
+      "add_stack": "Добавить набор",
+      "and": "плюс"
+    },
+    "close": {
+      "email": "Эл. почта",
+      "subscribe": "Подписаться",
+      "success": "Вы в списке. До встречи в 05:30.",
+      "error": "Введите действительный адрес эл. почты."
+    },
+    "timing": {
+      "this_product": "этот товар"
+    }
+  },
+  "newsletter": {
+    "label": "Адрес эл. почты",
+    "submit": "Подписаться",
+    "success": "Спасибо за подписку.",
+    "consent": "Подписываясь, вы соглашаетесь получать маркетинговые письма. Отписаться можно в любой момент."
+  },
+  "404": {
+    "title": "404",
+    "title_accessible": "404 — Страница не найдена",
+    "not_found": "Страница не найдена.",
+    "back_to_shopping": "Откройте для себя коллекцию",
+    "suggestions_heading": "Другой путь вперёд.",
+    "recovery_body": "Не удалось найти эту страницу. Но впереди ещё много интересного."
+  },
+  "accessibility": {
+    "results_updated": "Результаты обновлены",
+    "variant_updated": "Выбор обновлён",
+    "update_error": "Произошла ошибка. Повторите попытку."
+  },
+  "collections": {
+    "all_collections": "Все коллекции",
+    "browse_heading": "Смотреть коллекции",
+    "products_heading": "Товары",
+    "placeholder_title": "Название коллекции",
+    "no_collections": "Коллекции не найдены.",
+    "no_products": "Ни один товар не соответствует выбранным фильтрам.",
+    "products_count": {
+      "one": "1 товар",
+      "other": "Товаров: {{ count }}"
+    },
+    "filter": "Фильтр",
+    "filters": "Фильтры",
+    "active_filters": "Активные фильтры",
+    "clear_all": "Очистить всё",
+    "remove_filter": "Удалить {{ filter }}",
+    "show_results": "Показать результаты",
+    "value_unavailable": "Unavailable",
+    "price_min": "Мин. цена",
+    "price_max": "Макс. цена",
+    "price_to": "до",
+    "sort_by": "Сортировать по",
+    "filtering": {
+      "show_more": "Показать ещё"
+    },
+    "view_all": "Смотреть все",
+    "view_grid": "Сетка",
+    "view_label": "Выберите макет",
+    "view_large": "Крупный",
+    "view_list": "Список"
+  },
+  "header": {
+    "menu": "Меню",
+    "mobile_navigation": "Мобильная навигация",
+    "navigation": "Основная навигация",
+    "show_submenu": "Показать подменю {{ title }}",
+    "view_all": "Смотреть все: {{ title }}"
+  },
+  "page": {
+    "content_heading": "Контент страницы"
+  },
+  "password": {
+    "title": "Это закрытый магазин",
+    "eyebrow": "Скоро открытие",
+    "launch_description": "Узнайте первыми, что вас ждёт.",
+    "enter": "Войти",
+    "enter_with_password": "Войти по паролю",
+    "enter_store": "Войти в магазин",
+    "show": "Показать",
+    "hide": "Скрыть",
+    "error": "Неверный пароль. Повторите попытку.",
+    "field_label": "Пароль",
+    "placeholder": "Введите пароль",
+    "get_updates": "Получать новости об открытии",
+    "updates_description": "Узнайте первыми, когда мы откроемся.",
+    "updates_submit": "Уведомить меня",
+    "updates_success": "Спасибо за подписку."
+  },
+  "filters": {
+    "active_count": {
+      "one": "1 активный фильтр",
+      "other": "Активных фильтров: {{ count }}"
+    }
+  },
+  "forms": {
+    "required": "обязательно",
+    "form_errors_title": "Пожалуйста, исправьте следующие ошибки:",
+    "char_count": "{{ count }} / {{ limit }} символов",
+    "char_limit_reached": "{{ limit }} / {{ limit }} символов. Это лимит для одного сообщения."
+  },
+  "localization": {
+    "form_label": "Region and language",
+    "language": "Language",
+    "country_region_currency": "Country/region and currency",
+    "update_language": "Обновить"
+  },
+  "home": {
+    "hero": {
+      "title": "Новинки",
+      "subtitle": "Посмотреть коллекцию"
+    }
+  },
+  "shopify_library": {
+    "accessibility": {
+      "loading_results": "Загрузка…",
+      "update_error": "Произошла ошибка. Повторите попытку."
+    },
+    "general": {
+      "close": "Закрыть"
+    },
+    "product": {
+      "add_to_cart": "Добавить в корзину"
+    },
+    "quick_view": {
+      "view": "Быстрый просмотр"
+    },
+    "quick_add": {
+      "add": "Быстрое добавление"
+    }
+  },
+  "customer": {
+    "account_fallback": "Account",
+    "log_out": "Log out",
+    "login_page": {
+      "cancel": "Cancel",
+      "create_account": "Create account",
+      "email": "Email",
+      "forgot_password": "Forgot your password?",
+      "guest_continue": "Continue",
+      "guest_title": "Continue as a guest",
+      "password": "Password",
+      "sign_in": "Sign in",
+      "submit": "Submit",
+      "title": "Login"
+    },
+    "recover_password": {
+      "title": "Reset your password",
+      "subtext": "We will send you an email to reset your password",
+      "success": "We've sent you an email with a link to update your password."
+    },
+    "register": {
+      "title": "Create account",
+      "first_name": "First name",
+      "last_name": "Last name",
+      "email": "Email",
+      "password": "Password",
+      "submit": "Create"
+    },
+    "account": {
+      "title": "Account",
+      "details": "Account details",
+      "view_addresses": "View addresses",
+      "return": "Return to Account details"
+    },
+    "orders": {
+      "title": "Order history",
+      "order_number": "Order",
+      "order_number_link": "Order number {{ number }}",
+      "date": "Date",
+      "payment_status": "Payment status",
+      "fulfillment_status": "Fulfillment status",
+      "total": "Total",
+      "none": "You haven't placed any orders yet."
+    },
+    "order": {
+      "title": "Order {{ name }}",
+      "date_html": "Placed on {{ date }}",
+      "cancelled_html": "Order Cancelled on {{ date }}",
+      "cancelled_reason": "Reason: {{ reason }}",
+      "billing_address": "Billing Address",
+      "payment_status": "Payment Status",
+      "shipping_address": "Shipping Address",
+      "fulfillment_status": "Fulfillment Status",
+      "discount": "Discount",
+      "shipping": "Shipping",
+      "tax": "Tax",
+      "product": "Product",
+      "sku": "SKU",
+      "price": "Price",
+      "quantity": "Quantity",
+      "total": "Total",
+      "fulfilled_at_html": "Fulfilled {{ date }}",
+      "track_shipment": "Track shipment",
+      "subtotal": "Subtotal"
+    },
+    "addresses": {
+      "title": "Addresses",
+      "default": "Default",
+      "add_new": "Add a new address",
+      "edit_address": "Edit address",
+      "first_name": "First name",
+      "last_name": "Last name",
+      "company": "Company",
+      "address1": "Address 1",
+      "address2": "Address 2",
+      "city": "City",
+      "country": "Country/region",
+      "province": "Province",
+      "zip": "Postal/ZIP code",
+      "phone": "Phone",
+      "set_default": "Set as default address",
+      "add": "Add address",
+      "update": "Update address",
+      "cancel": "Cancel",
+      "edit": "Edit",
+      "delete": "Delete",
+      "delete_confirm": "Are you sure you wish to delete this address?"
+    },
+    "activate_account": {
+      "title": "Activate account",
+      "subtext": "Create your password to activate your account.",
+      "password": "Password",
+      "password_confirm": "Confirm password",
+      "submit": "Activate account",
+      "cancel": "Decline invitation"
+    },
+    "reset_password": {
+      "title": "Reset account password",
+      "subtext": "Enter a new password",
+      "password": "Password",
+      "password_confirm": "Confirm password",
+      "submit": "Reset password"
+    }
+  }
+}

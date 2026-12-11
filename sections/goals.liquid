@@ -1,0 +1,200 @@
+{%- comment -%}
+  Shop by goal (06:15). An editorial mosaic, not a uniform grid: the first goal leads at double size, the rest step down beside it.
+  Follows the script: chapter-eyebrow, page-margin text line, chapter-next. Defaults to Deep Olive, where the light arc leaves Obsidian.
+{%- endcomment -%}
+{{ 'section-goals.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign scheme = section.settings.color_scheme.id | default: 'scheme-2'
+  assign goal_count = section.blocks.size
+-%}
+
+<section
+  id="chapter-{{ section.index }}"
+  class="goals chapter color-{{ scheme }}"
+  {% if section.settings.timestamp != blank %}data-chapter-time="{{ section.settings.timestamp | escape }}"{% endif %}
+  aria-labelledby="goals-heading-{{ section.id }}"
+>
+  <div class="max-w-page mx-auto px-margin chapter-pad">
+    <div class="grid gap-8 md:grid-cols-12 md:items-end pb-12 md:pb-16">
+      <header class="flex flex-col gap-6 md:col-span-7">
+        {% render 'chapter-eyebrow', timestamp: section.settings.timestamp %}
+        {%- if section.settings.heading != blank -%}
+          <h2 id="goals-heading-{{ section.id }}" class="m-0 font-heading text-5xl md:text-6xl lg:text-7xl leading-[0.95] tracking-tight text-balance">{{ section.settings.heading | escape }}</h2>
+        {%- endif -%}
+      </header>
+      {%- if section.settings.intro != blank -%}
+        <div class="md:col-span-4 md:col-start-9 text-lg text-[var(--scheme-muted)] text-pretty [&_p]:m-0">{{ section.settings.intro }}</div>
+      {%- endif -%}
+    </div>
+
+    {%- if goal_count > 0 -%}
+      <ul role="list" class="goals__grid goals__grid--{{ goal_count | at_most: 4 }} m-0 p-0 list-none grid gap-1">
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign goal_collection = block.settings.collection
+            assign goal_image = block.settings.image | default: goal_collection.featured_image
+            assign goal_title = block.settings.title | default: goal_collection.title
+            assign goal_url = goal_collection.url | default: routes.all_products_collection_url
+            assign focal_style = 'object-position: ' | append: goal_image.presentation.focal_point
+            assign goal_number = forloop.index | prepend: '0' | slice: -2, 2
+            if forloop.first
+              assign goal_sizes = '(min-width: 768px) 50vw, 100vw'
+            else
+              assign goal_sizes = '(min-width: 768px) 25vw, 50vw'
+            endif
+          -%}
+          <li class="goals__tile relative min-h-0" {{ block.shopify_attributes }}>
+            <a
+              href="{{ goal_url }}"
+              class="goals__link group/goal relative isolate flex size-full flex-col justify-end overflow-hidden no-underline text-on-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--scheme-fg)]"
+            >
+              <div class="absolute inset-0 -z-20 bg-surface">
+                {%- if goal_image != blank -%}
+                  {{
+                    goal_image
+                    | image_url: width: 1600
+                    | image_tag:
+                      widths: '400,600,800,1200,1600',
+                      sizes: goal_sizes,
+                      loading: 'lazy',
+                      class: 'goals__image size-full object-cover',
+                      style: focal_style,
+                      alt: ''
+                  }}
+                {%- else -%}
+                  {% render 'placeholder-texture', kind: 'hero', seed: forloop.index, class: 'goals__image absolute inset-0 size-full aspect-auto' %}
+                {%- endif -%}
+              </div>
+              <div class="absolute inset-0 -z-10" style="background: linear-gradient(to top, color-mix(in srgb, var(--scheme-bg) 92%, transparent) 0%, color-mix(in srgb, var(--scheme-bg) 55%, transparent) 52%, transparent 100%);" aria-hidden="true"></div>
+
+              <div class="flex flex-col gap-2 p-5 md:p-8">
+                <span class="text-xs font-medium tracking-[0.2em] tabular-nums text-accent" aria-hidden="true">{{ goal_number }}</span>
+                <span class="flex items-end justify-between gap-4">
+                  <span class="font-heading leading-none tracking-tight text-balance {% if forloop.first %} text-4xl md:text-6xl {% else %} text-2xl md:text-3xl {% endif %}">{{ goal_title | escape }}</span>
+                  <span class="goals__arrow shrink-0 mb-1 block h-px w-8 bg-current" aria-hidden="true"></span>
+                </span>
+                {%- if block.settings.text != blank -%}
+                  <span class="text-sm text-on-surface-secondary text-pretty {% unless forloop.first %} max-md:hidden {% endunless %}">{{ block.settings.text | escape }}</span>
+                {%- endif -%}
+                {%- if section.settings.show_count and goal_collection != blank -%}
+                  <span class="text-xs uppercase tracking-[0.18em] text-on-surface-secondary">{{ 'sections.goals.products_count' | t: count: goal_collection.products_count }}</span>
+                {%- endif -%}
+              </div>
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+
+    {% render 'chapter-next', label: section.settings.next_label, index: section.index, class: 'mt-12' %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.goals.name",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.chapter.color_scheme",
+      "default": "scheme-2"
+    },
+    {
+      "type": "text",
+      "id": "timestamp",
+      "label": "t:sections.chapter.timestamp",
+      "info": "t:sections.chapter.timestamp_info"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.goals.heading",
+      "default": "Shop by goal"
+    },
+    {
+      "type": "richtext",
+      "id": "intro",
+      "label": "t:sections.goals.intro",
+      "default": "<p>Start with what you are training for. Everything else follows.</p>"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_count",
+      "label": "t:sections.goals.show_count",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "next_label",
+      "label": "t:sections.chapter.next_label",
+      "info": "t:sections.chapter.next_label_info"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "goal",
+      "name": "t:sections.goals.goal",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "t:sections.goals.collection",
+          "info": "t:sections.goals.collection_info"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:sections.goals.image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:sections.goals.title",
+          "info": "t:sections.goals.title_info",
+          "default": "Essentials"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "t:sections.goals.text"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "t:sections.goals.name",
+      "blocks": [
+        {
+          "type": "goal",
+          "settings": {
+            "title": "Essentials"
+          }
+        },
+        {
+          "type": "goal",
+          "settings": {
+            "title": "Signature"
+          }
+        },
+        {
+          "type": "goal",
+          "settings": {
+            "title": "New Arrivals"
+          }
+        },
+        {
+          "type": "goal",
+          "settings": {
+            "title": "Accessories"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

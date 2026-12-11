@@ -1,0 +1,101 @@
+{% doc %}
+  Purchase options for products sold with subscription apps: one-time purchase plus each selling plan the variant offers,
+  as native radios named selling_plan inside the product form, so the choice posts without JavaScript.
+  Savings appear only when the plan's own price adjustment makes the plan cheaper than the one-time price; nothing is invented.
+  When the product requires a plan, the one-time option is omitted and the first plan is checked.
+
+  @param {object} product - The product.
+  @param {object} variant - The current variant.
+  @param {string} section_id - Section ID for unique field IDs.
+{% enddoc %}
+{%- liquid
+  assign plan_count = variant.selling_plan_allocations.size
+  assign has_plans = true
+  if product.selling_plan_groups.size == 0 or plan_count == 0
+    assign has_plans = false
+  endif
+  assign selected_plan_id = product.selected_selling_plan.id
+  assign selected_is_valid = false
+  for allocation in variant.selling_plan_allocations
+    if allocation.selling_plan.id == selected_plan_id
+      assign selected_is_valid = true
+    endif
+  endfor
+  assign first_checked = false
+  if product.requires_selling_plan and selected_is_valid == false
+    assign first_checked = true
+  endif
+  assign group_count = product.selling_plan_groups.size
+-%}
+{%- if has_plans -%}
+<fieldset class="pdp-plans m-0 p-0 border-0 flex flex-col gap-3" data-pdp-swap="plans" data-pdp-plans>
+  <legend class="p-0 mb-3 text-xs font-medium uppercase tracking-[0.2em] text-[var(--scheme-muted)]">{{ 'product.purchase_options' | t }}</legend>
+
+  {%- unless product.requires_selling_plan -%}
+    {%- assign one_time_id = 'pdp-plan-once-' | append: section_id -%}
+    <label for="{{ one_time_id }}" class="pdp-plan flex items-start gap-4 p-4 border border-[var(--scheme-border)] cursor-pointer">
+      <input type="radio" id="{{ one_time_id }}" name="selling_plan" value="" class="pdp-plan__radio" {% unless selected_is_valid %} checked {% endunless %}>
+      <span class="flex-1 min-w-0 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+        <span class="font-medium">{{ 'product.one_time_purchase' | t }}</span>
+        <span class="tabular-nums"><bdi>{{ variant.price | money }}</bdi></span>
+      </span>
+    </label>
+  {%- endunless -%}
+
+  {%- for group in product.selling_plan_groups -%}
+    {%- assign group_has_plans = false -%}
+    {%- for allocation in variant.selling_plan_allocations -%}
+      {%- if allocation.selling_plan.group_id == group.id -%}{%- assign group_has_plans = true -%}{%- endif -%}
+    {%- endfor -%}
+    {%- unless group_has_plans -%}{%- continue -%}{%- endunless -%}
+
+    <div class="flex flex-col gap-3" role="group" aria-label="{{ group.name | escape }}">
+      {%- if group_count > 1 or product.requires_selling_plan == false -%}
+        <p class="m-0 mt-2 text-sm font-medium">{{ group.name | escape }}</p>
+      {%- endif -%}
+
+      {%- for allocation in variant.selling_plan_allocations -%}
+        {%- if allocation.selling_plan.group_id != group.id -%}{%- continue -%}{%- endif -%}
+        {%- liquid
+          assign plan = allocation.selling_plan
+          assign plan_field_id = 'pdp-plan-' | append: plan.id | append: '-' | append: section_id
+          assign is_checked = false
+          if selected_is_valid and plan.id == selected_plan_id
+            assign is_checked = true
+          elsif first_checked
+            assign is_checked = true
+            assign first_checked = false
+          endif
+          assign saving = 0
+          if allocation.compare_at_price > allocation.price
+            assign saving = allocation.compare_at_price | minus: allocation.price | times: 100 | divided_by: allocation.compare_at_price
+          endif
+        -%}
+        <label for="{{ plan_field_id }}" class="pdp-plan flex items-start gap-4 p-4 border border-[var(--scheme-border)] cursor-pointer">
+          <input type="radio" id="{{ plan_field_id }}" name="selling_plan" value="{{ plan.id }}" class="pdp-plan__radio" {% if is_checked %} checked {% endif %}>
+          <span class="flex-1 min-w-0 flex flex-col gap-1">
+            <span class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+              <span class="font-medium">{{ plan.name | escape }}</span>
+              <span class="flex items-baseline gap-2 tabular-nums">
+                {%- if saving > 0 -%}
+                  <span class="text-xs font-medium uppercase tracking-[0.14em] border border-current px-1.5 py-0.5">{{ 'product.plan_saving' | t: percent: saving }}</span>
+                {%- endif -%}
+                <bdi>{{ allocation.price | money }}</bdi>
+              </span>
+            </span>
+            {%- if allocation.per_delivery_price != allocation.price -%}
+              {%- assign per_delivery = allocation.per_delivery_price | money -%}
+              <span class="text-sm text-[var(--scheme-muted)]">{{ 'product.plan_per_delivery' | t: price: per_delivery }}</span>
+            {%- endif -%}
+            {%- if plan.description != blank -%}
+              <span class="text-sm text-[var(--scheme-muted)] text-pretty">{{ plan.description | escape }}</span>
+            {%- endif -%}
+          </span>
+        </label>
+      {%- endfor -%}
+    </div>
+  {%- endfor -%}
+</fieldset>
+{%- else -%}
+  <div data-pdp-swap="plans" hidden></div>
+{%- endif -%}

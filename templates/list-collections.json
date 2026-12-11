@@ -1,0 +1,80 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "banner": {
+      "type": "collections-banner",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "eyebrow": "Browse collections",
+        "heading": "All collections",
+        "text": "<p>Browse curated product collections organized by category and everyday use.</p>"
+      }
+    },
+    "ticker": {
+      "type": "ticker",
+      "settings": {
+        "color_scheme": "citron",
+        "speed": 45,
+        "separator": "/",
+        "show_pause": true
+      },
+      "blocks": {
+        "item-1": {
+          "type": "item",
+          "settings": {
+            "text": "Essentials",
+            "link": ""
+          }
+        },
+        "item-2": {
+          "type": "item",
+          "settings": {
+            "text": "Signature",
+            "link": ""
+          }
+        },
+        "item-3": {
+          "type": "item",
+          "settings": {
+            "text": "New Arrivals",
+            "link": ""
+          }
+        },
+        "item-4": {
+          "type": "item",
+          "settings": {
+            "text": "Accessories",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "item-1",
+        "item-2",
+        "item-3",
+        "item-4"
+      ]
+    },
+    "main": {
+      "type": "main-list-collections",
+      "settings": {
+        "show_header": false,
+        "layout": "grid",
+        "show_view_toggle": true
+      }
+    }
+  },
+  "order": [
+    "banner",
+    "ticker",
+    "main"
+  ]
+}

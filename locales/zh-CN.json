@@ -1,0 +1,544 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "general": {
+    "social": {
+      "instagram": "Instagram（在新窗口中打开）",
+      "tiktok": "TikTok（在新窗口中打开）",
+      "youtube": "YouTube（在新窗口中打开）",
+      "facebook": "Facebook（在新窗口中打开）",
+      "x": "X（在新窗口中打开）",
+      "pinterest": "Pinterest（在新窗口中打开）",
+      "strava": "Strava（在新窗口中打开）"
+    },
+    "skip_to_content": "跳转到内容",
+    "play_video": "播放视频",
+    "video_player": "视频播放器",
+    "captions": "字幕",
+    "clear": "清除",
+    "back": "返回",
+    "close": "关闭",
+    "dismiss": "关闭",
+    "drawer": "抽屉",
+    "placeholder_image": "占位符图片",
+    "account": "账户",
+    "search": "搜索",
+    "pagination": {
+      "label": "分页",
+      "previous_page": "上一页",
+      "next_page": "下一页",
+      "page": "第 {{ number }} 页",
+      "current_page": "第 {{ number }} 页，当前页"
+    },
+    "meta": {
+      "tagged": "带“{{ tags }}”标签",
+      "page": "第 {{ number }} 页"
+    }
+  },
+  "blog": {
+    "all_articles": "全部文章",
+    "comment_success": "您的评论已发布。",
+    "comment_success_moderated": "谢谢。您的评论将在审核通过后显示。",
+    "moderated_note": "评论将在审核后显示。",
+    "more_stories": "更多文章",
+    "next_article": "下一篇",
+    "previous_article": "上一篇",
+    "tags_label": "主题",
+    "articles_heading": "文章",
+    "article_metadata_html": "<time datetime=\"{{ datetime }}\">{{ date }}</time> · {{ author }}",
+    "article_metadata_no_author_html": "<time datetime=\"{{ datetime }}\">{{ date }}</time>",
+    "comment_form_body": "评论",
+    "comment_form_email": "电子邮件",
+    "comment_form_name": "姓名",
+    "comment_form_submit": "发布",
+    "comment_form_title": "添加评论",
+    "comments_count": {
+      "one": "1 条评论",
+      "other": "{{ count }} 条评论"
+    },
+    "no_articles": "暂无文章。",
+    "articles_count": {
+      "one": "1 篇文章",
+      "other": "{{ count }} 篇文章"
+    },
+    "coming_soon": "即将推出",
+    "empty_cta": "选购产品系列",
+    "empty_heading": "首批故事即将上线。",
+    "empty_text": "团队带来的训练笔记、配方解析与恢复日常。在此之前，全系列产品已开放选购。",
+    "empty_topic_nutrition": "营养",
+    "empty_topic_nutrition_text": "每款配方的成分以及服用时机。",
+    "empty_topic_recovery": "恢复",
+    "empty_topic_recovery_text": "睡眠、灵活性以及训练后的恢复工作。",
+    "empty_topic_training": "训练",
+    "empty_topic_training_text": "训练课程、进阶方式以及如何在高强度清晨掌控节奏。"
+  },
+  "cart": {
+    "select_item": "将 {{ title }} 包含在此订单中",
+    "held_heading": "不在此订单中",
+    "held_hint": "勾选商品即可放回购物车。",
+    "pairs_well_with": "搭配推荐",
+    "free_shipping_remaining_html": "再购 <strong>{{ amount }}</strong> 即可免运费。",
+    "free_shipping_unlocked": "您的订单享受免运费。",
+    "items_heading": "购物车中的商品",
+    "summary_heading": "订单摘要",
+    "checkout": "结账",
+    "title": "购物车",
+    "remove": "移除：{{ title }}",
+    "empty": "您的购物车是空的。",
+    "empty_description": "看起来您还没有在购物车中添加任何商品。",
+    "icon_label": {
+      "one": "购物车（1 件商品）",
+      "other": "购物车（{{ count }} 件商品）"
+    },
+    "item_count": {
+      "one": "购物车中有 1 件商品",
+      "other": "购物车中有 {{ count }} 件商品"
+    },
+    "item_removed": "商品已从购物车中移除",
+    "updated": "购物车已更新",
+    "note_label": "订单备注",
+    "note_placeholder": "为您的订单添加特别指示",
+    "taxes_and_shipping_at_checkout": "税费和运费将在结账时计算",
+    "discount_list": "已应用的折扣",
+    "discount_savings": "(-{{ amount }})",
+    "discount_code": "折扣码",
+    "discount_title": "折扣：{{ title }}",
+    "update_error": "无法更新购物车。请重试。",
+    "refresh_error": "购物车已更新，但显示内容可能不是最新的。请刷新页面以查看最新的购物车。",
+    "continue_shopping": "继续购物",
+    "checkout_description": "继续前往安全结账",
+    "discount_placeholder": "输入代码",
+    "discount_apply": "应用",
+    "note_accordion_label": "特别指示",
+    "total_label": "预估总价",
+    "drawer_count_unit": {
+      "one": "件商品",
+      "other": "件商品"
+    }
+  },
+  "contact": {
+    "order_number": "订单号（选填）",
+    "name": "姓名",
+    "email": "电子邮件",
+    "phone": "电话（可选）",
+    "message": "消息",
+    "submit": "发送消息",
+    "success": "感谢您的联系。我们将很快与您联系。",
+    "email_label": "电子邮件",
+    "details_heading": "联系我们",
+    "email_prompt": "更喜欢电子邮件？",
+    "intro": "对配方、订单或何时服用有疑问？给我们发消息。",
+    "location_label": "所在地",
+    "order_tip": "咨询订单问题？请附上订单号，以便我们快速查找。",
+    "topic_field": "主题",
+    "topic_legend": "咨询内容是关于？",
+    "topic_order": "订单",
+    "topic_other": "其他问题",
+    "topic_product": "产品",
+    "topic_training": "训练"
+  },
+  "footer": {
+    "payment_methods": "我们接受的付款方式",
+    "quick_links": "快速链接",
+    "policies": "政策"
+  },
+  "gift_card": {
+    "code_label": "礼品卡代码",
+    "qr_label": "此礼品卡的二维码",
+    "qr_instructions": "在收银台出示此代码，扫描后即可在店内使用余额。",
+    "print": "打印礼品卡",
+    "message_from": "来自 {{ name }}",
+    "add_to_apple_wallet": "添加到 Apple Wallet",
+    "card": "礼品卡",
+    "expired": "此礼品卡已过期",
+    "expires_on": "于 {{ expires_on }} 过期",
+    "use_at_checkout": "在结账时使用此礼品卡",
+    "a_gift_for_you": "送给您的礼物",
+    "available": "可用余额 {{ amount }}",
+    "a_little_something": "送给您的一点心意",
+    "card_label": "{{ shop }} 礼品卡",
+    "copy_code": "复制代码",
+    "copied": "代码已复制",
+    "copy_error": "无法自动复制。请手动复制代码。",
+    "disabled": "此礼品卡已失效",
+    "start_shopping": "开始购物"
+  },
+  "product": {
+    "unavailable": "不可购买",
+    "unit_price_label": "单价",
+    "unit_price_separator": "每",
+    "taxes_included": "含税。",
+    "media_counter": "{{ current }} / {{ total }}",
+    "media_gallery": "媒体库",
+    "media_number": "媒体 {{ number }}",
+    "view_in_space": "在您的空间中查看",
+    "zoom_close": "关闭缩放",
+    "zoom_title": "{{ title }} 的放大图片",
+    "sticky_label": "快速加入购物车",
+    "pickup_available": "可在 {{ location }} 自提",
+    "pickup_unavailable": "{{ location }} 目前无法自提",
+    "pickup_check_other": "查看其他门店的库存",
+    "pickup_title": "{{ title }} 的自提信息",
+    "pickup_close": "关闭",
+    "pickup_available_short": "可自提",
+    "pickup_unavailable_short": "目前无法自提",
+    "gift_toggle": "我想作为礼物发送",
+    "gift_email": "收件人邮箱",
+    "gift_name": "收件人姓名（选填）",
+    "gift_message": "留言（选填）",
+    "gift_message_limit": "最多 200 个字符",
+    "gift_send_on": "发送日期（选填）",
+    "gift_send_on_help": "留空则立即发送。最多可提前 90 天。",
+    "gift_errors": "请检查收件人信息。",
+    "read_policy": "阅读完整的{{ title }}",
+    "purchase_options": "购买选项",
+    "one_time_purchase": "单次购买",
+    "plan_saving": "节省 {{ percent }}%",
+    "plan_per_delivery": "每次配送 {{ price }}",
+    "details": "产品详细信息",
+    "placeholder_title": "产品标题",
+    "quantity": "数量",
+    "quantity_decrease": "减少数量：{{ title }}",
+    "quantity_increase": "增加数量：{{ title }}",
+    "quantity_input": "{{ title }} 的数量",
+    "quick_view": "快速查看",
+    "choose_options": "选择选项",
+    "view_full_details": "查看完整详情",
+    "quick_view_loading": "正在加载…",
+    "quick_view_error": "出现问题，请重试。",
+    "add_to_cart": "添加到购物车",
+    "added_to_cart": "已添加到购物车",
+    "sold_out": "已售罄",
+    "description": "描述",
+    "view_image": "View image: {{ title }}",
+    "image_zoom": "Expanded product image",
+    "previous_media": "上一张图片",
+    "next_media": "下一张图片",
+    "previous_video": "上一个视频",
+    "next_video": "下一个视频"
+  },
+  "products": {
+    "sale": "特价",
+    "sold_out": "售罄",
+    "price": {
+      "price": "价格",
+      "price_range_html": "{{ min }} – {{ max }}",
+      "price_range_label": "价格范围",
+      "regular_price": "原价",
+      "sale_price": "促销价",
+      "savings": "节省 {{ amount }}"
+    },
+    "quantity": {
+      "decrease": "减少数量",
+      "increase": "增加数量",
+      "input_label": "数量"
+    }
+  },
+  "search": {
+    "result_article": "日志",
+    "result_collection": "产品系列",
+    "result_page": "页面",
+    "submit": "搜索",
+    "title": "搜索",
+    "label": "搜索",
+    "placeholder": "搜索",
+    "products_heading": "产品",
+    "results_heading": "搜索结果",
+    "view_all_results": "查看所有结果",
+    "results_count_announcement": {
+      "one": "有 1 个结果",
+      "other": "有 {{ count }} 个结果"
+    },
+    "no_results_announcement": "未找到 {{ terms }} 的相关结果",
+    "results_for": "找到 {{ count }} 个 {{ terms }} 的相关结果",
+    "no_results": "未找到 {{ terms }} 的相关结果",
+    "live_results_announcement": {
+      "one": "{{ count }} result found for {{ terms }}",
+      "other": "{{ count }} results found for {{ terms }}"
+    },
+    "live_no_results_announcement": "No results found for {{ terms }}",
+    "browse_heading": "按目标选购",
+    "no_results_hint": "请检查拼写、尝试更宽泛的词，或从目标开始浏览。",
+    "articles_heading": "Journal",
+    "pages_heading": "Pages",
+    "collections_heading": "Collections"
+  },
+  "sections": {
+    "chapter": {
+      "next": "下一章：{{ label }}"
+    },
+    "ticker": {
+      "label": "精选",
+      "pause": "暂停滚动条",
+      "play": "播放滚动条"
+    },
+    "collection_goals": {
+      "current": "正在浏览",
+      "view_all": "全部商品"
+    },
+    "goals": {
+      "products_count": {
+        "one": "{{ count }} 件商品",
+        "other": "{{ count }} 件商品"
+      }
+    },
+    "range": {
+      "previous": "上一组商品",
+      "next": "下一组商品",
+      "track_label": "{{ title }}，可滚动列表",
+      "placeholder_title": "您的商品名称"
+    },
+    "spotlight": {
+      "options": "选项",
+      "unavailable": "不可购买",
+      "placeholder_text": "在主题编辑器中选择一件商品，即可在此展示。"
+    },
+    "label": {
+      "caption": "营养成分"
+    },
+    "stacks": {
+      "together": "组合",
+      "add_stack": "添加组合",
+      "and": "加"
+    },
+    "close": {
+      "email": "邮箱",
+      "subscribe": "订阅",
+      "success": "您已订阅。05:30 见。",
+      "error": "请输入有效的邮箱地址。"
+    },
+    "timing": {
+      "this_product": "此商品"
+    }
+  },
+  "newsletter": {
+    "label": "邮箱地址",
+    "submit": "注册",
+    "success": "感谢您的注册。",
+    "consent": "注册即表示您同意接收营销邮件。您可以随时退订。"
+  },
+  "404": {
+    "title": "404",
+    "title_accessible": "404 — 找不到页面",
+    "not_found": "找不到页面。",
+    "back_to_shopping": "探索商品系列",
+    "suggestions_heading": "换一条路，继续向前。",
+    "recovery_body": "找不到此页面。还有更多内容等待您探索。"
+  },
+  "accessibility": {
+    "results_updated": "结果已更新",
+    "variant_updated": "选择已更新",
+    "update_error": "出现错误。请重试。"
+  },
+  "collections": {
+    "all_collections": "所有产品系列",
+    "browse_heading": "浏览产品系列",
+    "products_heading": "产品",
+    "placeholder_title": "产品系列标题",
+    "no_collections": "未找到产品系列。",
+    "no_products": "没有与所选筛选条件匹配的产品。",
+    "products_count": {
+      "one": "1 件产品",
+      "other": "{{ count }} 件产品"
+    },
+    "filter": "筛选",
+    "filters": "筛选条件",
+    "active_filters": "有效筛选条件",
+    "clear_all": "全部清除",
+    "remove_filter": "移除 {{ filter }}",
+    "show_results": "显示结果",
+    "value_unavailable": "Unavailable",
+    "price_min": "最低价格",
+    "price_max": "最高价格",
+    "price_to": "至",
+    "sort_by": "排序方式",
+    "filtering": {
+      "show_more": "显示更多"
+    },
+    "view_all": "查看全部",
+    "view_grid": "网格",
+    "view_label": "选择布局",
+    "view_large": "大图",
+    "view_list": "列表"
+  },
+  "header": {
+    "menu": "菜单",
+    "mobile_navigation": "移动端导航",
+    "navigation": "主导航",
+    "show_submenu": "显示 {{ title }} 子菜单",
+    "view_all": "查看全部 {{ title }}"
+  },
+  "page": {
+    "content_heading": "页面内容"
+  },
+  "password": {
+    "title": "此商店是私有的",
+    "eyebrow": "即将开业",
+    "launch_description": "抢先了解即将推出的内容。",
+    "enter": "进入",
+    "enter_with_password": "使用密码进入",
+    "enter_store": "进入商店",
+    "show": "显示",
+    "hide": "隐藏",
+    "error": "密码不正确。请重试。",
+    "field_label": "密码",
+    "placeholder": "输入密码",
+    "get_updates": "获取开业动态",
+    "updates_description": "开业时第一时间通知您。",
+    "updates_submit": "通知我",
+    "updates_success": "感谢订阅。"
+  },
+  "filters": {
+    "active_count": {
+      "one": "1 个有效筛选条件",
+      "other": "{{ count }} 个有效筛选条件"
+    }
+  },
+  "forms": {
+    "required": "必填",
+    "form_errors_title": "请修复以下错误：",
+    "char_count": "{{ count }} / {{ limit }} 个字符",
+    "char_limit_reached": "{{ limit }} / {{ limit }} 个字符。已达到单条消息上限。"
+  },
+  "localization": {
+    "form_label": "Region and language",
+    "language": "Language",
+    "country_region_currency": "Country/region and currency",
+    "update_language": "更新"
+  },
+  "home": {
+    "hero": {
+      "title": "新品",
+      "subtitle": "浏览该系列"
+    }
+  },
+  "shopify_library": {
+    "accessibility": {
+      "loading_results": "正在加载…",
+      "update_error": "出现错误。请重试。"
+    },
+    "general": {
+      "close": "关闭"
+    },
+    "product": {
+      "add_to_cart": "添加到购物车"
+    },
+    "quick_view": {
+      "view": "快速查看"
+    },
+    "quick_add": {
+      "add": "快速添加"
+    }
+  },
+  "customer": {
+    "account_fallback": "Account",
+    "log_out": "Log out",
+    "login_page": {
+      "cancel": "Cancel",
+      "create_account": "Create account",
+      "email": "Email",
+      "forgot_password": "Forgot your password?",
+      "guest_continue": "Continue",
+      "guest_title": "Continue as a guest",
+      "password": "Password",
+      "sign_in": "Sign in",
+      "submit": "Submit",
+      "title": "Login"
+    },
+    "recover_password": {
+      "title": "Reset your password",
+      "subtext": "We will send you an email to reset your password",
+      "success": "We've sent you an email with a link to update your password."
+    },
+    "register": {
+      "title": "Create account",
+      "first_name": "First name",
+      "last_name": "Last name",
+      "email": "Email",
+      "password": "Password",
+      "submit": "Create"
+    },
+    "account": {
+      "title": "Account",
+      "details": "Account details",
+      "view_addresses": "View addresses",
+      "return": "Return to Account details"
+    },
+    "orders": {
+      "title": "Order history",
+      "order_number": "Order",
+      "order_number_link": "Order number {{ number }}",
+      "date": "Date",
+      "payment_status": "Payment status",
+      "fulfillment_status": "Fulfillment status",
+      "total": "Total",
+      "none": "You haven't placed any orders yet."
+    },
+    "order": {
+      "title": "Order {{ name }}",
+      "date_html": "Placed on {{ date }}",
+      "cancelled_html": "Order Cancelled on {{ date }}",
+      "cancelled_reason": "Reason: {{ reason }}",
+      "billing_address": "Billing Address",
+      "payment_status": "Payment Status",
+      "shipping_address": "Shipping Address",
+      "fulfillment_status": "Fulfillment Status",
+      "discount": "Discount",
+      "shipping": "Shipping",
+      "tax": "Tax",
+      "product": "Product",
+      "sku": "SKU",
+      "price": "Price",
+      "quantity": "Quantity",
+      "total": "Total",
+      "fulfilled_at_html": "Fulfilled {{ date }}",
+      "track_shipment": "Track shipment",
+      "subtotal": "Subtotal"
+    },
+    "addresses": {
+      "title": "Addresses",
+      "default": "Default",
+      "add_new": "Add a new address",
+      "edit_address": "Edit address",
+      "first_name": "First name",
+      "last_name": "Last name",
+      "company": "Company",
+      "address1": "Address 1",
+      "address2": "Address 2",
+      "city": "City",
+      "country": "Country/region",
+      "province": "Province",
+      "zip": "Postal/ZIP code",
+      "phone": "Phone",
+      "set_default": "Set as default address",
+      "add": "Add address",
+      "update": "Update address",
+      "cancel": "Cancel",
+      "edit": "Edit",
+      "delete": "Delete",
+      "delete_confirm": "Are you sure you wish to delete this address?"
+    },
+    "activate_account": {
+      "title": "Activate account",
+      "subtext": "Create your password to activate your account.",
+      "password": "Password",
+      "password_confirm": "Confirm password",
+      "submit": "Activate account",
+      "cancel": "Decline invitation"
+    },
+    "reset_password": {
+      "title": "Reset account password",
+      "subtext": "Enter a new password",
+      "password": "Password",
+      "password_confirm": "Confirm password",
+      "submit": "Reset password"
+    }
+  }
+}

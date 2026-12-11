@@ -1,0 +1,331 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "vendor": {
+          "type": "vendor",
+          "settings": {}
+        },
+        "title": {
+          "type": "title",
+          "settings": {
+            "show_type": true
+          }
+        },
+        "price": {
+          "type": "price",
+          "settings": {
+            "show_tax": true,
+            "show_installments": true
+          }
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_style": "cards"
+          }
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_quantity": true,
+            "show_dynamic_checkout": true,
+            "show_gift_card_recipient": true
+          }
+        },
+        "pickup": {
+          "type": "pickup",
+          "settings": {}
+        },
+        "description": {
+          "type": "description",
+          "settings": {}
+        },
+        "nutrition": {
+          "type": "nutrition",
+          "settings": {
+            "heading": "Specifications",
+            "serving": "Standard unit",
+            "rows": "<p>*Material | Cotton & Alloy</p><p>Weight | 240 g</p><p>Finish | Matte</p><p>Origin | Crafted in small runs</p>",
+            "footnote": "<p>Example specifications. Edit or connect dynamic sources in the theme editor.</p>"
+          }
+        },
+        "spec_serving": {
+          "type": "spec",
+          "settings": {
+            "label": "Dimensions",
+            "value": "Compact everyday size"
+          }
+        },
+        "spec_take": {
+          "type": "spec",
+          "settings": {
+            "label": "Care",
+            "value": "Easy wipe clean"
+          }
+        },
+        "how_to_use": {
+          "type": "collapsible",
+          "settings": {
+            "heading": "Details & Care",
+            "content": "<p>Add care instructions, sizing notes, or material highlights here.</p>",
+            "open": false,
+            "placement": "media"
+          }
+        },
+        "shipping": {
+          "type": "collapsible",
+          "settings": {
+            "heading": "Shipping and returns",
+            "content": "",
+            "open": false,
+            "policy": "shipping_refund",
+            "placement": "media"
+          }
+        },
+        "video_reel": {
+          "type": "video_reel",
+          "settings": {
+            "heading": "See it in use",
+            "text": "<p>A closer look at details and proportions.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "vendor",
+        "title",
+        "price",
+        "variant_picker",
+        "buy_buttons",
+        "pickup",
+        "description",
+        "nutrition",
+        "spec_serving",
+        "spec_take",
+        "how_to_use",
+        "shipping",
+        "video_reel"
+      ],
+      "settings": {
+        "media_ratio": "natural",
+        "media_numbers": true,
+        "enable_zoom": true,
+        "show_sticky": true,
+        "color_scheme": "scheme-1",
+        "media_layout": "thumbnails",
+        "thumbnail_position": "below",
+        "info_style": "boxed",
+        "corner_radius": 12
+      }
+    },
+    "related": {
+      "type": "related-products",
+      "settings": {
+        "heading": "Pair it with",
+        "limit": 4,
+        "intent": "related",
+        "color_scheme": "scheme-2"
+      }
+    },
+    "assurance": {
+      "type": "assurance",
+      "blocks": {
+        "shipping": {
+          "type": "promise",
+          "settings": {
+            "icon": "truck",
+            "title": "Shipping",
+            "text": "<p>Rates and delivery times are shown at checkout.</p>"
+          }
+        },
+        "returns": {
+          "type": "promise",
+          "settings": {
+            "icon": "return",
+            "title": "Returns",
+            "text": "<p>See our refund policy for what can be returned.</p>"
+          }
+        },
+        "checkout": {
+          "type": "promise",
+          "settings": {
+            "icon": "lock",
+            "title": "Checkout",
+            "text": "<p>Payments are processed over an encrypted connection.</p>"
+          }
+        },
+        "batch": {
+          "type": "promise",
+          "settings": {
+            "icon": "shield",
+            "title": "Quality guarantee",
+            "text": "<p>Every product is crafted and inspected for lasting reliability.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "shipping",
+        "returns",
+        "checkout",
+        "batch"
+      ],
+      "settings": {
+        "label": "Before you buy",
+        "color_scheme": "scheme-1"
+      }
+    },
+    "formula": {
+      "type": "product-formula",
+      "settings": {
+        "eyebrow": "What's inside",
+        "heading": "Every detail, listed plainly",
+        "intro": "<p>Every material and component listed clearly in one place.</p>",
+        "serving": "",
+        "rows": "",
+        "color_scheme": "scheme-3"
+      }
+    },
+    "editorial": {
+      "type": "product-editorial",
+      "settings": {
+        "height": "large",
+        "overlay": 55,
+        "eyebrow": "In use",
+        "heading": "{{ product.title }}",
+        "text": "",
+        "color_scheme": "scheme-1"
+      }
+    },
+    "timing": {
+      "type": "product-timing",
+      "blocks": {
+        "wake": {
+          "type": "moment",
+          "settings": {
+            "time": "01",
+            "title": "Morning",
+            "text": "To start the day right.",
+            "tags": "featured, essentials",
+            "highlight": false
+          }
+        },
+        "prime": {
+          "type": "moment",
+          "settings": {
+            "time": "02",
+            "title": "Workday",
+            "text": "Built for focused hours.",
+            "tags": "everyday, studio",
+            "highlight": false
+          }
+        },
+        "train": {
+          "type": "moment",
+          "settings": {
+            "time": "03",
+            "title": "Travel",
+            "text": "Compact on the move.",
+            "tags": "travel, carry",
+            "highlight": false
+          }
+        },
+        "refuel": {
+          "type": "moment",
+          "settings": {
+            "time": "04",
+            "title": "Outdoors",
+            "text": "Made for changing conditions.",
+            "tags": "outdoor, active",
+            "highlight": false
+          }
+        },
+        "recover": {
+          "type": "moment",
+          "settings": {
+            "time": "05",
+            "title": "Evening",
+            "text": "Unwind at the end of the day.",
+            "tags": "home, care",
+            "highlight": false
+          }
+        }
+      },
+      "block_order": [
+        "wake",
+        "prime",
+        "train",
+        "refuel",
+        "recover"
+      ],
+      "settings": {
+        "eyebrow": "Your day",
+        "heading": "Where it fits",
+        "intro": "<p>Every product has its hour. This is where this one earns its place.</p>",
+        "lit_label": "This one",
+        "hide_unmatched": true,
+        "color_scheme": "scheme-2"
+      }
+    },
+    "faq": {
+      "type": "product-faq",
+      "blocks": {
+        "delivery": {
+          "type": "question",
+          "settings": {
+            "question": "When will my order arrive?",
+            "answer": "<p>Delivery options and times for your address are shown at checkout, before you pay.</p>",
+            "open": false
+          }
+        },
+        "returns": {
+          "type": "question",
+          "settings": {
+            "question": "Can I return it?",
+            "answer": "<p>Our refund policy sets out what can be returned and how to start a return.</p>",
+            "open": false
+          }
+        },
+        "change": {
+          "type": "question",
+          "settings": {
+            "question": "Can I change or cancel my order?",
+            "answer": "<p>Contact us as soon as you can. If the order has not shipped yet, we will do our best to help.</p>",
+            "open": false
+          }
+        }
+      },
+      "block_order": [
+        "delivery",
+        "returns",
+        "change"
+      ],
+      "settings": {
+        "eyebrow": "Questions",
+        "heading": "Asked before you",
+        "contact_text": "<p>Something we have not covered? Ask us directly.</p>",
+        "contact_label": "Contact us",
+        "contact_link": "/pages/contact",
+        "color_scheme": "scheme-1"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "assurance",
+    "formula",
+    "editorial",
+    "timing",
+    "faq",
+    "related"
+  ]
+}

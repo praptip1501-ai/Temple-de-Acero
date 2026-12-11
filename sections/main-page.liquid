@@ -1,0 +1,58 @@
+{%- comment -%}
+  Page. Eyebrow, the page title set large and the content at reading width, offset on the 12-column grid so long policy
+  or about pages still read like the rest of the theme.
+{%- endcomment -%}
+{%- assign scheme = section.settings.color_scheme.id | default: 'scheme-3' -%}
+
+<section class="page-main chapter color-{{ scheme }}" aria-labelledby="page-title-{{ section.id }}">
+  <div class="max-w-page mx-auto px-margin pt-16 md:pt-24 pb-20 md:pb-28 grid gap-10 md:grid-cols-12 md:gap-16">
+    <header class="md:col-span-12 flex flex-col gap-6 pb-8 md:pb-12 border-b-[3px] border-current">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="m-0 flex items-center gap-3 text-xs uppercase tracking-[0.2em]"><span class="block w-8 h-px bg-current" aria-hidden="true"></span>{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+      <h1 id="page-title-{{ section.id }}" class="m-0 max-w-5xl font-heading text-5xl md:text-8xl leading-[0.92] tracking-tight text-balance">{{ page.title | escape }}</h1>
+    </header>
+    {%- if page.content != blank -%}
+      <div class="page-main__body richtext {% if section.settings.width == 'wide' %} md:col-span-12 {% else %} md:col-start-3 md:col-span-8 {% endif %} text-lg leading-relaxed text-pretty">
+        {{ page.content }}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.main_page.name",
+  "tag": "div",
+  "class": "section-main-page",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.chapter.color_scheme",
+      "default": "scheme-3"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:sections.main_page.eyebrow"
+    },
+    {
+      "type": "select",
+      "id": "width",
+      "label": "t:sections.main_page.width",
+      "default": "narrow",
+      "options": [
+        {
+          "value": "narrow",
+          "label": "t:sections.main_page.width_narrow"
+        },
+        {
+          "value": "wide",
+          "label": "t:sections.main_page.width_wide"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,739 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "settings": {
+    "motion": "Rörelse",
+    "motion_enabled": "Aktivera animationer",
+    "motion_enabled_info": "Stäng av för att stoppa all rörelse, inklusive rullande text och intoningseffekter. Besökare som har bett sin enhet om minskad rörelse ser aldrig animationer.",
+    "cart": "Varukorg",
+    "free_shipping_threshold": "Gräns för fri frakt",
+    "free_shipping_threshold_info": "I din butiks valuta. Visar en förloppsindikator i varukorgen. Ange beloppet för en fri frakt som du faktiskt erbjuder, eller lämna 0 för att dölja den.",
+    "cart_upsell": "Passar bra med",
+    "cart_upsell_enabled": "Visa förslag i varukorgspanelen",
+    "cart_upsell_heading": "Rubrik",
+    "cart_upsell_heading_info": "Lämna tomt för att använda ”Passar bra med”.",
+    "cart_upsell_collection": "Föreslagna produkter",
+    "cart_upsell_collection_info": "Produkter från den här kollektionen föreslås i varukorgspanelen. Varor som redan finns i varukorgen hoppas över.",
+    "cart_upsell_limit": "Antal produkter",
+    "social_media": "Sociala medier",
+    "social_accounts": "Konton",
+    "social_instagram": "Instagram",
+    "social_tiktok": "TikTok",
+    "social_youtube": "YouTube",
+    "social_facebook": "Facebook",
+    "social_x": "X (Twitter)",
+    "social_pinterest": "Pinterest",
+    "social_strava": "Strava",
+    "border_radius": "Kantradie",
+    "colors": "Färger",
+    "fonts": "Teckensnitt",
+    "secondary_background": "Sekundär bakgrund",
+    "accent": "Accent",
+    "button_label": "Knappetikett",
+    "background_gradient": "Bakgrundsgradient"
+  },
+  "sections": {
+    "groups": {
+      "header": "Sidhuvud",
+      "footer": "Sidfot"
+    },
+    "header": {
+      "name": "Sidhuvud"
+    },
+    "footer": {
+      "name": "Sidfot",
+      "brand": "Varumärke",
+      "heading": "Rubrik",
+      "logo": "Logotyp",
+      "logo_height": "Logotypens höjd",
+      "logo_info": "Använder logotypen från dina varumärkesinställningar om du inte väljer en annan.",
+      "menu": "Meny",
+      "menu_heading_info": "Lämna tomt för att använda menyns namn.",
+      "newsletter": "Registrering för nyhetsbrev",
+      "show_localization": "Visa väljare för land och språk",
+      "show_localization_info": "Väljarna visas när du säljer i mer än ett land eller på mer än ett språk.",
+      "show_payment_icons": "Visa betalningsikoner",
+      "show_policies": "Visa länkar till policyer",
+      "show_social": "Visa länkar till sociala medier",
+      "show_social_info": "Lägg till konton under Temainställningar > Sociala medier.",
+      "show_wordmark": "Visa butikens namn som ordmärke",
+      "text": "Text",
+      "text_block": "Text",
+      "hide_newsletter_on_home": "Dölj registrering för nyhetsbrev på startsidan",
+      "hide_newsletter_on_home_info": "Använd när startsidan redan avslutas med ett eget registreringskapitel, så att kunderna bara ser ett formulär.",
+      "wordmark_text": "Ordmärkestext",
+      "wordmark_text_info": "Används även i copyright-raden. Lämna tomt för att använda butikens namn.",
+      "enable_follow_on_shop": "Enable Follow on Shop"
+    },
+    "custom_liquid": {
+      "name": "Anpassad Liquid",
+      "liquid": "Liquid-kod",
+      "liquid_info": "Lägg till appkodavsnitt eller annan Liquid-kod för att skapa avancerade anpassningar.",
+      "padding": "Vertikal utfyllnad",
+      "width": "Bredd",
+      "width_page": "Sidbredd",
+      "width_full": "Full bredd"
+    },
+    "chapter": {
+      "timestamp": "Tidsstämpel",
+      "timestamp_info": "Valfri tid på dagen, till exempel 05:30.",
+      "next_label": "Länk till nästa kapitel",
+      "next_label_info": "Länkar till avsnittet nedanför. Lämna tomt för att dölja.",
+      "color_scheme": "Färgschema",
+      "scheme_obsidian": "Obsidian",
+      "scheme_olive": "Djup oliv",
+      "scheme_chalk": "Krita",
+      "scheme_citron": "Citron"
+    },
+    "hero": {
+      "name": "Hero",
+      "image": "Bild",
+      "mobile_image": "Mobilbild",
+      "mobile_image_info": "Valfritt. Visas på skärmar som är smalare än 750 px.",
+      "height": "Höjd",
+      "height_medium": "Medel",
+      "height_large": "Stor",
+      "height_full": "Helskärm",
+      "overlay": "Överläggets opacitet",
+      "content_position": "Innehållets position",
+      "position_bottom_start": "Nedtill i början",
+      "position_center_start": "Mitten i början",
+      "position_bottom_center": "Nedtill i mitten",
+      "heading": "Rubrik",
+      "heading_size": "Rubrikens storlek",
+      "size_large": "Stor",
+      "size_extra_large": "Extra stor",
+      "text": "Text",
+      "button": "Knapp",
+      "button_label": "Etikett",
+      "button_link": "Länk",
+      "button_style": "Stil",
+      "style_primary": "Primär",
+      "style_secondary": "Sekundär",
+      "button_label_1": "First button label",
+      "button_link_1": "First button link",
+      "button_label_2": "Second button label",
+      "button_link_2": "Second button link"
+    },
+    "ticker": {
+      "name": "Rullande text",
+      "item": "Objekt",
+      "text": "Text",
+      "link": "Länk",
+      "speed": "Slingans längd",
+      "speed_info": "Sekunder för ett helt varv. Högre värde är långsammare.",
+      "separator": "Avgränsare",
+      "show_pause": "Visa pausknapp",
+      "show_pause_info": "Låt den vara på: allt som rör sig i mer än fem sekunder behöver en pauskontroll för att uppfylla riktlinjerna för tillgänglighet.",
+      "scheme_horizon": "Horisontlinje"
+    },
+    "prime": {
+      "name": "Berättelse med fäst bild",
+      "image": "Bild",
+      "image_position": "Bildens position",
+      "position_start": "Början",
+      "position_end": "Slut",
+      "heading": "Rubrik",
+      "intro": "Inledning",
+      "step": "Steg",
+      "step_label": "Etikett",
+      "step_heading": "Rubrik",
+      "step_text": "Text",
+      "button": "Knapp",
+      "button_label": "Etikett",
+      "button_link": "Länk",
+      "step_image": "Bild vid hovring",
+      "step_image_info": "Ersätter sektionsbilden medan muspekaren hålls över detta steg på dator."
+    },
+    "quick_view": {
+      "name": "Snabbvy",
+      "show_vendor": "Visa leverantör",
+      "show_description": "Visa kort beskrivning"
+    },
+    "collection_goals": {
+      "name": "Målnavigator",
+      "eyebrow": "Etikett",
+      "show_count": "Visa antal produkter",
+      "show_all": "Visa länk till alla produkter",
+      "goal": "Mål",
+      "collection": "Kollektion",
+      "collection_info": "Rutan länkar hit, använder dess bild om du inte väljer en och lyser upp medan kunder bläddrar i den.",
+      "image": "Bild",
+      "title": "Titel",
+      "title_info": "Lämna tomt för att använda kollektionens titel.",
+      "timestamp": "Tid på dagen",
+      "timestamp_info": "Valfritt, t.ex. 06:00."
+    },
+    "goals": {
+      "name": "Handla efter mål",
+      "heading": "Rubrik",
+      "intro": "Inledning",
+      "goal": "Mål",
+      "collection": "Kollektion",
+      "collection_info": "Rutan länkar hit och använder kollektionens bild, om du inte väljer en nedan.",
+      "image": "Bild",
+      "title": "Titel",
+      "title_info": "Lämna tomt för att använda kollektionens titel.",
+      "text": "Kort beskrivning",
+      "show_count": "Visa antal produkter"
+    },
+    "range": {
+      "name": "Produktkarusell",
+      "heading": "Rubrik",
+      "intro": "Inledning",
+      "collection": "Kollektion",
+      "collection_info": "Visar den här kollektionen i dess egen ordning. Undvik att visa samma produkter som i avsnittet Produkt i fokus.",
+      "products_to_show": "Produkter att visa",
+      "show_vendor": "Visa leverantör",
+      "view_all": "Etikett för länken Visa alla"
+    },
+    "spotlight": {
+      "name": "Produkt i fokus",
+      "product": "Produkt",
+      "image_position": "Bildens position",
+      "show_detail": "Visa den andra bilden som en detaljinfälld bild",
+      "heading": "Överrubrik",
+      "title": "Produkttitel",
+      "price": "Pris",
+      "variant_picker": "Variantväljare",
+      "buy_buttons": "Köpknappar",
+      "show_dynamic_checkout": "Visa knappar för dynamisk utcheckning",
+      "description": "Beskrivning",
+      "text": "Text",
+      "text_label": "Text",
+      "spec": "Specifikationsrad",
+      "spec_label": "Etikett",
+      "spec_value": "Värde",
+      "custom_liquid": "Anpassad Liquid",
+      "custom_liquid_label": "Liquid-kod",
+      "custom_liquid_info": "Lägg till appkodavsnitt eller annan Liquid-kod."
+    },
+    "label": {
+      "name": "Näringsetikett",
+      "heading": "Rubrik",
+      "intro": "Inledning",
+      "serving": "Portionsrad",
+      "column_ours": "Rubrik för första kolumnen",
+      "column_other": "Rubrik för andra kolumnen",
+      "show_other": "Visa jämförelsekolumn",
+      "row": "Rad",
+      "row_label": "Näringsämne eller egenskap",
+      "row_ours": "Värde i första kolumnen",
+      "row_other": "Värde i andra kolumnen",
+      "row_emphasis": "Framhäv den här raden",
+      "footnote": "Fotnot",
+      "footnote_info": "Visa bara siffror som du kan styrka."
+    },
+    "stacks": {
+      "name": "Produktpaket",
+      "heading": "Rubrik",
+      "intro": "Inledning",
+      "stack": "Paket",
+      "stack_title": "Titel",
+      "stack_text": "Beskrivning",
+      "stack_products": "Produkter",
+      "stack_products_info": "Välj upp till 3 produkter.",
+      "show_total": "Visa sammanlagt pris"
+    },
+    "recover": {
+      "name": "Parallaxbild",
+      "image": "Bild",
+      "height": "Höjd",
+      "overlay": "Överläggets opacitet",
+      "heading": "Rubrik",
+      "text": "Text",
+      "button": "Knapp",
+      "button_label": "Etikett",
+      "button_link": "Länk"
+    },
+    "close": {
+      "name": "Avslutande nyhetsbrev",
+      "heading": "Rubrik",
+      "text": "Text",
+      "show_form": "Visa registreringsformulär",
+      "form_info": "Registreringar läggs till i din kundlista med samtycke till e-postmarknadsföring."
+    },
+    "main_product": {
+      "name": "Produktinformation",
+      "media": "Media",
+      "media_ratio": "Mediaformat",
+      "ratio_natural": "Naturligt (ingen beskärning)",
+      "ratio_portrait": "Porträtt (4:5)",
+      "ratio_square": "Kvadratiskt",
+      "media_numbers": "Visa medianummer",
+      "enable_zoom": "Aktivera bildzoom",
+      "show_sticky": "Visa fäst fält för att lägga i varukorgen",
+      "vendor": "Leverantör",
+      "title": "Titel",
+      "eyebrow": "Visa produkttyp ovanför titeln",
+      "price": "Pris",
+      "show_tax": "Visa momsinformation",
+      "show_installments": "Visa Shop Pay Installments",
+      "variant_picker": "Variantväljare",
+      "picker_style": "Stil",
+      "style_swatch": "Färgrutor",
+      "style_buttons": "Knappar",
+      "style_dropdown": "Rullgardinsmeny",
+      "buy_buttons": "Köpknappar",
+      "show_quantity": "Visa antalsväljare",
+      "show_dynamic_checkout": "Visa knappar för dynamisk utcheckning",
+      "show_gift_card_recipient": "Visa formulär för presentkortsmottagare",
+      "gift_info": "Låter kunder skicka presentkort till någon annan på ett valt datum.",
+      "pickup": "Tillgänglighet för upphämtning",
+      "description": "Beskrivning",
+      "nutrition": "Faktapanel",
+      "nutrition_heading": "Rubrik",
+      "nutrition_serving": "Tabellnotering",
+      "nutrition_rows": "Rader",
+      "nutrition_rows_info": "En rad per post som Etikett | Värde, för näringsinnehåll, skötselråd eller specifikationer. Börja en rad med * för att framhäva den. Koppla ett metafält för värden per produkt.",
+      "nutrition_footnote": "Fotnot",
+      "spec": "Specifikationsrad",
+      "spec_label": "Etikett",
+      "spec_value": "Värde",
+      "collapsible": "Hopfällbar rad",
+      "collapsible_heading": "Rubrik",
+      "collapsible_content": "Innehåll",
+      "collapsible_page": "Sidinnehåll",
+      "collapsible_open": "Öppen som standard",
+      "text": "Text",
+      "custom_liquid": "Anpassad Liquid",
+      "collapsible_policy": "Butikspolicy",
+      "collapsible_policy_info": "Visar en sammanfattning av policyn med en länk till den. Raden döljs när den saknar innehåll och policyn är tom.",
+      "collapsible_policy_none": "Ingen",
+      "collapsible_policy_shipping": "Fraktpolicy",
+      "collapsible_policy_refund": "Återbetalningspolicy",
+      "collapsible_policy_both": "Frakt- och återbetalningspolicyer",
+      "media_layout": "Gallerilayout",
+      "layout_thumbnails": "Bildspel med miniatyrer",
+      "layout_grid": "Staplat rutnät",
+      "thumbnail_position": "Miniatyrernas placering",
+      "thumbnail_position_info": "Gäller layouten bildspel med miniatyrer. På mobil ligger miniatyrerna alltid under.",
+      "thumbs_below": "Under bilden",
+      "thumbs_left": "Till vänster om bilden",
+      "info_style": "Stil för produktinformation",
+      "info_plain": "Enkel",
+      "info_boxed": "Inramad",
+      "style_cards": "Fotokort",
+      "collapsible_placement": "Placering",
+      "collapsible_placement_info": "Under galleriet visas under media på datorn och efter produktinformationen på mobil.",
+      "placement_info": "Kolumn för produktinformation",
+      "placement_media": "Under galleriet",
+      "corner_radius": "Hörnradie",
+      "corner_radius_info": "Rundar bilder, miniatyrer, variantkort, videor och inramad produktinformation.",
+      "video_reel": "Videorad",
+      "reel_heading": "Rubrik",
+      "reel_text": "Text",
+      "reel_videos": "Videor",
+      "reel_videos_info": "Lägg till upp till sex korta videor. Stående klipp fungerar bäst.",
+      "reel_video": "Video",
+      "reel_video_1": "Video 1",
+      "reel_video_2": "Video 2",
+      "reel_video_3": "Video 3",
+      "reel_video_4": "Video 4",
+      "reel_video_5": "Video 5",
+      "reel_video_6": "Video 6"
+    },
+    "related": {
+      "name": "Relaterade produkter",
+      "heading": "Rubrik",
+      "limit": "Produkter att visa",
+      "intent": "Typ av rekommendation",
+      "intent_related": "Relaterade",
+      "intent_complementary": "Kompletterande",
+      "info": "Rekommendationer skapas utifrån dina beställningar och produktuppgifter. Kompletterande produkter kan anges i appen Search & Discovery."
+    },
+    "assurance": {
+      "name": "Löftesband",
+      "label": "Tillgänglig etikett",
+      "label_info": "Läses upp av skärmläsare för att namnge det här bandet.",
+      "promise": "Löfte",
+      "icon": "Ikon",
+      "icon_none": "Ingen",
+      "icon_truck": "Leverans",
+      "icon_return": "Returer",
+      "icon_lock": "Säker",
+      "icon_flask": "Testad",
+      "icon_leaf": "Naturlig",
+      "icon_check": "Bock",
+      "title": "Titel",
+      "text": "Text"
+    },
+    "formula": {
+      "name": "Vad som finns i",
+      "eyebrow": "Överrubrik",
+      "heading": "Rubrik",
+      "heading_info": "Lämna tomt för att använda produktens titel.",
+      "intro": "Inledning",
+      "serving": "Tabellnotering",
+      "serving_info": "Till exempel: Per portion (10 g) eller Mått i cm.",
+      "rows": "Rader",
+      "rows_info": "En post per rad: Namn | Värde | Notering, till exempel en ingrediens och dess dos eller ett material och dess andel. Koppla ett produktfält så att varje produkt visar sina egna detaljer. När fältet är tomt används postblocken.",
+      "ingredient": "Post",
+      "ingredient_name": "Namn",
+      "ingredient_dose": "Värde",
+      "ingredient_purpose": "Notering"
+    },
+    "editorial": {
+      "name": "Användning",
+      "image": "Bild",
+      "image_info": "Koppla ett produktbildsfält för att visa ett annat foto på varje produkt. När fältet är tomt används produktens sista bild om den har tre eller fler.",
+      "height": "Höjd",
+      "height_medium": "Medel",
+      "height_large": "Stor",
+      "height_full": "Helskärm",
+      "overlay": "Överläggets styrka",
+      "eyebrow": "Överrubrik",
+      "heading": "Rubrik",
+      "text": "Text",
+      "color_scheme_info": "Anger färgerna för överlägg och text."
+    },
+    "timing": {
+      "name": "Var den passar in i din dag",
+      "eyebrow": "Överrubrik",
+      "heading": "Rubrik",
+      "intro": "Inledning",
+      "lit_label": "Etikett för markering",
+      "hide_unmatched": "Dölj när inget ögonblick matchar",
+      "hide_unmatched_info": "Döljer avsnittet på produkter som inte matchar något ögonblick via tagg eller markering.",
+      "moment": "Ögonblick",
+      "time": "Tid",
+      "title": "Titel",
+      "text": "Text",
+      "tags": "Produkttaggar eller -typer",
+      "tags_info": "Kommaseparerade. Ögonblicket markeras på produkter med någon av dessa taggar eller med någon av dessa produkttyper.",
+      "highlight": "Markera alltid"
+    },
+    "faq": {
+      "name": "Frågor",
+      "eyebrow": "Överrubrik",
+      "heading": "Rubrik",
+      "contact_text": "Kontakttext",
+      "contact_label": "Etikett för kontaktlänk",
+      "contact_link": "Kontaktlänk",
+      "question": "Fråga",
+      "answer": "Svar",
+      "open": "Öppen som standard"
+    },
+    "main_collection": {
+      "name": "Kollektion",
+      "show_quick_actions": "Visa snabbvy och lägg i varukorgen på produktkort",
+      "show_image": "Visa kollektionsbild",
+      "show_description": "Visa kollektionsbeskrivning",
+      "grid": "Produktrutnät",
+      "products_per_page": "Produkter per sida",
+      "columns_desktop": "Kolumner på dator",
+      "show_vendor": "Visa leverantör",
+      "filtering": "Filtrering och sortering",
+      "enable_filtering": "Aktivera filtrering",
+      "enable_filtering_info": "Anpassa filter i appen Search & Discovery.",
+      "enable_sorting": "Aktivera sortering",
+      "filter_style": "Filterstil på dator",
+      "filter_style_info": "På dator öppnas sidofältet bredvid produkterna och flyttar dem åt höger. På mobil används alltid den utfällbara panelen.",
+      "filter_style_sidebar": "Sidofält, stängt från början",
+      "filter_style_sidebar_open": "Sidofält, öppet från början",
+      "filter_style_drawer": "Utfällbar panel"
+    },
+    "main_search": {
+      "name": "Sökresultat",
+      "results_per_page": "Resultat per sida"
+    },
+    "main_cart": {
+      "name": "Varukorg",
+      "show_accelerated": "Visa knappar för snabb utcheckning",
+      "show_note": "Visa beställningsanteckning"
+    },
+    "main_blog": {
+      "name": "Blogg",
+      "eyebrow": "Överrubrik",
+      "intro": "Inledning",
+      "show_tags": "Visa ämnesfilter",
+      "feature_first": "Framhäv den senaste berättelsen",
+      "articles_per_page": "Berättelser per sida",
+      "show_excerpt": "Visa utdrag",
+      "show_author": "Visa författare"
+    },
+    "main_article": {
+      "name": "Artikel",
+      "show_image": "Visa utvald bild"
+    },
+    "main_page": {
+      "name": "Sida",
+      "eyebrow": "Överrubrik",
+      "width": "Innehållets bredd",
+      "width_narrow": "Läsbredd",
+      "width_wide": "Full bredd"
+    },
+    "main_contact": {
+      "name": "Kontaktformulär",
+      "show_phone": "Visa telefonfält",
+      "show_order_number": "Visa fält för ordernummer",
+      "detail": "Kontaktuppgift",
+      "detail_label": "Etikett",
+      "detail_value": "Uppgift",
+      "image": "Bild",
+      "char_limit": "Teckengräns för meddelande",
+      "image_heading": "Bilduttalande",
+      "show_location": "Visa butikens plats",
+      "show_store_email": "Visa butikens e-post",
+      "show_topics": "Visa ämnesval"
+    },
+    "main_list_collections": {
+      "name": "Kollektionslista",
+      "layout": "Layout",
+      "layout_index": "Index",
+      "layout_grid": "Rutnät",
+      "per_page": "Kollektioner per sida",
+      "layout_large": "Stor",
+      "show_header": "Visa sidrubrik",
+      "show_header_info": "Stäng av när en bannersektion ligger ovanför denna lista.",
+      "show_view_toggle": "Låt kunder byta vy",
+      "show_view_toggle_info": "Visar knapparna Rutnät, Lista och Stor. Kundens val sparas på enheten."
+    },
+    "main_404": {
+      "name": "404-sida",
+      "image": "Bild"
+    },
+    "main_password": {
+      "name": "Lösenordssida",
+      "logo": "Logotyp",
+      "logo_height": "Logotypens höjd",
+      "image": "Bild",
+      "image_info": "Visas bredvid meddelandet på stora skärmar. Använder ditt varumärkes omslagsbild om du inte väljer en annan."
+    },
+    "collections_banner": {
+      "eyebrow": "Överrubrik",
+      "heading": "Rubrik",
+      "text": "Inledning",
+      "name": "Kollektionsbanner"
+    },
+    "main_login": {
+      "name": "Customer login"
+    },
+    "main_register": {
+      "name": "Customer registration"
+    },
+    "main_account": {
+      "name": "Customer account"
+    },
+    "main_order": {
+      "name": "Customer order"
+    },
+    "main_addresses": {
+      "name": "Customer addresses"
+    },
+    "main_activate_account": {
+      "name": "Activate account"
+    },
+    "main_reset_password": {
+      "name": "Reset password"
+    }
+  },
+  "general": {
+    "background": "Bakgrund",
+    "buttons": "Knappar",
+    "cards": "Kort",
+    "color": "Färg",
+    "collection": "Produktserie",
+    "default": "Standard",
+    "forms": "Formulär",
+    "link": "Länk",
+    "pill": "Kapsel",
+    "rounded": "Rundad",
+    "sharp": "Skarp",
+    "size": "Storlek",
+    "small": "Liten",
+    "style": "Stil",
+    "text_style": "Textstil",
+    "transparent": "Transparent",
+    "video": "Video",
+    "alignment": "Justering",
+    "none": "Ingen",
+    "medium": "Mellan",
+    "large": "Stor",
+    "corner_radius": "Hörnradie"
+  },
+  "variants": {
+    "typography_size": {
+      "2xl": "2XL",
+      "xl": "XL",
+      "l": "L",
+      "m": "M",
+      "s": "S"
+    },
+    "text_style": {
+      "display": "Display",
+      "heading_xl": "Rubrik XL",
+      "heading_lg": "Rubrik LG",
+      "heading_md": "Rubrik MD",
+      "heading_sm": "Rubrik SM",
+      "body_lg": "Brödtext stor",
+      "body": "Brödtext",
+      "body_sm": "Brödtext liten",
+      "overline": "Överlinje"
+    },
+    "quantity_selector": {
+      "outlined": "Med kontur",
+      "filled": "Fylld"
+    },
+    "button": {
+      "custom": "Anpassad",
+      "outline": "Kontur",
+      "plain": "Enkel",
+      "primary": "Primär",
+      "secondary": "Sekundär"
+    },
+    "variant_picker": {
+      "style": {
+        "swatch": "Färgprov",
+        "buttons": "Knappar",
+        "dropdown": "Rullgardinsmeny"
+      }
+    }
+  },
+  "blocks": {
+    "heading": "Rubrik",
+    "overline": "Överlinje",
+    "button": "Knapp",
+    "container": "Behållare",
+    "container_settings": {
+      "fill": "Fyllning",
+      "fill_info": "Automatiskt behåller den befintliga bakgrunden.",
+      "fill_automatic": "Automatiskt",
+      "background_image": "Bakgrundsbild",
+      "padding": "Utfyllnad",
+      "padding_small": "Liten",
+      "padding_medium": "Mellan",
+      "padding_large": "Stor",
+      "padding_extra_large": "Extra stor"
+    },
+    "featured_collection": "Utvald kollektion",
+    "image": "Bild",
+    "link": "Länk",
+    "image_settings": {
+      "image": "Bild",
+      "aspect_ratio": "Proportioner",
+      "auto": "Auto",
+      "square": "Kvadratisk",
+      "portrait": "Stående"
+    },
+    "logo": "Logotyp",
+    "logo_settings": {
+      "image": "Logotypbild",
+      "image_info": "Anpassad logotypbild för denna placering.",
+      "height_info": "Tillämpas endast när alternativet för anpassad storlek är valt.",
+      "size": "Storlek",
+      "size_small": "Liten",
+      "size_medium": "Mellan",
+      "size_large": "Stor",
+      "size_custom": "Anpassad",
+      "height": "Logotyphöjd"
+    },
+    "main_menu": "Huvudmeny",
+    "basic_menu": "Enkel meny",
+    "header": "Sidhuvud",
+    "footer": "Sidfot",
+    "menu_settings": {
+      "menu": "Meny",
+      "menu_info": "Välj vilken navigeringsmeny som ska visas.",
+      "dropdown_color": "Färg på rullgardinsmeny",
+      "mega_menu": "Megameny",
+      "mega_menu_info": "Menyobjekt med en nivå av underlänkar öppnar en fullbreddspanel med stor text och en förhandsgranskningsbild. Djupare menyer behåller den vanliga rullgardinsmenyn."
+    },
+    "card": "Kort",
+    "product_card": "Produktkort",
+    "collection_card": "Produktseriekort",
+    "article_card": "Artikelkort",
+    "text": "Text",
+    "richtext": "RTF",
+    "video": "Video",
+    "video_settings": {
+      "vimeo_id": "Vimeo-ID",
+      "youtube_id": "YouTube-ID",
+      "ratio": "Proportioner",
+      "ratio_auto": "Auto",
+      "ratio_square": "Kvadratisk",
+      "ratio_video": "Video (16:9)",
+      "ratio_portrait": "Stående (3:4)",
+      "autoplay": "Spela upp automatiskt",
+      "loop": "Spela i loop",
+      "muted": "Ljudlös",
+      "plays_inline": "Spelas upp inbäddat",
+      "pause_on_hover": "Pausa vid hovring"
+    },
+    "pagination": "Paginering",
+    "predictive_search": "Prediktiv sökning",
+    "price": "Pris",
+    "quantity_selector": "Kvantitetsväljare",
+    "quantity_selector_settings": {
+      "button_color": "Knappfärg"
+    },
+    "variant_picker_settings": {
+      "shape": "Form",
+      "shape_square": "Kvadrat",
+      "shape_rounded": "Rundad",
+      "shape_circle": "Cirkel"
+    },
+    "variant_picker": "Variantväljare",
+    "gift_card": "Presentkort"
+  },
+  "typography": {
+    "primary_font": "Primärt typsnitt",
+    "secondary_font": "Sekundärt typsnitt"
+  },
+  "direction": {
+    "start": "Vänster",
+    "center": "Centrerad",
+    "end": "Höger"
+  },
+  "shopify_library": {
+    "blocks": {
+      "_quick_view": "Snabbvy",
+      "article_card": "Artikelkort",
+      "card": "Kort",
+      "collection_card": "Produktseriekort",
+      "product_card": "Produktkort",
+      "_quick_add_settings": {
+        "primary": "Primär",
+        "secondary": "Sekundär",
+        "outline": "Kontur",
+        "plain": "Enkel",
+        "custom": "Anpassad",
+        "background_color": "Bakgrundsfärg",
+        "label": "Knappetikett",
+        "variant": "Knappstil"
+      },
+      "_quick_view_settings": {
+        "primary": "Primär",
+        "secondary": "Sekundär",
+        "outline": "Kontur",
+        "plain": "Enkel",
+        "custom": "Anpassad",
+        "background_color": "Bakgrundsfärg",
+        "label": "Knappetikett",
+        "variant": "Knappstil"
+      },
+      "_quick_add": "Snabblägg till"
+    },
+    "direction": {
+      "center": "Centrerad",
+      "end": "Höger",
+      "start": "Vänster"
+    },
+    "general": {
+      "alignment": "Justering",
+      "color": "Färg",
+      "corner_radius": "Hörnradie",
+      "default": "Standard",
+      "large": "Stor",
+      "none": "Ingen",
+      "rounded": "Rundad"
+    }
+  }
+}

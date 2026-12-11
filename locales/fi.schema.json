@@ -1,0 +1,739 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "settings": {
+    "motion": "Liike",
+    "motion_enabled": "Ota animaatiot käyttöön",
+    "motion_enabled_info": "Poista käytöstä, jos haluat pysäyttää kaiken liikkeen, myös vierivän tekstin ja ilmestymistehosteet. Kävijät, jotka ovat pyytäneet laitettaan vähentämään liikettä, eivät koskaan näe animaatioita.",
+    "cart": "Ostoskori",
+    "free_shipping_threshold": "Ilmaisen toimituksen raja",
+    "free_shipping_threshold_info": "Kauppasi valuutassa. Näyttää ostoskorissa edistymispalkin. Aseta raja vastaamaan ilmaista toimitusta, jota todella tarjoat, tai jätä arvoksi 0 piilottaaksesi palkin.",
+    "cart_upsell": "Sopii yhteen",
+    "cart_upsell_enabled": "Näytä ehdotukset ostoskorin paneelissa",
+    "cart_upsell_heading": "Otsikko",
+    "cart_upsell_heading_info": "Jätä tyhjäksi käyttääksesi tekstiä ”Sopii yhteen”.",
+    "cart_upsell_collection": "Ehdotetut tuotteet",
+    "cart_upsell_collection_info": "Tämän kokoelman tuotteita ehdotetaan ostoskorin paneelissa. Korissa jo olevat ohitetaan.",
+    "cart_upsell_limit": "Näytettävät tuotteet",
+    "social_media": "Sosiaalinen media",
+    "social_accounts": "Tilit",
+    "social_instagram": "Instagram",
+    "social_tiktok": "TikTok",
+    "social_youtube": "YouTube",
+    "social_facebook": "Facebook",
+    "social_x": "X (Twitter)",
+    "social_pinterest": "Pinterest",
+    "social_strava": "Strava",
+    "border_radius": "Reunuksen säde",
+    "colors": "Värit",
+    "fonts": "Fontit",
+    "secondary_background": "Toissijainen tausta",
+    "accent": "Korostusväri",
+    "button_label": "Painikkeen teksti",
+    "background_gradient": "Taustan liukuväri"
+  },
+  "sections": {
+    "groups": {
+      "header": "Ylätunniste",
+      "footer": "Alatunniste"
+    },
+    "header": {
+      "name": "Ylätunniste"
+    },
+    "footer": {
+      "name": "Alatunniste",
+      "brand": "Brändi",
+      "heading": "Otsikko",
+      "logo": "Logo",
+      "logo_height": "Logon korkeus",
+      "logo_info": "Käyttää brändiasetustesi logoa, jos et valitse toista.",
+      "menu": "Valikko",
+      "menu_heading_info": "Jätä tyhjäksi, jos haluat käyttää valikon nimeä.",
+      "newsletter": "Uutiskirjeen tilaus",
+      "show_localization": "Näytä maan ja kielen valitsimet",
+      "show_localization_info": "Valitsimet näkyvät, kun myyt useammassa kuin yhdessä maassa tai useammalla kuin yhdellä kielellä.",
+      "show_payment_icons": "Näytä maksukuvakkeet",
+      "show_policies": "Näytä linkit käytäntöihin",
+      "show_social": "Näytä linkit sosiaaliseen mediaan",
+      "show_social_info": "Lisää tilit kohdassa Teeman asetukset > Sosiaalinen media.",
+      "show_wordmark": "Näytä kaupan nimi tekstilogona",
+      "text": "Teksti",
+      "text_block": "Teksti",
+      "hide_newsletter_on_home": "Piilota uutiskirjeen tilaus etusivulta",
+      "hide_newsletter_on_home_info": "Käytä, kun etusivu päättyy jo omaan tilauslukuunsa, jotta asiakkaat näkevät vain yhden lomakkeen.",
+      "wordmark_text": "Sanamerkkiteksti",
+      "wordmark_text_info": "Käytetään myös tekijänoikeusrivillä. Jätä tyhjäksi käyttääksesi kaupan nimeä.",
+      "enable_follow_on_shop": "Enable Follow on Shop"
+    },
+    "custom_liquid": {
+      "name": "Mukautettu Liquid",
+      "liquid": "Liquid-koodi",
+      "liquid_info": "Lisää sovellusten koodinpätkiä tai muuta Liquid-koodia edistyneitä mukautuksia varten.",
+      "padding": "Pystysuuntainen täyttö",
+      "width": "Leveys",
+      "width_page": "Sivun leveys",
+      "width_full": "Täysi leveys"
+    },
+    "chapter": {
+      "timestamp": "Aikaleima",
+      "timestamp_info": "Valinnainen kellonaika, esimerkiksi 05:30.",
+      "next_label": "Linkki seuraavaan lukuun",
+      "next_label_info": "Linkittää alla olevaan osioon. Jätä tyhjäksi piilottaaksesi sen.",
+      "color_scheme": "Väriteema",
+      "scheme_obsidian": "Obsidiaani",
+      "scheme_olive": "Tumma oliivi",
+      "scheme_chalk": "Liitu",
+      "scheme_citron": "Sitruuna"
+    },
+    "hero": {
+      "name": "Hero",
+      "image": "Kuva",
+      "mobile_image": "Mobiilikuva",
+      "mobile_image_info": "Valinnainen. Näytetään alle 750 px leveillä näytöillä.",
+      "height": "Korkeus",
+      "height_medium": "Keskikokoinen",
+      "height_large": "Suuri",
+      "height_full": "Koko näyttö",
+      "overlay": "Peittokerroksen läpinäkymättömyys",
+      "content_position": "Sisällön sijainti",
+      "position_bottom_start": "Alhaalla alussa",
+      "position_center_start": "Keskellä alussa",
+      "position_bottom_center": "Alhaalla keskellä",
+      "heading": "Otsikko",
+      "heading_size": "Otsikon koko",
+      "size_large": "Suuri",
+      "size_extra_large": "Erittäin suuri",
+      "text": "Teksti",
+      "button": "Painike",
+      "button_label": "Nimi",
+      "button_link": "Linkki",
+      "button_style": "Tyyli",
+      "style_primary": "Ensisijainen",
+      "style_secondary": "Toissijainen",
+      "button_label_1": "First button label",
+      "button_link_1": "First button link",
+      "button_label_2": "Second button label",
+      "button_link_2": "Second button link"
+    },
+    "ticker": {
+      "name": "Vierivä teksti",
+      "item": "Kohde",
+      "text": "Teksti",
+      "link": "Linkki",
+      "speed": "Kierroksen kesto",
+      "speed_info": "Sekunteja yhteen täyteen kierrokseen. Suurempi arvo on hitaampi.",
+      "separator": "Erotin",
+      "show_pause": "Näytä taukopainike",
+      "show_pause_info": "Pidä tämä käytössä: kaikessa, mikä liikkuu yli viisi sekuntia, on oltava taukopainike saavutettavuusohjeiden täyttämiseksi.",
+      "scheme_horizon": "Horisonttiviiva"
+    },
+    "prime": {
+      "name": "Tarina kiinnitetyllä kuvalla",
+      "image": "Kuva",
+      "image_position": "Kuvan sijainti",
+      "position_start": "Alku",
+      "position_end": "Loppu",
+      "heading": "Otsikko",
+      "intro": "Johdanto",
+      "step": "Vaihe",
+      "step_label": "Nimi",
+      "step_heading": "Otsikko",
+      "step_text": "Teksti",
+      "button": "Painike",
+      "button_label": "Nimi",
+      "button_link": "Linkki",
+      "step_image": "Kuva osoitettaessa",
+      "step_image_info": "Korvaa osion kuvan, kun osoitin on tämän vaiheen päällä tietokoneella."
+    },
+    "quick_view": {
+      "name": "Pikakatselu",
+      "show_vendor": "Näytä myyjä",
+      "show_description": "Näytä lyhyt kuvaus"
+    },
+    "collection_goals": {
+      "name": "Tavoitenavigaattori",
+      "eyebrow": "Tunniste",
+      "show_count": "Näytä tuotemäärä",
+      "show_all": "Näytä linkki kaikkiin tuotteisiin",
+      "goal": "Tavoite",
+      "collection": "Kokoelma",
+      "collection_info": "Ruutu linkittää tänne, käyttää sen kuvaa, ellet valitse toista, ja korostuu, kun asiakkaat selaavat sitä.",
+      "image": "Kuva",
+      "title": "Otsikko",
+      "title_info": "Jätä tyhjäksi käyttääksesi kokoelman otsikkoa.",
+      "timestamp": "Vuorokaudenaika",
+      "timestamp_info": "Valinnainen, esim. 06:00."
+    },
+    "goals": {
+      "name": "Osta tavoitteen mukaan",
+      "heading": "Otsikko",
+      "intro": "Johdanto",
+      "goal": "Tavoite",
+      "collection": "Kokoelma",
+      "collection_info": "Ruutu linkittää tänne ja käyttää kokoelman kuvaa, ellet valitse kuvaa alta.",
+      "image": "Kuva",
+      "title": "Nimi",
+      "title_info": "Jätä tyhjäksi, jos haluat käyttää kokoelman nimeä.",
+      "text": "Lyhyt kuvaus",
+      "show_count": "Näytä tuotteiden määrä"
+    },
+    "range": {
+      "name": "Tuotekaruselli",
+      "heading": "Otsikko",
+      "intro": "Johdanto",
+      "collection": "Kokoelma",
+      "collection_info": "Näyttää tämän kokoelman sen omassa järjestyksessä. Vältä samojen tuotteiden esittelyä kuin Tuotenosto-osiossa.",
+      "products_to_show": "Näytettävät tuotteet",
+      "show_vendor": "Näytä myyjä",
+      "view_all": "Näytä kaikki -linkin teksti"
+    },
+    "spotlight": {
+      "name": "Tuotenosto",
+      "product": "Tuote",
+      "image_position": "Kuvan sijainti",
+      "show_detail": "Näytä toinen kuva yksityiskohtakuvana",
+      "heading": "Yläotsikko",
+      "title": "Tuotteen nimi",
+      "price": "Hinta",
+      "variant_picker": "Versiovalitsin",
+      "buy_buttons": "Ostopainikkeet",
+      "show_dynamic_checkout": "Näytä dynaamiset kassapainikkeet",
+      "description": "Kuvaus",
+      "text": "Teksti",
+      "text_label": "Teksti",
+      "spec": "Tekninen tieto -rivi",
+      "spec_label": "Nimi",
+      "spec_value": "Arvo",
+      "custom_liquid": "Mukautettu Liquid",
+      "custom_liquid_label": "Liquid-koodi",
+      "custom_liquid_info": "Lisää sovellusten koodinpätkiä tai muuta Liquid-koodia."
+    },
+    "label": {
+      "name": "Ravintoarvomerkintä",
+      "heading": "Otsikko",
+      "intro": "Johdanto",
+      "serving": "Annosrivi",
+      "column_ours": "Ensimmäisen sarakkeen otsikko",
+      "column_other": "Toisen sarakkeen otsikko",
+      "show_other": "Näytä vertailusarake",
+      "row": "Rivi",
+      "row_label": "Ravintoaine tai ominaisuus",
+      "row_ours": "Ensimmäisen sarakkeen arvo",
+      "row_other": "Toisen sarakkeen arvo",
+      "row_emphasis": "Korosta tämä rivi",
+      "footnote": "Alaviite",
+      "footnote_info": "Näytä vain lukuja, jotka voit todentaa."
+    },
+    "stacks": {
+      "name": "Tuotepaketit",
+      "heading": "Otsikko",
+      "intro": "Johdanto",
+      "stack": "Paketti",
+      "stack_title": "Nimi",
+      "stack_text": "Kuvaus",
+      "stack_products": "Tuotteet",
+      "stack_products_info": "Valitse enintään 3 tuotetta.",
+      "show_total": "Näytä yhteishinta"
+    },
+    "recover": {
+      "name": "Parallaksikuva",
+      "image": "Kuva",
+      "height": "Korkeus",
+      "overlay": "Peittokerroksen läpinäkymättömyys",
+      "heading": "Otsikko",
+      "text": "Teksti",
+      "button": "Painike",
+      "button_label": "Nimi",
+      "button_link": "Linkki"
+    },
+    "close": {
+      "name": "Päättävä uutiskirje",
+      "heading": "Otsikko",
+      "text": "Teksti",
+      "show_form": "Näytä tilauslomake",
+      "form_info": "Tilaajat lisätään asiakasluetteloosi sähköpostimarkkinoinnin suostumuksella."
+    },
+    "main_product": {
+      "name": "Tuotetiedot",
+      "media": "Media",
+      "media_ratio": "Median kuvasuhde",
+      "ratio_natural": "Luonnollinen (ei rajausta)",
+      "ratio_portrait": "Pysty (4:5)",
+      "ratio_square": "Neliö",
+      "media_numbers": "Näytä median numerot",
+      "enable_zoom": "Ota kuvan zoomaus käyttöön",
+      "show_sticky": "Näytä kiinnitetty Lisää ostoskoriin -palkki",
+      "vendor": "Myyjä",
+      "title": "Nimi",
+      "eyebrow": "Näytä tuotetyyppi nimen yläpuolella",
+      "price": "Hinta",
+      "show_tax": "Näytä verohuomautus",
+      "show_installments": "Näytä Shop Pay Installments",
+      "variant_picker": "Versiovalitsin",
+      "picker_style": "Tyyli",
+      "style_swatch": "Värimallit",
+      "style_buttons": "Painikkeet",
+      "style_dropdown": "Pudotusvalikko",
+      "buy_buttons": "Ostopainikkeet",
+      "show_quantity": "Näytä määrävalitsin",
+      "show_dynamic_checkout": "Näytä dynaamiset kassapainikkeet",
+      "show_gift_card_recipient": "Näytä lahjakortin vastaanottajan lomake",
+      "gift_info": "Antaa asiakkaiden lähettää lahjakortteja toiselle henkilölle valittuna päivänä.",
+      "pickup": "Noudon saatavuus",
+      "description": "Kuvaus",
+      "nutrition": "Tietopaneeli",
+      "nutrition_heading": "Otsikko",
+      "nutrition_serving": "Taulukon huomautus",
+      "nutrition_rows": "Rivit",
+      "nutrition_rows_info": "Yksi rivi kohdetta kohden muodossa Nimi | Arvo, ravintoarvoille, hoito-ohjeille tai teknisille tiedoille. Aloita rivi merkillä * korostaaksesi sen. Yhdistä metakenttä tuotekohtaisia arvoja varten.",
+      "nutrition_footnote": "Alaviite",
+      "spec": "Tekninen tieto -rivi",
+      "spec_label": "Nimi",
+      "spec_value": "Arvo",
+      "collapsible": "Kutistettava rivi",
+      "collapsible_heading": "Otsikko",
+      "collapsible_content": "Sisältö",
+      "collapsible_page": "Sivun sisältö",
+      "collapsible_open": "Oletuksena auki",
+      "text": "Teksti",
+      "custom_liquid": "Mukautettu Liquid",
+      "collapsible_policy": "Kaupan käytäntö",
+      "collapsible_policy_info": "Näyttää käytännön yhteenvedon ja linkin siihen. Rivi piilotetaan, kun siinä ei ole sisältöä ja käytäntö on tyhjä.",
+      "collapsible_policy_none": "Ei mitään",
+      "collapsible_policy_shipping": "Toimituskäytäntö",
+      "collapsible_policy_refund": "Hyvityskäytäntö",
+      "collapsible_policy_both": "Toimitus- ja hyvityskäytännöt",
+      "media_layout": "Gallerian asettelu",
+      "layout_thumbnails": "Liukusäädin pikkukuvilla",
+      "layout_grid": "Pinottu ruudukko",
+      "thumbnail_position": "Pikkukuvien sijainti",
+      "thumbnail_position_info": "Koskee liukusäädin pikkukuvilla -asettelua. Mobiilissa pikkukuvat ovat aina alla.",
+      "thumbs_below": "Kuvan alla",
+      "thumbs_left": "Kuvan vasemmalla puolella",
+      "info_style": "Tuotetietojen tyyli",
+      "info_plain": "Pelkistetty",
+      "info_boxed": "Kehystetty",
+      "style_cards": "Kuvakortit",
+      "collapsible_placement": "Sijainti",
+      "collapsible_placement_info": "Gallerian alla näkyy tietokoneella median alla ja mobiilissa tuotetietojen jälkeen.",
+      "placement_info": "Tuotetietojen sarake",
+      "placement_media": "Gallerian alla",
+      "corner_radius": "Kulmien pyöristys",
+      "corner_radius_info": "Pyöristää kuvat, pikkukuvat, varianttikortit, videot ja kehystetyt tuotetiedot.",
+      "video_reel": "Videorivi",
+      "reel_heading": "Otsikko",
+      "reel_text": "Teksti",
+      "reel_videos": "Videot",
+      "reel_videos_info": "Lisää enintään kuusi lyhyttä videota. Pystysuuntaiset videot toimivat parhaiten.",
+      "reel_video": "Video",
+      "reel_video_1": "Video 1",
+      "reel_video_2": "Video 2",
+      "reel_video_3": "Video 3",
+      "reel_video_4": "Video 4",
+      "reel_video_5": "Video 5",
+      "reel_video_6": "Video 6"
+    },
+    "related": {
+      "name": "Aiheeseen liittyvät tuotteet",
+      "heading": "Otsikko",
+      "limit": "Näytettävät tuotteet",
+      "intent": "Suosituksen tyyppi",
+      "intent_related": "Liittyvät",
+      "intent_complementary": "Täydentävät",
+      "info": "Suositukset luodaan tilaustesi ja tuotetietojesi perusteella. Täydentävät tuotteet voi määrittää Search & Discovery -sovelluksessa."
+    },
+    "assurance": {
+      "name": "Lupausnauha",
+      "label": "Saavutettava nimi",
+      "label_info": "Ruudunlukuohjelmat lukevat tämän nauhan nimenä.",
+      "promise": "Lupaus",
+      "icon": "Kuvake",
+      "icon_none": "Ei mitään",
+      "icon_truck": "Toimitus",
+      "icon_return": "Palautukset",
+      "icon_lock": "Turvallinen",
+      "icon_flask": "Testattu",
+      "icon_leaf": "Luonnollinen",
+      "icon_check": "Valintamerkki",
+      "title": "Nimi",
+      "text": "Teksti"
+    },
+    "formula": {
+      "name": "Mitä sisällä on",
+      "eyebrow": "Yläotsikko",
+      "heading": "Otsikko",
+      "heading_info": "Jätä tyhjäksi, jos haluat käyttää tuotteen nimeä.",
+      "intro": "Johdanto",
+      "serving": "Taulukon huomautus",
+      "serving_info": "Esimerkiksi: Annosta kohden (10 g) tai Mitat cm.",
+      "rows": "Rivit",
+      "rows_info": "Yksi kohde riviä kohden: Nimi | Arvo | Huomautus, esimerkiksi ainesosa ja sen annos tai materiaali ja sen osuus. Yhdistä tuotekenttä, jotta jokainen tuote näyttää omat tietonsa. Kun kenttä on tyhjä, käytetään kohdelohkoja.",
+      "ingredient": "Kohde",
+      "ingredient_name": "Nimi",
+      "ingredient_dose": "Arvo",
+      "ingredient_purpose": "Huomautus"
+    },
+    "editorial": {
+      "name": "Käytössä",
+      "image": "Kuva",
+      "image_info": "Yhdistä tuotekuvakenttä, jotta jokaisessa tuotteessa näkyy eri kuva. Kun kenttä on tyhjä, käytetään tuotteen viimeistä kuvaa, jos kuvia on vähintään kolme.",
+      "height": "Korkeus",
+      "height_medium": "Keskikokoinen",
+      "height_large": "Suuri",
+      "height_full": "Koko näyttö",
+      "overlay": "Peittokerroksen voimakkuus",
+      "eyebrow": "Yläotsikko",
+      "heading": "Otsikko",
+      "text": "Teksti",
+      "color_scheme_info": "Määrittää peittokerroksen ja tekstin värit."
+    },
+    "timing": {
+      "name": "Paikka päivässäsi",
+      "eyebrow": "Yläotsikko",
+      "heading": "Otsikko",
+      "intro": "Johdanto",
+      "lit_label": "Korostuksen nimi",
+      "hide_unmatched": "Piilota, jos mikään hetki ei täsmää",
+      "hide_unmatched_info": "Piilottaa osion tuotteista, jotka eivät vastaa mitään hetkeä tunnisteen tai korostuksen perusteella.",
+      "moment": "Hetki",
+      "time": "Aika",
+      "title": "Nimi",
+      "text": "Teksti",
+      "tags": "Tuotetunnisteet tai -tyypit",
+      "tags_info": "Pilkuilla erotettuina. Hetki korostetaan tuotteissa, joilla on jokin näistä tunnisteista tai tuotetyypeistä.",
+      "highlight": "Korosta aina"
+    },
+    "faq": {
+      "name": "Kysymykset",
+      "eyebrow": "Yläotsikko",
+      "heading": "Otsikko",
+      "contact_text": "Yhteystietoteksti",
+      "contact_label": "Yhteyslinkin teksti",
+      "contact_link": "Yhteyslinkki",
+      "question": "Kysymys",
+      "answer": "Vastaus",
+      "open": "Oletuksena auki"
+    },
+    "main_collection": {
+      "name": "Kokoelma",
+      "show_quick_actions": "Näytä pikakatselu ja lisää ostoskoriin -painike tuotekorteissa",
+      "show_image": "Näytä kokoelman kuva",
+      "show_description": "Näytä kokoelman kuvaus",
+      "grid": "Tuoteruudukko",
+      "products_per_page": "Tuotteita sivulla",
+      "columns_desktop": "Sarakkeet tietokoneella",
+      "show_vendor": "Näytä myyjä",
+      "filtering": "Suodatus ja lajittelu",
+      "enable_filtering": "Ota suodatus käyttöön",
+      "enable_filtering_info": "Mukauta suodattimia Search & Discovery -sovelluksessa.",
+      "enable_sorting": "Ota lajittelu käyttöön",
+      "filter_style": "Suodattimen tyyli tietokoneella",
+      "filter_style_info": "Tietokoneella sivupalkki avautuu tuotteiden viereen ja siirtää niitä oikealle. Mobiilissa käytetään aina liukuvaa paneelia.",
+      "filter_style_sidebar": "Sivupalkki, aluksi suljettu",
+      "filter_style_sidebar_open": "Sivupalkki, aluksi auki",
+      "filter_style_drawer": "Liukuva paneeli"
+    },
+    "main_search": {
+      "name": "Hakutulokset",
+      "results_per_page": "Tuloksia sivulla"
+    },
+    "main_cart": {
+      "name": "Ostoskori",
+      "show_accelerated": "Näytä nopean kassan painikkeet",
+      "show_note": "Näytä tilauksen lisätieto"
+    },
+    "main_blog": {
+      "name": "Blogi",
+      "eyebrow": "Yläotsikko",
+      "intro": "Johdanto",
+      "show_tags": "Näytä aihesuodattimet",
+      "feature_first": "Nosta esiin uusin juttu",
+      "articles_per_page": "Juttuja sivulla",
+      "show_excerpt": "Näytä ote",
+      "show_author": "Näytä kirjoittaja"
+    },
+    "main_article": {
+      "name": "Artikkeli",
+      "show_image": "Näytä esittelykuva"
+    },
+    "main_page": {
+      "name": "Sivu",
+      "eyebrow": "Yläotsikko",
+      "width": "Sisällön leveys",
+      "width_narrow": "Lukuleveys",
+      "width_wide": "Täysi leveys"
+    },
+    "main_contact": {
+      "name": "Yhteydenottolomake",
+      "show_phone": "Näytä puhelinnumerokenttä",
+      "show_order_number": "Näytä tilausnumerokenttä",
+      "detail": "Yhteystieto",
+      "detail_label": "Nimi",
+      "detail_value": "Tieto",
+      "image": "Kuva",
+      "char_limit": "Viestin merkkiraja",
+      "image_heading": "Kuvan teksti",
+      "show_location": "Näytä kaupan sijainti",
+      "show_store_email": "Näytä kaupan sähköposti",
+      "show_topics": "Näytä aihevalinnat"
+    },
+    "main_list_collections": {
+      "name": "Kokoelmaluettelo",
+      "layout": "Asettelu",
+      "layout_index": "Hakemisto",
+      "layout_grid": "Ruudukko",
+      "per_page": "Kokoelmia sivulla",
+      "layout_large": "Suuri",
+      "show_header": "Näytä sivun otsikko",
+      "show_header_info": "Poista käytöstä, kun tämän luettelon yläpuolella on banneriosio.",
+      "show_view_toggle": "Anna asiakkaiden vaihtaa näkymää",
+      "show_view_toggle_info": "Näyttää Ruudukko-, Luettelo- ja Suuri-painikkeet. Asiakkaan valinta muistetaan hänen laitteellaan."
+    },
+    "main_404": {
+      "name": "404-sivu",
+      "image": "Kuva"
+    },
+    "main_password": {
+      "name": "Salasanasivu",
+      "logo": "Logo",
+      "logo_height": "Logon korkeus",
+      "image": "Kuva",
+      "image_info": "Näytetään viestin vieressä suurilla näytöillä. Käyttää brändisi kansikuvaa, jos et valitse toista."
+    },
+    "collections_banner": {
+      "eyebrow": "Yläotsikko",
+      "heading": "Otsikko",
+      "text": "Johdanto",
+      "name": "Kokoelmabanneri"
+    },
+    "main_login": {
+      "name": "Customer login"
+    },
+    "main_register": {
+      "name": "Customer registration"
+    },
+    "main_account": {
+      "name": "Customer account"
+    },
+    "main_order": {
+      "name": "Customer order"
+    },
+    "main_addresses": {
+      "name": "Customer addresses"
+    },
+    "main_activate_account": {
+      "name": "Activate account"
+    },
+    "main_reset_password": {
+      "name": "Reset password"
+    }
+  },
+  "general": {
+    "background": "Tausta",
+    "buttons": "Painikkeet",
+    "cards": "Kortit",
+    "color": "Väri",
+    "collection": "Kokoelma",
+    "default": "Oletus",
+    "forms": "Lomakkeet",
+    "link": "Linkki",
+    "pill": "Pilleri",
+    "rounded": "Pyöristetty",
+    "sharp": "Terävä",
+    "size": "Koko",
+    "small": "Pieni",
+    "style": "Tyyli",
+    "text_style": "Tekstityyli",
+    "transparent": "Läpinäkyvä",
+    "video": "Video",
+    "alignment": "Tasaus",
+    "none": "Ei mitään",
+    "medium": "Keskikokoinen",
+    "large": "Suuri",
+    "corner_radius": "Kulman säde"
+  },
+  "variants": {
+    "typography_size": {
+      "2xl": "2XL",
+      "xl": "XL",
+      "l": "L",
+      "m": "M",
+      "s": "S"
+    },
+    "text_style": {
+      "display": "Näyttö",
+      "heading_xl": "Otsikko XL",
+      "heading_lg": "Otsikko LG",
+      "heading_md": "Otsikko MD",
+      "heading_sm": "Otsikko SM",
+      "body_lg": "Leipäteksti LG",
+      "body": "Leipäteksti",
+      "body_sm": "Leipäteksti pieni",
+      "overline": "Yläviiva"
+    },
+    "quantity_selector": {
+      "outlined": "Reunustettu",
+      "filled": "Täytetty"
+    },
+    "button": {
+      "custom": "Mukautettu",
+      "outline": "Reunustettu",
+      "plain": "Pelkistetty",
+      "primary": "Ensisijainen",
+      "secondary": "Toissijainen"
+    },
+    "variant_picker": {
+      "style": {
+        "swatch": "Näyte",
+        "buttons": "Painikkeet",
+        "dropdown": "Pudotusvalikko"
+      }
+    }
+  },
+  "blocks": {
+    "heading": "Otsikko",
+    "overline": "Yläviiva",
+    "button": "Painike",
+    "container": "Säilö",
+    "container_settings": {
+      "fill": "Täyttö",
+      "fill_info": "Automaattinen säilyttää nykyisen taustan.",
+      "fill_automatic": "Automaattinen",
+      "background_image": "Taustakuva",
+      "padding": "Reunatäyte",
+      "padding_small": "Pieni",
+      "padding_medium": "Keskikokoinen",
+      "padding_large": "Suuri",
+      "padding_extra_large": "Erittäin suuri"
+    },
+    "featured_collection": "Esittelyssä oleva kokoelma",
+    "image": "Kuva",
+    "link": "Linkki",
+    "image_settings": {
+      "image": "Kuva",
+      "aspect_ratio": "Kuvasuhde",
+      "auto": "Automaattinen",
+      "square": "Neliö",
+      "portrait": "Pysty"
+    },
+    "logo": "Logo",
+    "logo_settings": {
+      "image": "Logokuva",
+      "image_info": "Mukautettu logokuva tälle sijoittelulle.",
+      "height_info": "Sovelletaan vain, kun mukautettu koko on valittu.",
+      "size": "Koko",
+      "size_small": "Pieni",
+      "size_medium": "Keskikokoinen",
+      "size_large": "Suuri",
+      "size_custom": "Mukautettu",
+      "height": "Logon korkeus"
+    },
+    "main_menu": "Päävalikko",
+    "basic_menu": "Perusvalikko",
+    "header": "Ylätunniste",
+    "footer": "Alatunniste",
+    "menu_settings": {
+      "menu": "Valikko",
+      "menu_info": "Valitse näytettävä navigointivalikko.",
+      "dropdown_color": "Pudotusvalikon väri",
+      "mega_menu": "Megavalikko",
+      "mega_menu_info": "Valikkokohteet, joissa on yksi alalinkkitaso, avaavat täysleveän paneelin suurella tekstillä ja esikatselukuvalla. Syvemmät valikot säilyttävät tavallisen pudotusvalikon."
+    },
+    "card": "Kortti",
+    "product_card": "Tuotekortti",
+    "collection_card": "Kokoelmakortti",
+    "article_card": "Artikkelikortti",
+    "text": "Teksti",
+    "richtext": "Rich text",
+    "video": "Video",
+    "video_settings": {
+      "vimeo_id": "Vimeo-tunnus",
+      "youtube_id": "YouTube-tunnus",
+      "ratio": "Kuvasuhde",
+      "ratio_auto": "Automaattinen",
+      "ratio_square": "Neliö",
+      "ratio_video": "Video (16:9)",
+      "ratio_portrait": "Pysty (3:4)",
+      "autoplay": "Automaattinen toisto",
+      "loop": "Toista jatkuvasti",
+      "muted": "Mykistetty",
+      "plays_inline": "Toistetaan upotettuna",
+      "pause_on_hover": "Tauota osoittimen kohdalla"
+    },
+    "pagination": "Sivunumerointi",
+    "predictive_search": "Ennakoiva haku",
+    "price": "Hinta",
+    "quantity_selector": "Määrän valitsin",
+    "quantity_selector_settings": {
+      "button_color": "Painikkeen väri"
+    },
+    "variant_picker_settings": {
+      "shape": "Muoto",
+      "shape_square": "Neliö",
+      "shape_rounded": "Pyöristetty",
+      "shape_circle": "Ympyrä"
+    },
+    "variant_picker": "Versionvalitsin",
+    "gift_card": "Lahjakortti"
+  },
+  "typography": {
+    "primary_font": "Ensisijainen fontti",
+    "secondary_font": "Toissijainen fontti"
+  },
+  "direction": {
+    "start": "Vasen",
+    "center": "Keskitetty",
+    "end": "Oikea"
+  },
+  "shopify_library": {
+    "blocks": {
+      "_quick_view": "Pikakatselu",
+      "article_card": "Artikkelikortti",
+      "card": "Kortti",
+      "collection_card": "Kokoelmakortti",
+      "product_card": "Tuotekortti",
+      "_quick_add_settings": {
+        "primary": "Ensisijainen",
+        "secondary": "Toissijainen",
+        "outline": "Reunustettu",
+        "plain": "Pelkistetty",
+        "custom": "Mukautettu",
+        "background_color": "Taustaväri",
+        "label": "Painikkeen teksti",
+        "variant": "Painikkeen tyyli"
+      },
+      "_quick_view_settings": {
+        "primary": "Ensisijainen",
+        "secondary": "Toissijainen",
+        "outline": "Reunustettu",
+        "plain": "Pelkistetty",
+        "custom": "Mukautettu",
+        "background_color": "Taustaväri",
+        "label": "Painikkeen teksti",
+        "variant": "Painikkeen tyyli"
+      },
+      "_quick_add": "Pikalisäys"
+    },
+    "direction": {
+      "center": "Keskitetty",
+      "end": "Oikea",
+      "start": "Vasen"
+    },
+    "general": {
+      "alignment": "Tasaus",
+      "color": "Väri",
+      "corner_radius": "Kulman säde",
+      "default": "Oletus",
+      "large": "Suuri",
+      "none": "Ei mitään",
+      "rounded": "Pyöristetty"
+    }
+  }
+}

@@ -1,0 +1,739 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "settings": {
+    "motion": "การเคลื่อนไหว",
+    "motion_enabled": "เปิดใช้ภาพเคลื่อนไหว",
+    "motion_enabled_info": "ปิดเพื่อหยุดการเคลื่อนไหวทั้งหมด รวมถึงแถบข้อความเลื่อนและเอฟเฟกต์การปรากฏ ผู้เข้าชมที่ตั้งค่าอุปกรณ์ให้ลดการเคลื่อนไหวจะไม่เห็นภาพเคลื่อนไหวเลย",
+    "cart": "ตะกร้าสินค้า",
+    "free_shipping_threshold": "ยอดขั้นต่ำสำหรับจัดส่งฟรี",
+    "free_shipping_threshold_info": "เป็นสกุลเงินของร้านค้า แสดงแถบความคืบหน้าในตะกร้าสินค้า ตั้งค่าให้ตรงกับยอดจัดส่งฟรีที่คุณมีให้จริง หรือปล่อยเป็น 0 เพื่อซ่อน",
+    "cart_upsell": "เข้ากันได้ดีกับ",
+    "cart_upsell_enabled": "แสดงคำแนะนำในลิ้นชักตะกร้า",
+    "cart_upsell_heading": "หัวข้อ",
+    "cart_upsell_heading_info": "เว้นว่างไว้เพื่อใช้ “เข้ากันได้ดีกับ”",
+    "cart_upsell_collection": "สินค้าแนะนำ",
+    "cart_upsell_collection_info": "สินค้าจากคอลเลกชันนี้จะแนะนำในลิ้นชักตะกร้า สินค้าที่อยู่ในตะกร้าแล้วจะถูกข้าม",
+    "cart_upsell_limit": "จำนวนสินค้าที่แสดง",
+    "social_media": "โซเชียลมีเดีย",
+    "social_accounts": "บัญชี",
+    "social_instagram": "Instagram",
+    "social_tiktok": "TikTok",
+    "social_youtube": "YouTube",
+    "social_facebook": "Facebook",
+    "social_x": "X (Twitter)",
+    "social_pinterest": "Pinterest",
+    "social_strava": "Strava",
+    "border_radius": "รัศมีเส้นขอบ",
+    "colors": "สี",
+    "fonts": "แบบอักษร",
+    "secondary_background": "พื้นหลังรอง",
+    "accent": "สีเน้น",
+    "button_label": "ป้ายกำกับปุ่ม",
+    "background_gradient": "การไล่ระดับสีพื้นหลัง"
+  },
+  "sections": {
+    "groups": {
+      "header": "ส่วนหัว",
+      "footer": "ส่วนท้าย"
+    },
+    "header": {
+      "name": "ส่วนหัว"
+    },
+    "footer": {
+      "name": "ส่วนท้าย",
+      "brand": "แบรนด์",
+      "heading": "หัวข้อ",
+      "logo": "โลโก้",
+      "logo_height": "ความสูงของโลโก้",
+      "logo_info": "ใช้โลโก้จากการตั้งค่าแบรนด์หากคุณไม่ได้เลือกโลโก้อื่น",
+      "menu": "เมนู",
+      "menu_heading_info": "เว้นว่างไว้เพื่อใช้ชื่อเมนู",
+      "newsletter": "การสมัครรับจดหมายข่าว",
+      "show_localization": "แสดงตัวเลือกประเทศและภาษา",
+      "show_localization_info": "ตัวเลือกจะปรากฏเมื่อคุณขายในหลายประเทศหรือหลายภาษา",
+      "show_payment_icons": "แสดงไอคอนการชำระเงิน",
+      "show_policies": "แสดงลิงก์นโยบาย",
+      "show_social": "แสดงลิงก์โซเชียล",
+      "show_social_info": "เพิ่มบัญชีได้ที่การตั้งค่าธีม > โซเชียลมีเดีย",
+      "show_wordmark": "แสดงชื่อร้านค้าเป็นเวิร์ดมาร์ก",
+      "text": "ข้อความ",
+      "text_block": "ข้อความ",
+      "hide_newsletter_on_home": "ซ่อนการสมัครรับจดหมายข่าวในหน้าแรก",
+      "hide_newsletter_on_home_info": "ใช้เมื่อหน้าแรกจบด้วยส่วนสมัครรับข่าวสารของตัวเองอยู่แล้ว เพื่อให้ลูกค้าเห็นแบบฟอร์มเพียงแบบเดียว",
+      "wordmark_text": "ข้อความเวิร์ดมาร์ก",
+      "wordmark_text_info": "ใช้ในบรรทัดลิขสิทธิ์ด้วย เว้นว่างไว้เพื่อใช้ชื่อร้านค้า",
+      "enable_follow_on_shop": "Enable Follow on Shop"
+    },
+    "custom_liquid": {
+      "name": "Liquid ที่กำหนดเอง",
+      "liquid": "โค้ด Liquid",
+      "liquid_info": "เพิ่มส่วนย่อยโค้ดของแอปหรือโค้ด Liquid อื่นๆ เพื่อสร้างการปรับแต่งขั้นสูง",
+      "padding": "ระยะห่างแนวตั้ง",
+      "width": "ความกว้าง",
+      "width_page": "ความกว้างของหน้า",
+      "width_full": "เต็มความกว้าง"
+    },
+    "chapter": {
+      "timestamp": "เวลากำกับ",
+      "timestamp_info": "เวลาของวันที่ไม่บังคับ เช่น 05:30",
+      "next_label": "ลิงก์ไปยังบทถัดไป",
+      "next_label_info": "ลิงก์ไปยังส่วนด้านล่าง เว้นว่างไว้เพื่อซ่อน",
+      "color_scheme": "รูปแบบสี",
+      "scheme_obsidian": "ออบซิเดียน",
+      "scheme_olive": "มะกอกเข้ม",
+      "scheme_chalk": "ชอล์ก",
+      "scheme_citron": "ซิตรอน"
+    },
+    "hero": {
+      "name": "ฮีโร่",
+      "image": "รูปภาพ",
+      "mobile_image": "รูปภาพสำหรับมือถือ",
+      "mobile_image_info": "ไม่บังคับ แสดงบนหน้าจอที่กว้างน้อยกว่า 750px",
+      "height": "ความสูง",
+      "height_medium": "กลาง",
+      "height_large": "ใหญ่",
+      "height_full": "เต็มหน้าจอ",
+      "overlay": "ความทึบของภาพซ้อนทับ",
+      "content_position": "ตำแหน่งเนื้อหา",
+      "position_bottom_start": "ด้านล่างจุดเริ่มต้น",
+      "position_center_start": "ตรงกลางจุดเริ่มต้น",
+      "position_bottom_center": "ด้านล่างตรงกลาง",
+      "heading": "หัวข้อ",
+      "heading_size": "ขนาดหัวข้อ",
+      "size_large": "ใหญ่",
+      "size_extra_large": "ใหญ่พิเศษ",
+      "text": "ข้อความ",
+      "button": "ปุ่ม",
+      "button_label": "ป้ายกำกับ",
+      "button_link": "ลิงก์",
+      "button_style": "สไตล์",
+      "style_primary": "หลัก",
+      "style_secondary": "รอง",
+      "button_label_1": "First button label",
+      "button_link_1": "First button link",
+      "button_label_2": "Second button label",
+      "button_link_2": "Second button link"
+    },
+    "ticker": {
+      "name": "แถบข้อความเลื่อน",
+      "item": "รายการ",
+      "text": "ข้อความ",
+      "link": "ลิงก์",
+      "speed": "ระยะเวลาการวนซ้ำ",
+      "speed_info": "จำนวนวินาทีต่อการวนครบหนึ่งรอบ ค่ายิ่งสูงยิ่งช้า",
+      "separator": "ตัวคั่น",
+      "show_pause": "แสดงปุ่มหยุดชั่วคราว",
+      "show_pause_info": "โปรดเปิดไว้: ทุกสิ่งที่เคลื่อนไหวนานกว่าห้าวินาทีต้องมีตัวควบคุมการหยุดชั่วคราวเพื่อให้เป็นไปตามแนวทางการเข้าถึง",
+      "scheme_horizon": "เส้นขอบฟ้า"
+    },
+    "prime": {
+      "name": "เรื่องราวพร้อมรูปภาพแบบตรึง",
+      "image": "รูปภาพ",
+      "image_position": "ตำแหน่งรูปภาพ",
+      "position_start": "จุดเริ่มต้น",
+      "position_end": "จุดสิ้นสุด",
+      "heading": "หัวข้อ",
+      "intro": "บทนำ",
+      "step": "ขั้นตอน",
+      "step_label": "ป้ายกำกับ",
+      "step_heading": "หัวข้อ",
+      "step_text": "ข้อความ",
+      "button": "ปุ่ม",
+      "button_label": "ป้ายกำกับ",
+      "button_link": "ลิงก์",
+      "step_image": "รูปภาพเมื่อชี้เมาส์",
+      "step_image_info": "แทนที่รูปภาพของส่วนนี้ขณะชี้เมาส์บนขั้นตอนนี้ในเดสก์ท็อป"
+    },
+    "quick_view": {
+      "name": "ดูแบบด่วน",
+      "show_vendor": "แสดงผู้ขาย",
+      "show_description": "แสดงคำอธิบายสั้น"
+    },
+    "collection_goals": {
+      "name": "ตัวนำทางเป้าหมาย",
+      "eyebrow": "ป้ายกำกับ",
+      "show_count": "แสดงจำนวนสินค้า",
+      "show_all": "แสดงลิงก์สินค้าทั้งหมด",
+      "goal": "เป้าหมาย",
+      "collection": "คอลเลกชัน",
+      "collection_info": "ไทล์จะลิงก์มาที่นี่ ใช้รูปภาพของคอลเลกชันเว้นแต่คุณจะเลือกรูปอื่น และจะไฮไลต์ขณะที่ลูกค้ากำลังเรียกดู",
+      "image": "รูปภาพ",
+      "title": "ชื่อ",
+      "title_info": "เว้นว่างไว้เพื่อใช้ชื่อคอลเลกชัน",
+      "timestamp": "ช่วงเวลาของวัน",
+      "timestamp_info": "ไม่บังคับ เช่น 06:00"
+    },
+    "goals": {
+      "name": "ช้อปตามเป้าหมาย",
+      "heading": "หัวข้อ",
+      "intro": "บทนำ",
+      "goal": "เป้าหมาย",
+      "collection": "คอลเลกชัน",
+      "collection_info": "ไทล์จะลิงก์มาที่นี่และใช้รูปภาพของคอลเลกชัน เว้นแต่คุณจะเลือกรูปภาพด้านล่าง",
+      "image": "รูปภาพ",
+      "title": "ชื่อ",
+      "title_info": "เว้นว่างไว้เพื่อใช้ชื่อคอลเลกชัน",
+      "text": "คำอธิบายสั้นๆ",
+      "show_count": "แสดงจำนวนสินค้า"
+    },
+    "range": {
+      "name": "แถบเลื่อนสินค้า",
+      "heading": "หัวข้อ",
+      "intro": "บทนำ",
+      "collection": "คอลเลกชัน",
+      "collection_info": "แสดงคอลเลกชันนี้ตามลำดับของคอลเลกชันเอง หลีกเลี่ยงการแสดงสินค้าเดียวกันกับในส่วนสินค้าเด่น",
+      "products_to_show": "จำนวนสินค้าที่จะแสดง",
+      "show_vendor": "แสดงผู้ขาย",
+      "view_all": "ป้ายกำกับลิงก์ดูทั้งหมด"
+    },
+    "spotlight": {
+      "name": "สินค้าเด่น",
+      "product": "สินค้า",
+      "image_position": "ตำแหน่งรูปภาพ",
+      "show_detail": "แสดงรูปภาพที่สองเป็นภาพรายละเอียดแบบแทรก",
+      "heading": "หัวข้อย่อยด้านบน",
+      "title": "ชื่อสินค้า",
+      "price": "ราคา",
+      "variant_picker": "ตัวเลือกตัวเลือกสินค้า",
+      "buy_buttons": "ปุ่มซื้อ",
+      "show_dynamic_checkout": "แสดงปุ่มชำระเงินแบบไดนามิก",
+      "description": "คำอธิบาย",
+      "text": "ข้อความ",
+      "text_label": "ข้อความ",
+      "spec": "แถวข้อมูลจำเพาะ",
+      "spec_label": "ป้ายกำกับ",
+      "spec_value": "ค่า",
+      "custom_liquid": "Liquid ที่กำหนดเอง",
+      "custom_liquid_label": "โค้ด Liquid",
+      "custom_liquid_info": "เพิ่มส่วนย่อยโค้ดของแอปหรือโค้ด Liquid อื่นๆ"
+    },
+    "label": {
+      "name": "ฉลากโภชนาการ",
+      "heading": "หัวข้อ",
+      "intro": "บทนำ",
+      "serving": "บรรทัดหน่วยบริโภค",
+      "column_ours": "หัวข้อคอลัมน์แรก",
+      "column_other": "หัวข้อคอลัมน์ที่สอง",
+      "show_other": "แสดงคอลัมน์เปรียบเทียบ",
+      "row": "แถว",
+      "row_label": "สารอาหารหรือคุณสมบัติ",
+      "row_ours": "ค่าในคอลัมน์แรก",
+      "row_other": "ค่าในคอลัมน์ที่สอง",
+      "row_emphasis": "เน้นแถวนี้",
+      "footnote": "เชิงอรรถ",
+      "footnote_info": "แสดงเฉพาะตัวเลขที่คุณตรวจสอบได้"
+    },
+    "stacks": {
+      "name": "ชุดสินค้า",
+      "heading": "หัวข้อ",
+      "intro": "บทนำ",
+      "stack": "ชุด",
+      "stack_title": "ชื่อ",
+      "stack_text": "คำอธิบาย",
+      "stack_products": "สินค้า",
+      "stack_products_info": "เลือกสินค้าได้สูงสุด 3 รายการ",
+      "show_total": "แสดงราคารวม"
+    },
+    "recover": {
+      "name": "รูปภาพพารัลแลกซ์",
+      "image": "รูปภาพ",
+      "height": "ความสูง",
+      "overlay": "ความทึบของภาพซ้อนทับ",
+      "heading": "หัวข้อ",
+      "text": "ข้อความ",
+      "button": "ปุ่ม",
+      "button_label": "ป้ายกำกับ",
+      "button_link": "ลิงก์"
+    },
+    "close": {
+      "name": "จดหมายข่าวปิดท้าย",
+      "heading": "หัวข้อ",
+      "text": "ข้อความ",
+      "show_form": "แสดงแบบฟอร์มสมัคร",
+      "form_info": "ผู้สมัครจะถูกเพิ่มลงในรายชื่อลูกค้าของคุณพร้อมความยินยอมรับการตลาดทางอีเมล"
+    },
+    "main_product": {
+      "name": "ข้อมูลสินค้า",
+      "media": "สื่อ",
+      "media_ratio": "อัตราส่วนสื่อ",
+      "ratio_natural": "ตามธรรมชาติ (ไม่ครอบตัด)",
+      "ratio_portrait": "แนวตั้ง (4:5)",
+      "ratio_square": "สี่เหลี่ยมจัตุรัส",
+      "media_numbers": "แสดงหมายเลขสื่อ",
+      "enable_zoom": "เปิดใช้การซูมรูปภาพ",
+      "show_sticky": "แสดงแถบเพิ่มลงในตะกร้าแบบตรึง",
+      "vendor": "ผู้ขาย",
+      "title": "ชื่อ",
+      "eyebrow": "แสดงประเภทสินค้าเหนือชื่อ",
+      "price": "ราคา",
+      "show_tax": "แสดงหมายเหตุภาษี",
+      "show_installments": "แสดง Shop Pay Installments",
+      "variant_picker": "ตัวเลือกตัวเลือกสินค้า",
+      "picker_style": "สไตล์",
+      "style_swatch": "แถบสี",
+      "style_buttons": "ปุ่ม",
+      "style_dropdown": "ดรอปดาวน์",
+      "buy_buttons": "ปุ่มซื้อ",
+      "show_quantity": "แสดงตัวเลือกจำนวน",
+      "show_dynamic_checkout": "แสดงปุ่มชำระเงินแบบไดนามิก",
+      "show_gift_card_recipient": "แสดงแบบฟอร์มผู้รับบัตรของขวัญ",
+      "gift_info": "ให้ลูกค้าส่งบัตรของขวัญถึงผู้อื่นในวันที่เลือก",
+      "pickup": "การรับสินค้าที่ร้าน",
+      "description": "คำอธิบาย",
+      "nutrition": "แผงข้อมูล",
+      "nutrition_heading": "หัวข้อ",
+      "nutrition_serving": "หมายเหตุตาราง",
+      "nutrition_rows": "แถว",
+      "nutrition_rows_info": "หนึ่งแถวต่อบรรทัดในรูปแบบ ป้ายกำกับ | ค่า สำหรับข้อมูลโภชนาการ วิธีดูแล หรือข้อมูลจำเพาะ ขึ้นต้นบรรทัดด้วย * เพื่อเน้น เชื่อมต่อเมตาฟิลด์เพื่อใช้ค่าเฉพาะของแต่ละสินค้า",
+      "nutrition_footnote": "เชิงอรรถ",
+      "spec": "แถวข้อมูลจำเพาะ",
+      "spec_label": "ป้ายกำกับ",
+      "spec_value": "ค่า",
+      "collapsible": "แถวที่ยุบได้",
+      "collapsible_heading": "หัวข้อ",
+      "collapsible_content": "เนื้อหา",
+      "collapsible_page": "เนื้อหาของหน้า",
+      "collapsible_open": "เปิดโดยค่าเริ่มต้น",
+      "text": "ข้อความ",
+      "custom_liquid": "Liquid ที่กำหนดเอง",
+      "collapsible_policy": "นโยบายของร้านค้า",
+      "collapsible_policy_info": "แสดงสรุปนโยบายพร้อมลิงก์ไปยังนโยบาย แถวจะถูกซ่อนเมื่อไม่มีเนื้อหาและนโยบายว่างเปล่า",
+      "collapsible_policy_none": "ไม่มี",
+      "collapsible_policy_shipping": "นโยบายการจัดส่ง",
+      "collapsible_policy_refund": "นโยบายการคืนเงิน",
+      "collapsible_policy_both": "นโยบายการจัดส่งและการคืนเงิน",
+      "media_layout": "เลย์เอาต์แกลเลอรี",
+      "layout_thumbnails": "สไลด์พร้อมภาพย่อ",
+      "layout_grid": "ตารางแบบซ้อน",
+      "thumbnail_position": "ตำแหน่งภาพย่อ",
+      "thumbnail_position_info": "ใช้กับเลย์เอาต์สไลด์พร้อมภาพย่อ บนมือถือ ภาพย่อจะอยู่ด้านล่างเสมอ",
+      "thumbs_below": "ใต้รูปภาพ",
+      "thumbs_left": "ทางซ้ายของรูปภาพ",
+      "info_style": "สไตล์ข้อมูลสินค้า",
+      "info_plain": "เรียบง่าย",
+      "info_boxed": "มีกรอบ",
+      "style_cards": "การ์ดรูปภาพ",
+      "collapsible_placement": "ตำแหน่ง",
+      "collapsible_placement_info": "ใต้แกลเลอรีจะแสดงใต้สื่อบนเดสก์ท็อป และแสดงหลังข้อมูลสินค้าบนมือถือ",
+      "placement_info": "คอลัมน์ข้อมูลสินค้า",
+      "placement_media": "ใต้แกลเลอรี",
+      "corner_radius": "รัศมีมุม",
+      "corner_radius_info": "ทำให้มุมของรูปภาพ ภาพย่อ การ์ดตัวเลือกสินค้า วิดีโอ และข้อมูลสินค้าแบบมีกรอบโค้งมน",
+      "video_reel": "แถบวิดีโอ",
+      "reel_heading": "หัวข้อ",
+      "reel_text": "ข้อความ",
+      "reel_videos": "วิดีโอ",
+      "reel_videos_info": "เพิ่มวิดีโอสั้นได้สูงสุดหกรายการ วิดีโอแนวตั้งจะดูดีที่สุด",
+      "reel_video": "วิดีโอ",
+      "reel_video_1": "Video 1",
+      "reel_video_2": "Video 2",
+      "reel_video_3": "Video 3",
+      "reel_video_4": "Video 4",
+      "reel_video_5": "Video 5",
+      "reel_video_6": "Video 6"
+    },
+    "related": {
+      "name": "สินค้าที่เกี่ยวข้อง",
+      "heading": "หัวข้อ",
+      "limit": "จำนวนสินค้าที่จะแสดง",
+      "intent": "ประเภทคำแนะนำ",
+      "intent_related": "ที่เกี่ยวข้อง",
+      "intent_complementary": "ที่ใช้ร่วมกัน",
+      "info": "คำแนะนำสร้างขึ้นจากคำสั่งซื้อและรายละเอียดสินค้าของคุณ สามารถตั้งค่าสินค้าที่ใช้ร่วมกันได้ในแอป Search & Discovery"
+    },
+    "assurance": {
+      "name": "แถบการรับประกัน",
+      "label": "ป้ายกำกับสำหรับการเข้าถึง",
+      "label_info": "โปรแกรมอ่านหน้าจอจะอ่านเป็นชื่อของแถบนี้",
+      "promise": "คำมั่นสัญญา",
+      "icon": "ไอคอน",
+      "icon_none": "ไม่มี",
+      "icon_truck": "การจัดส่ง",
+      "icon_return": "การคืนสินค้า",
+      "icon_lock": "ปลอดภัย",
+      "icon_flask": "ผ่านการทดสอบ",
+      "icon_leaf": "จากธรรมชาติ",
+      "icon_check": "เครื่องหมายถูก",
+      "title": "ชื่อ",
+      "text": "ข้อความ"
+    },
+    "formula": {
+      "name": "ส่วนประกอบ",
+      "eyebrow": "หัวข้อย่อยด้านบน",
+      "heading": "หัวข้อ",
+      "heading_info": "เว้นว่างไว้เพื่อใช้ชื่อสินค้า",
+      "intro": "บทนำ",
+      "serving": "หมายเหตุตาราง",
+      "serving_info": "ตัวอย่าง: ต่อหนึ่งหน่วยบริโภค (10 g) หรือขนาดเป็นซม.",
+      "rows": "แถว",
+      "rows_info": "หนึ่งรายการต่อบรรทัด: ชื่อ | ค่า | หมายเหตุ เช่น ส่วนผสมและปริมาณ หรือวัสดุและสัดส่วน เชื่อมต่อฟิลด์สินค้าเพื่อให้แต่ละสินค้าแสดงรายละเอียดของตัวเอง หากว่างเปล่า จะใช้บล็อกรายการ",
+      "ingredient": "รายการ",
+      "ingredient_name": "ชื่อ",
+      "ingredient_dose": "ค่า",
+      "ingredient_purpose": "หมายเหตุ"
+    },
+    "editorial": {
+      "name": "การใช้งาน",
+      "image": "รูปภาพ",
+      "image_info": "เชื่อมต่อฟิลด์รูปภาพสินค้าเพื่อแสดงรูปภาพที่ต่างกันในแต่ละสินค้า หากว่างเปล่า จะใช้รูปภาพสุดท้ายของสินค้าหากมีตั้งแต่สามรูปขึ้นไป",
+      "height": "ความสูง",
+      "height_medium": "กลาง",
+      "height_large": "ใหญ่",
+      "height_full": "เต็มหน้าจอ",
+      "overlay": "ความเข้มของภาพซ้อนทับ",
+      "eyebrow": "หัวข้อย่อยด้านบน",
+      "heading": "หัวข้อ",
+      "text": "ข้อความ",
+      "color_scheme_info": "ตั้งค่าสีของภาพซ้อนทับและข้อความ"
+    },
+    "timing": {
+      "name": "เหมาะกับช่วงไหนของวัน",
+      "eyebrow": "หัวข้อย่อยด้านบน",
+      "heading": "หัวข้อ",
+      "intro": "บทนำ",
+      "lit_label": "ป้ายกำกับการไฮไลต์",
+      "hide_unmatched": "ซ่อนเมื่อไม่มีช่วงเวลาที่ตรงกัน",
+      "hide_unmatched_info": "ซ่อนส่วนนี้ในสินค้าที่ไม่ตรงกับช่วงเวลาใดตามแท็กหรือการไฮไลต์",
+      "moment": "ช่วงเวลา",
+      "time": "เวลา",
+      "title": "ชื่อ",
+      "text": "ข้อความ",
+      "tags": "แท็กหรือประเภทสินค้า",
+      "tags_info": "คั่นด้วยเครื่องหมายจุลภาค ช่วงเวลาจะถูกไฮไลต์ในสินค้าที่มีแท็กใดแท็กหนึ่งเหล่านี้ หรือเป็นประเภทสินค้าใดประเภทหนึ่งเหล่านี้",
+      "highlight": "ไฮไลต์เสมอ"
+    },
+    "faq": {
+      "name": "คำถาม",
+      "eyebrow": "หัวข้อย่อยด้านบน",
+      "heading": "หัวข้อ",
+      "contact_text": "ข้อความติดต่อ",
+      "contact_label": "ป้ายกำกับลิงก์ติดต่อ",
+      "contact_link": "ลิงก์ติดต่อ",
+      "question": "คำถาม",
+      "answer": "คำตอบ",
+      "open": "เปิดโดยค่าเริ่มต้น"
+    },
+    "main_collection": {
+      "name": "คอลเลกชัน",
+      "show_quick_actions": "แสดงดูแบบด่วนและเพิ่มลงตะกร้าบนการ์ดสินค้า",
+      "show_image": "แสดงรูปภาพคอลเลกชัน",
+      "show_description": "แสดงคำอธิบายคอลเลกชัน",
+      "grid": "ตารางสินค้า",
+      "products_per_page": "สินค้าต่อหน้า",
+      "columns_desktop": "จำนวนคอลัมน์บนเดสก์ท็อป",
+      "show_vendor": "แสดงผู้ขาย",
+      "filtering": "การกรองและการจัดเรียง",
+      "enable_filtering": "เปิดใช้การกรอง",
+      "enable_filtering_info": "ปรับแต่งตัวกรองได้ในแอป Search & Discovery",
+      "enable_sorting": "เปิดใช้การจัดเรียง",
+      "filter_style": "รูปแบบตัวกรองบนเดสก์ท็อป",
+      "filter_style_info": "บนเดสก์ท็อป แถบด้านข้างจะเปิดข้างสินค้าและเลื่อนสินค้าไปทางขวา บนมือถือจะใช้แผงแบบเลื่อนเสมอ",
+      "filter_style_sidebar": "แถบด้านข้าง เริ่มต้นแบบปิด",
+      "filter_style_sidebar_open": "แถบด้านข้าง เริ่มต้นแบบเปิด",
+      "filter_style_drawer": "แผงแบบเลื่อน"
+    },
+    "main_search": {
+      "name": "ผลการค้นหา",
+      "results_per_page": "ผลลัพธ์ต่อหน้า"
+    },
+    "main_cart": {
+      "name": "ตะกร้าสินค้า",
+      "show_accelerated": "แสดงปุ่มชำระเงินแบบเร่งด่วน",
+      "show_note": "แสดงหมายเหตุคำสั่งซื้อ"
+    },
+    "main_blog": {
+      "name": "บล็อก",
+      "eyebrow": "หัวข้อย่อยด้านบน",
+      "intro": "บทนำ",
+      "show_tags": "แสดงตัวกรองหัวข้อ",
+      "feature_first": "แสดงเรื่องล่าสุดเด่น",
+      "articles_per_page": "เรื่องต่อหน้า",
+      "show_excerpt": "แสดงข้อความตัดตอน",
+      "show_author": "แสดงผู้เขียน"
+    },
+    "main_article": {
+      "name": "บทความ",
+      "show_image": "แสดงรูปภาพเด่น"
+    },
+    "main_page": {
+      "name": "หน้า",
+      "eyebrow": "หัวข้อย่อยด้านบน",
+      "width": "ความกว้างของเนื้อหา",
+      "width_narrow": "ความกว้างสำหรับอ่าน",
+      "width_wide": "เต็มความกว้าง"
+    },
+    "main_contact": {
+      "name": "แบบฟอร์มติดต่อ",
+      "show_phone": "แสดงช่องหมายเลขโทรศัพท์",
+      "show_order_number": "แสดงช่องหมายเลขคำสั่งซื้อ",
+      "detail": "รายละเอียดการติดต่อ",
+      "detail_label": "ป้ายกำกับ",
+      "detail_value": "รายละเอียด",
+      "image": "รูปภาพ",
+      "char_limit": "ขีดจำกัดจำนวนอักขระของข้อความ",
+      "image_heading": "ข้อความบนรูปภาพ",
+      "show_location": "แสดงที่ตั้งร้านค้า",
+      "show_store_email": "แสดงอีเมลร้านค้า",
+      "show_topics": "แสดงตัวเลือกหัวข้อ"
+    },
+    "main_list_collections": {
+      "name": "รายการคอลเลกชัน",
+      "layout": "เลย์เอาต์",
+      "layout_index": "ดัชนี",
+      "layout_grid": "ตาราง",
+      "per_page": "คอลเลกชันต่อหน้า",
+      "layout_large": "ใหญ่",
+      "show_header": "แสดงหัวข้อหน้า",
+      "show_header_info": "ปิดเมื่อมีส่วนแบนเนอร์อยู่เหนือรายการนี้",
+      "show_view_toggle": "ให้ผู้ซื้อสลับมุมมองได้",
+      "show_view_toggle_info": "แสดงปุ่มตาราง รายการ และใหญ่ ระบบจะจดจำตัวเลือกของผู้ซื้อไว้ในอุปกรณ์ของตน"
+    },
+    "main_404": {
+      "name": "หน้า 404",
+      "image": "รูปภาพ"
+    },
+    "main_password": {
+      "name": "หน้ารหัสผ่าน",
+      "logo": "โลโก้",
+      "logo_height": "ความสูงของโลโก้",
+      "image": "รูปภาพ",
+      "image_info": "แสดงข้างข้อความบนหน้าจอขนาดใหญ่ ใช้รูปภาพหน้าปกของแบรนด์หากคุณไม่ได้เลือกรูปภาพอื่น"
+    },
+    "collections_banner": {
+      "eyebrow": "หัวข้อย่อยด้านบน",
+      "heading": "หัวข้อ",
+      "text": "บทนำ",
+      "name": "แบนเนอร์คอลเลกชัน"
+    },
+    "main_login": {
+      "name": "Customer login"
+    },
+    "main_register": {
+      "name": "Customer registration"
+    },
+    "main_account": {
+      "name": "Customer account"
+    },
+    "main_order": {
+      "name": "Customer order"
+    },
+    "main_addresses": {
+      "name": "Customer addresses"
+    },
+    "main_activate_account": {
+      "name": "Activate account"
+    },
+    "main_reset_password": {
+      "name": "Reset password"
+    }
+  },
+  "general": {
+    "background": "พื้นหลัง",
+    "buttons": "ปุ่ม",
+    "cards": "การ์ด",
+    "color": "สี",
+    "collection": "คอลเลกชัน",
+    "default": "ค่าเริ่มต้น",
+    "forms": "แบบฟอร์ม",
+    "link": "ลิงก์",
+    "pill": "ทรงแคปซูล",
+    "rounded": "โค้งมน",
+    "sharp": "เหลี่ยม",
+    "size": "ขนาด",
+    "small": "เล็ก",
+    "style": "สไตล์",
+    "text_style": "สไตล์ข้อความ",
+    "transparent": "โปร่งใส",
+    "video": "วิดีโอ",
+    "alignment": "การจัดแนว",
+    "none": "ไม่มี",
+    "medium": "กลาง",
+    "large": "ใหญ่",
+    "corner_radius": "รัศมีมุม"
+  },
+  "variants": {
+    "typography_size": {
+      "2xl": "2XL",
+      "xl": "XL",
+      "l": "L",
+      "m": "M",
+      "s": "S"
+    },
+    "text_style": {
+      "display": "ดิสเพลย์",
+      "heading_xl": "ส่วนหัว XL",
+      "heading_lg": "ส่วนหัว LG",
+      "heading_md": "ส่วนหัว MD",
+      "heading_sm": "ส่วนหัว SM",
+      "body_lg": "เนื้อหา LG",
+      "body": "เนื้อหา",
+      "body_sm": "เนื้อหาขนาดเล็ก",
+      "overline": "โอเวอร์ไลน์"
+    },
+    "quantity_selector": {
+      "outlined": "แบบมีเส้นขอบ",
+      "filled": "แบบทึบ"
+    },
+    "button": {
+      "custom": "กำหนดเอง",
+      "outline": "เส้นขอบ",
+      "plain": "แบบเรียบ",
+      "primary": "หลัก",
+      "secondary": "รอง"
+    },
+    "variant_picker": {
+      "style": {
+        "swatch": "ตัวอย่างสี",
+        "buttons": "ปุ่ม",
+        "dropdown": "ดรอปดาวน์"
+      }
+    }
+  },
+  "blocks": {
+    "heading": "หัวเรื่อง",
+    "overline": "โอเวอร์ไลน์",
+    "button": "ปุ่ม",
+    "container": "คอนเทนเนอร์",
+    "container_settings": {
+      "fill": "การเติม",
+      "fill_info": "อัตโนมัติจะคงพื้นหลังที่มีอยู่",
+      "fill_automatic": "อัตโนมัติ",
+      "background_image": "รูปภาพพื้นหลัง",
+      "padding": "การเว้นขอบด้านใน",
+      "padding_small": "เล็ก",
+      "padding_medium": "กลาง",
+      "padding_large": "ใหญ่",
+      "padding_extra_large": "ใหญ่มาก"
+    },
+    "featured_collection": "คอลเลกชันแนะนำ",
+    "image": "รูปภาพ",
+    "link": "ลิงก์",
+    "image_settings": {
+      "image": "รูปภาพ",
+      "aspect_ratio": "อัตราส่วน",
+      "auto": "อัตโนมัติ",
+      "square": "สี่เหลี่ยมจัตุรัส",
+      "portrait": "แนวตั้ง"
+    },
+    "logo": "โลโก้",
+    "logo_settings": {
+      "image": "รูปภาพโลโก้",
+      "image_info": "รูปภาพโลโก้แบบกำหนดเองสำหรับตำแหน่งการจัดวางนี้",
+      "height_info": "นำไปใช้เมื่อเลือกตัวเลือกขนาดแบบกำหนดเองเท่านั้น",
+      "size": "ขนาด",
+      "size_small": "เล็ก",
+      "size_medium": "กลาง",
+      "size_large": "ใหญ่",
+      "size_custom": "กำหนดเอง",
+      "height": "ความสูงโลโก้"
+    },
+    "main_menu": "เมนูหลัก",
+    "basic_menu": "เมนูพื้นฐาน",
+    "header": "ส่วนหัว",
+    "footer": "ส่วนท้าย",
+    "menu_settings": {
+      "menu": "เมนู",
+      "menu_info": "เลือกเมนูการนำทางที่จะแสดง",
+      "dropdown_color": "สีเมนูดรอปดาวน์",
+      "mega_menu": "เมกะเมนู",
+      "mega_menu_info": "รายการเมนูที่มีลิงก์ย่อยหนึ่งระดับจะเปิดแผงแบบเต็มความกว้างพร้อมตัวอักษรขนาดใหญ่และภาพตัวอย่าง เมนูที่มีระดับลึกกว่านี้จะใช้เมนูแบบเลื่อนลงมาตรฐาน"
+    },
+    "card": "การ์ด",
+    "product_card": "การ์ดสินค้า",
+    "collection_card": "การ์ดคอลเลกชัน",
+    "article_card": "การ์ดบทความ",
+    "text": "ข้อความ",
+    "richtext": "Rich Text",
+    "video": "วิดีโอ",
+    "video_settings": {
+      "vimeo_id": "Vimeo ID",
+      "youtube_id": "YouTube ID",
+      "ratio": "อัตราส่วน",
+      "ratio_auto": "อัตโนมัติ",
+      "ratio_square": "สี่เหลี่ยมจัตุรัส",
+      "ratio_video": "วิดีโอ (16:9)",
+      "ratio_portrait": "แนวตั้ง (3:4)",
+      "autoplay": "เล่นอัตโนมัติ",
+      "loop": "วนซ้ำ",
+      "muted": "ปิดเสียง",
+      "plays_inline": "เล่นแบบอินไลน์",
+      "pause_on_hover": "หยุดชั่วคราวเมื่อชี้เมาส์"
+    },
+    "pagination": "การแบ่งหน้า",
+    "predictive_search": "การค้นหาเชิงคาดการณ์",
+    "price": "ราคา",
+    "quantity_selector": "ตัวเลือกจำนวน",
+    "quantity_selector_settings": {
+      "button_color": "สีปุ่ม"
+    },
+    "variant_picker_settings": {
+      "shape": "รูปร่าง",
+      "shape_square": "สี่เหลี่ยมจัตุรัส",
+      "shape_rounded": "โค้งมน",
+      "shape_circle": "วงกลม"
+    },
+    "variant_picker": "รายการตัวเลือกสินค้า",
+    "gift_card": "บัตรของขวัญ"
+  },
+  "typography": {
+    "primary_font": "แบบอักษรหลัก",
+    "secondary_font": "แบบอักษรรอง"
+  },
+  "direction": {
+    "start": "ซ้าย",
+    "center": "ตรงกลาง",
+    "end": "ขวา"
+  },
+  "shopify_library": {
+    "blocks": {
+      "_quick_view": "ดูแบบด่วน",
+      "article_card": "การ์ดบทความ",
+      "card": "การ์ด",
+      "collection_card": "การ์ดคอลเลกชัน",
+      "product_card": "การ์ดสินค้า",
+      "_quick_add_settings": {
+        "primary": "หลัก",
+        "secondary": "รอง",
+        "outline": "เส้นขอบ",
+        "plain": "แบบเรียบ",
+        "custom": "กำหนดเอง",
+        "background_color": "สีพื้นหลัง",
+        "label": "ป้ายกำกับปุ่ม",
+        "variant": "สไตล์ปุ่ม"
+      },
+      "_quick_view_settings": {
+        "primary": "หลัก",
+        "secondary": "รอง",
+        "outline": "เส้นขอบ",
+        "plain": "แบบเรียบ",
+        "custom": "กำหนดเอง",
+        "background_color": "สีพื้นหลัง",
+        "label": "ป้ายกำกับปุ่ม",
+        "variant": "สไตล์ปุ่ม"
+      },
+      "_quick_add": "เพิ่มอย่างรวดเร็ว"
+    },
+    "direction": {
+      "center": "ตรงกลาง",
+      "end": "ขวา",
+      "start": "ซ้าย"
+    },
+    "general": {
+      "alignment": "การจัดแนว",
+      "color": "สี",
+      "corner_radius": "รัศมีมุม",
+      "default": "ค่าเริ่มต้น",
+      "large": "ใหญ่",
+      "none": "ไม่มี",
+      "rounded": "โค้งมน"
+    }
+  }
+}

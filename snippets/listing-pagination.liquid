@@ -1,0 +1,49 @@
+{% doc %}
+  Spec-sheet pagination for section-based listing pages (collection, search, blog): square previous/next controls
+  either side of a ruled row of page numbers. Renders nothing for a single page.
+
+  @param {object} paginate - The paginate object. @required
+
+  @example
+  {% render 'listing-pagination', paginate: paginate %}
+{% enddoc %}
+{%- if paginate != blank and paginate.pages > 1 -%}
+  <nav class="listing-pagination flex items-center justify-between gap-4 pt-8 border-t border-[var(--scheme-border)]" aria-label="{{ 'general.pagination.label' | t }}">
+    {%- if paginate.previous -%}
+      <a href="{{ paginate.previous.url }}" class="pager-arrow motion-safe:transition-transform motion-safe:active:scale-[0.93] inline-flex items-center justify-center size-12 border border-current text-current no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current" aria-label="{{ 'general.pagination.previous_page' | t }}">
+        <span class="inline-flex rtl:-scale-x-100" aria-hidden="true">{%- render 'icon-line-arrow', direction: 'left', length: 24 -%}</span>
+      </a>
+    {%- else -%}
+      <span class="inline-flex items-center justify-center size-12 border border-[var(--scheme-border)] opacity-40" aria-hidden="true">
+        <span class="inline-flex rtl:-scale-x-100">{%- render 'icon-line-arrow', direction: 'left', length: 24 -%}</span>
+      </span>
+    {%- endif -%}
+
+    <ol class="m-0 p-0 list-none flex flex-wrap items-center justify-center gap-1 text-sm tabular-nums" role="list">
+      {%- for part in paginate.parts -%}
+        <li>
+          {%- if part.is_link -%}
+            <a href="{{ part.url }}" class="inline-flex items-center justify-center min-w-11 h-11 px-2 text-current no-underline hover:underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current" aria-label="{{ 'general.pagination.page' | t: number: part.title }}">{{ part.title }}</a>
+          {%- elsif part.title == '&hellip;' or part.title == '…' -%}
+            <span class="inline-flex items-center justify-center min-w-11 h-11 text-[var(--scheme-muted)]" aria-hidden="true">&hellip;</span>
+          {%- else -%}
+            <span class="inline-flex items-center justify-center min-w-11 h-11 px-2 bg-[var(--scheme-fg)] text-[var(--scheme-bg)] font-semibold" aria-current="page">
+              <span class="sr-only">{{ 'general.pagination.current_page' | t: number: part.title }}</span>
+              <span aria-hidden="true">{{ part.title }}</span>
+            </span>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ol>
+
+    {%- if paginate.next -%}
+      <a href="{{ paginate.next.url }}" class="pager-arrow motion-safe:transition-transform motion-safe:active:scale-[0.93] inline-flex items-center justify-center size-12 border border-current text-current no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current" aria-label="{{ 'general.pagination.next_page' | t }}">
+        <span class="inline-flex rtl:-scale-x-100" aria-hidden="true">{%- render 'icon-line-arrow', direction: 'right', length: 24 -%}</span>
+      </a>
+    {%- else -%}
+      <span class="inline-flex items-center justify-center size-12 border border-[var(--scheme-border)] opacity-40" aria-hidden="true">
+        <span class="inline-flex rtl:-scale-x-100">{%- render 'icon-line-arrow', direction: 'right', length: 24 -%}</span>
+      </span>
+    {%- endif -%}
+  </nav>
+{%- endif -%}

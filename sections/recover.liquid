@@ -1,0 +1,199 @@
+{%- comment -%}
+  Parallax image (21:00 Recover). Night falls: a full-bleed image drifts slower than the page using a CSS scroll-driven animation (no JavaScript, no scroll listeners).
+  A Citron horizon line under the heading answers the ticker's horizon line from the morning, so the day visibly sets.
+  The parallax is off when the visitor prefers reduced motion or the theme's animation setting is off; the image then sits still.
+{%- endcomment -%}
+{{ 'section-recover.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign scheme = section.settings.color_scheme.id | default: 'scheme-1'
+  assign image = section.settings.image
+  assign focal_style = 'object-position: ' | append: image.presentation.focal_point
+  case section.settings.height
+    when 'medium'
+      assign height_class = 'min-h-[70svh]'
+    when 'full'
+      assign height_class = 'min-h-svh'
+    else
+      assign height_class = 'min-h-[85svh]'
+  endcase
+  assign overlay = section.settings.overlay | divided_by: 100.0
+-%}
+
+<section
+  id="chapter-{{ section.index }}"
+  class="recover chapter color-{{ scheme }} relative isolate overflow-hidden"
+  {% if section.settings.timestamp != blank %}data-chapter-time="{{ section.settings.timestamp | escape }}"{% endif %}
+  {% if section.blocks.size > 0 %}aria-labelledby="recover-heading-{{ section.id }}"{% endif %}
+  style="--recover-overlay: {{ overlay }};"
+>
+  <div class="recover__media absolute inset-x-0 -z-10" aria-hidden="{% if image.alt == blank %} true {% else %} false {% endif %}">
+    {%- if image != blank -%}
+      {{
+        image
+        | image_url: width: 3200
+        | image_tag:
+          widths: '750,1100,1500,1800,2200,2800,3200',
+          sizes: '100vw',
+          loading: 'lazy',
+          class: 'size-full object-cover',
+          style: focal_style,
+          alt: image.alt
+      }}
+    {%- else -%}
+      {% render 'placeholder-texture', kind: 'lifestyle', seed: section.index, class: 'size-full aspect-auto' %}
+    {%- endif -%}
+  </div>
+  <div class="recover__scrim absolute inset-0 -z-10" aria-hidden="true"></div>
+
+  <div class="max-w-page mx-auto px-margin chapter-pad flex flex-col justify-end {{ height_class }}">
+    <div class="flex flex-col gap-6 max-w-2xl">
+      {% render 'chapter-eyebrow', timestamp: section.settings.timestamp %}
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          {%- when 'heading' -%}
+            <div class="flex flex-col gap-6" {{ block.shopify_attributes }}>
+              <h2 id="recover-heading-{{ section.id }}" class="m-0 font-heading text-5xl md:text-6xl lg:text-7xl leading-[0.95] tracking-tight text-balance">{{ block.settings.heading | escape }}</h2>
+              <span class="recover__horizon block h-px w-full bg-[var(--scheme-accent)]" aria-hidden="true"></span>
+            </div>
+          {%- when 'text' -%}
+            <div class="max-w-prose text-lg text-[var(--scheme-muted)] text-pretty [&_p]:m-0" {{ block.shopify_attributes }}>{{ block.settings.text }}</div>
+          {%- when 'button' -%}
+            {%- if block.settings.label != blank -%}
+              <div class="pt-2" {{ block.shopify_attributes }}>
+                <a
+                  {% if block.settings.link != blank %}href="{{ block.settings.link }}"{% else %}role="link" aria-disabled="true"{% endif %}
+                  class="inline-flex items-center justify-center min-h-12 px-8 text-sm font-medium uppercase tracking-[0.14em] no-underline border border-current text-current button-sweep rounded-button focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current motion-safe:transition-[background-color,color,transform] motion-safe:active:scale-[0.97]"
+                >{{ block.settings.label | escape }}</a>
+              </div>
+            {%- endif -%}
+        {%- endcase -%}
+      {%- endfor -%}
+      {% render 'chapter-next', label: section.settings.next_label, index: section.index, class: 'self-start mt-4' %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.recover.name",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:sections.recover.image"
+    },
+    {
+      "type": "select",
+      "id": "height",
+      "label": "t:sections.recover.height",
+      "default": "large",
+      "options": [
+        {
+          "value": "medium",
+          "label": "t:sections.hero.height_medium"
+        },
+        {
+          "value": "large",
+          "label": "t:sections.hero.height_large"
+        },
+        {
+          "value": "full",
+          "label": "t:sections.hero.height_full"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "overlay",
+      "label": "t:sections.recover.overlay",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "unit": "%",
+      "default": 35
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.chapter.color_scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "text",
+      "id": "timestamp",
+      "label": "t:sections.chapter.timestamp",
+      "info": "t:sections.chapter.timestamp_info"
+    },
+    {
+      "type": "text",
+      "id": "next_label",
+      "label": "t:sections.chapter.next_label",
+      "info": "t:sections.chapter.next_label_info"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "name": "t:sections.recover.heading",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "t:sections.recover.heading",
+          "default": "Built to last"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "t:sections.recover.text",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "t:sections.recover.text",
+          "default": "<p>Made with enduring materials that earn their keep over years of use.</p>"
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "name": "t:sections.recover.button",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "t:sections.recover.button_label",
+          "default": "Explore all"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "t:sections.recover.button_link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.recover.name",
+      "blocks": [
+        {
+          "type": "heading"
+        },
+        {
+          "type": "text"
+        },
+        {
+          "type": "button"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

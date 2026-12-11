@@ -1,0 +1,49 @@
+{% doc %}
+  Renders the shared quick-add modal shell used by collection product cards.
+  Product-card buttons target the host element with `commandfor` and the
+  `--open-product` command; `s-quick-add-modal.js` fetches the product page and
+  injects the `[data-quick-add-source]` product information region.
+
+  @param {string} [id] - Unique id for the quick-add host element. Default: 'quick-add-modal'.
+  @param {string} close_button - Caller-owned close button markup with its command, translated label, and autofocus. @required
+
+  @example Template-owned close button
+  {% assign qa_id = 'quick-add-modal' %}
+  {% assign qa_dialog_id = qa_id | append: '-dialog' %}
+  {% capture close_attrs %}aria-label="{{ 'shopify_library.general.close' | t | escape }}"{% endcapture %}
+  {% capture qa_close %}{% block 'button', commandfor: qa_dialog_id, command: 'close', variant: 'button-ghost', class: 'size-touch-target rounded hover:bg-transparent hover:opacity-70', autofocus: true, attributes: close_attrs %}<span class="inline-flex size-5 shrink-0 items-center justify-center" aria-hidden="true">{{- 'icon-x.svg' | inline_asset_content -}}</span>{% endblock %}{% endcapture %}
+  {% render 'quick-add-modal', id: qa_id, close_button: qa_close %}
+{% enddoc %}
+
+{%- liquid
+  assign id = id | default: 'quick-add-modal'
+  assign dialog_id = id | append: '-dialog'
+-%}
+
+<s-quick-add-modal
+  id="{{ id }}"
+  class="contents"
+  data-loading-text="{{ 'product.quick_view_loading' | t | escape }}"
+  data-error-message="{{ 'product.quick_view_error' | t | escape }}"
+>
+  <dialog
+    id="{{ dialog_id }}"
+    class="overlay-panel qa-line-reveal [--panel-closed-transform:none] m-auto w-[min(880px,92vw,calc(100vw-var(--safe-area-inset-inline)-var(--safe-area-inset-inline)))] max-h-dialog-max-height bg-surface text-on-surface rounded-lg"
+    aria-labelledby="{{ id }}-title"
+  >
+    <div class="flex max-h-dialog-max-height flex-col">
+      <div class="flex shrink-0 items-center border-b border-border py-2 ps-5 pe-2 md:ps-8">
+        <h2 id="{{ id }}-title" class="flex-1 m-0 text-xs font-medium uppercase tracking-[0.2em] text-on-surface-secondary">{{ 'product.quick_view' | t }}</h2>
+        {{ close_button }}
+      </div>
+      <span data-quick-add-status class="sr-only" role="status" aria-live="polite" aria-atomic="true"></span>
+      <div data-quick-add-content class="flex-1 overflow-y-auto p-5 md:p-8">
+        <p class="py-12 text-center text-sm text-on-surface-secondary">{{ 'product.quick_view_loading' | t }}</p>
+      </div>
+    </div>
+  </dialog>
+</s-quick-add-modal>
+
+<script type="module" src="{{ 's-quick-add-modal.js' | asset_url }}"></script>
+<script type="module" src="{{ 's-product-form.js' | asset_url }}"></script>
+<script type="module" src="{{ 's-quantity-selector.js' | asset_url }}"></script>

@@ -1,0 +1,84 @@
+/* Ticker chapter. Citron is the brand's single accent; Obsidian text on it measures 10.2:1. */
+.ticker--citron {
+  background-color: var(--color-accent);
+  color: var(--color-surface);
+}
+
+.ticker__icon-play {
+  display: none;
+}
+
+.ticker[data-paused] .ticker__icon-pause {
+  display: none;
+}
+
+.ticker[data-paused] .ticker__icon-play {
+  display: block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-motion='on'] .ticker__track {
+    animation: ticker-scroll var(--ticker-duration, 60s) linear infinite;
+  }
+
+  html[data-motion='on'][dir='rtl'] .ticker__track {
+    animation-name: ticker-scroll-rtl;
+  }
+
+  html[data-motion='on'] .ticker[data-paused] .ticker__track,
+  html[data-motion='on'] .ticker__viewport:hover .ticker__track,
+  html[data-motion='on'] .ticker__viewport:focus-within .ticker__track {
+    animation-play-state: paused;
+  }
+}
+
+/* Still states: no loop to close, so drop the clone and the control that would do nothing. */
+@media (prefers-reduced-motion: reduce) {
+  .ticker__list--clone,
+  .ticker__toggle {
+    display: none;
+  }
+}
+
+html[data-motion='off'] .ticker__list--clone,
+html[data-motion='off'] .ticker__toggle {
+  display: none;
+}
+
+@keyframes ticker-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes ticker-scroll-rtl {
+  to {
+    transform: translateX(50%);
+  }
+}
+
+/* When still, show each line once and let them wrap instead of running off the edge. */
+@media (prefers-reduced-motion: reduce) {
+  .ticker__item[inert] { display: none; }
+  .ticker__track { padding-inline: var(--spacing-margin, 1rem); }
+  .ticker__track, .ticker__list { width: 100%; flex-wrap: wrap; flex-shrink: 1; min-width: 0; row-gap: 0.5rem; }
+}
+
+html[data-motion='off'] .ticker__item[inert] { display: none; }
+html[data-motion='off'] .ticker__track,
+html[data-motion='off'] .ticker__list { width: 100%; flex-wrap: wrap; flex-shrink: 1; min-width: 0; row-gap: 0.5rem; }
+html[data-motion='off'] .ticker__track { padding-inline: var(--spacing-margin, 1rem); }
+
+/* Still: no trailing separator after the last line. */
+@media (prefers-reduced-motion: reduce) {
+  .ticker__item:not([inert]):has(+ .ticker__item[inert]) .ticker__separator,
+  .ticker__item:not([inert]):last-child .ticker__separator { display: none; }
+}
+html[data-motion='off'] .ticker__item:not([inert]):has(+ .ticker__item[inert]) .ticker__separator,
+html[data-motion='off'] .ticker__item:not([inert]):last-child .ticker__separator { display: none; }
+
+/* Horizon: the ticker reads as the dawn's horizon line, Citron type on the same Obsidian as the chapters around it. */
+.ticker--horizon {
+  color: var(--color-accent);
+  border-block: 1px solid color-mix(in srgb, var(--color-accent) 22%, transparent);
+}

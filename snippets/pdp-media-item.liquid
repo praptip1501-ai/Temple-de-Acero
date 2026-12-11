@@ -1,0 +1,134 @@
+{% doc %}
+  One product media plate for the main product gallery: image (optionally opening the zoom dialog), uploaded video, YouTube/Vimeo, or 3D model with View in your space.
+  Plates are numbered like specimen plates ("01"); the first plate in the list is the lead plate and spans the gallery (CSS :first-child), so moving
+  a variant's media to the front makes it the lead without re-rendering.
+
+  @param {object} media - The product media.
+  @param {object} product - The product.
+  @param {number} number - The plate number in product.media order.
+  @param {string} ratio - natural | portrait | square.
+  @param {boolean} [eager] - Load eagerly with high priority (the first plate only).
+  @param {boolean} [zoom] - Images open the zoom dialog.
+  @param {boolean} [show_number] - Show the plate number.
+  @param {string} [sizes] - Image sizes attribute.
+{% enddoc %}
+{%- liquid
+  assign preview = media.preview_image
+  assign media_label = media.alt | default: preview.alt | default: product.title
+  assign focal_style = 'object-position: ' | append: preview.presentation.focal_point
+  assign sizes = sizes | default: '(min-width: 1280px) 720px, (min-width: 768px) 58vw, 100vw'
+  case ratio
+    when 'square'
+      assign frame_class = 'aspect-square'
+      assign frame_ratio = 1
+      assign fit_class = 'pdp-fit-cover'
+    when 'portrait'
+      assign frame_class = 'aspect-[4/5]'
+      assign frame_ratio = 0.8
+      assign fit_class = 'pdp-fit-cover'
+    else
+      assign frame_class = ''
+      assign fit_class = 'pdp-fit-contain'
+  endcase
+  if ratio == 'natural' and preview.aspect_ratio
+    assign frame_ratio = preview.aspect_ratio
+    assign frame_style = 'aspect-ratio: ' | append: preview.aspect_ratio | append: '; '
+  else
+    assign frame_style = ''
+  endif
+  if frame_ratio
+    assign frame_style = frame_style | append: '--frame-ratio: ' | append: frame_ratio
+  endif
+  if eager
+    assign loading = 'eager'
+    assign priority = 'high'
+  else
+    assign loading = 'lazy'
+    assign priority = 'auto'
+  endif
+  assign number_label = number | prepend: '0' | slice: -2, 2
+-%}
+<li class="pdp-media__item relative min-w-0" data-media-id="{{ media.id }}" data-media-type="{{ media.media_type }}">
+  <div class="pdp-media__frame relative overflow-hidden bg-[var(--color-surface-secondary,rgb(255_255_255_/_0.04))] {{ frame_class }}" {% if frame_style != blank %} style="{{ frame_style }}"{% endif %} >
+    {%- case media.media_type -%}
+      {%- when 'image' -%}
+        {%- capture image_markup -%}
+          {{
+            media
+            | image_url: width: 2000
+            | image_tag:
+              widths: '450,600,800,1000,1200,1500,1800,2000',
+              sizes: sizes,
+              loading: loading,
+              fetchpriority: priority,
+              class: 'pdp-media__img size-full',
+              style: focal_style,
+              alt: media_label
+          }}
+        {%- endcapture -%}
+        {%- if zoom -%}
+          <button
+            type="button"
+            class="pdp-media__zoom block size-full p-0 border-0 bg-transparent cursor-zoom-in focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-current {{ fit_class }}"
+            data-zoom-open="{{ media.id }}"
+            aria-label="{{ 'product.view_image' | t: title: media_label | escape }}"
+            aria-haspopup="dialog"
+          >
+            {{ image_markup }}
+          </button>
+        {%- else -%}
+          <div class="size-full {{ fit_class }}">{{ image_markup }}</div>
+        {%- endif -%}
+
+      {%- when 'video' -%}
+        {{
+          media
+          | video_tag:
+            image_size: '1600x',
+            controls: true,
+            preload: 'none',
+            playsinline: true,
+            class: 'size-full object-contain'
+        }}
+
+      {%- when 'external_video' -%}
+        {%- if media.host == 'youtube' -%}
+          {%- assign video_src = media | external_video_url: rel: 0, modestbranding: 1 -%}
+        {%- else -%}
+          {%- assign video_src = media | external_video_url -%}
+        {%- endif -%}
+        <div class="aspect-video size-full">
+          <iframe
+            src="{{ video_src }}"
+            title="{{ media_label | escape }}"
+            class="size-full border-0"
+            loading="lazy"
+            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+            allowfullscreen
+          ></iframe>
+        </div>
+
+      {%- when 'model' -%}
+        <div class="pdp-media__model size-full min-h-80">
+          {{ media | model_viewer_tag: image_size: '1600x', reveal: 'interaction', toggleable: true, data-model-id: media.id }}
+        </div>
+    {%- endcase -%}
+  </div>
+
+  {%- if media.media_type == 'model' -%}
+    <button
+      type="button"
+      class="pdp-media__xr button-sweep mt-2 inline-flex w-full items-center justify-center min-h-12 px-6 text-xs font-medium uppercase tracking-[0.18em] border border-[var(--scheme-border)] bg-transparent text-current cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
+      data-shopify-xr
+      data-shopify-model3d-id="{{ media.id }}"
+      data-shopify-title="{{ product.title | escape }}"
+      data-shopify-xr-hidden
+    >
+      {{ 'product.view_in_space' | t }}
+    </button>
+  {%- endif -%}
+
+  {%- if show_number -%}
+    <span class="pdp-media__number pointer-events-none absolute top-3 start-3 text-[0.6875rem] font-medium tracking-[0.2em] tabular-nums" aria-hidden="true">{{ number_label }}</span>
+  {%- endif -%}
+</li>

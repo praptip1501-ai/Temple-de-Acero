@@ -1,0 +1,160 @@
+{%- comment -%}
+  Assurance strip. A ruled row of the store's practical promises (shipping, returns, checkout, batch info), set like the footer of a spec sheet.
+  Every line is merchant-written; defaults point shoppers to real store information instead of making claims the store may not keep.
+{%- endcomment -%}
+{{ 'section-assurance.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign scheme = section.settings.color_scheme.id | default: 'scheme-1'
+-%}
+
+{%- if section.blocks.size > 0 -%}
+  <section class="assurance chapter color-{{ scheme }}" {% if section.settings.label != blank %} aria-label="{{ section.settings.label | escape }}"{% endif %} >
+    <div class="max-w-page mx-auto px-margin">
+      <ul class="assurance__list m-0 p-0 list-none grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-y border-[var(--scheme-border)]" role="list">
+        {%- for block in section.blocks -%}
+          <li class="assurance__item flex gap-4 py-6 sm:px-6" {{ block.shopify_attributes }}>
+            {%- if block.settings.icon != 'none' -%}
+              <span class="assurance__icon inline-flex size-6 shrink-0 text-[var(--scheme-accent,currentColor)]" aria-hidden="true">
+                {%- case block.settings.icon -%}
+                  {%- when 'truck' -%}{{- 'icon-truck.svg' | inline_asset_content -}}
+                  {%- when 'return' -%}{{- 'icon-return.svg' | inline_asset_content -}}
+                  {%- when 'lock' -%}{{- 'icon-lock.svg' | inline_asset_content -}}
+                  {%- when 'flask' -%}{{- 'icon-flask.svg' | inline_asset_content -}}
+                  {%- when 'leaf' -%}{{- 'icon-leaf.svg' | inline_asset_content -}}
+                  {%- when 'check' -%}{{- 'icon-check.svg' | inline_asset_content -}}
+                {%- endcase -%}
+              </span>
+            {%- endif -%}
+            <div class="flex flex-col gap-1 min-w-0">
+              {%- if block.settings.title != blank -%}
+                <p class="m-0 text-xs font-medium uppercase tracking-[0.18em]">{{ block.settings.title | escape }}</p>
+              {%- endif -%}
+              {%- if block.settings.text != blank -%}
+                <div class="text-sm text-[var(--scheme-muted)] text-pretty [&_p]:m-0 [&_a]:text-current [&_a]:underline [&_a]:underline-offset-4">{{ block.settings.text }}</div>
+              {%- endif -%}
+            </div>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.assurance.name",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "t:sections.assurance.label",
+      "info": "t:sections.assurance.label_info",
+      "default": "Before you buy"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.chapter.color_scheme",
+      "default": "scheme-1"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "promise",
+      "name": "t:sections.assurance.promise",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "t:sections.assurance.icon",
+          "default": "check",
+          "options": [
+            {
+              "value": "none",
+              "label": "t:sections.assurance.icon_none"
+            },
+            {
+              "value": "truck",
+              "label": "t:sections.assurance.icon_truck"
+            },
+            {
+              "value": "return",
+              "label": "t:sections.assurance.icon_return"
+            },
+            {
+              "value": "lock",
+              "label": "t:sections.assurance.icon_lock"
+            },
+            {
+              "value": "flask",
+              "label": "t:sections.assurance.icon_flask"
+            },
+            {
+              "value": "leaf",
+              "label": "t:sections.assurance.icon_leaf"
+            },
+            {
+              "value": "check",
+              "label": "t:sections.assurance.icon_check"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:sections.assurance.title",
+          "default": "Shipping"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "t:sections.assurance.text",
+          "default": "<p>Rates and delivery times are shown at checkout.</p>"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [
+    {
+      "name": "t:sections.assurance.name",
+      "blocks": [
+        {
+          "type": "promise",
+          "settings": {
+            "icon": "truck",
+            "title": "Shipping",
+            "text": "<p>Rates and delivery times are shown at checkout.</p>"
+          }
+        },
+        {
+          "type": "promise",
+          "settings": {
+            "icon": "return",
+            "title": "Returns",
+            "text": "<p>See our refund policy for what can be returned.</p>"
+          }
+        },
+        {
+          "type": "promise",
+          "settings": {
+            "icon": "lock",
+            "title": "Checkout",
+            "text": "<p>Payments are processed over an encrypted connection.</p>"
+          }
+        },
+        {
+          "type": "promise",
+          "settings": {
+            "icon": "flask",
+            "title": "Batch details",
+            "text": "<p>Ask us for the batch information of any product.</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

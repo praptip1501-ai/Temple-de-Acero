@@ -1,0 +1,33 @@
+/* Product spotlight: a specimen sheet. The detail inset breaks the main frame toward the data column. */
+.spotlight__detail {
+  inset-block-end: -1.5rem;
+  inset-inline-end: 0.75rem;
+}
+
+@media (min-width: 768px) {
+  .spotlight__detail {
+    inset-block-end: 3rem;
+    inset-inline-end: -3rem;
+  }
+
+  .spotlight__media.md\:order-last .spotlight__detail {
+    inset-inline-end: auto;
+    inset-inline-start: -3rem;
+  }
+}
+
+.spotlight__select option {
+  color: var(--color-surface);
+  background: var(--color-on-surface);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-motion='on'] [data-spotlight-price][data-updated] {
+    animation: spotlight-price 240ms var(--ease-ui) both;
+  }
+}
+
+@keyframes spotlight-price {
+  from { opacity: 0.4; }
+  to { opacity: 1; }
+}

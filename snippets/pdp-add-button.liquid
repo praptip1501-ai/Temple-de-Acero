@@ -1,0 +1,30 @@
+{% doc %}
+  Add to cart button for the main product form, shared by the buy buttons block and the sticky bar (which submits the same form through form=).
+  Sold-out variants render a disabled "Sold out" button; a missing option combination is handled client-side as "Unavailable".
+
+  @param {object} variant - The selected variant.
+  @param {string} form_id - The product form id.
+  @param {string} [error_id] - Id of the add-to-cart error message, for aria-describedby.
+  @param {boolean} [compact] - Smaller button for the sticky bar.
+{% enddoc %}
+{%- liquid
+  if compact
+    assign size_class = 'min-h-11 px-4 text-xs'
+  else
+    assign size_class = 'min-h-13 px-8 text-sm'
+  endif
+-%}
+<button
+  type="submit"
+  name="add"
+  form="{{ form_id }}"
+  class="pdp-add inline-flex w-full items-center justify-center {{ size_class }} font-medium uppercase tracking-[0.14em] button-primary rounded-button cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current disabled:opacity-50 disabled:cursor-not-allowed motion-safe:transition-[background-color,transform] motion-safe:active:scale-[0.97]"
+  {% if error_id != blank %}aria-describedby="{{ error_id }}"{% endif %}
+  {% unless variant.available %}disabled{% endunless %}
+>
+  {%- if variant.available -%}
+    {{ 'product.add_to_cart' | t }}
+  {%- else -%}
+    {{ 'product.sold_out' | t }}
+  {%- endif -%}
+</button>

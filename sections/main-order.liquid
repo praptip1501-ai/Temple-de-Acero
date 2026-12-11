@@ -1,0 +1,148 @@
+{%- assign scheme = section.settings.color_scheme.id | default: 'scheme-3' -%}
+
+<section class="customer-page chapter color-{{ scheme }}" aria-labelledby="order-title-{{ section.id }}">
+  <div class="max-w-page mx-auto px-margin pt-12 md:pt-16 pb-20 md:pb-28">
+    <header class="pb-10 mb-12 border-b-[3px] border-current flex flex-col gap-4">
+      <p class="m-0">
+        <a href="{{ routes.account_url }}" class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-[var(--scheme-muted)] hover:text-current no-underline">
+          <span class="inline-flex rotate-180 rtl:rotate-0" aria-hidden="true">{%- render 'icon-line-arrow', length: 20 -%}</span>
+          {{ 'customer.account.return' | t }}
+        </a>
+      </p>
+      <h1 id="order-title-{{ section.id }}" class="m-0 font-heading text-5xl md:text-6xl leading-[0.95] tracking-tight text-balance">
+        {{ 'customer.order.title' | t: name: order.name }}
+      </h1>
+      {%- assign order_date = order.created_at | time_tag: format: 'date_at_time' -%}
+      <p class="m-0 text-sm text-[var(--scheme-muted)]">{{ 'customer.order.date_html' | t: date: order_date }}</p>
+      {%- if order.cancelled -%}
+        {%- assign cancelled_at = order.cancelled_at | time_tag: format: 'date_at_time' -%}
+        <div class="p-4 border-s-4 border-s-current bg-current/5 text-sm">
+          <p class="m-0 font-medium">{{ 'customer.order.cancelled_html' | t: date: cancelled_at }}</p>
+          <p class="m-0 mt-1 text-[var(--scheme-muted)]">{{ 'customer.order.cancelled_reason' | t: reason: order.cancel_reason_label }}</p>
+        </div>
+      {%- endif -%}
+    </header>
+
+    <div class="grid gap-12 lg:grid-cols-12 lg:gap-16 items-start">
+      <div class="lg:col-span-8 flex flex-col gap-8">
+        <div class="overflow-x-auto">
+          <table class="w-full border-collapse text-start text-sm">
+            <thead>
+              <tr class="border-b border-current text-xs uppercase tracking-[0.16em] text-[var(--scheme-muted)]">
+                <th scope="col" class="py-3 pe-4 text-start font-medium">{{ 'customer.order.product' | t }}</th>
+                <th scope="col" class="py-3 pe-4 text-start font-medium">{{ 'customer.order.sku' | t }}</th>
+                <th scope="col" class="py-3 pe-4 text-end font-medium">{{ 'customer.order.price' | t }}</th>
+                <th scope="col" class="py-3 pe-4 text-end font-medium">{{ 'customer.order.quantity' | t }}</th>
+                <th scope="col" class="py-3 text-end font-medium">{{ 'customer.order.total' | t }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {%- for line_item in order.line_items -%}
+                <tr class="border-b border-[var(--scheme-border)]">
+                  <td class="py-4 pe-4 align-top">
+                    <div class="flex flex-col gap-1">
+                      {%- if line_item.url != blank -%}
+                        <a href="{{ line_item.url }}" class="font-medium text-current no-underline hover:underline underline-offset-4">{{ line_item.title | escape }}</a>
+                      {%- else -%}
+                        <span class="font-medium">{{ line_item.title | escape }}</span>
+                      {%- endif -%}
+                      {%- if line_item.selling_plan_allocation != nil -%}
+                        <span class="text-xs text-[var(--scheme-muted)]">{{ line_item.selling_plan_allocation.selling_plan.name | escape }}</span>
+                      {%- endif -%}
+                      {%- if line_item.line_level_discount_allocations != blank -%}
+                        <ul class="m-0 p-0 list-none flex flex-wrap gap-2 text-xs text-[var(--scheme-muted)]" role="list">
+                          {%- for discount_allocation in line_item.line_level_discount_allocations -%}
+                            <li>{{ discount_allocation.discount_application.title | escape }} (-<bdi>{{ discount_allocation.amount | money }}</bdi>)</li>
+                          {%- endfor -%}
+                        </ul>
+                      {%- endif -%}
+                      {%- if line_item.fulfillment -%}
+                        <p class="m-0 text-xs text-[var(--scheme-muted)]">
+                          {%- assign created_at = line_item.fulfillment.created_at | time_tag: format: 'date' -%}
+                          {{ 'customer.order.fulfilled_at_html' | t: date: created_at }}
+                          {%- if line_item.fulfillment.tracking_url -%}
+                            · <a href="{{ line_item.fulfillment.tracking_url }}" class="text-current underline underline-offset-2">{{ 'customer.order.track_shipment' | t }}</a>
+                          {%- endif -%}
+                        </p>
+                      {%- endif -%}
+                    </div>
+                  </td>
+                  <td class="py-4 pe-4 align-top text-[var(--scheme-muted)]">{{ line_item.sku | default: '—' | escape }}</td>
+                  <td class="py-4 pe-4 align-top text-end tabular-nums">
+                    <bdi>{{ line_item.final_price | money }}</bdi>
+                    {% render 'unit-price', variant: line_item, class: 'block text-xs text-[var(--scheme-muted)]' %}
+                  </td>
+                  <td class="py-4 pe-4 align-top text-end tabular-nums">{{ line_item.quantity }}</td>
+                  <td class="py-4 align-top text-end font-medium tabular-nums"><bdi>{{ line_item.final_line_price | money }}</bdi></td>
+                </tr>
+              {%- endfor -%}
+            </tbody>
+            <tfoot class="text-sm">
+              <tr class="border-b border-[var(--scheme-border)]">
+                <th scope="row" colspan="4" class="py-3 pe-4 text-start font-normal text-[var(--scheme-muted)]">{{ 'customer.order.subtotal' | t }}</th>
+                <td class="py-3 text-end tabular-nums"><bdi>{{ order.line_items_subtotal_price | money }}</bdi></td>
+              </tr>
+              {%- if order.cart_level_discount_applications != blank -%}
+                {%- for discount_application in order.cart_level_discount_applications -%}
+                  <tr class="border-b border-[var(--scheme-border)]">
+                    <th scope="row" colspan="4" class="py-3 pe-4 text-start font-normal text-[var(--scheme-muted)]">{{ 'customer.order.discount' | t }} ({{ discount_application.title | escape }})</th>
+                    <td class="py-3 text-end tabular-nums">-<bdi>{{ discount_application.total_allocated_amount | money }}</bdi></td>
+                  </tr>
+                {%- endfor -%}
+              {%- endif -%}
+              {%- for shipping_method in order.shipping_methods -%}
+                <tr class="border-b border-[var(--scheme-border)]">
+                  <th scope="row" colspan="4" class="py-3 pe-4 text-start font-normal text-[var(--scheme-muted)]">{{ 'customer.order.shipping' | t }} ({{ shipping_method.title | escape }})</th>
+                  <td class="py-3 text-end tabular-nums"><bdi>{{ shipping_method.price | money }}</bdi></td>
+                </tr>
+              {%- endfor -%}
+              {%- for tax_line in order.tax_lines -%}
+                <tr class="border-b border-[var(--scheme-border)]">
+                  <th scope="row" colspan="4" class="py-3 pe-4 text-start font-normal text-[var(--scheme-muted)]">{{ 'customer.order.tax' | t }} ({{ tax_line.title | escape }} {{ tax_line.rate | times: 100 }}%)</th>
+                  <td class="py-3 text-end tabular-nums"><bdi>{{ tax_line.price | money }}</bdi></td>
+                </tr>
+              {%- endfor -%}
+              <tr>
+                <th scope="row" colspan="4" class="py-4 pe-4 text-start font-medium">{{ 'customer.order.total' | t }}</th>
+                <td class="py-4 text-end font-heading text-2xl tabular-nums"><bdi>{{ order.total_net_amount | money_with_currency }}</bdi></td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+
+      <aside class="lg:col-span-4 border-t-[3px] border-current pt-6 flex flex-col gap-8">
+        <div class="flex flex-col gap-2">
+          <h2 class="m-0 font-heading text-2xl tracking-tight">{{ 'customer.order.billing_address' | t }}</h2>
+          <p class="m-0 text-xs uppercase tracking-[0.14em] text-[var(--scheme-muted)]">{{ 'customer.order.payment_status' | t }}: {{ order.financial_status_label }}</p>
+          <div class="text-sm leading-relaxed text-[var(--scheme-muted)] [&_p]:m-0">
+            {{ order.billing_address | format_address }}
+          </div>
+        </div>
+        <div class="flex flex-col gap-2 pt-6 border-t border-[var(--scheme-border)]">
+          <h2 class="m-0 font-heading text-2xl tracking-tight">{{ 'customer.order.shipping_address' | t }}</h2>
+          <p class="m-0 text-xs uppercase tracking-[0.14em] text-[var(--scheme-muted)]">{{ 'customer.order.fulfillment_status' | t }}: {{ order.fulfillment_status_label }}</p>
+          <div class="text-sm leading-relaxed text-[var(--scheme-muted)] [&_p]:m-0">
+            {{ order.shipping_address | format_address }}
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.main_order.name",
+  "tag": "div",
+  "class": "section-main-order",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.chapter.color_scheme",
+      "default": "scheme-3"
+    }
+  ]
+}
+{% endschema %}

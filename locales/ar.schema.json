@@ -1,0 +1,739 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "settings": {
+    "motion": "الحركة",
+    "motion_enabled": "تفعيل الرسوم المتحركة",
+    "motion_enabled_info": "أوقف التشغيل لإيقاف كل الحركة، بما في ذلك الشريط المتحرك وتأثيرات الظهور. الزوار الذين يطلبون من أجهزتهم تقليل الحركة لا يرون الرسوم المتحركة أبدًا.",
+    "cart": "سلة التسوق",
+    "free_shipping_threshold": "الحد الأدنى للشحن المجاني",
+    "free_shipping_threshold_info": "بعملة متجرك. يعرض شريط تقدم في سلة التسوق. اضبطه ليطابق سعر شحن مجاني تقدمه فعلًا، أو اتركه 0 لإخفائه.",
+    "cart_upsell": "يتناسب جيدًا مع",
+    "cart_upsell_enabled": "إظهار الاقتراحات في درج السلة",
+    "cart_upsell_heading": "العنوان",
+    "cart_upsell_heading_info": "اتركه فارغًا لاستخدام „يتناسب جيدًا مع“.",
+    "cart_upsell_collection": "المنتجات المقترحة",
+    "cart_upsell_collection_info": "تُقترح منتجات هذه المجموعة في درج السلة. يتم تخطي العناصر الموجودة في السلة.",
+    "cart_upsell_limit": "عدد المنتجات المعروضة",
+    "social_media": "وسائل التواصل الاجتماعي",
+    "social_accounts": "الحسابات",
+    "social_instagram": "Instagram",
+    "social_tiktok": "TikTok",
+    "social_youtube": "YouTube",
+    "social_facebook": "Facebook",
+    "social_x": "X (Twitter)",
+    "social_pinterest": "Pinterest",
+    "social_strava": "Strava",
+    "border_radius": "Border radius",
+    "colors": "Colors",
+    "fonts": "Fonts",
+    "secondary_background": "الخلفية الثانوية",
+    "accent": "لون التمييز",
+    "button_label": "تسمية الزر",
+    "background_gradient": "تدرج الخلفية"
+  },
+  "sections": {
+    "groups": {
+      "header": "الرأس",
+      "footer": "التذييل"
+    },
+    "header": {
+      "name": "الرأس"
+    },
+    "footer": {
+      "name": "التذييل",
+      "brand": "العلامة التجارية",
+      "heading": "العنوان",
+      "logo": "الشعار",
+      "logo_height": "ارتفاع الشعار",
+      "logo_info": "يُستخدم شعار إعدادات علامتك التجارية إذا لم تختر شعارًا آخر.",
+      "menu": "القائمة",
+      "menu_heading_info": "اتركه فارغًا لاستخدام اسم القائمة.",
+      "newsletter": "الاشتراك في النشرة الإخبارية",
+      "show_localization": "إظهار محددات البلد واللغة",
+      "show_localization_info": "تظهر المحددات عندما تبيع في أكثر من بلد أو لغة.",
+      "show_payment_icons": "إظهار أيقونات الدفع",
+      "show_policies": "إظهار روابط السياسات",
+      "show_social": "إظهار روابط وسائل التواصل الاجتماعي",
+      "show_social_info": "أضف الحسابات من إعدادات القالب > وسائل التواصل الاجتماعي.",
+      "show_wordmark": "إظهار اسم المتجر كشعار نصي",
+      "text": "النص",
+      "text_block": "النص",
+      "hide_newsletter_on_home": "إخفاء الاشتراك في النشرة الإخبارية في الصفحة الرئيسية",
+      "hide_newsletter_on_home_info": "استخدمه عندما تنتهي الصفحة الرئيسية بفصل اشتراك خاص بها، حتى يرى المتسوقون نموذجًا واحدًا فقط.",
+      "wordmark_text": "نص الشعار النصي",
+      "wordmark_text_info": "يُستخدم أيضًا في سطر حقوق النشر. اتركه فارغًا لاستخدام اسم المتجر.",
+      "enable_follow_on_shop": "Enable Follow on Shop"
+    },
+    "custom_liquid": {
+      "name": "Liquid مخصص",
+      "liquid": "رمز Liquid",
+      "liquid_info": "أضف مقتطفات التطبيقات أو رموز Liquid أخرى لإنشاء تخصيصات متقدمة.",
+      "padding": "المسافة الرأسية",
+      "width": "العرض",
+      "width_page": "عرض الصفحة",
+      "width_full": "العرض الكامل"
+    },
+    "chapter": {
+      "timestamp": "الطابع الزمني",
+      "timestamp_info": "وقت اختياري من اليوم، مثل 05:30.",
+      "next_label": "رابط الفصل التالي",
+      "next_label_info": "ينتقل إلى القسم التالي. اتركه فارغًا لإخفائه.",
+      "color_scheme": "نظام الألوان",
+      "scheme_obsidian": "أوبسيديان",
+      "scheme_olive": "زيتوني داكن",
+      "scheme_chalk": "طباشيري",
+      "scheme_citron": "أترجي"
+    },
+    "hero": {
+      "name": "البطل",
+      "image": "الصورة",
+      "mobile_image": "صورة الجوال",
+      "mobile_image_info": "اختياري. تظهر على الشاشات التي يقل عرضها عن 750 بكسل.",
+      "height": "الارتفاع",
+      "height_medium": "متوسط",
+      "height_large": "كبير",
+      "height_full": "ملء الشاشة",
+      "overlay": "عتامة الطبقة العلوية",
+      "content_position": "موضع المحتوى",
+      "position_bottom_start": "أسفل البداية",
+      "position_center_start": "منتصف البداية",
+      "position_bottom_center": "أسفل المنتصف",
+      "heading": "العنوان",
+      "heading_size": "حجم العنوان",
+      "size_large": "كبير",
+      "size_extra_large": "كبير جدًا",
+      "text": "النص",
+      "button": "الزر",
+      "button_label": "التسمية",
+      "button_link": "الرابط",
+      "button_style": "النمط",
+      "style_primary": "أساسي",
+      "style_secondary": "ثانوي",
+      "button_label_1": "First button label",
+      "button_link_1": "First button link",
+      "button_label_2": "Second button label",
+      "button_link_2": "Second button link"
+    },
+    "ticker": {
+      "name": "الشريط المتحرك",
+      "item": "العنصر",
+      "text": "النص",
+      "link": "الرابط",
+      "speed": "مدة الدورة",
+      "speed_info": "عدد ثواني الدورة الكاملة. القيمة الأعلى أبطأ.",
+      "separator": "الفاصل",
+      "show_pause": "إظهار زر الإيقاف المؤقت",
+      "show_pause_info": "أبقِه مفعّلًا: أي عنصر يتحرك لأكثر من خمس ثوانٍ يحتاج إلى عنصر تحكم للإيقاف المؤقت لتلبية إرشادات إمكانية الوصول.",
+      "scheme_horizon": "خط الأفق"
+    },
+    "prime": {
+      "name": "قصة بصورة مثبتة",
+      "image": "الصورة",
+      "image_position": "موضع الصورة",
+      "position_start": "البداية",
+      "position_end": "النهاية",
+      "heading": "العنوان",
+      "intro": "المقدمة",
+      "step": "الخطوة",
+      "step_label": "التسمية",
+      "step_heading": "العنوان",
+      "step_text": "النص",
+      "button": "الزر",
+      "button_label": "التسمية",
+      "button_link": "الرابط",
+      "step_image": "الصورة عند التمرير",
+      "step_image_info": "تستبدل صورة القسم أثناء التمرير فوق هذه الخطوة على سطح المكتب."
+    },
+    "quick_view": {
+      "name": "عرض سريع",
+      "show_vendor": "إظهار البائع",
+      "show_description": "إظهار وصف قصير"
+    },
+    "collection_goals": {
+      "name": "متصفح الأهداف",
+      "eyebrow": "التسمية",
+      "show_count": "إظهار عدد المنتجات",
+      "show_all": "إظهار رابط جميع المنتجات",
+      "goal": "هدف",
+      "collection": "المجموعة",
+      "collection_info": "تنتقل البطاقة إلى هنا، وتستخدم صورتها ما لم تختر صورة، وتُبرَز أثناء تصفح المتسوقين لها.",
+      "image": "الصورة",
+      "title": "العنوان",
+      "title_info": "اتركه فارغًا لاستخدام عنوان المجموعة.",
+      "timestamp": "وقت اليوم",
+      "timestamp_info": "اختياري، مثل 06:00."
+    },
+    "goals": {
+      "name": "تسوّق حسب الهدف",
+      "heading": "العنوان",
+      "intro": "المقدمة",
+      "goal": "الهدف",
+      "collection": "المجموعة",
+      "collection_info": "ينتقل المربع إلى هنا ويستخدم صورة المجموعة ما لم تختر صورة أدناه.",
+      "image": "الصورة",
+      "title": "العنوان",
+      "title_info": "اتركه فارغًا لاستخدام عنوان المجموعة.",
+      "text": "وصف قصير",
+      "show_count": "إظهار عدد المنتجات"
+    },
+    "range": {
+      "name": "شريط تمرير المنتجات",
+      "heading": "العنوان",
+      "intro": "المقدمة",
+      "collection": "المجموعة",
+      "collection_info": "يعرض هذه المجموعة بترتيبها الخاص. تجنّب عرض المنتجات نفسها الموجودة في قسم المنتج المميز.",
+      "products_to_show": "المنتجات المعروضة",
+      "show_vendor": "إظهار البائع",
+      "view_all": "تسمية رابط عرض الكل"
+    },
+    "spotlight": {
+      "name": "المنتج المميز",
+      "product": "المنتج",
+      "image_position": "موضع الصورة",
+      "show_detail": "إظهار الصورة الثانية كصورة تفصيلية مدمجة",
+      "heading": "العنوان التمهيدي",
+      "title": "عنوان المنتج",
+      "price": "السعر",
+      "variant_picker": "محدد الخيارات",
+      "buy_buttons": "أزرار الشراء",
+      "show_dynamic_checkout": "إظهار أزرار الدفع الديناميكية",
+      "description": "الوصف",
+      "text": "النص",
+      "text_label": "النص",
+      "spec": "صف المواصفات",
+      "spec_label": "التسمية",
+      "spec_value": "القيمة",
+      "custom_liquid": "Liquid مخصص",
+      "custom_liquid_label": "رمز Liquid",
+      "custom_liquid_info": "أضف مقتطفات التطبيقات أو رموز Liquid أخرى."
+    },
+    "label": {
+      "name": "الملصق الغذائي",
+      "heading": "العنوان",
+      "intro": "المقدمة",
+      "serving": "سطر الحصة",
+      "column_ours": "عنوان العمود الأول",
+      "column_other": "عنوان العمود الثاني",
+      "show_other": "إظهار عمود المقارنة",
+      "row": "الصف",
+      "row_label": "العنصر الغذائي أو الخاصية",
+      "row_ours": "قيمة العمود الأول",
+      "row_other": "قيمة العمود الثاني",
+      "row_emphasis": "تمييز هذا الصف",
+      "footnote": "الحاشية",
+      "footnote_info": "اعرض فقط الأرقام التي يمكنك التحقق منها."
+    },
+    "stacks": {
+      "name": "مجموعات المنتجات",
+      "heading": "العنوان",
+      "intro": "المقدمة",
+      "stack": "المجموعة",
+      "stack_title": "العنوان",
+      "stack_text": "الوصف",
+      "stack_products": "المنتجات",
+      "stack_products_info": "اختر حتى 3 منتجات.",
+      "show_total": "إظهار السعر الإجمالي"
+    },
+    "recover": {
+      "name": "صورة بتأثير المنظور",
+      "image": "الصورة",
+      "height": "الارتفاع",
+      "overlay": "عتامة الطبقة العلوية",
+      "heading": "العنوان",
+      "text": "النص",
+      "button": "الزر",
+      "button_label": "التسمية",
+      "button_link": "الرابط"
+    },
+    "close": {
+      "name": "النشرة الإخبارية الختامية",
+      "heading": "العنوان",
+      "text": "النص",
+      "show_form": "إظهار نموذج الاشتراك",
+      "form_info": "تُضاف الاشتراكات إلى قائمة عملائك مع الموافقة على التسويق عبر البريد الإلكتروني."
+    },
+    "main_product": {
+      "name": "معلومات المنتج",
+      "media": "الوسائط",
+      "media_ratio": "نسبة الوسائط",
+      "ratio_natural": "طبيعية (بدون اقتصاص)",
+      "ratio_portrait": "عمودية (4:5)",
+      "ratio_square": "مربعة",
+      "media_numbers": "إظهار أرقام الوسائط",
+      "enable_zoom": "تفعيل تكبير الصورة",
+      "show_sticky": "إظهار شريط الإضافة إلى السلة الثابت",
+      "vendor": "البائع",
+      "title": "العنوان",
+      "eyebrow": "إظهار نوع المنتج فوق العنوان",
+      "price": "السعر",
+      "show_tax": "إظهار ملاحظة الضريبة",
+      "show_installments": "إظهار Shop Pay Installments",
+      "variant_picker": "محدد الخيارات",
+      "picker_style": "النمط",
+      "style_swatch": "عينات الألوان",
+      "style_buttons": "الأزرار",
+      "style_dropdown": "قائمة منسدلة",
+      "buy_buttons": "أزرار الشراء",
+      "show_quantity": "إظهار محدد الكمية",
+      "show_dynamic_checkout": "إظهار أزرار الدفع الديناميكية",
+      "show_gift_card_recipient": "إظهار نموذج مستلم بطاقة الهدايا",
+      "gift_info": "يتيح للعملاء إرسال بطاقات الهدايا إلى شخص آخر في تاريخ يختارونه.",
+      "pickup": "توفر الاستلام",
+      "description": "الوصف",
+      "nutrition": "لوحة المعلومات",
+      "nutrition_heading": "العنوان",
+      "nutrition_serving": "ملاحظة الجدول",
+      "nutrition_rows": "الصفوف",
+      "nutrition_rows_info": "صف واحد في كل سطر بالصيغة التسمية | القيمة، للقيم الغذائية أو تعليمات العناية أو المواصفات. ابدأ السطر بـ * لتمييزه. اربط حقلًا وصفيًا لاستخدام قيم خاصة بكل منتج.",
+      "nutrition_footnote": "الحاشية",
+      "spec": "صف المواصفات",
+      "spec_label": "التسمية",
+      "spec_value": "القيمة",
+      "collapsible": "صف قابل للطي",
+      "collapsible_heading": "العنوان",
+      "collapsible_content": "المحتوى",
+      "collapsible_page": "محتوى الصفحة",
+      "collapsible_open": "مفتوح افتراضيًا",
+      "text": "النص",
+      "custom_liquid": "Liquid مخصص",
+      "collapsible_policy": "سياسة المتجر",
+      "collapsible_policy_info": "يعرض ملخصًا للسياسة مع رابط إليها. يُخفى الصف عندما لا يحتوي على محتوى وتكون السياسة فارغة.",
+      "collapsible_policy_none": "لا شيء",
+      "collapsible_policy_shipping": "سياسة الشحن",
+      "collapsible_policy_refund": "سياسة استرداد الأموال",
+      "collapsible_policy_both": "سياستا الشحن واسترداد الأموال",
+      "media_layout": "تخطيط المعرض",
+      "layout_thumbnails": "شريط تمرير مع صور مصغّرة",
+      "layout_grid": "شبكة متراصة",
+      "thumbnail_position": "موضع الصور المصغّرة",
+      "thumbnail_position_info": "ينطبق على تخطيط شريط التمرير مع الصور المصغّرة. على الجوال، تظهر الصور المصغّرة دائمًا في الأسفل.",
+      "thumbs_below": "أسفل الصورة",
+      "thumbs_left": "يسار الصورة",
+      "info_style": "نمط معلومات المنتج",
+      "info_plain": "عادي",
+      "info_boxed": "داخل إطار",
+      "style_cards": "بطاقات بالصور",
+      "collapsible_placement": "الموضع",
+      "collapsible_placement_info": "«أسفل المعرض» يظهر على سطح المكتب تحت الوسائط، وعلى الجوال بعد معلومات المنتج.",
+      "placement_info": "عمود معلومات المنتج",
+      "placement_media": "أسفل المعرض",
+      "corner_radius": "نصف قطر الزوايا",
+      "corner_radius_info": "يجعل زوايا الصور والصور المصغّرة وبطاقات المتغيرات ومقاطع الفيديو ومعلومات المنتج داخل الإطار مستديرة.",
+      "video_reel": "شريط فيديو",
+      "reel_heading": "العنوان",
+      "reel_text": "النص",
+      "reel_videos": "مقاطع الفيديو",
+      "reel_videos_info": "أضف حتى ستة مقاطع فيديو قصيرة. المقاطع العمودية هي الأفضل.",
+      "reel_video": "فيديو",
+      "reel_video_1": "Video 1",
+      "reel_video_2": "Video 2",
+      "reel_video_3": "Video 3",
+      "reel_video_4": "Video 4",
+      "reel_video_5": "Video 5",
+      "reel_video_6": "Video 6"
+    },
+    "related": {
+      "name": "منتجات ذات صلة",
+      "heading": "العنوان",
+      "limit": "المنتجات المعروضة",
+      "intent": "نوع التوصية",
+      "intent_related": "ذات صلة",
+      "intent_complementary": "مكمّلة",
+      "info": "تُنشأ التوصيات من طلباتك وتفاصيل منتجاتك. يمكن تعيين المنتجات المكمّلة في تطبيق Search & Discovery."
+    },
+    "assurance": {
+      "name": "شريط الضمانات",
+      "label": "تسمية إمكانية الوصول",
+      "label_info": "تقرؤها برامج قراءة الشاشة لتسمية هذا الشريط.",
+      "promise": "الضمان",
+      "icon": "الأيقونة",
+      "icon_none": "لا شيء",
+      "icon_truck": "التوصيل",
+      "icon_return": "الإرجاع",
+      "icon_lock": "آمن",
+      "icon_flask": "مُختبَر",
+      "icon_leaf": "طبيعي",
+      "icon_check": "علامة صح",
+      "title": "العنوان",
+      "text": "النص"
+    },
+    "formula": {
+      "name": "ماذا يوجد بداخله",
+      "eyebrow": "العنوان التمهيدي",
+      "heading": "العنوان",
+      "heading_info": "اتركه فارغًا لاستخدام عنوان المنتج.",
+      "intro": "المقدمة",
+      "serving": "ملاحظة الجدول",
+      "serving_info": "مثال: لكل حصة (10 غ)، أو المقاسات بالسنتيمتر.",
+      "rows": "الصفوف",
+      "rows_info": "عنصر واحد في كل سطر: الاسم | القيمة | ملاحظة، مثل مكوّن وجرعته أو خامة ونسبتها. اربط حقل منتج ليعرض كل منتج تفاصيله الخاصة. عندما يكون فارغًا، تُستخدم كتل العناصر.",
+      "ingredient": "العنصر",
+      "ingredient_name": "الاسم",
+      "ingredient_dose": "القيمة",
+      "ingredient_purpose": "ملاحظة"
+    },
+    "editorial": {
+      "name": "أثناء الاستخدام",
+      "image": "الصورة",
+      "image_info": "اربط حقل صورة المنتج لعرض صورة مختلفة لكل منتج. عندما يكون فارغًا، تُستخدم آخر صورة للمنتج إذا كان لديه ثلاث صور أو أكثر.",
+      "height": "الارتفاع",
+      "height_medium": "متوسط",
+      "height_large": "كبير",
+      "height_full": "ملء الشاشة",
+      "overlay": "قوة الطبقة العلوية",
+      "eyebrow": "العنوان التمهيدي",
+      "heading": "العنوان",
+      "text": "النص",
+      "color_scheme_info": "يحدد ألوان الطبقة العلوية والنص."
+    },
+    "timing": {
+      "name": "أين يناسب يومك",
+      "eyebrow": "العنوان التمهيدي",
+      "heading": "العنوان",
+      "intro": "المقدمة",
+      "lit_label": "تسمية التمييز",
+      "hide_unmatched": "إخفاء عند عدم تطابق أي لحظة",
+      "hide_unmatched_info": "يُخفي القسم في المنتجات التي لا تطابق أي لحظة حسب العلامة أو التمييز.",
+      "moment": "اللحظة",
+      "time": "الوقت",
+      "title": "العنوان",
+      "text": "النص",
+      "tags": "علامات المنتجات أو أنواعها",
+      "tags_info": "مفصولة بفواصل. تُميَّز اللحظة في المنتجات التي تحمل أيًا من هذه العلامات أو أحد أنواع المنتجات هذه.",
+      "highlight": "التمييز دائمًا"
+    },
+    "faq": {
+      "name": "الأسئلة",
+      "eyebrow": "العنوان التمهيدي",
+      "heading": "العنوان",
+      "contact_text": "نص التواصل",
+      "contact_label": "تسمية رابط التواصل",
+      "contact_link": "رابط التواصل",
+      "question": "السؤال",
+      "answer": "الإجابة",
+      "open": "مفتوح افتراضيًا"
+    },
+    "main_collection": {
+      "name": "المجموعة",
+      "show_quick_actions": "إظهار العرض السريع والإضافة إلى السلة على بطاقات المنتجات",
+      "show_image": "إظهار صورة المجموعة",
+      "show_description": "إظهار وصف المجموعة",
+      "grid": "شبكة المنتجات",
+      "products_per_page": "المنتجات في كل صفحة",
+      "columns_desktop": "الأعمدة على أجهزة الكمبيوتر",
+      "show_vendor": "إظهار البائع",
+      "filtering": "التصفية والفرز",
+      "enable_filtering": "تفعيل التصفية",
+      "enable_filtering_info": "خصّص عوامل التصفية في تطبيق Search & Discovery.",
+      "enable_sorting": "تفعيل الفرز",
+      "filter_style": "نمط عامل التصفية على سطح المكتب",
+      "filter_style_info": "على سطح المكتب، يفتح الشريط الجانبي بجانب المنتجات ويحركها إلى الجانب. يستخدم الهاتف المحمول دائمًا اللوحة المنزلقة.",
+      "filter_style_sidebar": "شريط جانبي، مغلق في البداية",
+      "filter_style_sidebar_open": "شريط جانبي، مفتوح في البداية",
+      "filter_style_drawer": "لوحة منزلقة"
+    },
+    "main_search": {
+      "name": "نتائج البحث",
+      "results_per_page": "النتائج في كل صفحة"
+    },
+    "main_cart": {
+      "name": "سلة التسوق",
+      "show_accelerated": "إظهار أزرار الدفع السريع",
+      "show_note": "إظهار ملاحظة الطلب"
+    },
+    "main_blog": {
+      "name": "المدونة",
+      "eyebrow": "العنوان التمهيدي",
+      "intro": "المقدمة",
+      "show_tags": "إظهار عوامل تصفية المواضيع",
+      "feature_first": "تمييز أحدث قصة",
+      "articles_per_page": "القصص في كل صفحة",
+      "show_excerpt": "إظهار المقتطف",
+      "show_author": "إظهار الكاتب"
+    },
+    "main_article": {
+      "name": "المقالة",
+      "show_image": "إظهار الصورة المميزة"
+    },
+    "main_page": {
+      "name": "الصفحة",
+      "eyebrow": "العنوان التمهيدي",
+      "width": "عرض المحتوى",
+      "width_narrow": "عرض القراءة",
+      "width_wide": "العرض الكامل"
+    },
+    "main_contact": {
+      "name": "نموذج التواصل",
+      "show_phone": "إظهار حقل الهاتف",
+      "show_order_number": "إظهار حقل رقم الطلب",
+      "detail": "بيانات التواصل",
+      "detail_label": "التسمية",
+      "detail_value": "التفاصيل",
+      "image": "الصورة",
+      "char_limit": "الحد الأقصى لأحرف الرسالة",
+      "image_heading": "عنوان الصورة",
+      "show_location": "إظهار موقع المتجر",
+      "show_store_email": "إظهار البريد الإلكتروني للمتجر",
+      "show_topics": "إظهار خيارات الموضوع"
+    },
+    "main_list_collections": {
+      "name": "قائمة المجموعات",
+      "layout": "التخطيط",
+      "layout_index": "الفهرس",
+      "layout_grid": "الشبكة",
+      "per_page": "المجموعات في كل صفحة",
+      "layout_large": "Large",
+      "show_header": "إظهار عنوان الصفحة",
+      "show_header_info": "أوقف التشغيل عندما يظهر قسم لافتة فوق هذه القائمة.",
+      "show_view_toggle": "السماح للمتسوقين بتبديل طرق العرض",
+      "show_view_toggle_info": "يعرض أزرار الشبكة والقائمة والكبير. يتم تذكر اختيار المتسوق على جهازه."
+    },
+    "main_404": {
+      "name": "صفحة 404",
+      "image": "الصورة"
+    },
+    "main_password": {
+      "name": "صفحة كلمة المرور",
+      "logo": "الشعار",
+      "logo_height": "ارتفاع الشعار",
+      "image": "الصورة",
+      "image_info": "تظهر بجانب الرسالة على الشاشات الكبيرة. تُستخدم صورة الغلاف الخاصة بعلامتك التجارية إذا لم تختر صورة أخرى."
+    },
+    "collections_banner": {
+      "eyebrow": "العنوان التمهيدي",
+      "heading": "العنوان",
+      "text": "المقدمة",
+      "name": "لافتة المجموعات"
+    },
+    "main_login": {
+      "name": "Customer login"
+    },
+    "main_register": {
+      "name": "Customer registration"
+    },
+    "main_account": {
+      "name": "Customer account"
+    },
+    "main_order": {
+      "name": "Customer order"
+    },
+    "main_addresses": {
+      "name": "Customer addresses"
+    },
+    "main_activate_account": {
+      "name": "Activate account"
+    },
+    "main_reset_password": {
+      "name": "Reset password"
+    }
+  },
+  "general": {
+    "background": "Background",
+    "buttons": "Buttons",
+    "cards": "Cards",
+    "color": "Color",
+    "collection": "Collection",
+    "default": "Default",
+    "forms": "Forms",
+    "link": "Link",
+    "pill": "Pill",
+    "rounded": "Rounded",
+    "sharp": "Sharp",
+    "size": "Size",
+    "small": "Small",
+    "style": "Style",
+    "text_style": "Text style",
+    "transparent": "Transparent",
+    "video": "Video",
+    "alignment": "المحاذاة",
+    "none": "None",
+    "medium": "Medium",
+    "large": "Large",
+    "corner_radius": "Corner radius"
+  },
+  "direction": {
+    "start": "البداية",
+    "center": "الوسط",
+    "end": "النهاية"
+  },
+  "variants": {
+    "typography_size": {
+      "2xl": "2XL",
+      "xl": "XL",
+      "l": "L",
+      "m": "M",
+      "s": "S"
+    },
+    "text_style": {
+      "display": "Display",
+      "heading_xl": "Heading extra large",
+      "heading_lg": "Heading large",
+      "heading_md": "Heading medium",
+      "heading_sm": "Heading small",
+      "body_lg": "Body large",
+      "body": "Body",
+      "body_sm": "Body small",
+      "overline": "Overline"
+    },
+    "quantity_selector": {
+      "outlined": "Outlined",
+      "filled": "Filled"
+    },
+    "button": {
+      "custom": "Custom",
+      "outline": "Outline",
+      "plain": "Plain",
+      "primary": "Primary",
+      "secondary": "Secondary"
+    },
+    "variant_picker": {
+      "style": {
+        "swatch": "Swatch",
+        "buttons": "Buttons",
+        "dropdown": "Dropdown"
+      }
+    }
+  },
+  "blocks": {
+    "heading": "عنوان",
+    "overline": "Overline",
+    "button": "Button",
+    "container": "Container",
+    "container_settings": {
+      "fill": "Fill",
+      "fill_info": "Automatic keeps the existing background.",
+      "fill_automatic": "Automatic",
+      "background_image": "Background image",
+      "padding": "Padding",
+      "padding_small": "Small",
+      "padding_medium": "Medium",
+      "padding_large": "Large",
+      "padding_extra_large": "Extra large"
+    },
+    "featured_collection": "Featured collection",
+    "image": "Image",
+    "link": "Link",
+    "image_settings": {
+      "image": "Image",
+      "aspect_ratio": "Ratio",
+      "auto": "Auto",
+      "square": "Square",
+      "portrait": "Portrait"
+    },
+    "logo": "Logo",
+    "logo_settings": {
+      "image": "Logo image",
+      "image_info": "Custom logo image for this placement.",
+      "height_info": "Only applied when the custom size option is selected.",
+      "size": "Size",
+      "size_small": "Small",
+      "size_medium": "Medium",
+      "size_large": "Large",
+      "size_custom": "Custom",
+      "height": "Logo height"
+    },
+    "main_menu": "القائمة الرئيسية",
+    "basic_menu": "قائمة بسيطة",
+    "header": "Header",
+    "footer": "Footer",
+    "menu_settings": {
+      "menu": "Menu",
+      "menu_info": "Pick which navigation menu to display.",
+      "dropdown_color": "Dropdown color",
+      "mega_menu": "قائمة ضخمة",
+      "mega_menu_info": "تفتح عناصر القائمة ذات المستوى الواحد من الروابط الفرعية لوحة بعرض كامل مع خط كبير وصورة معاينة. تحافظ القوائم الأعمق على القائمة المنسدلة القياسية."
+    },
+    "card": "Card",
+    "product_card": "Product Card",
+    "collection_card": "Collection Card",
+    "article_card": "Article Card",
+    "text": "Text",
+    "richtext": "نص منسق",
+    "video": "Video",
+    "video_settings": {
+      "vimeo_id": "Vimeo ID",
+      "youtube_id": "YouTube ID",
+      "ratio": "Ratio",
+      "ratio_auto": "Auto",
+      "ratio_square": "Square",
+      "ratio_video": "Video (16:9)",
+      "ratio_portrait": "Portrait (3:4)",
+      "autoplay": "Autoplay",
+      "loop": "Loop",
+      "muted": "Muted",
+      "plays_inline": "Plays inline",
+      "pause_on_hover": "Pause on hover"
+    },
+    "pagination": "Pagination",
+    "predictive_search": "Predictive search",
+    "price": "Price",
+    "quantity_selector": "Quantity selector",
+    "quantity_selector_settings": {
+      "button_color": "Button color"
+    },
+    "variant_picker_settings": {
+      "shape": "Shape",
+      "shape_square": "Square",
+      "shape_rounded": "Rounded",
+      "shape_circle": "Circle"
+    },
+    "variant_picker": "Variant picker",
+    "gift_card": "بطاقة هدايا"
+  },
+  "typography": {
+    "primary_font": "Primary font",
+    "secondary_font": "Secondary font"
+  },
+  "shopify_library": {
+    "blocks": {
+      "_quick_view": "عرض سريع",
+      "article_card": "Article Card",
+      "card": "Card",
+      "collection_card": "Collection Card",
+      "product_card": "Product Card",
+      "_quick_add_settings": {
+        "primary": "Primary",
+        "secondary": "Secondary",
+        "outline": "Outline",
+        "plain": "Plain",
+        "custom": "Custom",
+        "background_color": "لون الخلفية",
+        "label": "تسمية الزر",
+        "variant": "نمط الزر"
+      },
+      "_quick_view_settings": {
+        "primary": "Primary",
+        "secondary": "Secondary",
+        "outline": "Outline",
+        "plain": "Plain",
+        "custom": "Custom",
+        "background_color": "لون الخلفية",
+        "label": "تسمية الزر",
+        "variant": "نمط الزر"
+      },
+      "_quick_add": "إضافة سريعة"
+    },
+    "direction": {
+      "center": "الوسط",
+      "end": "النهاية",
+      "start": "البداية"
+    },
+    "general": {
+      "alignment": "المحاذاة",
+      "color": "Color",
+      "corner_radius": "Corner radius",
+      "default": "Default",
+      "large": "Large",
+      "none": "None",
+      "rounded": "Rounded"
+    }
+  }
+}

@@ -1,0 +1,544 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "general": {
+    "social": {
+      "instagram": "Instagram（新しいウィンドウで開きます）",
+      "tiktok": "TikTok（新しいウィンドウで開きます）",
+      "youtube": "YouTube（新しいウィンドウで開きます）",
+      "facebook": "Facebook（新しいウィンドウで開きます）",
+      "x": "X（新しいウィンドウで開きます）",
+      "pinterest": "Pinterest（新しいウィンドウで開きます）",
+      "strava": "Strava（新しいウィンドウで開きます）"
+    },
+    "skip_to_content": "メインコンテンツにスキップ",
+    "play_video": "動画を再生する",
+    "video_player": "動画プレーヤー",
+    "captions": "字幕",
+    "clear": "クリア",
+    "back": "戻る",
+    "close": "閉じる",
+    "dismiss": "閉じる",
+    "drawer": "ドロワー",
+    "placeholder_image": "プレースホルダー画像",
+    "account": "アカウント",
+    "search": "検索",
+    "pagination": {
+      "label": "ページネーション",
+      "previous_page": "前のページ",
+      "next_page": "次のページ",
+      "page": "ページ {{ number }}",
+      "current_page": "ページ {{ number }}、現在のページ"
+    },
+    "meta": {
+      "tagged": "タグ付き「{{ tags }}」",
+      "page": "ページ {{ number }}"
+    }
+  },
+  "blog": {
+    "all_articles": "すべての記事",
+    "comment_success": "コメントが投稿されました。",
+    "comment_success_moderated": "ありがとうございます。コメントは承認後に表示されます。",
+    "moderated_note": "コメントは表示前に確認されます。",
+    "more_stories": "その他の記事",
+    "next_article": "次の記事",
+    "previous_article": "前の記事",
+    "tags_label": "トピック",
+    "articles_heading": "記事",
+    "article_metadata_html": "<time datetime=\"{{ datetime }}\">{{ date }}</time>・{{ author }}",
+    "article_metadata_no_author_html": "<time datetime=\"{{ datetime }}\">{{ date }}</time>",
+    "comment_form_body": "コメント",
+    "comment_form_email": "メールアドレス",
+    "comment_form_name": "名前",
+    "comment_form_submit": "投稿する",
+    "comment_form_title": "コメントを追加",
+    "comments_count": {
+      "one": "1件のコメント",
+      "other": "{{ count }} 件のコメント"
+    },
+    "no_articles": "記事はまだありません。",
+    "articles_count": {
+      "one": "1件の記事",
+      "other": "{{ count }}件の記事"
+    },
+    "coming_soon": "近日公開",
+    "empty_cta": "ラインナップを見る",
+    "empty_heading": "最初の記事を準備中です。",
+    "empty_text": "チームによるトレーニングノート、処方の解説、リカバリールーティンをお届けします。公開まで製品ラインナップをご覧ください。",
+    "empty_topic_nutrition": "栄養",
+    "empty_topic_nutrition_text": "各フォーミュラの成分と摂取のタイミング。",
+    "empty_topic_recovery": "リカバリー",
+    "empty_topic_recovery_text": "睡眠、モビリティ、そしてトレーニング後のケア。",
+    "empty_topic_training": "トレーニング",
+    "empty_topic_training_text": "セッション、ステップアップ、そしてハードな朝のペース配分。"
+  },
+  "cart": {
+    "select_item": "{{ title }}をこの注文に含める",
+    "held_heading": "今回の注文に含めない商品",
+    "held_hint": "チェックを入れるとカートに戻ります。",
+    "pairs_well_with": "一緒におすすめ",
+    "free_shipping_remaining_html": "あと<strong>{{ amount }}</strong>で送料無料です。",
+    "free_shipping_unlocked": "ご注文は送料無料でお届けします。",
+    "items_heading": "カート内の商品",
+    "summary_heading": "注文概要",
+    "checkout": "チェックアウト",
+    "title": "カート",
+    "remove": "削除: {{ title }}",
+    "empty": "カートは空です。",
+    "empty_description": "まだカートに何も追加されていないようです。",
+    "icon_label": {
+      "one": "カート (1個のアイテム)",
+      "other": "カート ({{ count }} 個のアイテム)"
+    },
+    "item_count": {
+      "one": "カートに1個のアイテムがあります",
+      "other": "カートに {{ count }} 個のアイテムがあります"
+    },
+    "item_removed": "カートからアイテムが削除されました",
+    "updated": "カートが更新されました",
+    "note_label": "注文メモ",
+    "note_placeholder": "ご注文に関する特別な指示を追加する",
+    "taxes_and_shipping_at_checkout": "税金と送料はチェックアウト時に計算されます",
+    "discount_list": "適用されたディスカウント",
+    "discount_savings": "(-{{ amount }})",
+    "discount_code": "ディスカウントコード",
+    "discount_title": "ディスカウント: {{ title }}",
+    "update_error": "カートを更新できませんでした。もう一度お試しください。",
+    "refresh_error": "カートは更新されましたが、表示が最新ではない可能性があります。ページを再読み込みして最新のカートを確認してください。",
+    "continue_shopping": "ショッピングを続ける",
+    "checkout_description": "安全なチェックアウトに進む",
+    "discount_placeholder": "コードを入力",
+    "discount_apply": "適用",
+    "note_accordion_label": "特記事項",
+    "total_label": "見積もり合計",
+    "drawer_count_unit": {
+      "one": "点",
+      "other": "点"
+    }
+  },
+  "contact": {
+    "order_number": "注文番号（任意）",
+    "name": "名前",
+    "email": "メールアドレス",
+    "phone": "電話番号 (任意)",
+    "message": "メッセージ",
+    "submit": "メッセージを送信",
+    "success": "お問い合わせいただきありがとうございます。後ほどご連絡いたします。",
+    "email_label": "メールアドレス",
+    "details_heading": "お問い合わせ先",
+    "email_prompt": "メールをご希望ですか？",
+    "intro": "フォーミュラ、ご注文、摂取のタイミングについてご質問がありますか？メッセージをお送りください。",
+    "location_label": "所在地",
+    "order_tip": "ご注文についてのお問い合わせですか？迅速に確認できるよう注文番号をご記載ください。",
+    "topic_field": "トピック",
+    "topic_legend": "どのようなご用件ですか？",
+    "topic_order": "ご注文について",
+    "topic_other": "その他",
+    "topic_product": "製品について",
+    "topic_training": "トレーニング"
+  },
+  "footer": {
+    "payment_methods": "ご利用いただける決済方法",
+    "quick_links": "クイックリンク",
+    "policies": "ポリシー"
+  },
+  "gift_card": {
+    "code_label": "ギフトカードコード",
+    "qr_label": "このギフトカードのQRコード",
+    "qr_instructions": "レジでこのコードを提示すると、スキャンして店頭で残高をご利用いただけます。",
+    "print": "ギフトカードを印刷",
+    "message_from": "{{ name }}より",
+    "add_to_apple_wallet": "Apple Wallet に追加",
+    "card": "ギフトカード",
+    "expired": "このギフトカードは有効期限が切れています",
+    "expires_on": "有効期限: {{ expires_on }}",
+    "use_at_checkout": "チェックアウト時にこのギフトカードを使用する",
+    "a_gift_for_you": "あなたへのギフト",
+    "available": "利用可能額：{{ amount }}",
+    "a_little_something": "ささやかな贈り物です",
+    "card_label": "{{ shop }}のギフトカード",
+    "copy_code": "コードをコピー",
+    "copied": "コードをコピーしました",
+    "copy_error": "自動的にコピーできませんでした。コードを手動でコピーしてください。",
+    "disabled": "このギフトカードは現在ご利用いただけません",
+    "start_shopping": "ショッピングを始める"
+  },
+  "product": {
+    "unavailable": "購入不可",
+    "unit_price_label": "単価",
+    "unit_price_separator": "あたり",
+    "taxes_included": "税込。",
+    "media_counter": "{{ current }} / {{ total }}",
+    "media_gallery": "メディアギャラリー",
+    "media_number": "メディア {{ number }}",
+    "view_in_space": "お部屋で表示",
+    "zoom_close": "ズームを閉じる",
+    "zoom_title": "{{ title }}の拡大画像",
+    "sticky_label": "カートにすばやく追加",
+    "pickup_available": "{{ location }}で受け取り可能",
+    "pickup_unavailable": "現在{{ location }}では受け取りできません",
+    "pickup_check_other": "他の店舗の在庫を確認",
+    "pickup_title": "{{ title }}の受け取り状況",
+    "pickup_close": "閉じる",
+    "pickup_available_short": "受け取り可能",
+    "pickup_unavailable_short": "現在受け取りできません",
+    "gift_toggle": "ギフトとして送る",
+    "gift_email": "受取人のメールアドレス",
+    "gift_name": "受取人の名前（任意）",
+    "gift_message": "メッセージ（任意）",
+    "gift_message_limit": "200文字以内",
+    "gift_send_on": "送信日（任意）",
+    "gift_send_on_help": "空欄の場合はすぐに送信されます。最大90日先まで指定できます。",
+    "gift_errors": "受取人の情報をご確認ください。",
+    "read_policy": "{{ title }}の全文を読む",
+    "purchase_options": "購入オプション",
+    "one_time_purchase": "1回のみ購入",
+    "plan_saving": "{{ percent }}%お得",
+    "plan_per_delivery": "1回のお届けあたり{{ price }}",
+    "details": "商品の詳細",
+    "placeholder_title": "商品名",
+    "quantity": "数量",
+    "quantity_decrease": "{{ title }} の数量を減らす",
+    "quantity_increase": "{{ title }} の数量を増やす",
+    "quantity_input": "{{ title }} の数量",
+    "quick_view": "クイックビュー",
+    "choose_options": "オプションを選択",
+    "view_full_details": "詳細をすべて見る",
+    "quick_view_loading": "読み込み中…",
+    "quick_view_error": "問題が発生しました。もう一度お試しください。",
+    "add_to_cart": "カートに追加",
+    "added_to_cart": "カートに追加しました",
+    "sold_out": "売り切れ",
+    "description": "説明",
+    "view_image": "View image: {{ title }}",
+    "image_zoom": "Expanded product image",
+    "previous_media": "前の画像",
+    "next_media": "次の画像",
+    "previous_video": "前の動画",
+    "next_video": "次の動画"
+  },
+  "products": {
+    "sale": "セール",
+    "sold_out": "売り切れ",
+    "price": {
+      "price": "価格",
+      "price_range_html": "{{ min }} 〜 {{ max }}",
+      "price_range_label": "価格帯",
+      "regular_price": "通常価格",
+      "sale_price": "セール価格",
+      "savings": "{{ amount }} オフ"
+    },
+    "quantity": {
+      "decrease": "数量を減らす",
+      "increase": "数量を増やす",
+      "input_label": "数量"
+    }
+  },
+  "search": {
+    "result_article": "ジャーナル",
+    "result_collection": "コレクション",
+    "result_page": "ページ",
+    "submit": "検索",
+    "title": "検索",
+    "label": "検索",
+    "placeholder": "検索",
+    "products_heading": "商品",
+    "results_heading": "検索結果",
+    "view_all_results": "すべての結果を表示",
+    "results_count_announcement": {
+      "one": "1件の結果があります",
+      "other": "{{ count }} 件の結果があります"
+    },
+    "no_results_announcement": "{{ terms }} の検索結果はありません",
+    "results_for": "{{ terms }} の検索結果が {{ count }} 件見つかりました",
+    "no_results": "{{ terms }} の検索結果はありません",
+    "live_results_announcement": {
+      "one": "{{ count }} result found for {{ terms }}",
+      "other": "{{ count }} results found for {{ terms }}"
+    },
+    "live_no_results_announcement": "No results found for {{ terms }}",
+    "browse_heading": "目的から探す",
+    "no_results_hint": "スペルを確認するか、より一般的な言葉で検索、または目的から探してみてください。",
+    "articles_heading": "Journal",
+    "pages_heading": "Pages",
+    "collections_heading": "Collections"
+  },
+  "sections": {
+    "chapter": {
+      "next": "次の章: {{ label }}"
+    },
+    "ticker": {
+      "label": "ハイライト",
+      "pause": "ティッカーを一時停止",
+      "play": "ティッカーを再生"
+    },
+    "collection_goals": {
+      "current": "表示中",
+      "view_all": "すべての商品"
+    },
+    "goals": {
+      "products_count": {
+        "one": "{{ count }}点の商品",
+        "other": "{{ count }}点の商品"
+      }
+    },
+    "range": {
+      "previous": "前の商品",
+      "next": "次の商品",
+      "track_label": "{{ title }}、スクロール可能なリスト",
+      "placeholder_title": "商品名"
+    },
+    "spotlight": {
+      "options": "オプション",
+      "unavailable": "購入不可",
+      "placeholder_text": "テーマエディタで商品を選ぶと、ここで紹介できます。"
+    },
+    "label": {
+      "caption": "栄養成分表示"
+    },
+    "stacks": {
+      "together": "セットで",
+      "add_stack": "セットを追加",
+      "and": "＋"
+    },
+    "close": {
+      "email": "メール",
+      "subscribe": "登録する",
+      "success": "登録が完了しました。05:30にお会いしましょう。",
+      "error": "有効なメールアドレスを入力してください。"
+    },
+    "timing": {
+      "this_product": "この商品"
+    }
+  },
+  "newsletter": {
+    "label": "メールアドレス",
+    "submit": "登録する",
+    "success": "ご登録ありがとうございます。",
+    "consent": "登録すると、マーケティングメールの受信に同意したことになります。配信はいつでも停止できます。"
+  },
+  "404": {
+    "title": "404",
+    "title_accessible": "404 — ページが見つかりません",
+    "not_found": "ページが見つかりません。",
+    "back_to_shopping": "コレクションを見てみる",
+    "suggestions_heading": "別の道を進む。",
+    "recovery_body": "このページは見つかりませんでした。ほかにもたくさんの商品をご覧いただけます。"
+  },
+  "accessibility": {
+    "results_updated": "結果が更新されました",
+    "variant_updated": "選択内容が更新されました",
+    "update_error": "エラーが発生しました。もう一度お試しください。"
+  },
+  "collections": {
+    "all_collections": "すべてのコレクション",
+    "browse_heading": "コレクションを見る",
+    "products_heading": "商品",
+    "placeholder_title": "コレクションのタイトル",
+    "no_collections": "コレクションが見つかりませんでした。",
+    "no_products": "選択した絞り込み条件に一致する商品はありません。",
+    "products_count": {
+      "one": "1個の商品",
+      "other": "{{ count }} 個の商品"
+    },
+    "filter": "絞り込み",
+    "filters": "絞り込み",
+    "active_filters": "有効な絞り込み",
+    "clear_all": "すべてクリア",
+    "remove_filter": "{{ filter }} を削除",
+    "show_results": "結果を表示",
+    "value_unavailable": "Unavailable",
+    "price_min": "最低価格",
+    "price_max": "最高価格",
+    "price_to": "〜",
+    "sort_by": "並べ替え",
+    "filtering": {
+      "show_more": "さらに表示"
+    },
+    "view_all": "すべて表示",
+    "view_grid": "グリッド",
+    "view_label": "レイアウトを選択",
+    "view_large": "大",
+    "view_list": "リスト"
+  },
+  "header": {
+    "menu": "メニュー",
+    "mobile_navigation": "モバイルメニュー",
+    "navigation": "メインメニュー",
+    "show_submenu": "{{ title }} のサブメニューを表示",
+    "view_all": "{{ title }}をすべて見る"
+  },
+  "page": {
+    "content_heading": "ページコンテンツ"
+  },
+  "password": {
+    "title": "このショップは非公開です",
+    "eyebrow": "まもなくオープン",
+    "launch_description": "次に登場するものをひと足先にご覧ください。",
+    "enter": "入る",
+    "enter_with_password": "パスワードで入る",
+    "enter_store": "ストアに入る",
+    "show": "表示",
+    "hide": "非表示",
+    "error": "パスワードが間違っています。もう一度お試しください。",
+    "field_label": "パスワード",
+    "placeholder": "パスワードを入力",
+    "get_updates": "オープン情報を受け取る",
+    "updates_description": "オープン時にいち早くお知らせします。",
+    "updates_submit": "通知を受け取る",
+    "updates_success": "ご登録ありがとうございます。"
+  },
+  "filters": {
+    "active_count": {
+      "one": "1個の有効な絞り込み",
+      "other": "{{ count }} 個の有効な絞り込み"
+    }
+  },
+  "forms": {
+    "required": "必須",
+    "form_errors_title": "次のエラーを修正してください。",
+    "char_count": "{{ count }} / {{ limit }} 文字",
+    "char_limit_reached": "{{ limit }} / {{ limit }} 文字。1件のメッセージの上限に達しました。"
+  },
+  "localization": {
+    "form_label": "Region and language",
+    "language": "Language",
+    "country_region_currency": "Country/region and currency",
+    "update_language": "更新"
+  },
+  "home": {
+    "hero": {
+      "title": "新着商品",
+      "subtitle": "コレクションを見る"
+    }
+  },
+  "shopify_library": {
+    "accessibility": {
+      "loading_results": "読み込み中…",
+      "update_error": "エラーが発生しました。もう一度お試しください。"
+    },
+    "general": {
+      "close": "閉じる"
+    },
+    "product": {
+      "add_to_cart": "カートに追加"
+    },
+    "quick_view": {
+      "view": "クイックビュー"
+    },
+    "quick_add": {
+      "add": "クイック追加"
+    }
+  },
+  "customer": {
+    "account_fallback": "Account",
+    "log_out": "Log out",
+    "login_page": {
+      "cancel": "Cancel",
+      "create_account": "Create account",
+      "email": "Email",
+      "forgot_password": "Forgot your password?",
+      "guest_continue": "Continue",
+      "guest_title": "Continue as a guest",
+      "password": "Password",
+      "sign_in": "Sign in",
+      "submit": "Submit",
+      "title": "Login"
+    },
+    "recover_password": {
+      "title": "Reset your password",
+      "subtext": "We will send you an email to reset your password",
+      "success": "We've sent you an email with a link to update your password."
+    },
+    "register": {
+      "title": "Create account",
+      "first_name": "First name",
+      "last_name": "Last name",
+      "email": "Email",
+      "password": "Password",
+      "submit": "Create"
+    },
+    "account": {
+      "title": "Account",
+      "details": "Account details",
+      "view_addresses": "View addresses",
+      "return": "Return to Account details"
+    },
+    "orders": {
+      "title": "Order history",
+      "order_number": "Order",
+      "order_number_link": "Order number {{ number }}",
+      "date": "Date",
+      "payment_status": "Payment status",
+      "fulfillment_status": "Fulfillment status",
+      "total": "Total",
+      "none": "You haven't placed any orders yet."
+    },
+    "order": {
+      "title": "Order {{ name }}",
+      "date_html": "Placed on {{ date }}",
+      "cancelled_html": "Order Cancelled on {{ date }}",
+      "cancelled_reason": "Reason: {{ reason }}",
+      "billing_address": "Billing Address",
+      "payment_status": "Payment Status",
+      "shipping_address": "Shipping Address",
+      "fulfillment_status": "Fulfillment Status",
+      "discount": "Discount",
+      "shipping": "Shipping",
+      "tax": "Tax",
+      "product": "Product",
+      "sku": "SKU",
+      "price": "Price",
+      "quantity": "Quantity",
+      "total": "Total",
+      "fulfilled_at_html": "Fulfilled {{ date }}",
+      "track_shipment": "Track shipment",
+      "subtotal": "Subtotal"
+    },
+    "addresses": {
+      "title": "Addresses",
+      "default": "Default",
+      "add_new": "Add a new address",
+      "edit_address": "Edit address",
+      "first_name": "First name",
+      "last_name": "Last name",
+      "company": "Company",
+      "address1": "Address 1",
+      "address2": "Address 2",
+      "city": "City",
+      "country": "Country/region",
+      "province": "Province",
+      "zip": "Postal/ZIP code",
+      "phone": "Phone",
+      "set_default": "Set as default address",
+      "add": "Add address",
+      "update": "Update address",
+      "cancel": "Cancel",
+      "edit": "Edit",
+      "delete": "Delete",
+      "delete_confirm": "Are you sure you wish to delete this address?"
+    },
+    "activate_account": {
+      "title": "Activate account",
+      "subtext": "Create your password to activate your account.",
+      "password": "Password",
+      "password_confirm": "Confirm password",
+      "submit": "Activate account",
+      "cancel": "Decline invitation"
+    },
+    "reset_password": {
+      "title": "Reset account password",
+      "subtext": "Enter a new password",
+      "password": "Password",
+      "password_confirm": "Confirm password",
+      "submit": "Reset password"
+    }
+  }
+}

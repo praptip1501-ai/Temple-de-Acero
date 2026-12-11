@@ -1,0 +1,127 @@
+/* Collection and search listings: square controls with the theme's press feedback; exits faster than entries. */
+.listing-button,
+.listing-link {
+  transition: scale 160ms cubic-bezier(0.16, 1, 0.3, 1), gap 260ms cubic-bezier(0.16, 1, 0.3, 1), background-color 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.listing-button:active,
+.listing-link:active {
+  scale: 0.97;
+}
+
+.listing-button:focus-visible,
+.listing-link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* .listing-link hover (arrow nudge and drawn underline) lives in config/styles.css so every page shares it. */
+
+.collection-page__image {
+  transition: scale 1200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Cards: the image eases forward on hover, settles back faster. */
+.collection-page .product-card-editorial__image,
+.search-page .product-card-editorial__image {
+  transition: scale 380ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (hover: hover) {
+  .collection-page .product-card-editorial:hover .product-card-editorial__image,
+  .search-page .product-card-editorial:hover .product-card-editorial__image {
+    scale: 1.035;
+    transition-duration: 700ms;
+  }
+}
+
+s-live-form[aria-busy='true'] :is(#product-grid, #search-results-grid) {
+  opacity: 0.45;
+  transition: opacity 160ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .listing-button,
+  .listing-link,
+  .collection-page__image,
+  .collection-page .product-card-editorial__image,
+  .search-page .product-card-editorial__image {
+    transition: none;
+  }
+}
+
+html[data-motion='off'] .listing-button,
+html[data-motion='off'] .listing-link,
+html[data-motion='off'] .product-card-editorial__image {
+  transition: none;
+}
+
+/* ---------- Desktop filter sidebar ---------- */
+/* The Filter button opens the panel in a left column; the column grows from nothing, so the products slide right,
+   while the panel itself slides in from the left edge. Mobile keeps the drawer. */
+@media (min-width: 64rem) {
+  .filter-layout[data-sidebar] {
+    display: grid;
+    grid-template-columns: 0rem minmax(0, 1fr);
+    column-gap: 0rem;
+    align-items: start;
+    transition:
+      grid-template-columns 0.42s cubic-bezier(0.2, 0, 0, 1),
+      column-gap 0.42s cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  .filter-layout[data-sidebar][data-open] {
+    grid-template-columns: 17rem minmax(0, 1fr);
+    column-gap: 3rem;
+  }
+
+  .filter-layout__aside {
+    position: sticky;
+    top: 1.5rem;
+    min-width: 0;
+    overflow: clip;
+  }
+
+  .filter-panel--sidebar {
+    position: static;
+    inset: auto;
+    width: 17rem;
+    height: auto;
+    padding: 0;
+    color: inherit;
+    background: transparent;
+    box-shadow: none;
+    --panel-closed-transform: translateX(-100%);
+    transition-duration: 0.42s;
+  }
+
+  [dir='rtl'] .filter-panel--sidebar { --panel-closed-transform: translateX(100%); }
+
+  .filter-panel--sidebar > div {
+    height: auto;
+    max-height: calc(100vh - 3rem);
+    border-top: 1px solid var(--scheme-border, currentColor);
+  }
+
+  .filter-panel--sidebar > div > div { padding-inline: 0; }
+  .filter-panel--sidebar .filter-panel__footer { display: none; }
+
+  /* With the sidebar open the products get three columns, so cards keep their size. */
+  .filter-layout[data-open] :is(#product-grid, #search-results-grid) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+  .filter-layout[data-instant],
+  .filter-layout[data-instant] .filter-panel--sidebar { transition: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .filter-layout[data-sidebar],
+  .filter-panel--sidebar { transition: none; }
+}
+
+html[data-motion='off'] .filter-layout[data-sidebar],
+html[data-motion='off'] .filter-panel--sidebar { transition: none; }
+
+/* Below desktop a sidebar left open by the server stays hidden; the Filter button opens it as the drawer. */
+@media (max-width: 63.999rem) {
+  .filter-panel--sidebar[open]:not(:modal) { display: none; }
+}

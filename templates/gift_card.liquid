@@ -1,0 +1,139 @@
+{% layout none %}
+{%- comment -%}
+  Gift card page, Temple de Acero. A square Obsidian card (store logo or name, the card value set large, the code and
+  expiry), the balance, a QR code for in-store checkout, a copyable code, the Apple Wallet pass when available, the
+  sender's message for recipients, and print. No shadows, no tilt: the card reads like the theme's spec sheets.
+  This template must stay Liquid (platform rule); it renders its own head because gift card pages have no layout.
+{%- endcomment -%}
+{%- liquid
+  assign root_id = 'gift-card-redemption'
+  assign code_id = root_id | append: '-code'
+  assign unusable = false
+  if gift_card.enabled == false or gift_card.expired
+    assign unusable = true
+  endif
+  assign balance_with_currency = gift_card.balance | money_with_currency
+  assign card_value = gift_card.initial_value | default: gift_card.balance
+  assign logo = shop.brand.logo
+-%}
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}" dir="{{ request.locale.direction | default: 'ltr' }}">
+  <head>
+    {% render 'meta-tags' %}
+    {{ 'styles.min.css' | asset_url | stylesheet_tag: preload: true }}
+    {% render 'theme-styles' %}
+    {{ 'template-gift-card.css' | asset_url | stylesheet_tag }}
+    <script src="{{ 'vendor/qrcode.js' | shopify_asset_url }}" defer></script>
+    {{ content_for_header }}
+  </head>
+
+  <body class="gift-card-page chapter color-{{ settings.color_schemes.first.id | default: 'scheme-1' }} min-h-svh font-body antialiased">
+    {% render 'skip-link' %}
+    <main id="main-content" tabindex="-1" class="max-w-page mx-auto px-margin py-12 md:py-20">
+      <s-gift-card
+        id="{{ root_id }}"
+        class="grid gap-12 lg:grid-cols-12 lg:gap-16 items-start"
+        data-code="{{ gift_card.code | escape }}"
+        data-copy-label="{{ 'gift_card.copy_code' | t | escape }}"
+        data-copy-success="{{ 'gift_card.copied' | t | escape }}"
+        data-copy-error="{{ 'gift_card.copy_error' | t | escape }}"
+      >
+        <header class="lg:col-span-12 flex flex-wrap items-end justify-between gap-6 pb-8 border-b-[3px] border-current">
+          <div class="flex flex-col gap-4">
+            <p class="m-0 flex items-center gap-3 text-xs uppercase tracking-[0.2em]"><span class="block w-8 h-px bg-current" aria-hidden="true"></span>{{ 'gift_card.a_gift_for_you' | t }}</p>
+            <h1 class="m-0 font-heading text-5xl md:text-7xl leading-[0.92] tracking-tight">
+              {%- if unusable -%}
+                {%- if gift_card.expired -%}{{ 'gift_card.expired' | t }}{%- else -%}{{ 'gift_card.disabled' | t }}{%- endif -%}
+              {%- else -%}
+                <bdi>{{ 'gift_card.available' | t: amount: balance_with_currency }}</bdi>
+              {%- endif -%}
+            </h1>
+          </div>
+          <a href="{{ shop.url }}" class="gift-card-action inline-flex items-center gap-3 h-12 text-sm font-medium uppercase tracking-[0.16em] text-current no-underline">
+            {{ shop.name | escape }}
+            <span class="inline-flex rtl:-scale-x-100" aria-hidden="true">{%- render 'icon-line-arrow', length: 28 -%}</span>
+          </a>
+        </header>
+
+        {%- comment -%} The card: 1.586:1, the ratio of a payment card. {%- endcomment -%}
+        <section class="lg:col-span-7" aria-label="{{ 'gift_card.card_label' | t: shop: shop.name | escape }}">
+          <div class="gift-card-face relative aspect-[1.586/1] w-full p-[6%] flex flex-col justify-between border border-[var(--scheme-border)] {% if unusable %} opacity-60 {% endif %}">
+            <div class="flex items-start justify-between gap-6">
+              {%- if logo != blank -%}
+                {%- assign logo_alt = logo.alt | default: shop.name -%}
+                {{ logo | image_url: height: 160 | image_tag: height: 44, alt: logo_alt, class: 'block h-[clamp(1.75rem,4vw,2.75rem)] w-auto' }}
+              {%- else -%}
+                <span class="font-heading text-[clamp(1rem,2.4vw,1.5rem)] tracking-tight">{{ shop.name | escape }}</span>
+              {%- endif -%}
+              <span class="text-[clamp(0.6rem,1.2vw,0.75rem)] uppercase tracking-[0.2em] text-[var(--scheme-muted)]">{{ 'gift_card.card' | t }}</span>
+            </div>
+            <p class="m-0 font-heading text-[clamp(2.5rem,9vw,6.5rem)] leading-none tracking-[-0.04em] tabular-nums"><bdi>{{ card_value | money }}</bdi></p>
+            <div class="flex flex-wrap items-end justify-between gap-3 pt-[3%] border-t border-[var(--scheme-border)] text-[clamp(0.6rem,1.2vw,0.8rem)] uppercase tracking-[0.16em]">
+              <span class="font-mono normal-case tracking-[0.12em]">{{ gift_card.last_four_characters | prepend: '•••• ' }}</span>
+              {%- if gift_card.expires_on -%}
+                {%- assign expiry = gift_card.expires_on | date: format: 'date' -%}
+                <span class="text-[var(--scheme-muted)]">{{ 'gift_card.expires_on' | t: expires_on: expiry }}</span>
+              {%- endif -%}
+            </div>
+          </div>
+
+          {%- if gift_card.message != blank -%}
+            <figure class="m-0 mt-10 pt-6 border-t border-[var(--scheme-border)] flex flex-col gap-3">
+              <blockquote class="m-0 font-heading text-2xl md:text-3xl leading-snug tracking-tight text-pretty">{{ gift_card.message | escape | newline_to_br }}</blockquote>
+              {%- if gift_card.customer.first_name != blank -%}
+                <figcaption class="text-sm text-[var(--scheme-muted)]">{{ 'gift_card.message_from' | t: name: gift_card.customer.first_name }}</figcaption>
+              {%- endif -%}
+            </figure>
+          {%- endif -%}
+        </section>
+
+        <section class="lg:col-span-5 flex flex-col gap-8" aria-labelledby="gift-card-use-title">
+          <h2 id="gift-card-use-title" class="m-0 text-xs uppercase tracking-[0.2em]">{{ 'gift_card.use_at_checkout' | t }}</h2>
+
+          <div class="flex flex-col gap-3">
+            <p class="m-0 text-xs uppercase tracking-[0.16em] text-[var(--scheme-muted)]" id="{{ code_id }}-label">{{ 'gift_card.code_label' | t }}</p>
+            <code id="{{ code_id }}" class="block p-4 border border-current font-mono text-lg md:text-xl tracking-[0.12em] break-all select-all" aria-labelledby="{{ code_id }}-label">{{ gift_card.code | format_code }}</code>
+            <div class="grid grid-cols-2 gap-3">
+              <button type="button" commandfor="{{ root_id }}" command="--copy-code" aria-describedby="{{ code_id }}" class="gift-card-action h-12 px-4 border border-current bg-transparent text-current text-sm font-semibold uppercase tracking-[0.14em] cursor-pointer" {% if unusable %} aria-disabled="true" {% endif %}>{{ 'gift_card.copy_code' | t }}</button>
+              <a href="{{ shop.url }}" class="gift-card-action inline-flex items-center justify-center h-12 px-4 bg-[var(--scheme-fg)] text-[var(--scheme-bg)] no-underline text-sm font-semibold uppercase tracking-[0.14em]">{{ 'gift_card.start_shopping' | t }}</a>
+            </div>
+            <p class="sr-only" role="status" aria-live="polite" data-gift-card-feedback></p>
+          </div>
+
+          {%- unless unusable -%}
+            <div class="flex items-center gap-6 pt-6 border-t border-[var(--scheme-border)]">
+              {%- comment -%} The QR code carries the card's qr_identifier, which POS scans to apply the card in store. {%- endcomment -%}
+              <div id="gift-card-qr" class="gift-card-qr shrink-0 p-2 bg-[var(--scheme-fg)]" role="img" aria-label="{{ 'gift_card.qr_label' | t | escape }}" data-identifier="{{ gift_card.qr_identifier | escape }}"></div>
+              <p class="m-0 text-sm text-[var(--scheme-muted)] text-pretty">{{ 'gift_card.qr_instructions' | t }}</p>
+            </div>
+          {%- endunless -%}
+
+          <div class="flex flex-wrap items-center gap-4">
+            {%- if gift_card.pass_url and unusable == false -%}
+              <a href="{{ gift_card.pass_url }}" class="gift-card-action inline-flex">
+                <img src="{{ 'gift-card/add-to-apple-wallet.svg' | shopify_asset_url }}" width="120" height="40" alt="{{ 'gift_card.add_to_apple_wallet' | t | escape }}" loading="lazy">
+              </a>
+            {%- endif -%}
+            <button type="button" class="gift-card-action gift-card-print inline-flex items-center h-11 bg-transparent border-0 text-current text-sm underline underline-offset-4 cursor-pointer" data-gift-card-print hidden>{{ 'gift_card.print' | t }}</button>
+          </div>
+        </section>
+      </s-gift-card>
+    </main>
+
+    {% render 'command-polyfill' %}
+    <script type="module" src="{{ 's-gift-card.js' | asset_url }}"></script>
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        var qr = document.getElementById('gift-card-qr');
+        if (qr && typeof QRCode === 'function') {
+          new QRCode(qr, { text: qr.dataset.identifier, width: 112, height: 112, colorDark: '#151816', colorLight: '#ffffff' });
+        }
+        var print = document.querySelector('[data-gift-card-print]');
+        if (print) {
+          print.hidden = false;
+          print.addEventListener('click', function () { window.print(); });
+        }
+      });
+    </script>
+  </body>
+</html>

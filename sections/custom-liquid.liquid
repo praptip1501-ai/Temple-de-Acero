@@ -1,0 +1,55 @@
+{%- comment -%} Theme Store requirement: a Custom Liquid section on every template that supports sections. It doubles as an insertion point for app snippets. {%- endcomment -%}
+{%- liquid
+  assign padding = section.settings.padding | default: 'py-16'
+  assign width_class = 'max-w-page mx-auto px-margin'
+  if section.settings.width == 'full'
+    assign width_class = 'w-full'
+  endif
+-%}
+<div class="{{ padding }}">
+  <div class="{{ width_class }}">
+    {{ section.settings.custom_liquid }}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.custom_liquid.name",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "liquid",
+      "id": "custom_liquid",
+      "label": "t:sections.custom_liquid.liquid",
+      "info": "t:sections.custom_liquid.liquid_info"
+    },
+    {
+      "type": "select",
+      "id": "width",
+      "label": "t:sections.custom_liquid.width",
+      "default": "page",
+      "options": [
+        { "value": "page", "label": "t:sections.custom_liquid.width_page" },
+        { "value": "full", "label": "t:sections.custom_liquid.width_full" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "padding",
+      "label": "t:sections.custom_liquid.padding",
+      "default": "py-16",
+      "options": [
+        { "value": "py-0", "label": "t:general.none" },
+        { "value": "py-8", "label": "t:blocks.container_settings.padding_small" },
+        { "value": "py-16", "label": "t:blocks.container_settings.padding_medium" },
+        { "value": "py-24", "label": "t:blocks.container_settings.padding_large" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.custom_liquid.name"
+    }
+  ]
+}
+{% endschema %}

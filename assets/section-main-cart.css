@@ -1,0 +1,48 @@
+/* Cart page: square controls with the theme's press feedback; exits faster than entries. */
+.cart-checkout,
+.cart-link,
+.cart-icon-button {
+  transition: scale 160ms cubic-bezier(0.16, 1, 0.3, 1), opacity 200ms cubic-bezier(0.16, 1, 0.3, 1), gap 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cart-checkout:active,
+.cart-link:active {
+  scale: 0.97;
+}
+
+.cart-icon-button:active {
+  scale: 0.93;
+}
+
+.cart-checkout:focus-visible,
+.cart-link:focus-visible,
+.cart-icon-button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .cart-checkout:hover {
+    opacity: 0.88;
+  }
+
+  .cart-link:hover {
+    gap: 1rem;
+  }
+
+  .cart-icon-button:hover {
+    opacity: 0.7;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cart-checkout,
+  .cart-link,
+  .cart-icon-button {
+    transition: none;
+  }
+}
+
+html[data-motion='off'] :is(.cart-checkout, .cart-link, .cart-icon-button) {
+  transition: none;
+}

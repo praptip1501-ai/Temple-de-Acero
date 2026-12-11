@@ -1,0 +1,22 @@
+{% doc %}
+  Unit price for a variant (for example "₹120 / 100 g"). Renders nothing when the variant has no unit price measurement.
+  Theme Store: unit prices must appear on product pages, product cards and the cart, and update on variant change.
+
+  @param {object} variant - The variant whose unit price to show.
+  @param {string} [class] - Extra classes for the root.
+
+  @example
+  {% render 'unit-price', variant: product.selected_or_first_available_variant %}
+{% enddoc %}
+{%- if variant.unit_price_measurement -%}
+  <span class="unit-price tabular-nums {{ class }}">
+    <span class="sr-only">{{ 'product.unit_price_label' | t }}</span>
+    <bdi>{{ variant.unit_price | money }}</bdi>
+    <span aria-hidden="true">/</span>
+    <span class="sr-only">&nbsp;{{ 'product.unit_price_separator' | t }}&nbsp;</span>
+    {%- if variant.unit_price_measurement.reference_value != 1 -%}
+      {{- variant.unit_price_measurement.reference_value -}}
+    {%- endif -%}
+    {{- variant.unit_price_measurement.reference_unit -}}
+  </span>
+{%- endif -%}

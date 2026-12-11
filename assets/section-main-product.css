@@ -1,0 +1,570 @@
+/* Main product: the spec sheet. Numbered media plates beside a ruled data column. Square corners, no shadows. */
+
+/* ---------- Media plates ---------- */
+.pdp-fit-cover img { object-fit: cover; }
+.pdp-fit-contain img { object-fit: contain; }
+
+.pdp-media__img { display: block; }
+
+.pdp-media__number {
+  color: var(--scheme-fg);
+  mix-blend-mode: difference;
+}
+
+/* Mobile: one plate per view, swipe between them. The gallery bleeds to the screen edge. */
+.pdp-media {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 88%;
+  gap: 0.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  margin-inline: calc(-1 * var(--spacing-margin, 1rem));
+  padding-inline: var(--spacing-margin, 1rem);
+  scroll-padding-inline: var(--spacing-margin, 1rem);
+}
+
+.pdp-media::-webkit-scrollbar { display: none; }
+
+.pdp-media[data-count='1'] { grid-auto-columns: 100%; }
+
+.pdp-media__item { scroll-snap-align: start; }
+
+/* ---------- Slider with thumbnails ---------- */
+/* One full plate at a time; thumbnails sit in a row below on mobile and in a column beside it on desktop. */
+.pdp-gallery[data-thumbs] .pdp-media {
+  grid-auto-columns: 100%;
+  gap: 0;
+  margin-inline: 0;
+  padding-inline: 0;
+  scroll-padding-inline: 0;
+}
+
+.pdp-gallery[data-thumbs] {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.pdp-thumbs {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  overscroll-behavior: contain;
+}
+
+.pdp-thumbs::-webkit-scrollbar { display: none; }
+
+.pdp-thumb {
+  position: relative;
+  display: block;
+  flex: none;
+  width: 4rem;
+  aspect-ratio: 1;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--scheme-border);
+  background: var(--color-surface-secondary, rgb(255 255 255 / 0.04));
+  opacity: 0.6;
+  cursor: pointer;
+  transition: opacity 0.2s var(--ease-ui, ease), border-color 0.2s var(--ease-ui, ease);
+}
+
+.pdp-thumb:hover { opacity: 1; }
+.pdp-thumb[aria-current='true'] { opacity: 1; border-color: currentColor; box-shadow: inset 0 0 0 1px currentColor; }
+.pdp-thumb:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; opacity: 1; }
+
+.pdp-thumb__badge {
+  position: absolute;
+  inset-inline-end: 0.25rem;
+  inset-block-end: 0.25rem;
+  padding: 0.125rem 0.25rem;
+  font-size: 0.625rem;
+  line-height: 1;
+  color: var(--scheme-bg);
+  background: var(--scheme-fg);
+}
+
+.pdp-gallery__arrow {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--scheme-border);
+  color: var(--scheme-fg);
+  background: var(--scheme-bg);
+  cursor: pointer;
+}
+
+.pdp-gallery__arrow--prev { inset-inline-start: 0.75rem; }
+.pdp-gallery__arrow--next { inset-inline-end: 0.75rem; }
+.pdp-gallery__arrow:hover { color: var(--scheme-bg); background: var(--scheme-fg); }
+.pdp-gallery__arrow:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.pdp-gallery__arrow:disabled { opacity: 0.3; pointer-events: none; }
+[dir='rtl'] .pdp-gallery__arrow svg { scale: -1 1; }
+
+@media (min-width: 768px) {
+  .pdp-gallery[data-thumbs] {
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .pdp-gallery[data-thumbs] .pdp-gallery__stage { grid-column: 2; grid-row: 1; }
+
+  /* Height 0 + min-height 100% keeps the column as tall as the main plate and scrolls the rest. */
+  .pdp-gallery[data-thumbs] .pdp-thumbs {
+    grid-column: 1;
+    grid-row: 1;
+    flex-direction: column;
+    overflow-x: hidden;
+    overflow-y: auto;
+    height: 0;
+    min-height: 100%;
+  }
+
+  .pdp-gallery[data-thumbs] .pdp-thumb { width: 100%; }
+  .pdp-gallery[data-thumbs] .pdp-gallery__arrow { display: inline-flex; }
+}
+
+/* Desktop grid layout: the lead plate spans the gallery, the rest pair up beneath it. */
+@media (min-width: 768px) {
+  .pdp-gallery:not([data-thumbs]) .pdp-media {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-columns: auto;
+    gap: 0.75rem;
+    overflow: visible;
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+
+  .pdp-gallery:not([data-thumbs]) .pdp-media__item:first-child { grid-column: 1 / -1; }
+
+  /* An odd plate at the end spans too, so the grid never ends with a hole. */
+  .pdp-gallery:not([data-thumbs]) .pdp-media__item:last-child:nth-child(even) { grid-column: 1 / -1; }
+}
+
+.pdp-media__model model-viewer {
+  width: 100%;
+  height: 100%;
+  min-height: 20rem;
+  background: transparent;
+}
+
+/* ---------- Data column ---------- */
+.pdp__info > :first-child { padding-top: 0; border-top: 0; }
+
+.pdp-qty__input { -moz-appearance: textfield; appearance: textfield; }
+.pdp-qty__input::-webkit-outer-spin-button,
+.pdp-qty__input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+
+.pdp-field {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.75rem 1rem;
+  background: transparent;
+  color: inherit;
+  border: 1px solid var(--scheme-border);
+  border-radius: 0;
+  font: inherit;
+}
+
+.pdp-field:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.pdp-field:disabled { opacity: 0.5; }
+
+textarea.pdp-field { min-height: 6rem; resize: vertical; }
+
+.pdp-collapsible__icon { transition: rotate 420ms var(--ease-ui); }
+.pdp-collapsible[open] .pdp-collapsible__icon { rotate: 45deg; transition-duration: 650ms; }
+/* Closing animation: the icon turns back as the row starts closing, not when it finishes. */
+.pdp-collapsible.is-closing .pdp-collapsible__icon { rotate: 0deg; }
+
+main-product[aria-busy='true'] [data-pdp-swap='price'],
+main-product[aria-busy='true'] [data-pdp-swap='add'] {
+  opacity: 0.6;
+  transition: opacity 120ms var(--ease-ui);
+}
+
+/* ---------- Sticky add to cart ---------- */
+.pdp-sticky {
+  transform: translateY(100%);
+  visibility: hidden;
+  transition: transform 200ms var(--ease-drawer), visibility 0s linear 200ms;
+}
+
+.pdp-sticky[data-visible] {
+  transform: none;
+  visibility: visible;
+  transition: transform 320ms var(--ease-drawer), visibility 0s;
+}
+
+/* ---------- Dialogs (pickup, zoom) ---------- */
+.pdp-dialog {
+  width: min(32rem, 100vw);
+  max-width: 100vw;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0 0 0 auto;
+  padding: 2rem;
+  border: 0;
+  border-inline-start: 1px solid var(--scheme-border);
+  background: var(--scheme-bg);
+  color: var(--scheme-fg);
+  overflow-y: auto;
+}
+
+[dir='rtl'] .pdp-dialog { margin: 0 auto 0 0; }
+
+.pdp-zoom {
+  width: 100vw;
+  max-width: 100vw;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0;
+  padding: 4.5rem 1rem 2rem;
+  border: 0;
+  background: var(--scheme-bg);
+  color: var(--scheme-fg);
+  overflow-y: auto;
+}
+
+.pdp-dialog::backdrop,
+.pdp-zoom::backdrop { background: rgb(0 0 0 / 0.6); }
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-motion='on'] .pdp-dialog[open] { animation: pdp-drawer-in 320ms var(--ease-drawer) both; }
+  html[data-motion='on'] .pdp-zoom[open] { animation: pdp-fade-in 240ms var(--ease-ui) both; }
+}
+
+@keyframes pdp-drawer-in {
+  from { transform: translateX(100%); }
+  to { transform: none; }
+}
+
+[dir='rtl'] .pdp-dialog[open] { animation-name: pdp-drawer-in-rtl; }
+
+@keyframes pdp-drawer-in-rtl {
+  from { transform: translateX(-100%); }
+  to { transform: none; }
+}
+
+@keyframes pdp-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+html[data-motion='off'] .pdp-sticky,
+html[data-motion='off'] .pdp-sticky[data-visible],
+html[data-motion='off'] .pdp-collapsible__icon { transition: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pdp-sticky,
+  .pdp-sticky[data-visible] { transition: none; }
+}
+
+/* ---------- Option pills ---------- */
+.pdp-pill { transition: background-color 160ms var(--ease-ui), color 160ms var(--ease-ui), border-color 160ms var(--ease-ui); }
+.pdp-pill:hover { border-color: var(--scheme-fg); }
+.pdp-pill-input:checked + .pdp-pill { background: var(--scheme-fg); color: var(--scheme-bg); border-color: var(--scheme-fg); }
+.pdp-pill-input:focus-visible + .pdp-pill { outline: 2px solid currentColor; outline-offset: 2px; }
+.pdp-pill--unavailable { color: var(--scheme-muted); text-decoration: line-through; text-decoration-thickness: 1px; }
+/* Hide accelerated checkout while the selected variant can't be bought (sold out or unavailable). */
+s-product-form:has(.pdp-add:disabled) .pdp__dynamic { display: none; }
+.pdp-pill-input:checked + .pdp-pill--unavailable { color: var(--scheme-bg); }
+.pdp-select option { color: var(--color-surface); background: var(--color-on-surface); }
+html[data-motion='off'] .pdp-pill { transition: none; }
+
+/* Purchase options: square radios that fill when chosen; the chosen row takes a full-strength border. */
+.pdp-plan {
+  transition: border-color 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pdp-plan:has(:checked) {
+  border-color: currentColor;
+}
+
+.pdp-plan:has(:focus-visible) {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.pdp-plan__radio {
+  appearance: none;
+  flex-shrink: 0;
+  width: 1rem;
+  height: 1rem;
+  margin: 0.2rem 0 0;
+  border: 1px solid currentColor;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: inset 0 0 0 3px var(--scheme-bg);
+  cursor: pointer;
+}
+
+.pdp-plan__radio:checked {
+  background: currentColor;
+}
+
+.pdp-plan__radio:focus-visible {
+  outline: none;
+}
+
+/* ---------- Thumbnails below + line arrows ---------- */
+/* Thumbnails in a row under the plate at every width; line arrows sit between them, aligned to the end. */
+@media (min-width: 768px) {
+  .pdp-gallery[data-thumbs='below'] { grid-template-columns: minmax(0, 1fr); }
+  .pdp-gallery[data-thumbs='below'] .pdp-gallery__stage { grid-column: 1; grid-row: auto; }
+  .pdp-gallery[data-thumbs='below'] .pdp-thumbs {
+    grid-column: 1;
+    grid-row: auto;
+    flex-direction: row;
+    overflow-x: auto;
+    overflow-y: hidden;
+    height: auto;
+    min-height: 0;
+  }
+  .pdp-gallery[data-thumbs='below'] .pdp-thumb { width: 100%; }
+}
+
+.pdp-gallery__nav {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+}
+
+.pdp-gallery__line-arrow {
+  display: inline-flex;
+  align-items: center;
+  width: 3.5rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  color: var(--scheme-fg);
+  background: transparent;
+  cursor: pointer;
+}
+
+/* A thin rule with an open arrowhead, drawn in CSS so it inherits the scheme color. */
+.pdp-gallery__line {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+}
+
+.pdp-gallery__line::after {
+  content: '';
+  position: absolute;
+  inset-inline-end: 0;
+  top: 50%;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-top: 1px solid currentColor;
+  border-inline-end: 1px solid currentColor;
+  translate: 0 -50%;
+  rotate: 45deg;
+}
+
+[dir='rtl'] .pdp-gallery__line::after { rotate: -45deg; }
+.pdp-gallery__line-arrow--prev .pdp-gallery__line { scale: -1 1; }
+.pdp-gallery__line-arrow:hover .pdp-gallery__line { translate: 0.25rem 0; }
+.pdp-gallery__line-arrow--prev:hover .pdp-gallery__line { translate: -0.25rem 0; }
+.pdp-gallery__line-arrow:disabled { opacity: 0.3; pointer-events: none; }
+.pdp-gallery__line-arrow:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.pdp-gallery__line { transition: translate 0.2s var(--ease-ui, ease); }
+html[data-motion='off'] .pdp-gallery__line { transition: none; }
+
+/* ---------- Two scrolling columns ---------- */
+/* Mobile: the left wrapper dissolves so rows under the media follow the data column and the buying flow stays first. */
+.pdp__aside { display: contents; }
+.pdp__below-media { order: 1; }
+
+/* Desktop: both columns are sticky. Each scrolls with the page until its last item is in view, then the shorter one
+   holds while the taller one keeps going. --pdp-stick is set by section-main-product.js from each column's height. */
+@media (min-width: 768px) {
+  /* Photo and product details split about 40/60 (5 and 7 of 12 columns) on tablet and desktop. */
+  .pdp__aside { display: block; grid-column: 1 / span 5; }
+  .pdp__below-media { order: 0; margin-top: 2rem; }
+  .pdp__info { grid-column: 6 / span 7; }
+
+  .pdp__aside,
+  .pdp__info {
+    position: sticky;
+    top: var(--pdp-stick, 2rem);
+    align-self: start;
+  }
+}
+
+/* ---------- Boxed data column ---------- */
+.pdp__info--boxed {
+  padding: 1.5rem;
+  border: 1px solid var(--scheme-border);
+}
+
+@media (min-width: 1024px) {
+  .pdp__info--boxed { padding: 2rem; }
+}
+
+/* ---------- Variant cards ---------- */
+.pdp-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr));
+  gap: 0.5rem;
+}
+
+.pdp-card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 4.5rem;
+  padding: 0.5rem 0.75rem 0.5rem 0.5rem;
+  border: 1px solid var(--scheme-border);
+  cursor: pointer;
+  transition: border-color 160ms var(--ease-ui, ease), background-color 160ms var(--ease-ui, ease);
+}
+
+.pdp-card:hover { border-color: var(--scheme-fg); }
+
+.pdp-card__media {
+  flex: none;
+  width: 3.5rem;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: var(--color-surface-secondary, rgb(255 255 255 / 0.04));
+}
+
+.pdp-card__text { display: flex; flex-direction: column; gap: 0.125rem; min-width: 0; }
+.pdp-card__name { font-size: 0.875rem; font-weight: 500; line-height: 1.25; overflow-wrap: anywhere; }
+.pdp-card__meta { font-size: 0.75rem; color: var(--scheme-muted); }
+
+.pdp-card-input:checked + .pdp-card { border-color: var(--scheme-fg); box-shadow: inset 0 0 0 1px var(--scheme-fg); }
+.pdp-card-input:focus-visible + .pdp-card { outline: 2px solid currentColor; outline-offset: 2px; }
+.pdp-card--unavailable .pdp-card__name { text-decoration: line-through; text-decoration-thickness: 1px; color: var(--scheme-muted); }
+.pdp-card--unavailable .pdp-card__media { opacity: 0.5; }
+html[data-motion='off'] .pdp-card { transition: none; }
+
+/* ---------- Corner radius (section setting, 0 keeps the square spec-sheet look) ---------- */
+.pdp-media__frame,
+.pdp-thumb,
+.pdp__info--boxed,
+.pdp-card,
+.pdp-pill,
+.pdp-reel__frame { border-radius: var(--pdp-radius, 0); }
+.pdp-card__media { border-radius: calc(var(--pdp-radius, 0) * 0.5); }
+.pdp-gallery[data-thumbs] .pdp-media { border-radius: var(--pdp-radius, 0); }
+
+/* ---------- Thumbnail row: an even row of up to six under the plate ---------- */
+.pdp-gallery[data-thumbs='below'] .pdp-thumbs > li { flex: none; width: calc((100% - 4 * 0.5rem) / 5); }
+.pdp-gallery[data-thumbs='below'] .pdp-thumb { width: 100%; }
+
+@media (min-width: 768px) {
+  .pdp-gallery[data-thumbs='below'] .pdp-thumbs { gap: 0.625rem; }
+  .pdp-gallery[data-thumbs='below'] .pdp-thumbs > li { width: calc((100% - 5 * 0.625rem) / 6); }
+}
+
+.pdp-gallery__nav { gap: 1.5rem; }
+.pdp-gallery__line-arrow { width: 4.5rem; }
+
+/* ---------- Video reel ---------- */
+.pdp-reel__track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 2 * 0.5rem) / 3);
+  gap: 0.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+
+/* Phones and tablets: the data column is narrow, so show two larger videos with the next one peeking in
+   (signals the row scrolls) instead of three tiny ones. Desktop keeps three across. */
+@media (max-width: 1023.98px) {
+  .pdp-reel__track { grid-auto-columns: calc((100% - 2 * 0.5rem) / 2.35); }
+  .pdp-reel__play { width: 2.75rem; height: 2.75rem; }
+}
+
+.pdp-reel__track::-webkit-scrollbar { display: none; }
+.pdp-reel__item { scroll-snap-align: start; min-width: 0; }
+/* Mouse drag: grab cursor, and snapping pauses while dragging. */
+@media (hover: hover) and (pointer: fine) {
+  .pdp-reel__track { cursor: grab; }
+}
+.pdp-reel__track.is-dragging { cursor: grabbing; scroll-snap-type: none; user-select: none; }
+.pdp-reel__track.is-dragging .pdp-reel__play { pointer-events: none; }
+
+.pdp-reel__frame {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: var(--color-surface-secondary, rgb(255 255 255 / 0.04));
+}
+
+.pdp-reel__video { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+.pdp-reel__play {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  padding: 0 0 0 0.125rem;
+  border: 0;
+  border-radius: 9999px;
+  color: var(--scheme-bg);
+  background: var(--scheme-fg);
+  cursor: pointer;
+  transition: scale 160ms var(--ease-ui, ease);
+}
+
+.pdp-reel__play:hover { scale: 1.06; }
+.pdp-reel__play:focus-visible { outline: 2px solid var(--scheme-fg); outline-offset: 3px; }
+
+.pdp-reel__nav[hidden] { display: none; }
+/* Shorter arrows for the smaller video row. */
+.pdp-reel__nav { gap: 0.75rem; }
+.pdp-reel__nav .pdp-gallery__line-arrow { width: 2.5rem; height: 2.25rem; }
+.pdp-reel__nav .pdp-gallery__line::after { width: 0.375rem; height: 0.375rem; }
+html[data-motion='off'] .pdp-reel__play { transition: none; }
+
+/* ---------- Gallery size on laptops and desktops ----------
+   Every photo on every product fills the column's full width (number, arrows and thumbnails share its edges)
+   at the same height: fitted to the screen, capped at 36rem. Photos fill the plate and trim evenly to fit,
+   honouring their focal point. */
+@media (min-width: 768px) {
+  .pdp-gallery[data-thumbs='below'] {
+    --pdp-plate-chrome: 10rem;
+    container-type: inline-size;
+  }
+
+  .pdp-gallery[data-thumbs='below']:not([data-ratio='natural']) .pdp-media__frame {
+    /* aspect-ratio would shrink the width to keep the shape under a height cap, so size the height directly:
+       one fixed height for every photo on every product, fitted to the screen and capped at 36rem. */
+    aspect-ratio: auto !important;
+    width: 100%;
+    height: min(calc(100svh - var(--pdp-plate-chrome)), 36rem);
+  }
+
+  .pdp-gallery[data-thumbs='below']:not([data-ratio='natural']) .pdp-media__frame :is(img, .pdp-media__zoom) {
+    width: 100%;
+    height: 100%;
+  }
+
+  .pdp-gallery[data-thumbs='below']:not([data-ratio='natural']) .pdp-media__frame img {
+    object-fit: cover;
+  }
+}

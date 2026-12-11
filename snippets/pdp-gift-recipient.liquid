@@ -1,0 +1,101 @@
+{% doc %}
+  Gift card recipient form for gift card products (Theme Store requirement). Uses form.email, form.name, form.message and form.send_on.
+  The fields stay disabled until the visitor opts in, so a normal purchase never sends empty recipient properties.
+  section-main-product.js toggles the fields and fills the time zone offset Shopify uses to schedule delivery.
+
+  @param {object} form - The product form object.
+  @param {string} section_id - The section id, for unique field ids.
+{% enddoc %}
+{%- liquid
+  assign base_id = 'pdp-gift-' | append: section_id
+  assign has_recipient_errors = false
+  if form.errors
+    assign has_recipient_errors = true
+  endif
+-%}
+<div class="pdp-gift flex flex-col gap-4 pb-2" data-pdp-gift>
+  <label for="{{ base_id }}-toggle" class="flex items-center gap-3 text-sm cursor-pointer">
+    <input
+      id="{{ base_id }}-toggle"
+      type="checkbox"
+      name="properties[__shopify_send_gift_card_to_recipient]"
+      value="on"
+      class="size-5 accent-[var(--scheme-accent)]"
+      aria-controls="{{ base_id }}-fields"
+      data-gift-toggle
+      {% if has_recipient_errors %}checked{% endif %}
+    >
+    {{ 'product.gift_toggle' | t }}
+  </label>
+
+  <div id="{{ base_id }}-fields" class="flex flex-col gap-4" data-gift-fields {% unless has_recipient_errors %} hidden {% endunless %} >
+    {%- if has_recipient_errors -%}
+      <p class="m-0 text-sm" role="alert" id="{{ base_id }}-errors">
+        {{ 'product.gift_errors' | t }}
+        {%- for field in form.errors -%}
+          <span class="block">{{ form.errors.translated_fields[field] | capitalize }} {{ form.errors.messages[field] }}</span>
+        {%- endfor -%}
+      </p>
+    {%- endif -%}
+
+    <div class="flex flex-col gap-2">
+      <label for="{{ base_id }}-email" class="text-xs font-medium uppercase tracking-[0.2em] text-[var(--scheme-muted)]">{{ 'product.gift_email' | t }}</label>
+      <input
+        id="{{ base_id }}-email"
+        type="email"
+        name="properties[Recipient email]"
+        value="{{ form.email | escape }}"
+        autocomplete="email"
+        class="pdp-field"
+        {% if form.errors contains 'email' %}aria-invalid="true" aria-describedby="{{ base_id }}-errors"{% endif %}
+        {% unless has_recipient_errors %}disabled{% endunless %}
+        required
+      >
+    </div>
+
+    <div class="flex flex-col gap-2">
+      <label for="{{ base_id }}-name" class="text-xs font-medium uppercase tracking-[0.2em] text-[var(--scheme-muted)]">{{ 'product.gift_name' | t }}</label>
+      <input
+        id="{{ base_id }}-name"
+        type="text"
+        name="properties[Recipient name]"
+        value="{{ form.name | escape }}"
+        autocomplete="name"
+        class="pdp-field"
+        {% unless has_recipient_errors %}disabled{% endunless %}
+      >
+    </div>
+
+    <div class="flex flex-col gap-2">
+      <label for="{{ base_id }}-message" class="text-xs font-medium uppercase tracking-[0.2em] text-[var(--scheme-muted)]">{{ 'product.gift_message' | t }}</label>
+      <textarea
+        id="{{ base_id }}-message"
+        name="properties[Message]"
+        rows="3"
+        maxlength="200"
+        class="pdp-field"
+        aria-describedby="{{ base_id }}-message-help"
+        {% unless has_recipient_errors %}disabled{% endunless %}
+      >{{ form.message | escape }}</textarea>
+      <span id="{{ base_id }}-message-help" class="text-xs text-[var(--scheme-muted)]">{{ 'product.gift_message_limit' | t }}</span>
+    </div>
+
+    <div class="flex flex-col gap-2">
+      <label for="{{ base_id }}-send-on" class="text-xs font-medium uppercase tracking-[0.2em] text-[var(--scheme-muted)]">{{ 'product.gift_send_on' | t }}</label>
+      <input
+        id="{{ base_id }}-send-on"
+        type="date"
+        name="properties[Send on]"
+        value="{{ form.send_on | escape }}"
+        class="pdp-field"
+        pattern="\d{4}-\d{2}-\d{2}"
+        aria-describedby="{{ base_id }}-send-on-help"
+        data-gift-send-on
+        {% unless has_recipient_errors %}disabled{% endunless %}
+      >
+      <span id="{{ base_id }}-send-on-help" class="text-xs text-[var(--scheme-muted)]">{{ 'product.gift_send_on_help' | t }}</span>
+    </div>
+
+    <input type="hidden" name="properties[__shopify_offset]" value="" data-gift-offset {% unless has_recipient_errors %}disabled{% endunless %}>
+  </div>
+</div>

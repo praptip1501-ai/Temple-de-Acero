@@ -1,0 +1,188 @@
+{%- comment -%}
+  All collections. One list of collection cards (number, image, title, product count) that restyles into three
+  views: "grid" (image-led tiles), "list" (ruled index rows with a thumbnail) and "large" (wide editorial cards).
+  The merchant picks the default view; with the switcher on, shoppers can change it and their choice is remembered
+  on their device (s-collection-views.js). Paginated, so stores with more than 50 collections still reach all of them.
+{%- endcomment -%}
+{%- liquid
+  assign scheme = section.settings.color_scheme.id | default: 'scheme-3'
+  assign per_page = section.settings.per_page | default: 12
+  assign default_view = section.settings.layout | default: 'list'
+  if default_view == 'index'
+    assign default_view = 'list'
+  endif
+  assign views_id = 'CollectionViews-' | append: section.id
+-%}
+
+{{ 'section-main-blog.css' | asset_url | stylesheet_tag }}
+<script type="module" src="{{ 's-collection-views.js' | asset_url }}"></script>
+
+{% style %}
+  #{{ views_id }} .cviews__num { display: none; }
+  #{{ views_id }} .cviews__media { position: relative; overflow: hidden; }
+  #{{ views_id }} .cviews__body { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+  #{{ views_id }} .cviews__title { font-size: var(--cviews-title, 1.5rem); line-height: 1; }
+
+  /* Grid: image-led tiles, 1 / 2 / 3 across. */
+  #{{ views_id }} [data-view='grid'] { display: grid; gap: 3.5rem 1.5rem; }
+  #{{ views_id }} [data-view='grid'] .cviews__item { display: flex; flex-direction: column; gap: 1rem; }
+  #{{ views_id }} [data-view='grid'] .cviews__media { aspect-ratio: 4 / 5; }
+  #{{ views_id }} [data-view='grid'] .cviews__body { padding-top: 0.75rem; border-top: 3px solid currentColor; }
+  @media (min-width: 640px) { #{{ views_id }} [data-view='grid'] { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 768px) { #{{ views_id }} [data-view='grid'] { --cviews-title: 1.875rem; } }
+  @media (min-width: 1024px) { #{{ views_id }} [data-view='grid'] { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+  /* List: ruled index rows, number + title + count, thumbnail from tablet up. */
+  #{{ views_id }} [data-view='list'] { display: block; border-top: 3px solid currentColor; --cviews-title: 1.875rem; }
+  #{{ views_id }} [data-view='list'] .cviews__item { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); align-items: center; gap: 1rem; padding-block: 1.25rem; border-bottom: 1px solid var(--scheme-border); }
+  #{{ views_id }} [data-view='list'] .cviews__num { display: block; grid-column: 1; grid-row: 1; }
+  #{{ views_id }} [data-view='list'] .cviews__body { grid-column: 2; grid-row: 1; }
+  #{{ views_id }} [data-view='list'] .cviews__media { display: none; }
+  @media (min-width: 768px) {
+    #{{ views_id }} [data-view='list'] { --cviews-title: 3rem; }
+    #{{ views_id }} [data-view='list'] .cviews__item { grid-template-columns: 4rem minmax(0, 1fr) 8rem; gap: 2rem; padding-block: 1.5rem; }
+    #{{ views_id }} [data-view='list'] .cviews__media { display: block; grid-column: 3; grid-row: 1; aspect-ratio: 4 / 5; }
+  }
+  @media (min-width: 1024px) {
+    #{{ views_id }} [data-view='list'] { --cviews-title: 3.75rem; }
+    #{{ views_id }} [data-view='list'] .cviews__item { grid-template-columns: 5rem minmax(0, 1fr) 10rem; }
+  }
+
+  /* Large: wide editorial cards, 1 across on phones, 2 from tablet up. */
+  #{{ views_id }} [data-view='large'] { display: grid; gap: 3rem 1.5rem; --cviews-title: 2.25rem; }
+  #{{ views_id }} [data-view='large'] .cviews__item { display: flex; flex-direction: column; gap: 1.25rem; }
+  #{{ views_id }} [data-view='large'] .cviews__media { aspect-ratio: 16 / 10; }
+  #{{ views_id }} [data-view='large'] .cviews__num { display: block; position: absolute; z-index: 1; inset-block-start: 1rem; inset-inline-start: 1rem; padding: 0.25rem 0.5rem; background: var(--scheme-bg); color: var(--scheme-fg); }
+  #{{ views_id }} [data-view='large'] .cviews__body { padding-top: 1rem; border-top: 3px solid currentColor; }
+  @media (min-width: 768px) { #{{ views_id }} [data-view='large'] { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4rem 2rem; --cviews-title: 3rem; } }
+{% endstyle %}
+
+<section class="collections-index chapter color-{{ scheme }}"{% if section.settings.show_header %} aria-labelledby="collections-title-{{ section.id }}"{% else %} aria-label="{{ 'collections.all_collections' | t | escape }}"{% endif %}>
+  <div class="max-w-page mx-auto px-margin {% if section.settings.show_header %}pt-16 md:pt-24{% else %}pt-10 md:pt-14{% endif %} pb-20 md:pb-28">
+    {%- if section.settings.show_header -%}
+      <header class="flex flex-col gap-6 pb-10 md:pb-14">
+        <p class="m-0 flex items-center gap-3 text-xs uppercase tracking-[0.2em]"><span class="block w-8 h-px bg-current" aria-hidden="true"></span>{{ 'collections.browse_heading' | t }}</p>
+        <h1 id="collections-title-{{ section.id }}" class="m-0 font-heading text-5xl md:text-6xl lg:text-7xl leading-[0.95] tracking-tight text-balance">{{ 'collections.all_collections' | t }}</h1>
+      </header>
+    {%- endif -%}
+
+    {%- paginate collections by per_page -%}
+      {%- if collections.size > 0 -%}
+        <s-collection-views id="{{ views_id }}" class="block">
+          {%- if section.settings.show_view_toggle -%}
+            <div class="flex justify-end pb-6 md:pb-8">
+              <div class="inline-flex border border-current" role="group" aria-label="{{ 'collections.view_label' | t | escape }}">
+                {%- assign view_options = 'grid,list,large' | split: ',' -%}
+                {%- for view in view_options -%}
+                  <button
+                    type="button"
+                    commandfor="{{ views_id }}"
+                    command="--view-{{ view }}"
+                    data-view-button="{{ view }}"
+                    aria-pressed="{% if view == default_view %}true{% else %}false{% endif %}"
+                    class="inline-flex items-center gap-2 min-h-touch-target px-3 sm:px-4 text-xs font-medium uppercase tracking-[0.16em] bg-transparent text-current border-0 {% unless forloop.first %}border-s border-current{% endunless %} cursor-pointer hover:bg-[var(--scheme-fg)]/10 aria-pressed:bg-[var(--scheme-fg)] aria-pressed:text-[var(--scheme-bg)] focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-current motion-safe:transition-[color,background-color,transform] motion-safe:active:scale-[0.97]"
+                  >
+                    <svg class="size-4 shrink-0" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false">
+                      {%- case view -%}
+                        {%- when 'grid' -%}<rect x="1" y="1" width="6" height="6"/><rect x="9" y="1" width="6" height="6"/><rect x="1" y="9" width="6" height="6"/><rect x="9" y="9" width="6" height="6"/>
+                        {%- when 'list' -%}<rect x="1" y="2" width="14" height="2"/><rect x="1" y="7" width="14" height="2"/><rect x="1" y="12" width="14" height="2"/>
+                        {%- else -%}<rect x="1" y="1" width="14" height="8"/><rect x="1" y="11" width="14" height="4"/>
+                      {%- endcase -%}
+                    </svg>
+                    <span>{%- case view -%}{%- when 'grid' -%}{{ 'collections.view_grid' | t }}{%- when 'list' -%}{{ 'collections.view_list' | t }}{%- else -%}{{ 'collections.view_large' | t }}{%- endcase -%}</span>
+                  </button>
+                {%- endfor -%}
+              </div>
+            </div>
+          {%- endif -%}
+
+          <ol role="list" class="m-0 p-0 list-none" data-views-list data-view="{{ default_view }}">
+            {%- for collection in collections -%}
+              {%- assign row_number = paginate.current_offset | plus: forloop.index -%}
+              {%- assign tile_image = collection.image | default: collection.products.first.featured_image -%}
+              {%- if forloop.index <= 3 -%}{%- assign tile_loading = 'eager' -%}{%- else -%}{%- assign tile_loading = 'lazy' -%}{%- endif -%}
+              <li class="cviews__item relative" style="view-transition-name: cviews-{{ section.id }}-{{ forloop.index }}">
+                <span class="cviews__num text-sm tabular-nums text-[var(--scheme-muted)]" aria-hidden="true">{% if row_number < 10 %}0{% endif %}{{ row_number }}</span>
+                <div class="cviews__media">
+                  {%- if tile_image != blank -%}
+                    {{ tile_image | image_url: width: 1400 | image_tag: widths: '320,480,640,800,1000,1200,1400', sizes: '(min-width: 1024px) 46vw, (min-width: 640px) 46vw, 92vw', loading: tile_loading, class: 'collections-index__image absolute inset-0 size-full object-cover', alt: '' }}
+                  {%- else -%}
+                    {% render 'placeholder-texture', kind: 'collection', seed: forloop.index, class: 'absolute inset-0 size-full aspect-auto' %}
+                  {%- endif -%}
+                </div>
+                <div class="cviews__body">
+                  <h2 class="cviews__title m-0 font-heading tracking-tight text-balance break-words min-w-0">
+                    <a href="{{ collection.url }}" class="text-current no-underline after:absolute after:inset-0 focus-visible:outline-none">{{ collection.title | escape }}</a>
+                  </h2>
+                  <p class="m-0 shrink-0 text-xs uppercase tracking-[0.16em] text-[var(--scheme-muted)]">{{ 'collections.products_count' | t: count: collection.all_products_count }}</p>
+                </div>
+              </li>
+            {%- endfor -%}
+          </ol>
+        </s-collection-views>
+        <div class="mt-16">{% render 'listing-pagination', paginate: paginate %}</div>
+      {%- else -%}
+        <p class="m-0 py-16 font-heading text-3xl tracking-tight">{{ 'collections.no_collections' | t }}</p>
+      {%- endif -%}
+    {%- endpaginate -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.main_list_collections.name",
+  "tag": "div",
+  "class": "section-main-list-collections",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.chapter.color_scheme",
+      "default": "scheme-3"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_header",
+      "label": "t:sections.main_list_collections.show_header",
+      "info": "t:sections.main_list_collections.show_header_info",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "t:sections.main_list_collections.layout",
+      "default": "index",
+      "options": [
+        {
+          "value": "index",
+          "label": "t:sections.main_list_collections.layout_index"
+        },
+        {
+          "value": "grid",
+          "label": "t:sections.main_list_collections.layout_grid"
+        },
+        {
+          "value": "large",
+          "label": "t:sections.main_list_collections.layout_large"
+        }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "show_view_toggle",
+      "label": "t:sections.main_list_collections.show_view_toggle",
+      "info": "t:sections.main_list_collections.show_view_toggle_info",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "per_page",
+      "label": "t:sections.main_list_collections.per_page",
+      "min": 6,
+      "max": 48,
+      "step": 6,
+      "default": 12
+    }
+  ]
+}
+{% endschema %}

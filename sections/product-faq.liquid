@@ -1,0 +1,142 @@
+{%- comment -%}
+  Questions. A two-column FAQ: heading and an optional contact line hold on the left, answers open on the right.
+  Native details/summary, so it works without JavaScript and is keyboard and screen-reader friendly by default.
+  Answers can be connected to product metafields. Rows without both a question and an answer are skipped.
+{%- endcomment -%}
+{%- liquid
+  assign scheme = section.settings.color_scheme.id | default: 'scheme-1'
+  assign faq_count = 0
+  for block in section.blocks
+    if block.settings.question != blank and block.settings.answer != blank
+      assign faq_count = faq_count | plus: 1
+    endif
+  endfor
+-%}
+
+{%- if faq_count > 0 -%}
+  {{ 'section-product-faq.css' | asset_url | stylesheet_tag }}
+  <section class="faq chapter color-{{ scheme }}" aria-labelledby="faq-heading-{{ section.id }}">
+    <div class="max-w-page mx-auto px-margin chapter-pad grid gap-12 md:grid-cols-12 md:gap-16 items-start">
+      <header class="flex flex-col gap-6 md:col-span-4 md:sticky md:top-8">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="m-0 flex items-center gap-3 text-xs uppercase tracking-[0.2em]"><span class="block w-8 h-px bg-current" aria-hidden="true"></span>{{ section.settings.eyebrow | escape }}</p>
+        {%- endif -%}
+        <h2 id="faq-heading-{{ section.id }}" class="m-0 font-heading text-5xl md:text-6xl leading-[0.95] tracking-tight text-balance">{{ section.settings.heading | escape }}</h2>
+        {%- if section.settings.contact_text != blank -%}
+          <div class="max-w-prose text-base text-[var(--scheme-muted)] text-pretty [&_p]:m-0">{{ section.settings.contact_text }}</div>
+        {%- endif -%}
+        {%- if section.settings.contact_label != blank and section.settings.contact_link != blank -%}
+          <a href="{{ section.settings.contact_link }}" class="faq__link self-start inline-flex items-center gap-3 text-sm font-medium uppercase tracking-[0.16em] text-current no-underline border-b border-current pb-1">
+            {{ section.settings.contact_label | escape }}
+            <span class="inline-flex" aria-hidden="true">{%- render 'icon-line-arrow', length: 28 -%}</span>
+          </a>
+        {%- endif -%}
+      </header>
+
+      <div class="md:col-span-8 border-t-[3px] border-current">
+        {%- for block in section.blocks -%}
+          {%- if block.settings.question == blank or block.settings.answer == blank -%}{%- continue -%}{%- endif -%}
+          <details data-accordion data-accordion-group="faq" class="faq__item border-b border-[var(--scheme-border)]" {% if block.settings.open %} open {% endif %} {{ block.shopify_attributes }}>
+            <summary class="flex items-start justify-between gap-6 py-6 cursor-pointer list-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current [&::-webkit-details-marker]:hidden">
+              <span class="font-heading text-xl md:text-2xl leading-snug tracking-tight text-pretty">{{ block.settings.question | escape }}</span>
+              <span class="faq__icon inline-flex size-5 shrink-0 mt-1" aria-hidden="true">{{- 'icon-plus.svg' | inline_asset_content -}}</span>
+            </summary>
+            <div class="faq__answer pb-8 max-w-prose text-base leading-relaxed text-[var(--scheme-muted)] text-pretty [&_p]:m-0 [&_p+p]:mt-3 [&_a]:text-current [&_a]:underline [&_a]:underline-offset-4">{{ block.settings.answer }}</div>
+          </details>
+        {%- endfor -%}
+      </div>
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.faq.name",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:sections.faq.eyebrow",
+      "default": "Questions"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.faq.heading",
+      "default": "Asked before you"
+    },
+    {
+      "type": "richtext",
+      "id": "contact_text",
+      "label": "t:sections.faq.contact_text",
+      "default": "<p>Something we have not covered? Ask us directly.</p>"
+    },
+    {
+      "type": "text",
+      "id": "contact_label",
+      "label": "t:sections.faq.contact_label",
+      "default": "Contact us"
+    },
+    {
+      "type": "url",
+      "id": "contact_link",
+      "label": "t:sections.faq.contact_link"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.chapter.color_scheme",
+      "default": "scheme-1"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "question",
+      "name": "t:sections.faq.question",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "t:sections.faq.question",
+          "default": "Write a question shoppers ask"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "t:sections.faq.answer",
+          "default": "<p>Answer it plainly, in a sentence or two.</p>"
+        },
+        {
+          "type": "checkbox",
+          "id": "open",
+          "label": "t:sections.faq.open",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    {
+      "name": "t:sections.faq.name",
+      "blocks": [
+        {
+          "type": "question",
+          "settings": {
+            "question": "Write a question shoppers ask",
+            "answer": "<p>Answer it plainly, in a sentence or two.</p>"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "Add another question",
+            "answer": "<p>Keep answers short and specific.</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

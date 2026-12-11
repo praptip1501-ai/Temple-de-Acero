@@ -1,0 +1,53 @@
+/* The range: the track starts on the page margin and bleeds off the end edge, so the row reads as continuing past the screen. */
+.range__track {
+  scrollbar-width: none;
+  scroll-padding-inline: var(--spacing-margin, 1rem);
+}
+
+.range__track::-webkit-scrollbar {
+  display: none;
+}
+
+/* Align the first card with the page margin used by every chapter heading (page is capped at --spacing-page). */
+.range__list {
+  padding-inline-start: max(var(--spacing-margin, 1rem), calc((100vw - var(--spacing-page, 80rem)) / 2 + var(--spacing-margin, 1rem)));
+  padding-inline-end: var(--spacing-margin, 1rem);
+}
+
+.range__slide {
+  width: 78vw;
+}
+
+@media (min-width: 768px) {
+  .range__slide { width: 30vw; }
+}
+
+@media (min-width: 1280px) {
+  .range__slide { width: 340px; }
+}
+
+.range__track:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+
+.range__progress-fill {
+  transform-origin: left center;
+  transform: scaleX(var(--range-progress, 0.25));
+}
+
+[dir='rtl'] .range__progress-fill { transform-origin: right center; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-motion='on'] .range__arrow {
+    transition: color 200ms var(--ease-ui), background-color 200ms var(--ease-ui), opacity 200ms var(--ease-ui), transform 160ms var(--ease-ui);
+  }
+
+  html[data-motion='on'] .range__arrow:active { transform: scale(0.93); }
+
+  html[data-motion='on'] .range__progress-fill { transition: transform 300ms var(--ease-ui); }
+
+  html[data-motion='on'] .product-card-editorial__image { transition: transform 900ms var(--ease-ui); }
+  html[data-motion='on'] .product-card-editorial:hover .product-card-editorial__image,
+  html[data-motion='on'] .product-card-editorial:focus-within .product-card-editorial__image { transform: scale(1.03); }
+}

@@ -1,0 +1,71 @@
+{% doc %}
+  One labelled form field in the theme's square, underlined style, with required marking and an inline error tied to
+  the input through aria-describedby. Used by the contact, comment and newsletter forms.
+
+  @param {string} type - 'text', 'email', 'tel' or 'textarea'. @required
+  @param {string} name - The input name. @required
+  @param {string} id - A unique input id. @required
+  @param {string} label_key - Translation key for the label. @required
+  @param {string} [value] - Prefilled value.
+  @param {string} [autocomplete] - The autocomplete token.
+  @param {boolean} [required] - Mark the field as required.
+  @param {object} [errors] - The form's errors object.
+  @param {string} [error_field] - The errors key for this field, such as 'email'.
+  @param {number} [char_limit] - Textarea only: the most characters allowed; shows a live counter and stops typing at the limit.
+
+  @example
+  {% render 'form-field', type: 'email', name: 'contact[email]', id: 'contact-email', label_key: 'contact.email', required: true, errors: form.errors, error_field: 'email' %}
+{% enddoc %}
+{%- liquid
+  assign field_label = label_key | t
+  assign field_error = blank
+  if errors and error_field != blank and errors contains error_field
+    assign field_error = errors.translated_fields[error_field] | append: ' ' | append: errors.messages[error_field]
+  endif
+  assign error_id = id | append: '-error'
+-%}
+<div class="form-field flex flex-col gap-1">
+  {%- comment -%} The label sits on the line like a placeholder and floats up once the field is focused or filled. {%- endcomment -%}
+  <div class="form-field__control">
+    {%- if type == 'textarea' -%}
+      <textarea
+        name="{{ name }}"
+        id="{{ id }}"
+        rows="1"
+        {% if char_limit %}data-char-limit="{{ char_limit }}" maxlength="{{ char_limit }}" data-limit-message="{{ 'forms.char_limit_reached' | t: limit: char_limit | escape }}" aria-describedby="{{ id }}-count{% if field_error != blank %} {{ error_id }}{% endif %}"{% endif %}
+        placeholder=" "
+        class="form-field__input outline-none focus:outline-none focus-visible:outline-none w-full min-h-10 px-0 pt-1 pb-2 bg-transparent text-current border-0 border-b-2 border-current rounded-none text-base resize-none"
+        {% if required %}required aria-required="true"{% endif %}
+        {% if field_error != blank %}aria-invalid="true"{% unless char_limit %} aria-describedby="{{ error_id }}"{% endunless %}{% endif %}
+      >{{ value | escape }}</textarea>
+    {%- else -%}
+      <input
+        type="{{ type }}"
+        name="{{ name }}"
+        id="{{ id }}"
+        value="{{ value | escape }}"
+        placeholder=" "
+        class="form-field__input outline-none focus:outline-none focus-visible:outline-none w-full h-10 px-0 pt-1 pb-2 bg-transparent text-current border-0 border-b-2 border-current rounded-none text-base"
+        {% if autocomplete != blank %}autocomplete="{{ autocomplete }}"{% endif %}
+        {% if type == 'email' %}autocapitalize="off" spellcheck="false"{% endif %}
+        {% if required %}required aria-required="true"{% endif %}
+        {% if field_error != blank %}aria-invalid="true" aria-describedby="{{ error_id }}"{% endif %}
+      >
+    {%- endif -%}
+    <label for="{{ id }}" class="form-field__label text-xs uppercase tracking-[0.16em]">
+      {{- field_label | escape -}}
+      {%- if required -%}<span aria-hidden="true"> *</span><span class="sr-only"> ({{ 'forms.required' | t }})</span>{%- endif -%}
+    </label>
+    <span class="form-field__line" aria-hidden="true"></span>
+  </div>
+  {%- if type == 'textarea' and char_limit -%}
+    {%- comment -%} Live character count, filled by assets/char-limit.js; turns into the limit message at the limit. {%- endcomment -%}
+    <p id="{{ id }}-count" class="form-field__count m-0 text-xs tracking-[0.08em] text-[var(--scheme-muted)]" data-char-count data-template="{{ 'forms.char_count' | t: count: '[count]', limit: char_limit | escape }}" aria-live="polite">
+      {{- 'forms.char_count' | t: count: value.size, limit: char_limit -}}
+    </p>
+    <script src="{{ 'char-limit.js' | asset_url }}" defer></script>
+  {%- endif -%}
+  {%- if field_error != blank -%}
+    <p id="{{ error_id }}" class="m-0 text-sm font-medium">{{ field_error | escape }}</p>
+  {%- endif -%}
+</div>

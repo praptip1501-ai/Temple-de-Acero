@@ -1,0 +1,44 @@
+/* Questions: the plus turns to a cross on open; exits are faster than entries. */
+.faq__icon {
+  transition: rotate 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.faq__item[open] .faq__icon {
+  rotate: 45deg;
+  transition-duration: 260ms;
+}
+
+.faq__link {
+  transition: gap 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (hover: hover) {
+  .faq__link:hover {
+    gap: 1rem;
+  }
+}
+
+.faq__link:active {
+  scale: 0.97;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq__icon,
+  .faq__link {
+    transition: none;
+  }
+}
+
+html[data-motion='off'] .faq__icon,
+html[data-motion='off'] .faq__link {
+  transition: none;
+}
+
+/* While closing, the icon turns back right away instead of waiting for the height to finish. */
+.faq__item[open][data-closing='true'] .faq__icon {
+  rotate: 0deg;
+}
+
+.faq__icon {
+  transition-duration: 420ms;
+}

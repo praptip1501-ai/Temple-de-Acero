@@ -1,0 +1,37 @@
+{% doc %}
+  Free-shipping progress for the cart page and drawer. Driven by the merchant's own threshold in Theme settings > Cart,
+  which must match a real free-shipping rate; it renders nothing when the threshold is 0 or the buyer shops in another
+  currency (the threshold is set in the store currency, so it would be wrong to convert it here).
+
+  @param {object} cart - The cart. @required
+  @param {string} [class] - Extra classes for the root.
+
+  @example
+  {% render 'free-shipping-progress', cart: cart, class: 'mb-6' %}
+{% enddoc %}
+{%- liquid
+  assign threshold = settings.free_shipping_threshold | default: 0
+  assign threshold_cents = threshold | times: 100
+-%}
+{%- if threshold_cents > 0 and cart.item_count > 0 and cart.currency.iso_code == shop.currency -%}
+  {%- liquid
+    assign remaining = threshold_cents | minus: cart.total_price
+    assign progress = cart.total_price | times: 100 | divided_by: threshold_cents
+    if progress > 100
+      assign progress = 100
+    endif
+  -%}
+  <div class="free-shipping {{ class }}" role="status">
+    <p class="m-0 mb-3 text-sm text-pretty">
+      {%- if remaining > 0 -%}
+        {%- assign remaining_money = remaining | money -%}
+        {{ 'cart.free_shipping_remaining_html' | t: amount: remaining_money }}
+      {%- else -%}
+        {{ 'cart.free_shipping_unlocked' | t }}
+      {%- endif -%}
+    </p>
+    <div class="free-shipping__track h-1 w-full bg-current/15 overflow-hidden" aria-hidden="true">
+      <div class="free-shipping__bar h-full bg-current" style="width: {{ progress }}%;"></div>
+    </div>
+  </div>
+{%- endif -%}

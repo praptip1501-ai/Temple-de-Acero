@@ -1,0 +1,22 @@
+{% doc %}
+  The shared "next chapter" cue. It points at the section below; on the homepage, day-clock.js retargets it to the next real chapter so thin bands like the ticker are skipped.
+
+  @param {string} label - Visible label, such as "06:00 Prime". Renders nothing when blank.
+  @param {number} index - The current section.index.
+  @param {string} [class] - Extra classes for positioning.
+
+  @example
+  {% render 'chapter-next', label: section.settings.next_label, index: section.index %}
+{% enddoc %}
+{%- if label != blank -%}
+  {%- assign next_index = index | plus: 1 -%}
+  <a
+    href="#chapter-{{ next_index }}"
+    data-chapter-next
+    class="chapter-next group/next inline-flex items-center gap-3 min-h-touch-target text-xs font-medium uppercase tracking-[0.2em] no-underline text-[var(--scheme-muted,var(--color-on-surface-secondary))] hover:text-[var(--scheme-fg,var(--color-on-surface))] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current motion-safe:transition-colors {{ class }}"
+    aria-label="{{ 'sections.chapter.next' | t: label: label | escape }}"
+  >
+    <span>{{ label | escape }}</span>
+    <span class="chapter-next__line block h-px w-12 bg-current" aria-hidden="true"></span>
+  </a>
+{%- endif -%}

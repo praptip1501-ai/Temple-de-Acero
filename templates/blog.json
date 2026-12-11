@@ -1,0 +1,72 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-blog",
+      "settings": {
+        "intro": "<p>Stories, material guides and studio notes, written for the hours that count.</p>"
+      }
+    },
+    "goals": {
+      "type": "collection-goals",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "eyebrow": "Explore",
+        "show_count": true,
+        "show_all": true
+      },
+      "blocks": {
+        "goal-1": {
+          "type": "goal",
+          "settings": {
+            "collection": "",
+            "title": "Essentials",
+            "timestamp": ""
+          }
+        },
+        "goal-2": {
+          "type": "goal",
+          "settings": {
+            "collection": "",
+            "title": "Signature",
+            "timestamp": ""
+          }
+        },
+        "goal-3": {
+          "type": "goal",
+          "settings": {
+            "collection": "",
+            "title": "New Arrivals",
+            "timestamp": ""
+          }
+        },
+        "goal-4": {
+          "type": "goal",
+          "settings": {
+            "collection": "",
+            "title": "Accessories",
+            "timestamp": ""
+          }
+        }
+      },
+      "block_order": [
+        "goal-1",
+        "goal-2",
+        "goal-3",
+        "goal-4"
+      ]
+    }
+  },
+  "order": [
+    "main",
+    "goals"
+  ]
+}

@@ -1,0 +1,99 @@
+{%- comment -%}
+  Quick view content. Rendered by templates/product.quick-view.json (no layout) and fetched by <s-quick-add-modal>,
+  which injects the [data-quick-add-source] region. Changing the variant select refetches this view with ?variant=,
+  so image, price and availability always come from the server.
+{%- endcomment -%}
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign qv_image = current_variant.featured_image | default: product.featured_image
+  assign form_id = 'quick-view-form-' | append: product.id
+  assign error_id = 'quick-view-error-' | append: product.id
+  assign select_id = 'quick-view-variant-' | append: product.id
+  assign details_url = product.url
+  unless product.has_only_default_variant
+    assign details_url = current_variant.url
+  endunless
+-%}
+
+<div data-quick-add-source>
+  <div class="grid gap-6 sm:grid-cols-2 sm:gap-8">
+    <div class="relative aspect-[4/5] overflow-hidden rounded-card bg-surface-secondary">
+      {%- if qv_image != blank -%}
+        {%- assign qv_focal = 'object-position: ' | append: qv_image.presentation.focal_point -%}
+        {{ qv_image | image_url: width: 900 | image_tag: widths: '400,600,900', sizes: '(min-width: 640px) 400px, 90vw', class: 'size-full object-cover', style: qv_focal, alt: qv_image.alt }}
+      {%- else -%}
+        {% render 'placeholder-texture', kind: 'product', seed: 1, class: 'absolute inset-0 size-full aspect-auto opacity-60' %}
+      {%- endif -%}
+    </div>
+
+    <div class="flex min-w-0 flex-col gap-5">
+      <div class="flex flex-col gap-3">
+        {%- if section.settings.show_vendor and product.vendor != blank -%}
+          <p class="m-0 text-xs uppercase tracking-[0.2em] text-on-surface-secondary">{{ product.vendor | escape }}</p>
+        {%- endif -%}
+        <h3 class="m-0 font-heading text-3xl leading-[0.95] tracking-tight text-balance">{{ product.title | escape }}</h3>
+        <p class="m-0 flex flex-wrap items-baseline gap-x-2 gap-y-1 text-lg font-medium tabular-nums">
+          {%- if current_variant.compare_at_price > current_variant.price -%}
+            <span class="sr-only">{{ 'products.price.sale_price' | t }}</span>
+            <bdi>{{ current_variant.price | money }}</bdi>
+            <span class="sr-only">{{ 'products.price.regular_price' | t }}</span>
+            <s class="text-sm font-normal text-on-surface-secondary"><bdi>{{ current_variant.compare_at_price | money }}</bdi></s>
+          {%- else -%}
+            <bdi>{{ current_variant.price | money }}</bdi>
+          {%- endif -%}
+          {% render 'unit-price', variant: current_variant, class: 'basis-full text-xs font-normal text-on-surface-secondary' %}
+        </p>
+      </div>
+
+      {%- if section.settings.show_description and product.description != blank -%}
+        <p class="m-0 text-sm leading-relaxed text-on-surface-secondary text-pretty line-clamp-4">{{ product.description | strip_html | truncatewords: 40 }}</p>
+      {%- endif -%}
+
+      {%- unless product.has_only_default_variant -%}
+        <div class="flex flex-col gap-2" data-quick-add-variant-picker>
+          <label for="{{ select_id }}" class="text-xs font-medium uppercase tracking-[0.2em] text-on-surface-secondary">{{ product.options | join: ' / ' | escape }}</label>
+          <div class="relative">
+            <select id="{{ select_id }}" class="w-full appearance-none cursor-pointer rounded-input border border-border bg-surface ps-4 pe-10 py-3 text-sm text-on-surface">
+              {%- for variant in product.variants -%}
+                <option value="{{ variant.id }}" data-variant-id="{{ variant.id }}" {% if variant.id == current_variant.id %} selected {% endif %}>
+                  {{- variant.title | escape -}}
+                  {%- unless variant.available %} · {{ 'product.sold_out' | t }}{% endunless -%}
+                </option>
+              {%- endfor -%}
+            </select>
+            <span class="pointer-events-none absolute inset-e-4 top-1/2 -mt-2 size-4" aria-hidden="true">{{- 'icon-chevron-down.svg' | inline_asset_content -}}</span>
+          </div>
+        </div>
+      {%- endunless -%}
+
+      {%- if product.requires_selling_plan -%}
+        <a href="{{ details_url }}" class="button-primary inline-flex min-h-13 w-full items-center justify-center rounded-button px-8 text-sm font-medium uppercase tracking-[0.14em] no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current">{{ 'product.choose_options' | t }}</a>
+      {%- else -%}
+        <s-product-form class="block" data-product-form data-product-id="{{ product.id }}" data-error-message="{{ 'cart.update_error' | t | escape }}">
+          {%- form 'product', product, id: form_id, class: 'flex flex-col gap-3', novalidate: 'novalidate' -%}
+            <input type="hidden" name="id" value="{{ current_variant.id }}">
+            {% render 'pdp-add-button', variant: current_variant, form_id: form_id, error_id: error_id %}
+            <p id="{{ error_id }}" data-add-to-cart-error role="alert" hidden class="m-0 text-sm"></p>
+          {%- endform -%}
+        </s-product-form>
+      {%- endif -%}
+
+      <a href="{{ details_url }}" class="group/details inline-flex items-center gap-3 self-start text-xs font-medium uppercase tracking-[0.18em] text-on-surface no-underline hover:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent motion-safe:transition-opacity">
+        {{ 'product.view_full_details' | t }}
+        <span class="inline-flex rtl:-scale-x-100 motion-safe:transition-transform motion-safe:duration-300 group-hover/details:translate-x-1" aria-hidden="true">{%- render 'icon-line-arrow', length: 24 -%}</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.quick_view.name",
+  "tag": "div",
+  "enabled_on": { "templates": ["product"] },
+  "settings": [
+    { "type": "checkbox", "id": "show_vendor", "label": "t:sections.quick_view.show_vendor", "default": false },
+    { "type": "checkbox", "id": "show_description", "label": "t:sections.quick_view.show_description", "default": true }
+  ]
+}
+{% endschema %}

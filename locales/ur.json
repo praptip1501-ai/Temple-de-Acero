@@ -1,0 +1,544 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "general": {
+    "social": {
+      "instagram": "Instagram (نئی ونڈو میں کھلتا ہے)",
+      "tiktok": "TikTok (نئی ونڈو میں کھلتا ہے)",
+      "youtube": "YouTube (نئی ونڈو میں کھلتا ہے)",
+      "facebook": "Facebook (نئی ونڈو میں کھلتا ہے)",
+      "x": "X (نئی ونڈو میں کھلتا ہے)",
+      "pinterest": "Pinterest (نئی ونڈو میں کھلتا ہے)",
+      "strava": "Strava (نئی ونڈو میں کھلتا ہے)"
+    },
+    "skip_to_content": "مواد پر جائیں",
+    "play_video": "ویڈیو چلائیں",
+    "video_player": "ویڈیو پلیئر",
+    "captions": "کیپشنز",
+    "clear": "صاف کریں",
+    "back": "واپس",
+    "close": "بند کریں",
+    "dismiss": "بند کریں",
+    "drawer": "دروازہ",
+    "placeholder_image": "پلیس ہولڈر تصویر",
+    "account": "اکاؤنٹ",
+    "search": "تلاش",
+    "pagination": {
+      "label": "صفحہ بندی",
+      "previous_page": "پچھلا صفحہ",
+      "next_page": "اگلا صفحہ",
+      "page": "صفحہ {{ number }}",
+      "current_page": "صفحہ {{ number }}، موجودہ صفحہ"
+    },
+    "meta": {
+      "tagged": "ٹیگ کیا گیا \"{{ tags }}\"",
+      "page": "صفحہ {{ number }}"
+    }
+  },
+  "blog": {
+    "all_articles": "تمام مضامین",
+    "comment_success": "آپ کا تبصرہ شائع ہو گیا ہے۔",
+    "comment_success_moderated": "شکریہ۔ آپ کا تبصرہ منظوری کے بعد نظر آئے گا۔",
+    "moderated_note": "تبصرے شائع ہونے سے پہلے جانچے جاتے ہیں۔",
+    "more_stories": "مزید مضامین",
+    "next_article": "اگلا مضمون",
+    "previous_article": "پچھلا مضمون",
+    "tags_label": "موضوعات",
+    "articles_heading": "مضامین",
+    "article_metadata_html": "<time datetime=\"{{ datetime }}\">{{ date }}</time> · {{ author }}",
+    "article_metadata_no_author_html": "<time datetime=\"{{ datetime }}\">{{ date }}</time>",
+    "comment_form_body": "تبصرہ",
+    "comment_form_email": "ای میل",
+    "comment_form_name": "نام",
+    "comment_form_submit": "پوسٹ کریں",
+    "comment_form_title": "تبصرہ شامل کریں",
+    "comments_count": {
+      "one": "ایک تبصرہ",
+      "other": "{{ count }} تبصرے"
+    },
+    "no_articles": "ابھی تک کوئی مضمون موجود نہیں۔",
+    "articles_count": {
+      "one": "1 تحریر",
+      "other": "{{ count }} تحریریں"
+    },
+    "coming_soon": "جلد آ رہا ہے",
+    "empty_cta": "مصنوعات دیکھیں",
+    "empty_heading": "پہلی تحریریں جلد آ رہی ہیں۔",
+    "empty_text": "ٹیم کی جانب سے تربیتی نوٹس، فارمولا تفصیلات اور بحالی کے معمولات۔ ان کے آنے تک تمام مصنوعات دستیاب ہیں۔",
+    "empty_topic_nutrition": "غذائیت",
+    "empty_topic_nutrition_text": "ہر فارمولے میں کیا شامل ہے اور اسے کب لینا چاہیے۔",
+    "empty_topic_recovery": "بحالی",
+    "empty_topic_recovery_text": "نیند، لچک اور ورزش کے بعد کی بحالی۔",
+    "empty_topic_training": "تربیت",
+    "empty_topic_training_text": "سیشنز، بتدریج بہتری اور مشکل صبح کی رفتار کیسے برقرار رکھیں۔"
+  },
+  "cart": {
+    "select_item": "{{ title }} کو اس آرڈر میں شامل کریں",
+    "held_heading": "اس آرڈر میں نہیں",
+    "held_hint": "کسی آئٹم کو کارٹ میں واپس شامل کرنے کے لیے نشان لگائیں۔",
+    "pairs_well_with": "اس کے ساتھ اچھا لگتا ہے",
+    "free_shipping_remaining_html": "مفت شپنگ کے لیے مزید <strong>{{ amount }}</strong> درکار ہیں۔",
+    "free_shipping_unlocked": "آپ کا آرڈر مفت بھیجا جائے گا۔",
+    "items_heading": "آپ کی کارٹ میں اشیاء",
+    "summary_heading": "آرڈر کا خلاصہ",
+    "checkout": "چیک آؤٹ",
+    "title": "کارٹ",
+    "remove": "ہٹا دیں: {{ title }}",
+    "empty": "آپ کا کارٹ خالی ہے۔",
+    "empty_description": "لگتا ہے آپ نے ابھی تک کارٹ میں کوئی چیز شامل نہیں کی۔",
+    "icon_label": {
+      "one": "کارٹ (ایک آئٹم)",
+      "other": "کارٹ ({{ count }} آئٹمز)"
+    },
+    "item_count": {
+      "one": "کارٹ میں ایک آئٹم",
+      "other": "کارٹ میں {{ count }} آئٹمز"
+    },
+    "item_removed": "آئٹم کارٹ سے ہٹا دیا گیا",
+    "updated": "کارٹ اپ ڈیٹ ہو گیا",
+    "note_label": "آرڈر نوٹس",
+    "note_placeholder": "اپنے آرڈر کے لیے خصوصی ہدایات شامل کریں",
+    "taxes_and_shipping_at_checkout": "ٹیکس اور شپنگ چیک آؤٹ پر حساب کیے جائیں گے",
+    "discount_list": "لاگو شدہ ڈسکاؤنٹس",
+    "discount_savings": "(-{{ amount }})",
+    "discount_code": "ڈسکاؤنٹ کوڈ",
+    "discount_title": "ڈسکاؤنٹ: {{ title }}",
+    "update_error": "کارٹ اپ ڈیٹ نہیں ہو سکا۔ دوبارہ کوشش کریں۔",
+    "refresh_error": "کارٹ اپ ڈیٹ ہو گیا ہے لیکن ڈسپلے شاید تازہ نہ ہو۔ تازہ ترین کارٹ دیکھنے کے لیے صفحہ ریفریش کریں۔",
+    "continue_shopping": "خریداری جاری رکھیں",
+    "checkout_description": "محفوظ چیک آؤٹ کی طرف بڑھیں",
+    "discount_placeholder": "کوڈ درج کریں",
+    "discount_apply": "لاگو کریں",
+    "note_accordion_label": "خصوصی ہدایات",
+    "total_label": "تخمینی کل",
+    "drawer_count_unit": {
+      "one": "آئٹم",
+      "other": "آئٹمز"
+    }
+  },
+  "contact": {
+    "order_number": "آرڈر نمبر (اختیاری)",
+    "name": "نام",
+    "email": "ای میل",
+    "phone": "فون (اختیاری)",
+    "message": "پیغام",
+    "submit": "پیغام بھیجیں",
+    "success": "ہم سے رابطہ کرنے کا شکریہ۔ ہم جلد آپ سے رابطہ کریں گے۔",
+    "email_label": "ای میل",
+    "details_heading": "ہم سے رابطہ کریں",
+    "email_prompt": "ای میل کو ترجیح دیتے ہیں؟",
+    "intro": "کسی فارمولے، آرڈر یا یہ جاننے کے لیے کہ کب کیا لینا ہے، سوالات ہیں؟ ہمیں پیغام بھیجیں۔",
+    "location_label": "مقام",
+    "order_tip": "آرڈر کے بارے میں لکھ رہے ہیں؟ اپنا آرڈر نمبر شامل کریں تاکہ ہم اسے جلدی تلاش کر سکیں۔",
+    "topic_field": "موضوع",
+    "topic_legend": "یہ کس بارے میں ہے؟",
+    "topic_order": "ایک آرڈر",
+    "topic_other": "کوئی اور بات",
+    "topic_product": "ایک پروڈکٹ",
+    "topic_training": "تربیت"
+  },
+  "footer": {
+    "payment_methods": "ادائیگی کے طریقے جو ہم قبول کرتے ہیں",
+    "quick_links": "فوری لنکس",
+    "policies": "پالیسیز"
+  },
+  "gift_card": {
+    "code_label": "گفٹ کارڈ کوڈ",
+    "qr_label": "اس گفٹ کارڈ کا QR کوڈ",
+    "qr_instructions": "یہ کوڈ کاؤنٹر پر دکھائیں تاکہ اسے اسکین کر کے اسٹور میں آپ کا بیلنس استعمال ہو سکے۔",
+    "print": "گفٹ کارڈ پرنٹ کریں",
+    "message_from": "{{ name }} کی جانب سے",
+    "add_to_apple_wallet": "Apple Wallet میں شامل کریں",
+    "card": "گفٹ کارڈ",
+    "expired": "اس گفٹ کارڈ کی مدت ختم ہو چکی ہے",
+    "expires_on": "{{ expires_on }} کو ختم ہو جائے گا",
+    "use_at_checkout": "چیک آؤٹ پر اس گفٹ کارڈ کا استعمال کریں",
+    "a_gift_for_you": "آپ کے لیے ایک تحفہ",
+    "available": "{{ amount }} دستیاب",
+    "a_little_something": "آپ کے لیے ایک چھوٹی سی چیز",
+    "card_label": "{{ shop }} گفٹ کارڈ",
+    "copy_code": "کوڈ کاپی کریں",
+    "copied": "کوڈ کاپی ہو گیا",
+    "copy_error": "خودکار طور پر کاپی نہیں ہو سکا۔ کوڈ دستی طور پر کاپی کریں۔",
+    "disabled": "یہ گفٹ کارڈ اب درست نہیں ہے",
+    "start_shopping": "خریداری شروع کریں"
+  },
+  "product": {
+    "unavailable": "دستیاب نہیں",
+    "unit_price_label": "فی یونٹ قیمت",
+    "unit_price_separator": "فی",
+    "taxes_included": "ٹیکس شامل ہے۔",
+    "media_counter": "{{ total }} میں سے {{ current }}",
+    "media_gallery": "میڈیا گیلری",
+    "media_number": "میڈیا {{ number }}",
+    "view_in_space": "اپنی جگہ میں دیکھیں",
+    "zoom_close": "زوم بند کریں",
+    "zoom_title": "{{ title }} کی بڑی تصاویر",
+    "sticky_label": "فوری طور پر کارٹ میں شامل کریں",
+    "pickup_available": "{{ location }} پر پک اپ دستیاب ہے",
+    "pickup_unavailable": "{{ location }} پر فی الحال پک اپ دستیاب نہیں",
+    "pickup_check_other": "دوسرے اسٹورز میں دستیابی دیکھیں",
+    "pickup_title": "{{ title }} کے لیے پک اپ کی دستیابی",
+    "pickup_close": "بند کریں",
+    "pickup_available_short": "پک اپ دستیاب ہے",
+    "pickup_unavailable_short": "فی الحال پک اپ دستیاب نہیں",
+    "gift_toggle": "میں اسے تحفے کے طور پر بھیجنا چاہتا ہوں",
+    "gift_email": "وصول کنندہ کی ای میل",
+    "gift_name": "وصول کنندہ کا نام (اختیاری)",
+    "gift_message": "پیغام (اختیاری)",
+    "gift_message_limit": "زیادہ سے زیادہ 200 حروف",
+    "gift_send_on": "بھیجنے کی تاریخ (اختیاری)",
+    "gift_send_on_help": "فوراً بھیجنے کے لیے خالی چھوڑ دیں۔ 90 دن پہلے تک۔",
+    "gift_errors": "براہ کرم وصول کنندہ کی تفصیلات چیک کریں۔",
+    "read_policy": "مکمل {{ title }} پڑھیں",
+    "purchase_options": "خریداری کے اختیارات",
+    "one_time_purchase": "ایک بار کی خریداری",
+    "plan_saving": "{{ percent }}% بچائیں",
+    "plan_per_delivery": "فی ڈیلیوری {{ price }}",
+    "details": "پروڈکٹ کی تفصیلات",
+    "placeholder_title": "پروڈکٹ کا عنوان",
+    "quantity": "مقدار",
+    "quantity_decrease": "مقدار کم کریں: {{ title }}",
+    "quantity_increase": "مقدار بڑھائیں: {{ title }}",
+    "quantity_input": "{{ title }} کے لیے مقدار",
+    "quick_view": "فوری جائزہ",
+    "choose_options": "اختیارات منتخب کریں",
+    "view_full_details": "مکمل تفصیلات دیکھیں",
+    "quick_view_loading": "لوڈ ہو رہا ہے…",
+    "quick_view_error": "کچھ غلط ہو گیا۔ براہ کرم دوبارہ کوشش کریں۔",
+    "add_to_cart": "کارٹ میں شامل کریں",
+    "added_to_cart": "پروڈکٹ کارٹ میں شامل کر دی گئی",
+    "sold_out": "اسٹاک ختم",
+    "description": "تفصیل",
+    "view_image": "تصویر دیکھیں: {{ title }}",
+    "image_zoom": "پروڈکٹ کی بڑھی ہوئی تصویر",
+    "previous_media": "پچھلی تصویر",
+    "next_media": "اگلی تصویر",
+    "previous_video": "پچھلی ویڈیو",
+    "next_video": "اگلی ویڈیو"
+  },
+  "products": {
+    "sale": "سیل",
+    "sold_out": "فروخت ہو چکا",
+    "price": {
+      "price": "قیمت",
+      "price_range_html": "{{ min }} – {{ max }}",
+      "price_range_label": "قیمت کی حد",
+      "regular_price": "عام قیمت",
+      "sale_price": "سیل قیمت",
+      "savings": "بچت {{ amount }}"
+    },
+    "quantity": {
+      "decrease": "مقدار کم کریں",
+      "increase": "مقدار بڑھائیں",
+      "input_label": "مقدار"
+    }
+  },
+  "search": {
+    "result_article": "جریدہ",
+    "result_collection": "کلیکشن",
+    "result_page": "صفحہ",
+    "submit": "تلاش کریں",
+    "title": "تلاش",
+    "label": "تلاش",
+    "placeholder": "تلاش",
+    "products_heading": "پروڈکٹس",
+    "results_heading": "تلاش کے نتائج",
+    "view_all_results": "تمام نتائج دیکھیں",
+    "results_count_announcement": {
+      "one": "ایک نتیجہ دستیاب ہے",
+      "other": "{{ count }} نتائج دستیاب ہیں"
+    },
+    "no_results_announcement": "{{ terms }} کے لیے کوئی نتائج نہیں ملے",
+    "results_for": "{{ terms }} کے لیے {{ count }} نتائج ملے",
+    "no_results": "{{ terms }} کے لیے کوئی نتائج نہیں ملے",
+    "live_results_announcement": {
+      "one": "{{ terms }} کے لیے ایک نتیجہ ملا",
+      "other": "{{ terms }} کے لیے {{ count }} نتائج ملے"
+    },
+    "live_no_results_announcement": "{{ terms }} کے لیے کوئی نتائج نہیں ملے",
+    "browse_heading": "مقصد کے مطابق خریداری کریں",
+    "no_results_hint": "ہجے چیک کریں، کوئی وسیع لفظ آزمائیں، یا کسی مقصد سے شروع کریں۔",
+    "articles_heading": "Journal",
+    "pages_heading": "Pages",
+    "collections_heading": "Collections"
+  },
+  "sections": {
+    "chapter": {
+      "next": "اگلا باب: {{ label }}"
+    },
+    "ticker": {
+      "label": "نمایاں",
+      "pause": "ٹکر روکیں",
+      "play": "ٹکر چلائیں"
+    },
+    "collection_goals": {
+      "current": "ابھی دیکھ رہے ہیں",
+      "view_all": "تمام مصنوعات"
+    },
+    "goals": {
+      "products_count": {
+        "one": "{{ count }} پروڈکٹ",
+        "other": "{{ count }} پروڈکٹس"
+      }
+    },
+    "range": {
+      "previous": "پچھلی پروڈکٹس",
+      "next": "اگلی پروڈکٹس",
+      "track_label": "{{ title }}، اسکرول ہونے والی فہرست",
+      "placeholder_title": "آپ کی پروڈکٹ کا نام"
+    },
+    "spotlight": {
+      "options": "اختیارات",
+      "unavailable": "دستیاب نہیں",
+      "placeholder_text": "یہاں نمایاں کرنے کے لیے تھیم ایڈیٹر میں ایک پروڈکٹ منتخب کریں۔"
+    },
+    "label": {
+      "caption": "غذائی معلومات"
+    },
+    "stacks": {
+      "together": "ایک ساتھ",
+      "add_stack": "سیٹ شامل کریں",
+      "and": "اور"
+    },
+    "close": {
+      "email": "ای میل",
+      "subscribe": "سبسکرائب کریں",
+      "success": "آپ فہرست میں شامل ہیں۔ 05:30 پر ملیں گے۔",
+      "error": "براہ کرم ایک درست ای میل پتہ درج کریں۔"
+    },
+    "timing": {
+      "this_product": "یہ پروڈکٹ"
+    }
+  },
+  "newsletter": {
+    "label": "ای میل پتہ",
+    "submit": "سائن اپ کریں",
+    "success": "سائن اپ کرنے کا شکریہ۔",
+    "consent": "سائن اپ کر کے آپ مارکیٹنگ ای میلز وصول کرنے پر رضامند ہیں۔ کسی بھی وقت ان سبسکرائب کریں۔"
+  },
+  "404": {
+    "title": "404",
+    "title_accessible": "404 — صفحہ نہیں ملا",
+    "not_found": "صفحہ نہیں ملا۔",
+    "back_to_shopping": "کلیکشن دریافت کریں",
+    "suggestions_heading": "آگے بڑھنے کا ایک اور راستہ۔",
+    "recovery_body": "یہ صفحہ نہیں مل سکا۔ ابھی بھی بہت کچھ دریافت کرنا باقی ہے۔"
+  },
+  "accessibility": {
+    "results_updated": "نتائج اپ ڈیٹ ہو گئیں",
+    "variant_updated": "انتخاب اپ ڈیٹ ہو گیا",
+    "update_error": "ایک خرابی پیش آئی۔ دوبارہ کوشش کریں۔"
+  },
+  "collections": {
+    "all_collections": "تمام کلیکشنز",
+    "browse_heading": "کلیکشنز دیکھیں",
+    "products_heading": "پروڈکٹس",
+    "placeholder_title": "کلیکشن کا عنوان",
+    "no_collections": "کوئی کلیکشن نہیں ملی۔",
+    "no_products": "کوئی پروڈکٹ نہیں ملی۔",
+    "products_count": {
+      "one": "1 product",
+      "other": "{{ count }} products"
+    },
+    "filter": "Filter",
+    "filters": "Filters",
+    "active_filters": "Active filters",
+    "clear_all": "Clear all",
+    "remove_filter": "Remove {{ filter }}",
+    "show_results": "Show results",
+    "value_unavailable": "Unavailable",
+    "price_min": "Min price",
+    "price_max": "Max price",
+    "price_to": "to",
+    "sort_by": "Sort by",
+    "filtering": {
+      "show_more": "Show more"
+    },
+    "view_all": "سب دیکھیں",
+    "view_grid": "گرڈ",
+    "view_label": "لے آؤٹ منتخب کریں",
+    "view_large": "بڑا",
+    "view_list": "فہرست"
+  },
+  "header": {
+    "menu": "مینو",
+    "mobile_navigation": "موبائل نیویگیشن",
+    "navigation": "مین نیویگیشن",
+    "show_submenu": "{{ title }} کے لیے سب مینو دکھائیں",
+    "view_all": "تمام {{ title }} دیکھیں"
+  },
+  "page": {
+    "content_heading": "صفحے کا مواد"
+  },
+  "password": {
+    "title": "یہ دکان نجی ہے",
+    "enter": "داخل کریں",
+    "error": "پاس ورڈ غلط ہے۔ دوبارہ کوشش کریں۔",
+    "field_label": "پاس ورڈ",
+    "placeholder": "پاس ورڈ درج کریں",
+    "eyebrow": "جلد آ رہا ہے",
+    "launch_description": "آنے والی چیزوں کی ابتدائی جھلک دیکھیں۔",
+    "enter_with_password": "پاس ورڈ کے ساتھ داخل ہوں",
+    "enter_store": "اسٹور میں داخل ہوں",
+    "show": "دکھائیں",
+    "hide": "چھپائیں",
+    "get_updates": "افتتاح کی اپڈیٹس حاصل کریں",
+    "updates_description": "ہمارے کھلنے پر سب سے پہلے جانیں۔",
+    "updates_submit": "مجھے مطلع کریں",
+    "updates_success": "سبسکرائب کرنے کا شکریہ۔"
+  },
+  "filters": {
+    "active_count": {
+      "one": "1 active filter",
+      "other": "{{ count }} active filters"
+    }
+  },
+  "forms": {
+    "required": "لازمی",
+    "form_errors_title": "براہ کرم درج ذیل غلطیوں کو درست کریں:",
+    "char_count": "{{ count }} / {{ limit }} حروف",
+    "char_limit_reached": "{{ limit }} / {{ limit }} حروف۔ یہ ایک پیغام کی حد ہے۔"
+  },
+  "localization": {
+    "form_label": "ریجن اور زبان",
+    "language": "زبان",
+    "country_region_currency": "ملک/ریجن اور کرنسی",
+    "update_language": "اپ ڈیٹ کریں"
+  },
+  "home": {
+    "hero": {
+      "title": "ہماری نئی کلیکشن دریافت کریں",
+      "subtitle": "اعلیٰ معیار کی منتخب پروڈکٹس کا مجموعہ دیکھیں"
+    }
+  },
+  "shopify_library": {
+    "accessibility": {
+      "loading_results": "لوڈ ہو رہا ہے…",
+      "update_error": "ایک خرابی پیش آئی۔ دوبارہ کوشش کریں۔"
+    },
+    "general": {
+      "close": "بند کریں"
+    },
+    "product": {
+      "add_to_cart": "کارٹ میں شامل کریں"
+    },
+    "quick_view": {
+      "view": "فوری جائزہ"
+    },
+    "quick_add": {
+      "add": "فوری شامل کریں"
+    }
+  },
+  "customer": {
+    "account_fallback": "Account",
+    "log_out": "Log out",
+    "login_page": {
+      "cancel": "Cancel",
+      "create_account": "Create account",
+      "email": "Email",
+      "forgot_password": "Forgot your password?",
+      "guest_continue": "Continue",
+      "guest_title": "Continue as a guest",
+      "password": "Password",
+      "sign_in": "Sign in",
+      "submit": "Submit",
+      "title": "Login"
+    },
+    "recover_password": {
+      "title": "Reset your password",
+      "subtext": "We will send you an email to reset your password",
+      "success": "We've sent you an email with a link to update your password."
+    },
+    "register": {
+      "title": "Create account",
+      "first_name": "First name",
+      "last_name": "Last name",
+      "email": "Email",
+      "password": "Password",
+      "submit": "Create"
+    },
+    "account": {
+      "title": "Account",
+      "details": "Account details",
+      "view_addresses": "View addresses",
+      "return": "Return to Account details"
+    },
+    "orders": {
+      "title": "Order history",
+      "order_number": "Order",
+      "order_number_link": "Order number {{ number }}",
+      "date": "Date",
+      "payment_status": "Payment status",
+      "fulfillment_status": "Fulfillment status",
+      "total": "Total",
+      "none": "You haven't placed any orders yet."
+    },
+    "order": {
+      "title": "Order {{ name }}",
+      "date_html": "Placed on {{ date }}",
+      "cancelled_html": "Order Cancelled on {{ date }}",
+      "cancelled_reason": "Reason: {{ reason }}",
+      "billing_address": "Billing Address",
+      "payment_status": "Payment Status",
+      "shipping_address": "Shipping Address",
+      "fulfillment_status": "Fulfillment Status",
+      "discount": "Discount",
+      "shipping": "Shipping",
+      "tax": "Tax",
+      "product": "Product",
+      "sku": "SKU",
+      "price": "Price",
+      "quantity": "Quantity",
+      "total": "Total",
+      "fulfilled_at_html": "Fulfilled {{ date }}",
+      "track_shipment": "Track shipment",
+      "subtotal": "Subtotal"
+    },
+    "addresses": {
+      "title": "Addresses",
+      "default": "Default",
+      "add_new": "Add a new address",
+      "edit_address": "Edit address",
+      "first_name": "First name",
+      "last_name": "Last name",
+      "company": "Company",
+      "address1": "Address 1",
+      "address2": "Address 2",
+      "city": "City",
+      "country": "Country/region",
+      "province": "Province",
+      "zip": "Postal/ZIP code",
+      "phone": "Phone",
+      "set_default": "Set as default address",
+      "add": "Add address",
+      "update": "Update address",
+      "cancel": "Cancel",
+      "edit": "Edit",
+      "delete": "Delete",
+      "delete_confirm": "Are you sure you wish to delete this address?"
+    },
+    "activate_account": {
+      "title": "Activate account",
+      "subtext": "Create your password to activate your account.",
+      "password": "Password",
+      "password_confirm": "Confirm password",
+      "submit": "Activate account",
+      "cancel": "Decline invitation"
+    },
+    "reset_password": {
+      "title": "Reset account password",
+      "subtext": "Enter a new password",
+      "password": "Password",
+      "password_confirm": "Confirm password",
+      "submit": "Reset password"
+    }
+  }
+}

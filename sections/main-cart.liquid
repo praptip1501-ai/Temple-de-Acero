@@ -1,0 +1,154 @@
+{%- comment -%}
+  Cart page. Lines on the left; a ruled order summary on the right that holds on scroll: free-shipping progress
+  (only with a real threshold set in Theme settings), applied discounts, the estimated total, checkout and accelerated
+  checkout buttons, the tax and shipping note, a discount code field and an optional order note.
+  Quantity, remove, discount and note changes refresh in place through the shared s-cart element and named partials.
+{%- endcomment -%}
+{%- assign scheme = section.settings.color_scheme.id | default: 'scheme-3' -%}
+
+{{ 'section-main-cart.css' | asset_url | stylesheet_tag }}
+
+<section class="cart-page chapter color-{{ scheme }}" aria-labelledby="cart-title-{{ section.id }}">
+  <div class="max-w-page mx-auto px-margin pt-16 md:pt-24 pb-20 md:pb-28">
+    <s-cart class="block" id="cart" data-partials="cart-items,cart-count,cart-drawer,cart-drawer-count,cart-drawer-footer">
+      {%- partial 'cart-items' -%}
+        {%- comment -%} standard_event_data encodes "<", so line properties cannot close this script early. {%- endcomment -%}
+        <script type="application/json" data-view-event-payload>{{ cart | standard_event_data: 'view', context: 'page' }}</script>
+
+        <header class="flex flex-wrap items-end justify-between gap-6 pb-8 md:pb-10 border-b-[3px] border-current">
+          <div class="flex flex-col gap-4">
+            <p class="m-0 flex items-center gap-3 text-xs uppercase tracking-[0.2em]">
+              <span class="block w-8 h-px bg-current" aria-hidden="true"></span>
+              {{ 'cart.item_count' | t: count: cart.item_count }}
+            </p>
+            <h1 id="cart-title-{{ section.id }}" class="m-0 font-heading text-6xl md:text-8xl leading-[0.9] tracking-tight">{{ 'cart.title' | t }}</h1>
+          </div>
+          {%- if cart.item_count > 0 -%}
+            <a href="{{ routes.all_products_collection_url }}" class="cart-link inline-flex items-center gap-3 text-sm font-medium uppercase tracking-[0.16em] text-current no-underline border-b border-current pb-1">
+              {{ 'cart.continue_shopping' | t }}
+              <span class="inline-flex rtl:-scale-x-100" aria-hidden="true">{%- render 'icon-line-arrow', length: 28 -%}</span>
+            </a>
+          {%- endif -%}
+        </header>
+
+        {%- if cart.item_count > 0 -%}
+          {%- form 'cart', cart -%}
+            <div class="flex flex-col lg:grid lg:grid-cols-[1fr_400px] lg:gap-16 lg:items-start">
+              <div class="divide-y divide-[var(--scheme-border)]">
+                <h2 class="sr-only">{{ 'cart.items_heading' | t }}</h2>
+                {%- for item in cart.items -%}
+                  {%- liquid
+                    if forloop.index <= 3
+                      assign line_loading = 'eager'
+                    else
+                      assign line_loading = 'lazy'
+                    endif
+                    assign remove_label = 'cart.remove' | t: title: item.product.title
+                  -%}
+                  {%- capture line_media -%}
+                    {%- if item.image -%}
+                      {{ item.image | image_url: width: 240 | image_tag: widths: '84,120,168,240', sizes: '(min-width: 640px) 84px, 68px', loading: line_loading, alt: item.product.title, class: 'size-full object-cover aspect-3/4' }}
+                    {%- endif -%}
+                  {%- endcapture -%}
+                  {%- capture line_unit_price -%}
+                    <p class="m-0 mt-1 text-sm font-medium tabular-nums">
+                      <bdi>{{ item.original_price | money }}</bdi>
+                      {%- if item.variant.compare_at_price > item.original_price -%}
+                        <span class="sr-only">{{ 'products.price.regular_price' | t }}</span>
+                        <s class="ms-2 text-xs font-normal text-[var(--scheme-muted)]"><bdi>{{ item.variant.compare_at_price | money }}</bdi></s>
+                      {%- endif -%}
+                    </p>
+                    {% render 'unit-price', variant: item.variant, class: 'block mt-0.5 text-xs font-normal text-[var(--scheme-muted)]' %}
+                  {%- endcapture -%}
+                  {%- capture line_remove_button -%}
+                    <button type="button" commandfor="cart" command="--remove" class="cart-icon-button inline-flex items-center justify-center size-11 bg-transparent border-0 text-current cursor-pointer" aria-label="{{ remove_label | escape }}" data-variant-id="{{ item.variant_id }}" data-line-key="{{ item.key | escape }}">
+                      <span class="inline-flex size-5" aria-hidden="true">{{- 'icon-trash.svg' | inline_asset_content -}}</span>
+                    </button>
+                  {%- endcapture -%}
+                  {% render 'cart-line-item', item: item, cart_id: 'cart', compact: false, media: line_media, unit_price: line_unit_price, remove_button: line_remove_button %}
+                {%- endfor -%}
+              </div>
+
+              <aside class="mt-12 lg:mt-0 lg:sticky lg:top-8 [view-transition-name:cart-total]" aria-labelledby="cart-summary-{{ section.id }}">
+                <div class="cart-summary border-t-[3px] border-current pt-6 flex flex-col gap-5">
+                  <h2 id="cart-summary-{{ section.id }}" class="m-0 text-xs uppercase tracking-[0.2em]">{{ 'cart.summary_heading' | t }}</h2>
+
+                  {% render 'free-shipping-progress', cart: cart %}
+
+                  {% render 'cart-discount-list', cart: cart %}
+
+                  <div class="flex items-baseline justify-between gap-4 py-4 border-y border-[var(--scheme-border)]">
+                    <span class="text-base font-medium">{{ 'cart.total_label' | t }}</span>
+                    <span class="font-heading text-3xl tabular-nums" data-cart-total><bdi>{{ cart.total_price | money_with_currency }}</bdi></span>
+                  </div>
+
+                  <span id="checkout-description-{{ section.id }}" class="sr-only">{{ 'cart.checkout_description' | t }}</span>
+                  <button type="submit" name="checkout" class="cart-checkout button-sweep [--sweep-color:var(--color-interactive)] [--sweep-text:var(--color-interactive-text)] w-full h-14 bg-[var(--scheme-fg)] text-[var(--scheme-bg)] border-0 text-sm font-semibold uppercase tracking-[0.16em] cursor-pointer" aria-describedby="checkout-description-{{ section.id }}">
+                    {{- 'cart.checkout' | t -}}
+                  </button>
+
+                  {%- if additional_checkout_buttons and section.settings.show_accelerated -%}
+                    <div class="additional-checkout-buttons [--shopify-accelerated-checkout-button-block-size:48px] [--shopify-accelerated-checkout-button-border-radius:0px] [--shopify-accelerated-checkout-button-box-shadow:none]">
+                      {{ content_for_additional_checkout_buttons }}
+                    </div>
+                  {%- endif -%}
+
+                  <p class="m-0 text-xs text-[var(--scheme-muted)] text-pretty">{{ 'cart.taxes_and_shipping_at_checkout' | t }}</p>
+
+                  {% render 'cart-discount-code', cart_id: 'cart', input_id: 'cart-discount-input', class: 'pt-2' %}
+
+                  {%- if section.settings.show_note -%}
+                    <details data-accordion class="cart-note group border-t border-[var(--scheme-border)]">
+                      <summary class="flex items-center justify-between py-4 cursor-pointer text-sm font-medium list-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current [&::-webkit-details-marker]:hidden">
+                        {{ 'cart.note_accordion_label' | t }}
+                        <span class="inline-flex size-4 shrink-0 ms-4 motion-safe:transition-transform motion-safe:duration-200 group-open:rotate-180" aria-hidden="true">{{- 'icon-chevron-down.svg' | inline_asset_content -}}</span>
+                      </summary>
+                      <div class="pb-4">
+                        <label for="cart-note-{{ section.id }}" class="sr-only">{{ 'cart.note_label' | t }}</label>
+                        <textarea name="note" id="cart-note-{{ section.id }}" rows="3" class="w-full" placeholder="{{ 'cart.note_placeholder' | t }}">{{ cart.note | escape }}</textarea>
+                      </div>
+                    </details>
+                  {%- endif -%}
+                </div>
+              </aside>
+            </div>
+          {%- endform -%}
+        {%- else -%}
+          <div class="py-16 md:py-24 flex flex-col items-start gap-6">
+            <p class="m-0 font-heading text-4xl md:text-5xl tracking-tight text-balance">{{ 'cart.empty' | t }}</p>
+            <p class="m-0 max-w-prose text-base text-[var(--scheme-muted)] text-pretty">{{ 'cart.empty_description' | t }}</p>
+            <a href="{{ routes.all_products_collection_url }}" class="cart-checkout button-sweep [--sweep-color:var(--color-interactive)] [--sweep-text:var(--color-interactive-text)] inline-flex items-center justify-center h-14 px-8 bg-[var(--scheme-fg)] text-[var(--scheme-bg)] no-underline text-sm font-semibold uppercase tracking-[0.16em]">{{ 'cart.continue_shopping' | t }}</a>
+          </div>
+        {%- endif -%}
+      {%- endpartial -%}
+    </s-cart>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.main_cart.name",
+  "tag": "div",
+  "class": "section-main-cart",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.chapter.color_scheme",
+      "default": "scheme-3"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_accelerated",
+      "label": "t:sections.main_cart.show_accelerated",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_note",
+      "label": "t:sections.main_cart.show_note",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

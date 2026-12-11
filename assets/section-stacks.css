@@ -1,0 +1,38 @@
+/* Product stacks: each row reads as an equation, A + B + C = together. The "+" sits in the gutter between cards, centered on the image. */
+.stacks__plus {
+  position: absolute;
+  inset-block-start: calc((100% - 3rem) * 0.5);
+  inset-inline-start: 0;
+  z-index: 1;
+  translate: -50% -50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  background: var(--scheme-bg);
+  color: var(--scheme-accent);
+  font-weight: 800;
+  font-size: 1rem;
+  line-height: 1;
+}
+
+[dir='rtl'] .stacks__plus { translate: 50% -50%; }
+
+@media (min-width: 768px) {
+  .stacks__plus {
+    width: 2.25rem;
+    height: 2.25rem;
+    font-size: 1.25rem;
+    inset-inline-start: -0.5rem;
+  }
+}
+
+/* Small cards: keep titles to two lines in the equation. */
+.stacks__item .product-card-editorial h3 {
+  font-size: 0.8125rem;
+}
+
+@media (min-width: 768px) {
+  .stacks__item .product-card-editorial h3 { font-size: 0.9375rem; }
+}

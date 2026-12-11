@@ -1,0 +1,143 @@
+{% doc %}
+  Emits the inline style block that wires merchant theme settings to CSS custom
+  properties. Render this from every layout head after the compiled stylesheet so
+  @font-face declarations and :root overrides apply on every page.
+
+  @example
+  {% render 'theme-styles' %}
+{% enddoc %}
+
+{%- liquid
+  # Emit @font-face declarations, deduplicating when body and heading
+  # share the same font.
+  assign body_face_id = settings.type_primary_font.family | append: '-' | append: settings.type_primary_font.weight | append: '-' | append: settings.type_primary_font.style
+  assign heading_face_id = settings.type_heading_font.family | append: '-' | append: settings.type_heading_font.weight | append: '-' | append: settings.type_heading_font.style
+
+  assign default_scheme = settings.color_schemes['scheme-1'] | default: settings.color_schemes.first
+
+  assign interactive_text = default_scheme.settings.button_label | default: '#ffffff'
+  if interactive_text == blank and default_scheme.settings.button
+    assign interactive_brightness = default_scheme.settings.button | color_brightness
+    if interactive_brightness > 128
+      assign interactive_text = '#000000'
+    endif
+  endif
+
+  assign radius_buttons = '0.5rem'
+  case settings.border_radius_buttons
+    when 'sharp'
+      assign radius_buttons = '0'
+    when 'pill'
+      assign radius_buttons = '9999px'
+  endcase
+
+  assign radius_cards = '0'
+  case settings.border_radius_cards
+    when 'rounded'
+      assign radius_cards = '0.5rem'
+    when 'pill'
+      assign radius_cards = '1.25rem'
+  endcase
+
+  assign radius_forms = '0'
+  case settings.border_radius_forms
+    when 'rounded'
+      assign radius_forms = '0.5rem'
+    when 'pill'
+      assign radius_forms = '9999px'
+  endcase
+-%}
+{%- comment -%} font-display swap prevents FOIT on text-LCP templates. {%- endcomment -%}
+<style>
+  {{ settings.type_primary_font | font_face: font_display: 'swap' }}
+  {%- unless heading_face_id == body_face_id -%}
+    {{ settings.type_heading_font | font_face: font_display: 'swap' }}
+  {%- endunless -%}
+  :root {
+    --font-body: {{ settings.type_primary_font.family }}, {{ settings.type_primary_font.fallback_families }};
+    --font-heading: {{ settings.type_heading_font.family }}, {{ settings.type_heading_font.fallback_families }};
+    --font-heading-weight: {{ settings.type_heading_font.weight }};
+    --radius-button: {{ radius_buttons }};
+    --radius-card: {{ radius_cards }};
+    --radius-input: {{ radius_forms }};
+    {%- if default_scheme.settings.background %}
+    --color-surface: {{ default_scheme.settings.background }};
+    {%- endif %}
+    {%- if default_scheme.settings.text %}
+    --color-on-surface: {{ default_scheme.settings.text }};
+    {%- endif %}
+    {%- if default_scheme.settings.secondary_background %}
+    --color-surface-secondary: {{ default_scheme.settings.secondary_background }};
+    {%- endif %}
+    {%- if default_scheme.settings.accent %}
+    --color-accent: {{ default_scheme.settings.accent }};
+    {%- endif %}
+    {%- if default_scheme.settings.button %}
+    --color-interactive: {{ default_scheme.settings.button }};
+    --color-interactive-text: {{ interactive_text }};
+    --color-button-primary: var(--color-interactive);
+    --color-button-primary-text: var(--color-interactive-text);
+    --color-button-outline-border: var(--color-interactive);
+    --color-button-outline-text: var(--color-interactive);
+    {%- endif %}
+  }
+  {%- for scheme in settings.color_schemes %}
+  .color-{{ scheme.id }} {
+    --scheme-bg: {{ scheme.settings.background }};
+    --scheme-fg: {{ scheme.settings.text }};
+    --scheme-muted: {{ scheme.settings.text | color_mix: scheme.settings.background, 72 }};
+    --scheme-border: {{ scheme.settings.text | color_mix: scheme.settings.background, 25 }};
+    --scheme-accent: {{ scheme.settings.accent }};
+    --color-surface: {{ scheme.settings.background }};
+    --color-on-surface: {{ scheme.settings.text }};
+    --color-surface-secondary: {{ scheme.settings.secondary_background }};
+    --color-on-surface-secondary: var(--scheme-muted);
+    --color-border: var(--scheme-border);
+    --color-accent: {{ scheme.settings.accent }};
+    --color-interactive: {{ scheme.settings.button }};
+    --color-interactive-text: {{ scheme.settings.button_label }};
+    --color-button-primary: var(--color-interactive);
+    --color-button-primary-text: var(--color-interactive-text);
+    --color-button-outline-border: var(--color-interactive);
+    --color-button-outline-text: var(--color-interactive);
+    background-color: var(--scheme-bg);
+    {%- if scheme.settings.background_gradient != blank %}
+    background-image: {{ scheme.settings.background_gradient }};
+    {%- endif %}
+    color: var(--scheme-fg);
+  }
+  .shopify-section:has(> .color-{{ scheme.id }}:not(.ticker)) + .shopify-section > .chapter:not(.color-{{ scheme.id }}, .ticker) {
+    --seam-from: {{ scheme.settings.background }};
+  }
+  .shopify-section:has(> .color-{{ scheme.id }}:not(.ticker)) + .shopify-section > .color-{{ scheme.id }} .chapter-pad {
+    padding-block-start: 1.5rem;
+  }
+  .shopify-section:has(> .color-{{ scheme.id }}:not(.ticker)):has(+ .shopify-section > .color-{{ scheme.id }}:not(.ticker)) > .color-{{ scheme.id }} .chapter-pad {
+    padding-block-end: 2.5rem;
+  }
+  @media (min-width: 768px) {
+    .shopify-section:has(> .color-{{ scheme.id }}:not(.ticker)) + .shopify-section > .color-{{ scheme.id }} .chapter-pad {
+      padding-block-start: 2rem;
+    }
+    .shopify-section:has(> .color-{{ scheme.id }}:not(.ticker)):has(+ .shopify-section > .color-{{ scheme.id }}:not(.ticker)) > .color-{{ scheme.id }} .chapter-pad {
+      padding-block-end: 3.5rem;
+    }
+  }
+  {%- endfor %}
+  /* Keep sticky headers/sidebars clear of the returning sticky header (min-h-16 = 4rem). */
+  :root {
+    --sticky-header-clearance: 5.5rem;
+  }
+  .spotlight__sheet,
+  .nutrition-label header,
+  .formula header,
+  .faq header {
+    top: var(--sticky-header-clearance, 5.5rem);
+  }
+  .product-card-editorial:has(a:focus-visible),
+  .article-card:has(a:focus-visible),
+  .cviews__item:has(a:focus-visible) {
+    outline: 2px solid var(--scheme-fg, currentColor);
+    outline-offset: 4px;
+  }
+</style>

@@ -1,0 +1,45 @@
+/* Parallax image: the media is taller than the section and drifts with a scroll-driven animation. Still by default; motion only when allowed. */
+.recover__media {
+  inset-block: 0;
+}
+
+.recover__scrim {
+  background:
+    linear-gradient(to bottom, var(--scheme-bg) 0%, transparent 8%, transparent 55%, var(--scheme-bg) 100%),
+    rgb(0 0 0 / var(--recover-overlay, 0.35));
+}
+
+/* The horizon line draws in from the start edge as the heading reaches view. */
+.recover__horizon {
+  transform-origin: left center;
+}
+
+[dir='rtl'] .recover__horizon { transform-origin: right center; }
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    html[data-motion='on'] .recover__media {
+      inset-block: -12% -12%;
+      animation: recover-drift linear both;
+      animation-timeline: view();
+      animation-range: cover;
+      will-change: transform;
+    }
+
+    html[data-motion='on'] .recover__horizon {
+      animation: recover-horizon linear both;
+      animation-timeline: view();
+      animation-range: entry 40% cover 45%;
+    }
+  }
+}
+
+@keyframes recover-drift {
+  from { transform: translateY(-8%); }
+  to { transform: translateY(8%); }
+}
+
+@keyframes recover-horizon {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}

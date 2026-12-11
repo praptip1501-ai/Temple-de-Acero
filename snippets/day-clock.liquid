@@ -1,0 +1,13 @@
+{% doc %}
+  The homepage's running clock. It shows the time of the chapter in view and how far through the day the visitor is, so separate sections read as one script.
+  Decorative: every chapter already prints its own timestamp, so the clock is hidden from assistive tech. Desktop only; it never covers mobile content.
+
+  @example
+  {% if template.name == 'index' %}{% render 'day-clock' %}{% endif %}
+{% enddoc %}
+{{ 'day-clock.css' | asset_url | stylesheet_tag }}
+<script type="module" src="{{ 'day-clock.js' | asset_url }}"></script>
+<day-clock class="day-clock" aria-hidden="true" hidden>
+  <span class="day-clock__time tabular-nums" data-day-clock-time></span>
+  <span class="day-clock__track"><span class="day-clock__fill" data-day-clock-fill></span></span>
+</day-clock>

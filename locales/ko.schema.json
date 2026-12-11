@@ -1,0 +1,739 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "settings": {
+    "motion": "모션",
+    "motion_enabled": "애니메이션 사용",
+    "motion_enabled_info": "끄면 티커와 등장 효과를 포함한 모든 움직임이 멈춥니다. 기기에서 동작 줄이기를 설정한 방문자에게는 애니메이션이 표시되지 않습니다.",
+    "cart": "카트",
+    "free_shipping_threshold": "무료 배송 기준 금액",
+    "free_shipping_threshold_info": "스토어 통화 기준입니다. 카트에 진행률 표시줄을 표시합니다. 실제로 제공하는 무료 배송 금액에 맞게 설정하거나 0으로 두어 숨기세요.",
+    "cart_upsell": "함께 잘 어울리는 상품",
+    "cart_upsell_enabled": "장바구니 서랍에 추천 표시",
+    "cart_upsell_heading": "제목",
+    "cart_upsell_heading_info": "비워 두면 '함께 잘 어울리는 상품'을 사용합니다.",
+    "cart_upsell_collection": "추천 상품",
+    "cart_upsell_collection_info": "이 컬렉션의 상품이 장바구니 서랍에 추천됩니다. 이미 장바구니에 있는 상품은 제외됩니다.",
+    "cart_upsell_limit": "표시할 상품 수",
+    "social_media": "소셜 미디어",
+    "social_accounts": "계정",
+    "social_instagram": "Instagram",
+    "social_tiktok": "TikTok",
+    "social_youtube": "YouTube",
+    "social_facebook": "Facebook",
+    "social_x": "X (Twitter)",
+    "social_pinterest": "Pinterest",
+    "social_strava": "Strava",
+    "border_radius": "테두리 반경",
+    "colors": "색상",
+    "fonts": "글꼴",
+    "secondary_background": "보조 배경",
+    "accent": "강조 색상",
+    "button_label": "버튼 레이블",
+    "background_gradient": "배경 그라데이션"
+  },
+  "sections": {
+    "groups": {
+      "header": "헤더",
+      "footer": "푸터"
+    },
+    "header": {
+      "name": "헤더"
+    },
+    "footer": {
+      "name": "푸터",
+      "brand": "브랜드",
+      "heading": "제목",
+      "logo": "로고",
+      "logo_height": "로고 높이",
+      "logo_info": "다른 로고를 선택하지 않으면 브랜드 설정의 로고가 사용됩니다.",
+      "menu": "메뉴",
+      "menu_heading_info": "메뉴 이름을 사용하려면 비워 두세요.",
+      "newsletter": "뉴스레터 가입",
+      "show_localization": "국가 및 언어 선택기 표시",
+      "show_localization_info": "두 개 이상의 국가나 언어로 판매할 때 선택기가 표시됩니다.",
+      "show_payment_icons": "결제 아이콘 표시",
+      "show_policies": "정책 링크 표시",
+      "show_social": "소셜 링크 표시",
+      "show_social_info": "테마 설정 > 소셜 미디어에서 계정을 추가하세요.",
+      "show_wordmark": "스토어 이름을 워드마크로 표시",
+      "text": "텍스트",
+      "text_block": "텍스트",
+      "hide_newsletter_on_home": "홈페이지에서 뉴스레터 가입 숨기기",
+      "hide_newsletter_on_home_info": "홈페이지가 이미 자체 가입 챕터로 끝나는 경우에 사용하면 고객에게 양식이 하나만 표시됩니다.",
+      "wordmark_text": "워드마크 텍스트",
+      "wordmark_text_info": "저작권 표시 줄에도 사용됩니다. 스토어 이름을 사용하려면 비워 두세요.",
+      "enable_follow_on_shop": "Enable Follow on Shop"
+    },
+    "custom_liquid": {
+      "name": "사용자 지정 Liquid",
+      "liquid": "Liquid 코드",
+      "liquid_info": "앱 스니펫이나 기타 Liquid 코드를 추가하여 고급 사용자 지정을 만드세요.",
+      "padding": "세로 여백",
+      "width": "너비",
+      "width_page": "페이지 너비",
+      "width_full": "전체 너비"
+    },
+    "chapter": {
+      "timestamp": "타임스탬프",
+      "timestamp_info": "선택 사항인 시각입니다(예: 05:30).",
+      "next_label": "다음 챕터 링크",
+      "next_label_info": "아래 섹션으로 연결됩니다. 숨기려면 비워 두세요.",
+      "color_scheme": "색상 구성",
+      "scheme_obsidian": "옵시디언",
+      "scheme_olive": "딥 올리브",
+      "scheme_chalk": "초크",
+      "scheme_citron": "시트론"
+    },
+    "hero": {
+      "name": "히어로",
+      "image": "이미지",
+      "mobile_image": "모바일 이미지",
+      "mobile_image_info": "선택 사항입니다. 너비가 750px 미만인 화면에 표시됩니다.",
+      "height": "높이",
+      "height_medium": "중간",
+      "height_large": "크게",
+      "height_full": "전체 화면",
+      "overlay": "오버레이 불투명도",
+      "content_position": "콘텐츠 위치",
+      "position_bottom_start": "하단 시작",
+      "position_center_start": "중간 시작",
+      "position_bottom_center": "하단 가운데",
+      "heading": "제목",
+      "heading_size": "제목 크기",
+      "size_large": "크게",
+      "size_extra_large": "아주 크게",
+      "text": "텍스트",
+      "button": "버튼",
+      "button_label": "레이블",
+      "button_link": "링크",
+      "button_style": "스타일",
+      "style_primary": "기본",
+      "style_secondary": "보조",
+      "button_label_1": "First button label",
+      "button_link_1": "First button link",
+      "button_label_2": "Second button label",
+      "button_link_2": "Second button link"
+    },
+    "ticker": {
+      "name": "티커",
+      "item": "항목",
+      "text": "텍스트",
+      "link": "링크",
+      "speed": "반복 시간",
+      "speed_info": "한 바퀴를 도는 데 걸리는 초입니다. 값이 클수록 느려집니다.",
+      "separator": "구분 기호",
+      "show_pause": "일시 중지 버튼 표시",
+      "show_pause_info": "켜 두세요. 5초 이상 움직이는 요소에는 접근성 가이드라인을 충족하기 위해 일시 중지 컨트롤이 필요합니다.",
+      "scheme_horizon": "수평선"
+    },
+    "prime": {
+      "name": "고정 이미지 스토리",
+      "image": "이미지",
+      "image_position": "이미지 위치",
+      "position_start": "시작",
+      "position_end": "끝",
+      "heading": "제목",
+      "intro": "소개",
+      "step": "단계",
+      "step_label": "레이블",
+      "step_heading": "제목",
+      "step_text": "텍스트",
+      "button": "버튼",
+      "button_label": "레이블",
+      "button_link": "링크",
+      "step_image": "마우스 오버 시 이미지",
+      "step_image_info": "데스크톱에서 이 단계에 마우스를 올리면 섹션 이미지를 대체합니다."
+    },
+    "quick_view": {
+      "name": "빠른 보기",
+      "show_vendor": "공급업체 표시",
+      "show_description": "짧은 설명 표시"
+    },
+    "collection_goals": {
+      "name": "목표 내비게이터",
+      "eyebrow": "라벨",
+      "show_count": "상품 수 표시",
+      "show_all": "전체 상품 링크 표시",
+      "goal": "목표",
+      "collection": "컬렉션",
+      "collection_info": "타일은 이곳으로 연결되며, 이미지를 선택하지 않으면 컬렉션 이미지를 사용하고, 고객이 둘러보는 동안 강조 표시됩니다.",
+      "image": "이미지",
+      "title": "제목",
+      "title_info": "비워 두면 컬렉션 제목을 사용합니다.",
+      "timestamp": "시간대",
+      "timestamp_info": "선택 사항, 예: 06:00."
+    },
+    "goals": {
+      "name": "목표별 쇼핑",
+      "heading": "제목",
+      "intro": "소개",
+      "goal": "목표",
+      "collection": "컬렉션",
+      "collection_info": "타일이 여기로 연결되며 아래에서 이미지를 선택하지 않으면 컬렉션 이미지를 사용합니다.",
+      "image": "이미지",
+      "title": "제목",
+      "title_info": "컬렉션 제목을 사용하려면 비워 두세요.",
+      "text": "짧은 설명",
+      "show_count": "제품 수 표시"
+    },
+    "range": {
+      "name": "제품 슬라이더",
+      "heading": "제목",
+      "intro": "소개",
+      "collection": "컬렉션",
+      "collection_info": "이 컬렉션을 자체 순서대로 표시합니다. 제품 스포트라이트 섹션과 같은 제품을 소개하지 마세요.",
+      "products_to_show": "표시할 제품 수",
+      "show_vendor": "공급업체 표시",
+      "view_all": "모두 보기 링크 레이블"
+    },
+    "spotlight": {
+      "name": "제품 스포트라이트",
+      "product": "제품",
+      "image_position": "이미지 위치",
+      "show_detail": "두 번째 이미지를 세부 인셋으로 표시",
+      "heading": "머리 제목",
+      "title": "제품 제목",
+      "price": "가격",
+      "variant_picker": "옵션 선택기",
+      "buy_buttons": "구매 버튼",
+      "show_dynamic_checkout": "동적 결제 버튼 표시",
+      "description": "설명",
+      "text": "텍스트",
+      "text_label": "텍스트",
+      "spec": "사양 행",
+      "spec_label": "레이블",
+      "spec_value": "값",
+      "custom_liquid": "사용자 지정 Liquid",
+      "custom_liquid_label": "Liquid 코드",
+      "custom_liquid_info": "앱 스니펫이나 기타 Liquid 코드를 추가하세요."
+    },
+    "label": {
+      "name": "영양 정보 라벨",
+      "heading": "제목",
+      "intro": "소개",
+      "serving": "1회 제공량 줄",
+      "column_ours": "첫 번째 열 제목",
+      "column_other": "두 번째 열 제목",
+      "show_other": "비교 열 표시",
+      "row": "행",
+      "row_label": "영양소 또는 속성",
+      "row_ours": "첫 번째 열 값",
+      "row_other": "두 번째 열 값",
+      "row_emphasis": "이 행 강조",
+      "footnote": "각주",
+      "footnote_info": "확인할 수 있는 수치만 표시하세요."
+    },
+    "stacks": {
+      "name": "제품 세트",
+      "heading": "제목",
+      "intro": "소개",
+      "stack": "세트",
+      "stack_title": "제목",
+      "stack_text": "설명",
+      "stack_products": "제품",
+      "stack_products_info": "제품을 최대 3개까지 선택하세요.",
+      "show_total": "합계 가격 표시"
+    },
+    "recover": {
+      "name": "패럴랙스 이미지",
+      "image": "이미지",
+      "height": "높이",
+      "overlay": "오버레이 불투명도",
+      "heading": "제목",
+      "text": "텍스트",
+      "button": "버튼",
+      "button_label": "레이블",
+      "button_link": "링크"
+    },
+    "close": {
+      "name": "마무리 뉴스레터",
+      "heading": "제목",
+      "text": "텍스트",
+      "show_form": "가입 양식 표시",
+      "form_info": "가입자는 이메일 마케팅 동의와 함께 고객 목록에 추가됩니다."
+    },
+    "main_product": {
+      "name": "제품 정보",
+      "media": "미디어",
+      "media_ratio": "미디어 비율",
+      "ratio_natural": "원본 (자르기 없음)",
+      "ratio_portrait": "세로 (4:5)",
+      "ratio_square": "정사각형",
+      "media_numbers": "미디어 번호 표시",
+      "enable_zoom": "이미지 확대 사용",
+      "show_sticky": "고정 카트에 추가 바 표시",
+      "vendor": "공급업체",
+      "title": "제목",
+      "eyebrow": "제목 위에 제품 유형 표시",
+      "price": "가격",
+      "show_tax": "세금 안내 표시",
+      "show_installments": "Shop Pay Installments 표시",
+      "variant_picker": "옵션 선택기",
+      "picker_style": "스타일",
+      "style_swatch": "스와치",
+      "style_buttons": "버튼",
+      "style_dropdown": "드롭다운",
+      "buy_buttons": "구매 버튼",
+      "show_quantity": "수량 선택기 표시",
+      "show_dynamic_checkout": "동적 결제 버튼 표시",
+      "show_gift_card_recipient": "기프트 카드 수신자 양식 표시",
+      "gift_info": "고객이 선택한 날짜에 다른 사람에게 기프트 카드를 보낼 수 있습니다.",
+      "pickup": "픽업 가능 여부",
+      "description": "설명",
+      "nutrition": "정보 패널",
+      "nutrition_heading": "제목",
+      "nutrition_serving": "표 메모",
+      "nutrition_rows": "행",
+      "nutrition_rows_info": "한 줄에 하나씩 레이블 | 값 형식으로 입력합니다. 영양 정보, 관리 방법, 사양 등에 사용하세요. 줄을 *로 시작하면 강조됩니다. 제품별 값을 사용하려면 메타필드를 연결하세요.",
+      "nutrition_footnote": "각주",
+      "spec": "사양 행",
+      "spec_label": "레이블",
+      "spec_value": "값",
+      "collapsible": "접을 수 있는 행",
+      "collapsible_heading": "제목",
+      "collapsible_content": "콘텐츠",
+      "collapsible_page": "페이지 콘텐츠",
+      "collapsible_open": "기본적으로 열기",
+      "text": "텍스트",
+      "custom_liquid": "사용자 지정 Liquid",
+      "collapsible_policy": "스토어 정책",
+      "collapsible_policy_info": "정책 요약과 정책 링크를 표시합니다. 콘텐츠가 없고 정책이 비어 있으면 행이 숨겨집니다.",
+      "collapsible_policy_none": "없음",
+      "collapsible_policy_shipping": "배송 정책",
+      "collapsible_policy_refund": "환불 정책",
+      "collapsible_policy_both": "배송 및 환불 정책",
+      "media_layout": "갤러리 레이아웃",
+      "layout_thumbnails": "썸네일이 있는 슬라이더",
+      "layout_grid": "쌓인 그리드",
+      "thumbnail_position": "썸네일 위치",
+      "thumbnail_position_info": "썸네일이 있는 슬라이더 레이아웃에 적용됩니다. 모바일에서는 썸네일이 항상 아래에 표시됩니다.",
+      "thumbs_below": "이미지 아래",
+      "thumbs_left": "이미지 왼쪽",
+      "info_style": "제품 정보 스타일",
+      "info_plain": "기본",
+      "info_boxed": "테두리 상자",
+      "style_cards": "사진 카드",
+      "collapsible_placement": "위치",
+      "collapsible_placement_info": "갤러리 아래를 선택하면 데스크톱에서는 미디어 아래에, 모바일에서는 제품 정보 다음에 표시됩니다.",
+      "placement_info": "제품 정보 열",
+      "placement_media": "갤러리 아래",
+      "corner_radius": "모서리 반경",
+      "corner_radius_info": "이미지, 썸네일, 옵션 카드, 동영상, 테두리 상자 제품 정보의 모서리를 둥글게 만듭니다.",
+      "video_reel": "동영상 릴",
+      "reel_heading": "제목",
+      "reel_text": "텍스트",
+      "reel_videos": "동영상",
+      "reel_videos_info": "짧은 동영상을 최대 6개까지 추가하세요. 세로 동영상이 가장 잘 어울립니다.",
+      "reel_video": "동영상",
+      "reel_video_1": "Video 1",
+      "reel_video_2": "Video 2",
+      "reel_video_3": "Video 3",
+      "reel_video_4": "Video 4",
+      "reel_video_5": "Video 5",
+      "reel_video_6": "Video 6"
+    },
+    "related": {
+      "name": "관련 제품",
+      "heading": "제목",
+      "limit": "표시할 제품 수",
+      "intent": "추천 유형",
+      "intent_related": "관련",
+      "intent_complementary": "보완",
+      "info": "추천은 주문 및 제품 세부 정보를 기반으로 생성됩니다. 보완 제품은 Search & Discovery 앱에서 설정할 수 있습니다."
+    },
+    "assurance": {
+      "name": "보장 스트립",
+      "label": "접근성 레이블",
+      "label_info": "화면 판독기가 이 스트립의 이름으로 읽습니다.",
+      "promise": "약속",
+      "icon": "아이콘",
+      "icon_none": "없음",
+      "icon_truck": "배송",
+      "icon_return": "반품",
+      "icon_lock": "보안",
+      "icon_flask": "테스트 완료",
+      "icon_leaf": "천연",
+      "icon_check": "체크",
+      "title": "제목",
+      "text": "텍스트"
+    },
+    "formula": {
+      "name": "구성 성분",
+      "eyebrow": "머리 제목",
+      "heading": "제목",
+      "heading_info": "제품 제목을 사용하려면 비워 두세요.",
+      "intro": "소개",
+      "serving": "표 메모",
+      "serving_info": "예: 1회 제공량당 (10 g) 또는 치수(cm)",
+      "rows": "행",
+      "rows_info": "한 줄에 하나씩 이름 | 값 | 메모 형식으로 입력합니다(예: 성분과 용량, 소재와 비율). 제품마다 고유한 세부 정보를 표시하려면 제품 필드를 연결하세요. 비어 있으면 항목 블록이 사용됩니다.",
+      "ingredient": "항목",
+      "ingredient_name": "이름",
+      "ingredient_dose": "값",
+      "ingredient_purpose": "메모"
+    },
+    "editorial": {
+      "name": "사용 장면",
+      "image": "이미지",
+      "image_info": "제품마다 다른 사진을 표시하려면 제품 이미지 필드를 연결하세요. 비어 있으면 이미지가 3개 이상인 경우 제품의 마지막 이미지가 사용됩니다.",
+      "height": "높이",
+      "height_medium": "중간",
+      "height_large": "크게",
+      "height_full": "전체 화면",
+      "overlay": "오버레이 강도",
+      "eyebrow": "머리 제목",
+      "heading": "제목",
+      "text": "텍스트",
+      "color_scheme_info": "오버레이와 텍스트 색상을 설정합니다."
+    },
+    "timing": {
+      "name": "하루 중 어울리는 시간",
+      "eyebrow": "머리 제목",
+      "heading": "제목",
+      "intro": "소개",
+      "lit_label": "강조 레이블",
+      "hide_unmatched": "일치하는 순간이 없으면 숨기기",
+      "hide_unmatched_info": "태그나 강조로 일치하는 순간이 없는 제품에서는 섹션을 숨깁니다.",
+      "moment": "순간",
+      "time": "시간",
+      "title": "제목",
+      "text": "텍스트",
+      "tags": "제품 태그 또는 유형",
+      "tags_info": "쉼표로 구분합니다. 이 태그 중 하나 또는 이 제품 유형 중 하나가 있는 제품에서 순간이 강조됩니다.",
+      "highlight": "항상 강조"
+    },
+    "faq": {
+      "name": "질문",
+      "eyebrow": "머리 제목",
+      "heading": "제목",
+      "contact_text": "문의 텍스트",
+      "contact_label": "문의 링크 레이블",
+      "contact_link": "문의 링크",
+      "question": "질문",
+      "answer": "답변",
+      "open": "기본적으로 열기"
+    },
+    "main_collection": {
+      "name": "컬렉션",
+      "show_quick_actions": "상품 카드에 빠른 보기 및 장바구니 담기 표시",
+      "show_image": "컬렉션 이미지 표시",
+      "show_description": "컬렉션 설명 표시",
+      "grid": "제품 그리드",
+      "products_per_page": "페이지당 제품 수",
+      "columns_desktop": "데스크톱 열 수",
+      "show_vendor": "공급업체 표시",
+      "filtering": "필터링 및 정렬",
+      "enable_filtering": "필터링 사용",
+      "enable_filtering_info": "Search & Discovery 앱에서 필터를 사용자 지정하세요.",
+      "enable_sorting": "정렬 사용",
+      "filter_style": "데스크톱 필터 스타일",
+      "filter_style_info": "데스크톱에서는 사이드바가 제품 옆에 열리며 제품을 오른쪽으로 이동합니다. 모바일에서는 항상 슬라이드 패널을 사용합니다.",
+      "filter_style_sidebar": "사이드바, 처음에 닫힘",
+      "filter_style_sidebar_open": "사이드바, 처음에 열림",
+      "filter_style_drawer": "슬라이드 패널"
+    },
+    "main_search": {
+      "name": "검색 결과",
+      "results_per_page": "페이지당 결과 수"
+    },
+    "main_cart": {
+      "name": "카트",
+      "show_accelerated": "빠른 결제 버튼 표시",
+      "show_note": "주문 메모 표시"
+    },
+    "main_blog": {
+      "name": "블로그",
+      "eyebrow": "머리 제목",
+      "intro": "소개",
+      "show_tags": "주제 필터 표시",
+      "feature_first": "최신 이야기 강조",
+      "articles_per_page": "페이지당 이야기 수",
+      "show_excerpt": "발췌문 표시",
+      "show_author": "작성자 표시"
+    },
+    "main_article": {
+      "name": "기사",
+      "show_image": "대표 이미지 표시"
+    },
+    "main_page": {
+      "name": "페이지",
+      "eyebrow": "머리 제목",
+      "width": "콘텐츠 너비",
+      "width_narrow": "읽기 너비",
+      "width_wide": "전체 너비"
+    },
+    "main_contact": {
+      "name": "문의 양식",
+      "show_phone": "전화번호 필드 표시",
+      "show_order_number": "주문 번호 필드 표시",
+      "detail": "연락처 정보",
+      "detail_label": "레이블",
+      "detail_value": "세부 정보",
+      "image": "이미지",
+      "char_limit": "메시지 글자 수 제한",
+      "image_heading": "이미지 문구",
+      "show_location": "스토어 위치 표시",
+      "show_store_email": "스토어 이메일 표시",
+      "show_topics": "주제 선택 표시"
+    },
+    "main_list_collections": {
+      "name": "컬렉션 목록",
+      "layout": "레이아웃",
+      "layout_index": "색인",
+      "layout_grid": "그리드",
+      "per_page": "페이지당 컬렉션 수",
+      "layout_large": "크게",
+      "show_header": "페이지 제목 표시",
+      "show_header_info": "이 목록 위에 배너 섹션이 있는 경우 끄세요.",
+      "show_view_toggle": "고객이 보기를 전환할 수 있도록 허용",
+      "show_view_toggle_info": "그리드, 목록 및 크게 버튼을 표시합니다. 고객의 선택은 기기에 기억됩니다."
+    },
+    "main_404": {
+      "name": "404 페이지",
+      "image": "이미지"
+    },
+    "main_password": {
+      "name": "비밀번호 페이지",
+      "logo": "로고",
+      "logo_height": "로고 높이",
+      "image": "이미지",
+      "image_info": "큰 화면에서 메시지 옆에 표시됩니다. 다른 이미지를 선택하지 않으면 브랜드 커버 이미지가 사용됩니다."
+    },
+    "collections_banner": {
+      "eyebrow": "머리 제목",
+      "heading": "제목",
+      "text": "소개",
+      "name": "컬렉션 배너"
+    },
+    "main_login": {
+      "name": "Customer login"
+    },
+    "main_register": {
+      "name": "Customer registration"
+    },
+    "main_account": {
+      "name": "Customer account"
+    },
+    "main_order": {
+      "name": "Customer order"
+    },
+    "main_addresses": {
+      "name": "Customer addresses"
+    },
+    "main_activate_account": {
+      "name": "Activate account"
+    },
+    "main_reset_password": {
+      "name": "Reset password"
+    }
+  },
+  "general": {
+    "background": "배경",
+    "buttons": "버튼",
+    "cards": "카드",
+    "color": "색상",
+    "collection": "컬렉션",
+    "default": "기본값",
+    "forms": "양식",
+    "link": "링크",
+    "pill": "알약 모양",
+    "rounded": "둥글게",
+    "sharp": "직각",
+    "size": "크기",
+    "small": "작게",
+    "style": "스타일",
+    "text_style": "텍스트 스타일",
+    "transparent": "투명",
+    "video": "동영상",
+    "alignment": "정렬",
+    "none": "없음",
+    "medium": "중간",
+    "large": "크게",
+    "corner_radius": "모서리 반경"
+  },
+  "variants": {
+    "typography_size": {
+      "2xl": "2XL",
+      "xl": "XL",
+      "l": "L",
+      "m": "M",
+      "s": "S"
+    },
+    "text_style": {
+      "display": "디스플레이",
+      "heading_xl": "제목 XL",
+      "heading_lg": "제목 LG",
+      "heading_md": "제목 MD",
+      "heading_sm": "제목 SM",
+      "body_lg": "본문 크게",
+      "body": "본문",
+      "body_sm": "본문 작게",
+      "overline": "오버라인"
+    },
+    "quantity_selector": {
+      "outlined": "윤곽선",
+      "filled": "채우기"
+    },
+    "button": {
+      "custom": "사용자 지정",
+      "outline": "윤곽선",
+      "plain": "일반",
+      "primary": "기본",
+      "secondary": "보조"
+    },
+    "variant_picker": {
+      "style": {
+        "swatch": "견본",
+        "buttons": "버튼",
+        "dropdown": "드롭다운"
+      }
+    }
+  },
+  "blocks": {
+    "heading": "제목",
+    "overline": "오버라인",
+    "button": "버튼",
+    "container": "컨테이너",
+    "container_settings": {
+      "fill": "채우기",
+      "fill_info": "자동은 기존 배경을 유지합니다.",
+      "fill_automatic": "자동",
+      "background_image": "배경 이미지",
+      "padding": "패딩",
+      "padding_small": "작게",
+      "padding_medium": "중간",
+      "padding_large": "크게",
+      "padding_extra_large": "특대"
+    },
+    "featured_collection": "추천 컬렉션",
+    "image": "이미지",
+    "link": "링크",
+    "image_settings": {
+      "image": "이미지",
+      "aspect_ratio": "비율",
+      "auto": "자동",
+      "square": "정사각형",
+      "portrait": "세로"
+    },
+    "logo": "로고",
+    "logo_settings": {
+      "image": "로고 이미지",
+      "image_info": "이 배치에 사용할 사용자 지정 로고 이미지입니다.",
+      "height_info": "사용자 지정 크기 옵션을 선택한 경우에만 적용됩니다.",
+      "size": "크기",
+      "size_small": "작게",
+      "size_medium": "중간",
+      "size_large": "크게",
+      "size_custom": "사용자 지정",
+      "height": "로고 높이"
+    },
+    "main_menu": "주 메뉴",
+    "basic_menu": "기본 메뉴",
+    "header": "헤더",
+    "footer": "푸터",
+    "menu_settings": {
+      "menu": "메뉴",
+      "menu_info": "표시할 탐색 메뉴를 선택하십시오.",
+      "dropdown_color": "드롭다운 색상",
+      "mega_menu": "메가 메뉴",
+      "mega_menu_info": "하위 링크가 1단계인 메뉴 항목은 큰 글꼴과 미리 보기 이미지가 포함된 전체 너비 패널을 엽니다. 더 깊은 메뉴는 기본 드롭다운을 유지합니다."
+    },
+    "card": "카드",
+    "product_card": "제품 카드",
+    "collection_card": "컬렉션 카드",
+    "article_card": "게시물 카드",
+    "text": "텍스트",
+    "richtext": "서식있는 텍스트",
+    "video": "동영상",
+    "video_settings": {
+      "vimeo_id": "Vimeo ID",
+      "youtube_id": "YouTube ID",
+      "ratio": "비율",
+      "ratio_auto": "자동",
+      "ratio_square": "정사각형",
+      "ratio_video": "동영상(16:9)",
+      "ratio_portrait": "세로(3:4)",
+      "autoplay": "자동 재생",
+      "loop": "반복",
+      "muted": "음소거",
+      "plays_inline": "인라인 재생",
+      "pause_on_hover": "마우스 오버 시 일시 중지"
+    },
+    "pagination": "페이지 매김",
+    "predictive_search": "자동 완성 검색",
+    "price": "가격",
+    "quantity_selector": "수량 선택기",
+    "quantity_selector_settings": {
+      "button_color": "버튼 색상"
+    },
+    "variant_picker_settings": {
+      "shape": "모양",
+      "shape_square": "정사각형",
+      "shape_rounded": "둥근 사각형",
+      "shape_circle": "원형"
+    },
+    "variant_picker": "이형 상품 피커",
+    "gift_card": "기프트 카드"
+  },
+  "typography": {
+    "primary_font": "기본 글꼴",
+    "secondary_font": "보조 글꼴"
+  },
+  "direction": {
+    "start": "왼쪽",
+    "center": "가운데",
+    "end": "오른쪽"
+  },
+  "shopify_library": {
+    "blocks": {
+      "_quick_view": "빠른 보기",
+      "article_card": "게시물 카드",
+      "card": "카드",
+      "collection_card": "컬렉션 카드",
+      "product_card": "제품 카드",
+      "_quick_add_settings": {
+        "primary": "기본",
+        "secondary": "보조",
+        "outline": "윤곽선",
+        "plain": "일반",
+        "custom": "사용자 지정",
+        "background_color": "배경색",
+        "label": "버튼 레이블",
+        "variant": "버튼 스타일"
+      },
+      "_quick_view_settings": {
+        "primary": "기본",
+        "secondary": "보조",
+        "outline": "윤곽선",
+        "plain": "일반",
+        "custom": "사용자 지정",
+        "background_color": "배경색",
+        "label": "버튼 레이블",
+        "variant": "버튼 스타일"
+      },
+      "_quick_add": "빠른 추가"
+    },
+    "direction": {
+      "center": "가운데",
+      "end": "오른쪽",
+      "start": "왼쪽"
+    },
+    "general": {
+      "alignment": "정렬",
+      "color": "색상",
+      "corner_radius": "모서리 반경",
+      "default": "기본값",
+      "large": "크게",
+      "none": "없음",
+      "rounded": "둥글게"
+    }
+  }
+}

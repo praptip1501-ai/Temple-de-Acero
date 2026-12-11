@@ -1,0 +1,20 @@
+{%- doc -%}
+  One ingredient row of the What's inside sheet.
+  @param {number} index - 1-based position, shown as 01, 02 ...
+  @param {string} name - Ingredient name
+  @param {string} [dose] - Dose per serving
+  @param {string} [purpose] - One plain line on why it is there
+  @param {string} [attributes] - Theme editor block attributes
+{%- enddoc -%}
+<li class="formula__row grid grid-cols-[auto_1fr_auto] gap-x-6 md:gap-x-10 items-baseline py-6 md:py-8 border-b border-current" {{ attributes }}>
+  <span class="text-xs tabular-nums tracking-[0.2em] text-[var(--scheme-muted)]" aria-hidden="true">{{ index | prepend: '0' | slice: -2, 2 }}</span>
+  <div class="flex flex-col gap-2 min-w-0">
+    <h3 class="m-0 font-heading text-2xl md:text-3xl leading-tight tracking-tight">{{ name | escape }}</h3>
+    {%- if purpose != blank -%}
+      <p class="m-0 text-base text-[var(--scheme-muted)] text-pretty">{{ purpose | escape }}</p>
+    {%- endif -%}
+  </div>
+  {%- if dose != blank -%}
+    <p class="formula__dose m-0 font-heading text-3xl md:text-5xl leading-none tabular-nums text-end whitespace-nowrap">{{ dose | escape }}</p>
+  {%- endif -%}
+</li>

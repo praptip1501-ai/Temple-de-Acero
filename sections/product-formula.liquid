@@ -1,0 +1,175 @@
+{%- comment -%}
+  What's inside. The formula as a numbered sheet: each ingredient on its own rule, dose set large in tabular figures, purpose in one plain line.
+  Chalk by default so it reads as the bright, factual page of the product story.
+  Rows come from the "Ingredient rows" setting (one per line: Name | Dose | Purpose), which can be connected to a product's multi-line
+  text metafield so one template serves every product; blocks are used when that setting is empty. Renders nothing without rows.
+{%- endcomment -%}
+{%- liquid
+  assign scheme = section.settings.color_scheme.id | default: 'scheme-3'
+  assign source_lines = section.settings.rows | newline_to_br | replace: '<br />', '<br>' | replace: '<br/>', '<br>' | replace: '</p>', '<br>' | split: '<br>'
+  assign source_count = 0
+  for raw_line in source_lines
+    assign line = raw_line | strip_html | strip
+    if line != blank
+      assign source_count = source_count | plus: 1
+    endif
+  endfor
+  assign visible_rows = source_count
+  if source_count == 0
+    for block in section.blocks
+      if block.settings.name != blank
+        assign visible_rows = visible_rows | plus: 1
+      endif
+    endfor
+  endif
+-%}
+
+{%- if visible_rows > 0 -%}
+  {{ 'section-product-formula.css' | asset_url | stylesheet_tag }}
+  <section class="formula chapter color-{{ scheme }}" aria-labelledby="formula-heading-{{ section.id }}">
+    <div class="max-w-page mx-auto px-margin chapter-pad grid gap-12 md:grid-cols-12 md:gap-16 items-start">
+      <header class="flex flex-col gap-6 md:col-span-4 md:sticky md:top-8">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="m-0 flex items-center gap-3 text-xs uppercase tracking-[0.2em]"><span class="block w-8 h-px bg-current" aria-hidden="true"></span>{{ section.settings.eyebrow | escape }}</p>
+        {%- endif -%}
+        <h2 id="formula-heading-{{ section.id }}" class="m-0 font-heading text-5xl md:text-6xl leading-[0.95] tracking-tight text-balance">{{ section.settings.heading | default: product.title | escape }}</h2>
+        {%- if section.settings.intro != blank -%}
+          <div class="max-w-prose text-lg text-[var(--scheme-muted)] text-pretty [&_p]:m-0">{{ section.settings.intro }}</div>
+        {%- endif -%}
+        {%- if section.settings.serving != blank -%}
+          <p class="m-0 pt-2 text-sm uppercase tracking-[0.18em]">{{ section.settings.serving | escape }}</p>
+        {%- endif -%}
+      </header>
+
+      <ol class="formula__list md:col-span-8 m-0 p-0 list-none border-t-[3px] border-current" role="list">
+        {%- if source_count > 0 -%}
+          {%- assign row_index = 0 -%}
+          {%- for raw_line in source_lines -%}
+            {%- assign line = raw_line | strip_html | replace: '&amp;', '&' | strip -%}
+            {%- if line == blank -%}{%- continue -%}{%- endif -%}
+            {%- assign parts = line | split: '|' -%}
+            {%- assign row_index = row_index | plus: 1 -%}
+            {%- assign row_name = parts[0] | strip -%}
+            {%- assign row_dose = parts[1] | strip -%}
+            {%- assign row_purpose = parts[2] | strip -%}
+            {% render 'formula-row', index: row_index, name: row_name, dose: row_dose, purpose: row_purpose %}
+          {%- endfor -%}
+        {%- else -%}
+          {%- assign row_index = 0 -%}
+          {%- for block in section.blocks -%}
+            {%- if block.settings.name == blank -%}{%- continue -%}{%- endif -%}
+            {%- assign row_index = row_index | plus: 1 -%}
+            {% render 'formula-row', index: row_index, name: block.settings.name, dose: block.settings.dose, purpose: block.settings.purpose, attributes: block.shopify_attributes %}
+          {%- endfor -%}
+        {%- endif -%}
+      </ol>
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.formula.name",
+  "tag": "div",
+  "enabled_on": {
+    "templates": ["product"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:sections.formula.eyebrow",
+      "default": "What's inside"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.formula.heading",
+      "info": "t:sections.formula.heading_info",
+      "default": "Every detail, listed plainly"
+    },
+    {
+      "type": "richtext",
+      "id": "intro",
+      "label": "t:sections.formula.intro",
+      "default": "<p>What it's made of, how much of each, and why it's there.</p>"
+    },
+    {
+      "type": "text",
+      "id": "serving",
+      "label": "t:sections.formula.serving",
+      "info": "t:sections.formula.serving_info"
+    },
+    {
+      "type": "richtext",
+      "id": "rows",
+      "label": "t:sections.formula.rows",
+      "info": "t:sections.formula.rows_info"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.chapter.color_scheme",
+      "default": "scheme-3"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "ingredient",
+      "name": "t:sections.formula.ingredient",
+      "settings": [
+        {
+          "type": "text",
+          "id": "name",
+          "label": "t:sections.formula.ingredient_name",
+          "default": "Material or ingredient"
+        },
+        {
+          "type": "text",
+          "id": "dose",
+          "label": "t:sections.formula.ingredient_dose",
+          "default": "80%"
+        },
+        {
+          "type": "text",
+          "id": "purpose",
+          "label": "t:sections.formula.ingredient_purpose",
+          "default": "What it is and why it's there, in one line."
+        }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    {
+      "name": "t:sections.formula.name",
+      "blocks": [
+        {
+          "type": "ingredient",
+          "settings": {
+            "name": "Main material",
+            "dose": "80%",
+            "purpose": "What it is and why it's there, in one line."
+          }
+        },
+        {
+          "type": "ingredient",
+          "settings": {
+            "name": "Second material",
+            "dose": "15%",
+            "purpose": "What it is and why it's there, in one line."
+          }
+        },
+        {
+          "type": "ingredient",
+          "settings": {
+            "name": "Finish",
+            "dose": "5%",
+            "purpose": "What it is and why it's there, in one line."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,71 @@
+{% doc %}
+  Pickup availability for the selected variant (Theme Store requirement). Shows the nearest pickup location's status and pickup time,
+  and a dialog listing every pickup location with its address. Re-rendered on variant change through the section swap.
+  Renders nothing when no location offers local pickup for this variant.
+
+  @param {object} variant - The selected variant.
+  @param {object} product - The product.
+  @param {string} section_id - The section id, for unique ids.
+{% enddoc %}
+{%- assign pickup_locations = variant.store_availabilities | where: 'pick_up_enabled', true -%}
+{%- if pickup_locations.size > 0 -%}
+  {%- liquid
+    assign closest = pickup_locations.first
+    assign dialog_id = 'pdp-pickup-dialog-' | append: section_id
+    assign location_name = closest.location.name | escape
+  -%}
+  <div class="flex gap-3 py-5 border-t border-[var(--scheme-border)] text-sm">
+    <span class="pdp-pickup__dot mt-1.5 size-2 shrink-0 {% if closest.available %} bg-[var(--scheme-accent)] {% else %} border border-current {% endif %}" aria-hidden="true"></span>
+    <div class="flex flex-col gap-1">
+      <p class="m-0">
+        {%- if closest.available -%}
+          {{ 'product.pickup_available' | t: location: location_name }}
+        {%- else -%}
+          {{ 'product.pickup_unavailable' | t: location: location_name }}
+        {%- endif -%}
+      </p>
+      {%- if closest.available and closest.pick_up_time != blank -%}
+        <p class="m-0 text-[var(--scheme-muted)]">{{ closest.pick_up_time }}</p>
+      {%- endif -%}
+      <button
+        type="button"
+        class="self-start p-0 mt-1 bg-transparent border-0 text-current underline underline-offset-4 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
+        aria-haspopup="dialog"
+        data-pdp-dialog-open="{{ dialog_id }}"
+      >{{ 'product.pickup_check_other' | t }}</button>
+    </div>
+  </div>
+
+  <dialog id="{{ dialog_id }}" class="pdp-dialog color-{{ settings.color_schemes.first.id | default: 'scheme-1' }}" aria-labelledby="{{ dialog_id }}-title">
+    <div class="flex items-start justify-between gap-6 pb-6 border-b border-[var(--scheme-border)]">
+      <div>
+        <h2 id="{{ dialog_id }}-title" class="m-0 font-heading text-2xl leading-tight">{{ 'product.pickup_title' | t: title: product.title | escape }}</h2>
+        {%- unless product.has_only_default_variant -%}
+          <p class="m-0 pt-2 text-sm text-[var(--scheme-muted)]">{{ variant.title | escape }}</p>
+        {%- endunless -%}
+      </div>
+      <button type="button" class="pdp-dialog__close inline-flex items-center justify-center size-11 shrink-0 bg-transparent border border-[var(--scheme-border)] text-current cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current motion-safe:active:scale-[0.93]" data-pdp-dialog-close aria-label="{{ 'product.pickup_close' | t | escape }}">
+        <span class="inline-flex size-4" aria-hidden="true">{{- 'icon-x.svg' | inline_asset_content -}}</span>
+      </button>
+    </div>
+    <ul class="m-0 p-0 list-none" role="list">
+      {%- for availability in pickup_locations -%}
+        <li class="py-5 border-b border-[var(--scheme-border)] flex flex-col gap-1 text-sm">
+          <h3 class="m-0 text-base font-medium">{{ availability.location.name | escape }}</h3>
+          <p class="m-0 flex items-center gap-2">
+            <span class="size-2 shrink-0 {% if availability.available %} bg-[var(--scheme-accent)] {% else %} border border-current {% endif %}" aria-hidden="true"></span>
+            {%- if availability.available -%}
+              {{ 'product.pickup_available_short' | t }}{% if availability.pick_up_time != blank %}, {{ availability.pick_up_time }}{% endif %}
+            {%- else -%}
+              {{ 'product.pickup_unavailable_short' | t }}
+            {%- endif -%}
+          </p>
+          <address class="not-italic text-[var(--scheme-muted)] [&_p]:m-0">{{ availability.location.address | format_address }}</address>
+          {%- if availability.location.address.phone != blank -%}
+            <p class="m-0 text-[var(--scheme-muted)]">{{ availability.location.address.phone }}</p>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+  </dialog>
+{%- endif -%}

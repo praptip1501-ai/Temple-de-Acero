@@ -1,0 +1,210 @@
+{%- comment -%}
+  Nutrition label (07:00). The day's brightest moment: Chalk. The comparison is set as a real nutrition panel (heavy rules, tabular figures)
+  and marked up as a data table with a caption and column headers, so it reads correctly with assistive tech.
+  Figures are merchant-entered rows; the footnote setting exists so stores only publish values they can verify.
+{%- endcomment -%}
+{{ 'section-label.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign scheme = section.settings.color_scheme.id | default: 'scheme-3'
+  assign show_other = section.settings.show_other
+-%}
+
+<section
+  id="chapter-{{ section.index }}"
+  class="nutrition-label chapter color-{{ scheme }}"
+  {% if section.settings.timestamp != blank %}data-chapter-time="{{ section.settings.timestamp | escape }}"{% endif %}
+  aria-labelledby="label-heading-{{ section.id }}"
+>
+  <div class="max-w-page mx-auto px-margin chapter-pad grid gap-12 md:grid-cols-12 md:gap-16 items-start">
+    <header class="flex flex-col gap-6 md:col-span-5 md:sticky md:top-8">
+      {% render 'chapter-eyebrow', timestamp: section.settings.timestamp %}
+      {%- if section.settings.heading != blank -%}
+        <h2 id="label-heading-{{ section.id }}" class="m-0 font-heading text-5xl md:text-6xl lg:text-7xl leading-[0.95] tracking-tight text-balance">{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}
+      {%- if section.settings.intro != blank -%}
+        <div class="max-w-prose text-lg text-[var(--scheme-muted)] text-pretty [&_p]:m-0">{{ section.settings.intro }}</div>
+      {%- endif -%}
+      {% render 'chapter-next', label: section.settings.next_label, index: section.index, class: 'self-start mt-6 max-md:hidden' %}
+    </header>
+
+    <div class="label__panel md:col-span-7 md:col-start-6 border-[3px] border-current p-5 md:p-8">
+      <table class="w-full border-collapse tabular-nums">
+        <caption class="label__caption text-start pb-3">
+          <span class="block font-heading text-4xl md:text-5xl leading-none tracking-tight">{{ 'sections.label.caption' | t }}</span>
+          {%- if section.settings.serving != blank -%}
+            <span class="block pt-3 text-sm">{{ section.settings.serving | escape }}</span>
+          {%- endif -%}
+        </caption>
+        <thead>
+          <tr class="label__head border-t-[10px] border-current">
+            <th scope="col" class="py-2 text-start text-xs font-medium uppercase tracking-[0.18em]"><span class="sr-only">{{ 'sections.label.caption' | t }}</span></th>
+            <th scope="col" class="py-2 ps-4 text-end text-xs font-semibold uppercase tracking-[0.18em]">{{ section.settings.column_ours | escape }}</th>
+            {%- if show_other -%}
+              <th scope="col" class="py-2 ps-4 text-end text-xs font-medium uppercase tracking-[0.18em] text-[var(--scheme-muted)]">{{ section.settings.column_other | escape }}</th>
+            {%- endif -%}
+          </tr>
+        </thead>
+        <tbody>
+          {%- for block in section.blocks -%}
+            <tr class="label__row {% if block.settings.emphasis %} label__row--emphasis border-t-[5px] {% else %} border-t {% endif %} border-current" {{ block.shopify_attributes }}>
+              <th scope="row" class="py-3 text-start text-base {% if block.settings.emphasis %} font-heading text-lg {% else %} font-normal {% endif %}">{{ block.settings.label | escape }}</th>
+              <td class="py-3 ps-4 text-end text-base font-semibold">{{ block.settings.ours | escape }}</td>
+              {%- if show_other -%}
+                <td class="py-3 ps-4 text-end text-base text-[var(--scheme-muted)]">{{ block.settings.other | escape }}</td>
+              {%- endif -%}
+            </tr>
+          {%- endfor -%}
+        </tbody>
+      </table>
+      {%- if section.settings.footnote != blank -%}
+        <div class="border-t-[5px] border-current pt-3 text-xs leading-relaxed text-[var(--scheme-muted)] [&_p]:m-0">{{ section.settings.footnote }}</div>
+      {%- endif -%}
+    </div>
+
+    {% render 'chapter-next', label: section.settings.next_label, index: section.index, class: 'self-start md:hidden' %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.label.name",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.chapter.color_scheme",
+      "default": "scheme-3"
+    },
+    {
+      "type": "text",
+      "id": "timestamp",
+      "label": "t:sections.chapter.timestamp",
+      "info": "t:sections.chapter.timestamp_info"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.label.heading",
+      "default": "Read the label"
+    },
+    {
+      "type": "richtext",
+      "id": "intro",
+      "label": "t:sections.label.intro",
+      "default": "<p>Nothing hidden behind a proprietary blend. Every figure, per serving.</p>"
+    },
+    {
+      "type": "text",
+      "id": "serving",
+      "label": "t:sections.label.serving",
+      "default": "Per serving (30 g)"
+    },
+    {
+      "type": "text",
+      "id": "column_ours",
+      "label": "t:sections.label.column_ours",
+      "default": "Ours"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_other",
+      "label": "t:sections.label.show_other",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "column_other",
+      "label": "t:sections.label.column_other",
+      "default": "Typical"
+    },
+    {
+      "type": "richtext",
+      "id": "footnote",
+      "label": "t:sections.label.footnote",
+      "info": "t:sections.label.footnote_info",
+      "default": "<p>Example comparison values. Replace with your own product specifications.</p>"
+    },
+    {
+      "type": "text",
+      "id": "next_label",
+      "label": "t:sections.chapter.next_label",
+      "info": "t:sections.chapter.next_label_info"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "row",
+      "name": "t:sections.label.row",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "t:sections.label.row_label",
+          "default": "Materials"
+        },
+        {
+          "type": "text",
+          "id": "ours",
+          "label": "t:sections.label.row_ours",
+          "default": "Natural grain"
+        },
+        {
+          "type": "text",
+          "id": "other",
+          "label": "t:sections.label.row_other",
+          "default": "Synthetic mix"
+        },
+        {
+          "type": "checkbox",
+          "id": "emphasis",
+          "label": "t:sections.label.row_emphasis",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    {
+      "name": "t:sections.label.name",
+      "blocks": [
+        {
+          "type": "row",
+          "settings": {
+            "label": "Protein",
+            "ours": "24 g",
+            "other": "20 g",
+            "emphasis": true
+          }
+        },
+        {
+          "type": "row",
+          "settings": {
+            "label": "Carbohydrate",
+            "ours": "3 g",
+            "other": "6 g"
+          }
+        },
+        {
+          "type": "row",
+          "settings": {
+            "label": "Added sugar",
+            "ours": "0 g",
+            "other": "3 g"
+          }
+        },
+        {
+          "type": "row",
+          "settings": {
+            "label": "Sodium",
+            "ours": "90 mg",
+            "other": "160 mg"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

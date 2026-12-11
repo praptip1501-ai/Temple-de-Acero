@@ -1,0 +1,377 @@
+{%- comment -%}
+  Product spotlight (06:40). A featured product presented as a specimen sheet: a large image with a second-image detail inset that breaks its frame,
+  and a data-sheet column where every element is a block (title, price, variant picker, buy buttons, description, spec rows, text, Custom Liquid, apps).
+  Theme Store: featured product sections must accept @app blocks; Custom Liquid blocks sit wherever an app could.
+  The form is a native product form: it adds to cart without JavaScript; section-spotlight.js only keeps price and availability in step with the chosen variant.
+{%- endcomment -%}
+{{ 'section-spotlight.css' | asset_url | stylesheet_tag }}
+<script type="module" src="{{ 'section-spotlight.js' | asset_url }}"></script>
+<script type="module" src="{{ 's-product-form.js' | asset_url }}"></script>
+
+{%- liquid
+  assign scheme = section.settings.color_scheme.id | default: 'scheme-2'
+  assign product = section.settings.product
+  assign current_variant = product.selected_or_first_available_variant
+  assign main_image = product.featured_media.preview_image
+  assign detail_image = product.media[1].preview_image
+  assign main_focal = 'object-position: ' | append: main_image.presentation.focal_point
+  assign detail_focal = 'object-position: ' | append: detail_image.presentation.focal_point
+  assign media_order = ''
+  if section.settings.image_position == 'end'
+    assign media_order = 'md:order-last'
+  endif
+  assign form_id = 'spotlight-form-' | append: section.id
+  assign options_label = product.options | join: ' / '
+  if options_label == blank
+    assign options_label = 'sections.spotlight.options' | t
+  endif
+
+  # Without a picker block the buy buttons carry the variant id themselves, so add to cart always works.
+  assign has_picker = false
+  unless product.has_only_default_variant
+    for block in section.blocks
+      if block.type == 'variant_picker'
+        assign has_picker = true
+      endif
+    endfor
+  endunless
+-%}
+
+<section
+  id="chapter-{{ section.index }}"
+  class="spotlight chapter color-{{ scheme }}"
+  {% if section.settings.timestamp != blank %}data-chapter-time="{{ section.settings.timestamp | escape }}"{% endif %}
+  aria-labelledby="spotlight-title-{{ section.id }}"
+>
+  <spotlight-product class="block max-w-page mx-auto px-margin chapter-pad" data-form-id="{{ form_id }}">
+    <div class="grid gap-12 md:grid-cols-12 md:gap-16 items-start">
+      <div class="spotlight__media relative md:col-span-7 {{ media_order }}">
+        <div class="relative aspect-[4/5] overflow-hidden bg-[var(--color-surface)]">
+          {%- if main_image != blank -%}
+            {{
+              main_image
+              | image_url: width: 1800
+              | image_tag:
+                widths: '600,900,1200,1500,1800',
+                sizes: '(min-width: 1280px) 720px, (min-width: 768px) 58vw, 100vw',
+                loading: 'lazy',
+                class: 'size-full object-cover',
+                style: main_focal,
+                alt: main_image.alt
+            }}
+          {%- else -%}
+            {% render 'placeholder-texture', kind: 'product', seed: section.index, class: 'absolute inset-0 size-full aspect-auto' %}
+          {%- endif -%}
+        </div>
+
+        {%- if section.settings.show_detail and detail_image != blank -%}
+          <div class="spotlight__detail absolute w-[38%] aspect-square overflow-hidden border-4 border-[var(--scheme-bg)]">
+            {{
+              detail_image
+              | image_url: width: 700
+              | image_tag:
+                widths: '300,450,700',
+                sizes: '(min-width: 768px) 22vw, 38vw',
+                loading: 'lazy',
+                class: 'size-full object-cover',
+                style: detail_focal,
+                alt: detail_image.alt
+            }}
+          </div>
+        {%- endif -%}
+      </div>
+
+      <div class="spotlight__sheet flex flex-col md:col-span-5 md:sticky md:top-8">
+        {% render 'chapter-eyebrow', timestamp: section.settings.timestamp, class: 'pb-8' %}
+
+        {%- if product == blank -%}
+          <h2 id="spotlight-title-{{ section.id }}" class="m-0 font-heading text-5xl md:text-6xl lg:text-7xl leading-[0.95] tracking-tight text-balance">{{ 'product.placeholder_title' | t }}</h2>
+          <p class="m-0 pt-6 text-[var(--scheme-muted)]">{{ 'sections.spotlight.placeholder_text' | t }}</p>
+        {%- else -%}
+          {%- for block in section.blocks -%}
+            {%- case block.type -%}
+              {%- when 'title' -%}
+                <div class="pb-6" {{ block.shopify_attributes }}>
+                  {%- if section.settings.heading != blank -%}
+                    <p class="m-0 pb-3 text-xs font-medium uppercase tracking-[0.2em] text-[var(--scheme-muted)]">{{ section.settings.heading | escape }}</p>
+                  {%- endif -%}
+                  <h2 id="spotlight-title-{{ section.id }}" class="m-0 font-heading text-5xl md:text-6xl lg:text-7xl leading-[0.95] tracking-tight text-balance">
+                    <a href="{{ product.url }}" class="no-underline text-current hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current">{{ product.title | escape }}</a>
+                  </h2>
+                </div>
+
+              {%- when 'price' -%}
+                <p
+                  class="m-0 pb-8 text-2xl font-medium tabular-nums"
+                  data-spotlight-price
+                  data-label-sale="{{ 'products.price.sale_price' | t | escape }}"
+                  data-label-regular="{{ 'products.price.regular_price' | t | escape }}"
+                  data-label-unit="{{ 'product.unit_price_label' | t | escape }}"
+                  data-label-unit-sep="{{ 'product.unit_price_separator' | t | escape }}"
+                  {{ block.shopify_attributes }}
+                >
+                  {%- if current_variant.compare_at_price > current_variant.price -%}
+                    <span class="sr-only">{{ 'products.price.sale_price' | t }}</span>
+                    <bdi>{{ current_variant.price | money }}</bdi>
+                    <span class="sr-only">{{ 'products.price.regular_price' | t }}</span>
+                    <s class="ms-3 text-base font-normal text-[var(--scheme-muted)]"><bdi>{{ current_variant.compare_at_price | money }}</bdi></s>
+                  {%- else -%}
+                    <bdi>{{ current_variant.price | money }}</bdi>
+                  {%- endif -%}
+                  {% render 'unit-price', variant: current_variant, class: 'block pt-1 text-sm font-normal text-[var(--scheme-muted)]' %}
+                </p>
+
+              {%- when 'variant_picker' -%}
+                {%- unless product.has_only_default_variant -%}
+                  <div class="flex flex-col gap-2 pb-6" {{ block.shopify_attributes }}>
+                    <label for="spotlight-variant-{{ section.id }}" class="text-xs font-medium uppercase tracking-[0.2em] text-[var(--scheme-muted)]">{{ options_label | escape }}</label>
+                    <div class="relative">
+                      <select
+                        id="spotlight-variant-{{ section.id }}"
+                        name="id"
+                        form="{{ form_id }}"
+                        class="spotlight__select w-full min-h-12 appearance-none bg-transparent border border-[var(--scheme-border)] ps-4 pe-12 text-base text-current cursor-pointer"
+                        data-spotlight-variant
+                      >
+                        {%- for variant in product.variants -%}
+                          <option value="{{ variant.id }}" {% if variant.id == current_variant.id %}selected{% endif %}>
+                            {{- variant.title | escape }}{% unless variant.available %} ({{ 'product.sold_out' | t }}){% endunless -%}
+                          </option>
+                        {%- endfor -%}
+                      </select>
+                      <span class="pointer-events-none absolute inset-y-0 end-4 inline-flex items-center size-4 my-auto" aria-hidden="true">{{- 'icon-chevron-down.svg' | inline_asset_content -}}</span>
+                    </div>
+                  </div>
+                {%- endunless -%}
+
+              {%- when 'buy_buttons' -%}
+                <div class="pb-8" {{ block.shopify_attributes }}>
+                  <s-product-form class="block" data-product-form data-product-id="{{ product.id }}" data-error-message="{{ 'cart.update_error' | t | escape }}">
+                    {%- form 'product', product, id: form_id, class: 'flex flex-col gap-3', novalidate: 'novalidate' -%}
+                      {%- unless has_picker -%}
+                        <input type="hidden" name="id" value="{{ current_variant.id }}">
+                      {%- endunless -%}
+                      {% render 'pdp-selling-plans', product: product, variant: current_variant, section_id: section.id %}
+                      <button
+                        type="submit"
+                        name="add"
+                        class="inline-flex w-full items-center justify-center min-h-13 px-8 text-sm font-medium uppercase tracking-[0.14em] button-primary rounded-button cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current disabled:opacity-50 disabled:pointer-events-none motion-safe:transition-[background-color,transform] motion-safe:active:scale-[0.97]"
+                        data-spotlight-add
+                        data-label-add="{{ 'product.add_to_cart' | t | escape }}"
+                        data-label-sold-out="{{ 'product.sold_out' | t | escape }}"
+                        {% unless current_variant.available %}disabled aria-disabled="true"{% endunless %}
+                      >
+                        {%- if current_variant.available -%}{{ 'product.add_to_cart' | t }}{%- else -%}{{ 'product.sold_out' | t }}{%- endif -%}
+                      </button>
+                      <p id="spotlight-error-{{ section.id }}" data-add-to-cart-error role="alert" hidden class="m-0 text-sm"></p>
+                      {%- if block.settings.show_dynamic_checkout -%}
+                        <div class="spotlight__dynamic [--shopify-accelerated-checkout-button-block-size:3.25rem] [--shopify-accelerated-checkout-button-border-radius:var(--radius-button)]"{% unless current_variant.available %} hidden{% endunless %}>
+                          {{ form | payment_button }}
+                        </div>
+                      {%- endif -%}
+                    {%- endform -%}
+                  </s-product-form>
+                </div>
+
+              {%- when 'description' -%}
+                {%- if product.description != blank -%}
+                  <div class="pb-8 text-base leading-relaxed text-[var(--scheme-muted)] text-pretty [&_p]:m-0 [&_p+p]:mt-4 line-clamp-6" {{ block.shopify_attributes }}>{{ product.description }}</div>
+                {%- endif -%}
+
+              {%- when 'spec' -%}
+                {%- if block.settings.label != blank -%}
+                  <div class="spotlight__spec flex items-baseline justify-between gap-6 py-4 border-t border-[var(--scheme-border)] text-sm" {{ block.shopify_attributes }}>
+                    <span class="uppercase tracking-[0.18em] text-xs text-[var(--scheme-muted)]">{{ block.settings.label | escape }}</span>
+                    <span class="font-medium text-end tabular-nums">{{ block.settings.value | escape }}</span>
+                  </div>
+                {%- endif -%}
+
+              {%- when 'text' -%}
+                <div class="py-4 text-sm text-[var(--scheme-muted)] text-pretty [&_p]:m-0" {{ block.shopify_attributes }}>{{ block.settings.text }}</div>
+
+              {%- when 'custom_liquid' -%}
+                <div class="py-4" {{ block.shopify_attributes }}>{{ block.settings.custom_liquid }}</div>
+
+              {%- when '@app' -%}
+                <div class="py-4" {{ block.shopify_attributes }}>{% render block %}</div>
+            {%- endcase -%}
+          {%- endfor -%}
+
+          <script type="application/json" data-spotlight-variants>
+            [{%- for variant in product.variants -%}{"id":{{ variant.id }},"available":{{ variant.available }},"price":{{ variant.price | money | json }},"compare":{% if variant.compare_at_price > variant.price %}{{ variant.compare_at_price | money | json }}{% else %}null{% endif %},"unit_price":{% if variant.unit_price_measurement %}{{ variant.unit_price | money | json }}{% else %}null{% endif %},"unit_ref":{% if variant.unit_price_measurement %}{% capture ref_val %}{% if variant.unit_price_measurement.reference_value != 1 %}{{ variant.unit_price_measurement.reference_value }}{% endif %}{{ variant.unit_price_measurement.reference_unit }}{% endcapture %}{{ ref_val | json }}{% else %}null{% endif %}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]
+          </script>
+        {%- endif -%}
+
+        {% render 'chapter-next', label: section.settings.next_label, index: section.index, class: 'self-start mt-8' %}
+      </div>
+    </div>
+  </spotlight-product>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.spotlight.name",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "t:sections.spotlight.product"
+    },
+    {
+      "type": "select",
+      "id": "image_position",
+      "label": "t:sections.spotlight.image_position",
+      "default": "start",
+      "options": [
+        {
+          "value": "start",
+          "label": "t:sections.prime.position_start"
+        },
+        {
+          "value": "end",
+          "label": "t:sections.prime.position_end"
+        }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "show_detail",
+      "label": "t:sections.spotlight.show_detail",
+      "default": true
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.chapter.color_scheme",
+      "default": "scheme-2"
+    },
+    {
+      "type": "text",
+      "id": "timestamp",
+      "label": "t:sections.chapter.timestamp",
+      "info": "t:sections.chapter.timestamp_info"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.spotlight.heading",
+      "default": "In focus"
+    },
+    {
+      "type": "text",
+      "id": "next_label",
+      "label": "t:sections.chapter.next_label",
+      "info": "t:sections.chapter.next_label_info"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "title",
+      "name": "t:sections.spotlight.title",
+      "limit": 1,
+      "settings": []
+    },
+    {
+      "type": "price",
+      "name": "t:sections.spotlight.price",
+      "limit": 1,
+      "settings": []
+    },
+    {
+      "type": "variant_picker",
+      "name": "t:sections.spotlight.variant_picker",
+      "limit": 1,
+      "settings": []
+    },
+    {
+      "type": "buy_buttons",
+      "name": "t:sections.spotlight.buy_buttons",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "show_dynamic_checkout",
+          "label": "t:sections.spotlight.show_dynamic_checkout",
+          "default": true
+        }
+      ]
+    },
+    {
+      "type": "description",
+      "name": "t:sections.spotlight.description",
+      "limit": 1,
+      "settings": []
+    },
+    {
+      "type": "spec",
+      "name": "t:sections.spotlight.spec",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "t:sections.spotlight.spec_label",
+          "default": "Dimensions"
+        },
+        {
+          "type": "text",
+          "id": "value",
+          "label": "t:sections.spotlight.spec_value",
+          "default": "Standard fit"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "t:sections.spotlight.text",
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "t:sections.spotlight.text_label"
+        }
+      ]
+    },
+    {
+      "type": "custom_liquid",
+      "name": "t:sections.spotlight.custom_liquid",
+      "settings": [
+        {
+          "type": "liquid",
+          "id": "custom_liquid",
+          "label": "t:sections.spotlight.custom_liquid_label",
+          "info": "t:sections.spotlight.custom_liquid_info"
+        }
+      ]
+    },
+    {
+      "type": "@app"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.spotlight.name",
+      "blocks": [
+        {
+          "type": "title"
+        },
+        {
+          "type": "price"
+        },
+        {
+          "type": "variant_picker"
+        },
+        {
+          "type": "buy_buttons"
+        },
+        {
+          "type": "description"
+        },
+        {
+          "type": "spec"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

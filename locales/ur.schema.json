@@ -1,0 +1,739 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "settings": {
+    "motion": "حرکت",
+    "motion_enabled": "اینیمیشنز فعال کریں",
+    "motion_enabled_info": "ٹکر اور ظاہر ہونے کے ایفیکٹس سمیت ہر حرکت روکنے کے لیے بند کریں۔ جو وزیٹرز اپنی ڈیوائس پر کم حرکت کی ترتیب رکھتے ہیں انہیں کبھی اینیمیشن نظر نہیں آتی۔",
+    "cart": "کارٹ",
+    "free_shipping_threshold": "مفت شپنگ کی حد",
+    "free_shipping_threshold_info": "آپ کے اسٹور کی کرنسی میں۔ کارٹ میں پیش رفت بار دکھاتا ہے۔ اسے اس مفت شپنگ ریٹ کے مطابق سیٹ کریں جو آپ واقعی پیش کرتے ہیں، یا چھپانے کے لیے 0 رہنے دیں۔",
+    "cart_upsell": "اس کے ساتھ اچھا لگتا ہے",
+    "cart_upsell_enabled": "کارٹ ڈراور میں تجاویز دکھائیں",
+    "cart_upsell_heading": "سرخی",
+    "cart_upsell_heading_info": "“اس کے ساتھ اچھا لگتا ہے” استعمال کرنے کے لیے خالی چھوڑیں۔",
+    "cart_upsell_collection": "تجویز کردہ مصنوعات",
+    "cart_upsell_collection_info": "اس کلیکشن کی مصنوعات کارٹ ڈراور میں تجویز کی جاتی ہیں۔ کارٹ میں پہلے سے موجود اشیاء چھوڑ دی جاتی ہیں۔",
+    "cart_upsell_limit": "دکھانے کے لیے مصنوعات",
+    "social_media": "سوشل میڈیا",
+    "social_accounts": "اکاؤنٹس",
+    "social_instagram": "Instagram",
+    "social_tiktok": "TikTok",
+    "social_youtube": "YouTube",
+    "social_facebook": "Facebook",
+    "social_x": "X (Twitter)",
+    "social_pinterest": "Pinterest",
+    "social_strava": "Strava",
+    "border_radius": "Border radius",
+    "colors": "Colors",
+    "fonts": "Fonts",
+    "secondary_background": "ثانوی پس منظر",
+    "accent": "نمایاں رنگ",
+    "button_label": "بٹن کا لیبل",
+    "background_gradient": "پس منظر کا گریڈینٹ"
+  },
+  "sections": {
+    "groups": {
+      "header": "ہیڈر",
+      "footer": "فوٹر"
+    },
+    "header": {
+      "name": "ہیڈر"
+    },
+    "footer": {
+      "name": "فوٹر",
+      "brand": "برانڈ",
+      "heading": "سرخی",
+      "logo": "لوگو",
+      "logo_height": "لوگو کی اونچائی",
+      "logo_info": "اگر آپ کوئی دوسرا لوگو منتخب نہ کریں تو برانڈ کی ترتیبات والا لوگو استعمال ہوتا ہے۔",
+      "menu": "مینو",
+      "menu_heading_info": "مینو کا نام استعمال کرنے کے لیے خالی چھوڑ دیں۔",
+      "newsletter": "نیوز لیٹر سائن اپ",
+      "show_localization": "ملک اور زبان کے سلیکٹرز دکھائیں",
+      "show_localization_info": "سلیکٹرز اس وقت نظر آتے ہیں جب آپ ایک سے زیادہ ملک یا زبان میں فروخت کرتے ہیں۔",
+      "show_payment_icons": "ادائیگی کے آئیکنز دکھائیں",
+      "show_policies": "پالیسی کے لنکس دکھائیں",
+      "show_social": "سوشل لنکس دکھائیں",
+      "show_social_info": "تھیم کی ترتیبات > سوشل میڈیا میں اکاؤنٹس شامل کریں۔",
+      "show_wordmark": "اسٹور کا نام ورڈ مارک کے طور پر دکھائیں",
+      "text": "متن",
+      "text_block": "متن",
+      "hide_newsletter_on_home": "ہوم پیج پر نیوز لیٹر سائن اپ چھپائیں",
+      "hide_newsletter_on_home_info": "اس وقت استعمال کریں جب ہوم پیج پہلے ہی اپنے سائن اپ باب پر ختم ہوتا ہو، تاکہ خریداروں کو دو کے بجائے ایک ہی فارم نظر آئے۔",
+      "wordmark_text": "ورڈ مارک متن",
+      "wordmark_text_info": "کاپی رائٹ لائن میں بھی استعمال ہوتا ہے۔ اسٹور کا نام استعمال کرنے کے لیے خالی چھوڑ دیں۔",
+      "enable_follow_on_shop": "Enable Follow on Shop"
+    },
+    "custom_liquid": {
+      "name": "حسب ضرورت Liquid",
+      "liquid": "Liquid کوڈ",
+      "liquid_info": "جدید حسب ضرورت تبدیلیاں بنانے کے لیے ایپ کے اسنیپٹس یا دیگر Liquid کوڈ شامل کریں۔",
+      "padding": "عمودی پیڈنگ",
+      "width": "چوڑائی",
+      "width_page": "صفحے کی چوڑائی",
+      "width_full": "پوری چوڑائی"
+    },
+    "chapter": {
+      "timestamp": "ٹائم اسٹیمپ",
+      "timestamp_info": "دن کا اختیاری وقت، جیسے 05:30۔",
+      "next_label": "اگلے باب کا لنک",
+      "next_label_info": "نیچے والے سیکشن سے لنک کرتا ہے۔ چھپانے کے لیے خالی چھوڑ دیں۔",
+      "color_scheme": "رنگ سکیم",
+      "scheme_obsidian": "اوبسیڈین",
+      "scheme_olive": "گہرا زیتونی",
+      "scheme_chalk": "چاک",
+      "scheme_citron": "سٹرون"
+    },
+    "hero": {
+      "name": "ہیرو",
+      "image": "تصویر",
+      "mobile_image": "موبائل تصویر",
+      "mobile_image_info": "اختیاری۔ 750px سے کم چوڑی اسکرینوں پر دکھائی جاتی ہے۔",
+      "height": "اونچائی",
+      "height_medium": "درمیانی",
+      "height_large": "بڑی",
+      "height_full": "فل اسکرین",
+      "overlay": "اوورلے کی دھندلاہٹ",
+      "content_position": "مواد کی جگہ",
+      "position_bottom_start": "نیچے شروع میں",
+      "position_center_start": "درمیان شروع میں",
+      "position_bottom_center": "نیچے درمیان میں",
+      "heading": "سرخی",
+      "heading_size": "سرخی کا سائز",
+      "size_large": "بڑا",
+      "size_extra_large": "بہت بڑا",
+      "text": "متن",
+      "button": "بٹن",
+      "button_label": "لیبل",
+      "button_link": "لنک",
+      "button_style": "اسٹائل",
+      "style_primary": "بنیادی",
+      "style_secondary": "ثانوی",
+      "button_label_1": "First button label",
+      "button_link_1": "First button link",
+      "button_label_2": "Second button label",
+      "button_link_2": "Second button link"
+    },
+    "ticker": {
+      "name": "ٹکر",
+      "item": "آئٹم",
+      "text": "متن",
+      "link": "لنک",
+      "speed": "لوپ کا دورانیہ",
+      "speed_info": "ایک مکمل لوپ کے سیکنڈز۔ زیادہ قدر سست ہوتی ہے۔",
+      "separator": "الگ کرنے والا نشان",
+      "show_pause": "روکنے کا بٹن دکھائیں",
+      "show_pause_info": "اسے آن رکھیں: جو بھی چیز پانچ سیکنڈ سے زیادہ حرکت کرے، رسائی کی ہدایات پوری کرنے کے لیے اسے روکنے کا کنٹرول درکار ہے۔",
+      "scheme_horizon": "افق کی لکیر"
+    },
+    "prime": {
+      "name": "ثابت تصویر والی کہانی",
+      "image": "تصویر",
+      "image_position": "تصویر کی جگہ",
+      "position_start": "شروع",
+      "position_end": "آخر",
+      "heading": "سرخی",
+      "intro": "تعارف",
+      "step": "مرحلہ",
+      "step_label": "لیبل",
+      "step_heading": "سرخی",
+      "step_text": "متن",
+      "button": "بٹن",
+      "button_label": "لیبل",
+      "button_link": "لنک",
+      "step_image": "ہوور پر تصویر",
+      "step_image_info": "ڈیسک ٹاپ پر اس مرحلے پر ہوور کرنے کے دوران سیکشن کی تصویر بدل دیتا ہے۔"
+    },
+    "quick_view": {
+      "name": "فوری جائزہ",
+      "show_vendor": "فروش دکھائیں",
+      "show_description": "مختصر تفصیل دکھائیں"
+    },
+    "collection_goals": {
+      "name": "اہداف نیویگیٹر",
+      "eyebrow": "لیبل",
+      "show_count": "مصنوعات کی تعداد دکھائیں",
+      "show_all": "تمام مصنوعات کا لنک دکھائیں",
+      "goal": "ہدف",
+      "collection": "کلیکشن",
+      "collection_info": "ٹائل یہاں لنک کرتی ہے، جب تک آپ کوئی تصویر منتخب نہ کریں اس کی تصویر استعمال کرتی ہے، اور خریداروں کے براؤز کرتے وقت نمایاں ہوتی ہے۔",
+      "image": "تصویر",
+      "title": "عنوان",
+      "title_info": "کلیکشن کا عنوان استعمال کرنے کے لیے خالی چھوڑیں۔",
+      "timestamp": "دن کا وقت",
+      "timestamp_info": "اختیاری، جیسے 06:00۔"
+    },
+    "goals": {
+      "name": "مقصد کے مطابق خریدیں",
+      "heading": "سرخی",
+      "intro": "تعارف",
+      "goal": "مقصد",
+      "collection": "کلیکشن",
+      "collection_info": "ٹائل یہاں لنک کرتی ہے اور کلیکشن کی تصویر استعمال کرتی ہے، جب تک کہ آپ نیچے کوئی تصویر منتخب نہ کریں۔",
+      "image": "تصویر",
+      "title": "عنوان",
+      "title_info": "کلیکشن کا عنوان استعمال کرنے کے لیے خالی چھوڑ دیں۔",
+      "text": "مختصر تفصیل",
+      "show_count": "پروڈکٹس کی تعداد دکھائیں"
+    },
+    "range": {
+      "name": "پروڈکٹ سلائیڈر",
+      "heading": "سرخی",
+      "intro": "تعارف",
+      "collection": "کلیکشن",
+      "collection_info": "اس کلیکشن کو اس کی اپنی ترتیب میں دکھاتا ہے۔ پروڈکٹ اسپاٹ لائٹ سیکشن والے پروڈکٹس دوبارہ نمایاں کرنے سے گریز کریں۔",
+      "products_to_show": "دکھانے کے لیے پروڈکٹس",
+      "show_vendor": "وینڈر دکھائیں",
+      "view_all": "سب دیکھیں لنک کا لیبل"
+    },
+    "spotlight": {
+      "name": "پروڈکٹ اسپاٹ لائٹ",
+      "product": "پروڈکٹ",
+      "image_position": "تصویر کی جگہ",
+      "show_detail": "دوسری تصویر کو تفصیلی انسیٹ کے طور پر دکھائیں",
+      "heading": "بالائی سرخی",
+      "title": "پروڈکٹ کا عنوان",
+      "price": "قیمت",
+      "variant_picker": "ویرینٹ سلیکٹر",
+      "buy_buttons": "خریداری کے بٹن",
+      "show_dynamic_checkout": "ڈائنامک چیک آؤٹ بٹن دکھائیں",
+      "description": "تفصیل",
+      "text": "متن",
+      "text_label": "متن",
+      "spec": "تفصیلات کی قطار",
+      "spec_label": "لیبل",
+      "spec_value": "قدر",
+      "custom_liquid": "حسب ضرورت Liquid",
+      "custom_liquid_label": "Liquid کوڈ",
+      "custom_liquid_info": "ایپ کے اسنیپٹس یا دیگر Liquid کوڈ شامل کریں۔"
+    },
+    "label": {
+      "name": "غذائی لیبل",
+      "heading": "سرخی",
+      "intro": "تعارف",
+      "serving": "سرونگ کی لائن",
+      "column_ours": "پہلے کالم کی سرخی",
+      "column_other": "دوسرے کالم کی سرخی",
+      "show_other": "موازنے کا کالم دکھائیں",
+      "row": "قطار",
+      "row_label": "غذائی جزو یا خصوصیت",
+      "row_ours": "پہلے کالم کی قدر",
+      "row_other": "دوسرے کالم کی قدر",
+      "row_emphasis": "اس قطار کو نمایاں کریں",
+      "footnote": "حاشیہ",
+      "footnote_info": "صرف وہ اعداد و شمار دکھائیں جن کی آپ تصدیق کر سکیں۔"
+    },
+    "stacks": {
+      "name": "پروڈکٹ سیٹس",
+      "heading": "سرخی",
+      "intro": "تعارف",
+      "stack": "سیٹ",
+      "stack_title": "عنوان",
+      "stack_text": "تفصیل",
+      "stack_products": "پروڈکٹس",
+      "stack_products_info": "زیادہ سے زیادہ 3 پروڈکٹس منتخب کریں۔",
+      "show_total": "مجموعی قیمت دکھائیں"
+    },
+    "recover": {
+      "name": "پیرالیکس تصویر",
+      "image": "تصویر",
+      "height": "اونچائی",
+      "overlay": "اوورلے کی دھندلاہٹ",
+      "heading": "سرخی",
+      "text": "متن",
+      "button": "بٹن",
+      "button_label": "لیبل",
+      "button_link": "لنک"
+    },
+    "close": {
+      "name": "اختتامی نیوز لیٹر",
+      "heading": "سرخی",
+      "text": "متن",
+      "show_form": "سائن اپ فارم دکھائیں",
+      "form_info": "سائن اپس ای میل مارکیٹنگ کی رضامندی کے ساتھ آپ کی کسٹمر لسٹ میں شامل کیے جاتے ہیں۔"
+    },
+    "main_product": {
+      "name": "پروڈکٹ کی معلومات",
+      "media": "میڈیا",
+      "media_ratio": "میڈیا کا تناسب",
+      "ratio_natural": "قدرتی (کٹائی کے بغیر)",
+      "ratio_portrait": "عمودی (4:5)",
+      "ratio_square": "مربع",
+      "media_numbers": "میڈیا نمبرز دکھائیں",
+      "enable_zoom": "تصویر زوم فعال کریں",
+      "show_sticky": "کارٹ میں شامل کرنے کی ثابت بار دکھائیں",
+      "vendor": "وینڈر",
+      "title": "عنوان",
+      "eyebrow": "عنوان کے اوپر پروڈکٹ کی قسم دکھائیں",
+      "price": "قیمت",
+      "show_tax": "ٹیکس کا نوٹ دکھائیں",
+      "show_installments": "Shop Pay Installments دکھائیں",
+      "variant_picker": "ویرینٹ سلیکٹر",
+      "picker_style": "اسٹائل",
+      "style_swatch": "رنگ کے نمونے",
+      "style_buttons": "بٹن",
+      "style_dropdown": "ڈراپ ڈاؤن",
+      "buy_buttons": "خریداری کے بٹن",
+      "show_quantity": "مقدار سلیکٹر دکھائیں",
+      "show_dynamic_checkout": "ڈائنامک چیک آؤٹ بٹن دکھائیں",
+      "show_gift_card_recipient": "گفٹ کارڈ وصول کنندہ کا فارم دکھائیں",
+      "gift_info": "کسٹمرز کو منتخب تاریخ پر کسی اور کو گفٹ کارڈ بھیجنے دیتا ہے۔",
+      "pickup": "پک اپ کی دستیابی",
+      "description": "تفصیل",
+      "nutrition": "معلوماتی پینل",
+      "nutrition_heading": "سرخی",
+      "nutrition_serving": "ٹیبل نوٹ",
+      "nutrition_rows": "قطاریں",
+      "nutrition_rows_info": "ہر لائن میں ایک قطار، لیبل | قدر کی شکل میں، غذائی معلومات، دیکھ بھال کی ہدایات یا تفصیلات کے لیے۔ کسی لائن کو نمایاں کرنے کے لیے اسے * سے شروع کریں۔ ہر پروڈکٹ کی الگ قدروں کے لیے میٹا فیلڈ جوڑیں۔",
+      "nutrition_footnote": "حاشیہ",
+      "spec": "تفصیلات کی قطار",
+      "spec_label": "لیبل",
+      "spec_value": "قدر",
+      "collapsible": "سکڑنے والی قطار",
+      "collapsible_heading": "سرخی",
+      "collapsible_content": "مواد",
+      "collapsible_page": "صفحے کا مواد",
+      "collapsible_open": "بطور ڈیفالٹ کھلی",
+      "text": "متن",
+      "custom_liquid": "حسب ضرورت Liquid",
+      "collapsible_policy": "اسٹور کی پالیسی",
+      "collapsible_policy_info": "پالیسی کا خلاصہ اس کے لنک کے ساتھ دکھاتا ہے۔ جب قطار میں کوئی مواد نہ ہو اور پالیسی خالی ہو تو قطار چھپ جاتی ہے۔",
+      "collapsible_policy_none": "کوئی نہیں",
+      "collapsible_policy_shipping": "شپنگ پالیسی",
+      "collapsible_policy_refund": "رقم کی واپسی کی پالیسی",
+      "collapsible_policy_both": "شپنگ اور رقم کی واپسی کی پالیسیاں",
+      "media_layout": "گیلری لے آؤٹ",
+      "layout_thumbnails": "تھمب نیلز کے ساتھ سلائیڈر",
+      "layout_grid": "تہہ دار گرڈ",
+      "thumbnail_position": "تھمب نیل کی جگہ",
+      "thumbnail_position_info": "تھمب نیلز کے ساتھ سلائیڈر لے آؤٹ پر لاگو ہوتا ہے۔ موبائل پر تھمب نیلز ہمیشہ نیچے ہوتے ہیں۔",
+      "thumbs_below": "تصویر کے نیچے",
+      "thumbs_left": "تصویر کے بائیں",
+      "info_style": "پروڈکٹ کی معلومات کا انداز",
+      "info_plain": "سادہ",
+      "info_boxed": "باکس میں",
+      "style_cards": "تصویری کارڈز",
+      "collapsible_placement": "جگہ",
+      "collapsible_placement_info": "گیلری کے نیچے ڈیسک ٹاپ پر میڈیا کے نیچے اور موبائل پر پروڈکٹ کی معلومات کے بعد دکھائی دیتا ہے۔",
+      "placement_info": "پروڈکٹ کی معلومات کا کالم",
+      "placement_media": "گیلری کے نیچے",
+      "corner_radius": "کونوں کا رداس",
+      "corner_radius_info": "تصاویر، تھمب نیلز، ویریئنٹ کارڈز، ویڈیوز اور باکس والی پروڈکٹ کی معلومات کے کونے گول کرتا ہے۔",
+      "video_reel": "ویڈیو ریل",
+      "reel_heading": "سرخی",
+      "reel_text": "متن",
+      "reel_videos": "ویڈیوز",
+      "reel_videos_info": "زیادہ سے زیادہ چھ مختصر ویڈیوز شامل کریں۔ عمودی ویڈیوز بہترین رہتی ہیں۔",
+      "reel_video": "ویڈیو",
+      "reel_video_1": "Video 1",
+      "reel_video_2": "Video 2",
+      "reel_video_3": "Video 3",
+      "reel_video_4": "Video 4",
+      "reel_video_5": "Video 5",
+      "reel_video_6": "Video 6"
+    },
+    "related": {
+      "name": "متعلقہ پروڈکٹس",
+      "heading": "سرخی",
+      "limit": "دکھانے کے لیے پروڈکٹس",
+      "intent": "سفارش کی قسم",
+      "intent_related": "متعلقہ",
+      "intent_complementary": "تکمیلی",
+      "info": "سفارشات آپ کے آرڈرز اور پروڈکٹ کی تفصیلات سے بنائی جاتی ہیں۔ تکمیلی پروڈکٹس Search & Discovery ایپ میں سیٹ کیے جا سکتے ہیں۔"
+    },
+    "assurance": {
+      "name": "یقین دہانی کی پٹی",
+      "label": "قابل رسائی لیبل",
+      "label_info": "اسکرین ریڈرز اس پٹی کا نام بتانے کے لیے اسے پڑھتے ہیں۔",
+      "promise": "وعدہ",
+      "icon": "آئیکن",
+      "icon_none": "کوئی نہیں",
+      "icon_truck": "ڈیلیوری",
+      "icon_return": "واپسی",
+      "icon_lock": "محفوظ",
+      "icon_flask": "آزمودہ",
+      "icon_leaf": "قدرتی",
+      "icon_check": "نشان درستی",
+      "title": "عنوان",
+      "text": "متن"
+    },
+    "formula": {
+      "name": "اندر کیا ہے",
+      "eyebrow": "بالائی سرخی",
+      "heading": "سرخی",
+      "heading_info": "پروڈکٹ کا عنوان استعمال کرنے کے لیے خالی چھوڑ دیں۔",
+      "intro": "تعارف",
+      "serving": "ٹیبل نوٹ",
+      "serving_info": "مثال کے طور پر: فی سرونگ (10 g)، یا سائز سینٹی میٹر میں۔",
+      "rows": "قطاریں",
+      "rows_info": "ہر لائن میں ایک آئٹم: نام | قدر | نوٹ، جیسے کوئی جزو اور اس کی خوراک یا کوئی میٹیریل اور اس کا حصہ۔ پروڈکٹ فیلڈ جوڑیں تاکہ ہر پروڈکٹ اپنی تفصیلات دکھائے۔ خالی ہونے پر آئٹم بلاکس استعمال ہوتے ہیں۔",
+      "ingredient": "آئٹم",
+      "ingredient_name": "نام",
+      "ingredient_dose": "قدر",
+      "ingredient_purpose": "نوٹ"
+    },
+    "editorial": {
+      "name": "استعمال میں",
+      "image": "تصویر",
+      "image_info": "ہر پروڈکٹ پر الگ تصویر دکھانے کے لیے پروڈکٹ تصویر فیلڈ جوڑیں۔ خالی ہونے پر، اگر پروڈکٹ کی تین یا زیادہ تصاویر ہوں تو اس کی آخری تصویر استعمال ہوتی ہے۔",
+      "height": "اونچائی",
+      "height_medium": "درمیانی",
+      "height_large": "بڑی",
+      "height_full": "فل اسکرین",
+      "overlay": "اوورلے کی شدت",
+      "eyebrow": "بالائی سرخی",
+      "heading": "سرخی",
+      "text": "متن",
+      "color_scheme_info": "اوورلے اور متن کے رنگ سیٹ کرتا ہے۔"
+    },
+    "timing": {
+      "name": "آپ کے دن میں کہاں فٹ ہوتا ہے",
+      "eyebrow": "بالائی سرخی",
+      "heading": "سرخی",
+      "intro": "تعارف",
+      "lit_label": "نمایاں کرنے کا لیبل",
+      "hide_unmatched": "کوئی لمحہ میل نہ کھائے تو چھپائیں",
+      "hide_unmatched_info": "ان پروڈکٹس پر سیکشن چھپاتا ہے جو ٹیگ یا نمایاں کرنے کے ذریعے کسی لمحے سے میل نہیں کھاتے۔",
+      "moment": "لمحہ",
+      "time": "وقت",
+      "title": "عنوان",
+      "text": "متن",
+      "tags": "پروڈکٹ ٹیگز یا اقسام",
+      "tags_info": "کوما سے الگ کریں۔ یہ لمحہ ان پروڈکٹس پر نمایاں ہوتا ہے جن پر ان میں سے کوئی ٹیگ ہو، یا جو ان پروڈکٹ اقسام میں سے کسی ایک کے ہوں۔",
+      "highlight": "ہمیشہ نمایاں کریں"
+    },
+    "faq": {
+      "name": "سوالات",
+      "eyebrow": "بالائی سرخی",
+      "heading": "سرخی",
+      "contact_text": "رابطے کا متن",
+      "contact_label": "رابطہ لنک کا لیبل",
+      "contact_link": "رابطہ لنک",
+      "question": "سوال",
+      "answer": "جواب",
+      "open": "بطور ڈیفالٹ کھلا"
+    },
+    "main_collection": {
+      "name": "کلیکشن",
+      "show_quick_actions": "پروڈکٹ کارڈز پر فوری جائزہ اور کارٹ میں شامل کریں دکھائیں",
+      "show_image": "کلیکشن کی تصویر دکھائیں",
+      "show_description": "کلیکشن کی تفصیل دکھائیں",
+      "grid": "پروڈکٹ گرڈ",
+      "products_per_page": "فی صفحہ پروڈکٹس",
+      "columns_desktop": "ڈیسک ٹاپ پر کالمز",
+      "show_vendor": "وینڈر دکھائیں",
+      "filtering": "فلٹرنگ اور ترتیب",
+      "enable_filtering": "فلٹرنگ فعال کریں",
+      "enable_filtering_info": "Search & Discovery ایپ میں فلٹرز حسب ضرورت بنائیں۔",
+      "enable_sorting": "ترتیب فعال کریں",
+      "filter_style": "ڈیسک ٹاپ فلٹر اسٹائل",
+      "filter_style_info": "ڈیسک ٹاپ پر سائیڈ بار پروڈکٹس کے ساتھ کھلتا ہے اور انہیں ایک طرف کر دیتا ہے۔ موبائل پر ہمیشہ سلائیڈ ہونے والا پینل استعمال ہوتا ہے۔",
+      "filter_style_sidebar": "سائیڈ بار، شروع میں بند",
+      "filter_style_sidebar_open": "سائیڈ بار، شروع میں کھلا",
+      "filter_style_drawer": "سلائیڈ ہونے والا پینل"
+    },
+    "main_search": {
+      "name": "تلاش کے نتائج",
+      "results_per_page": "فی صفحہ نتائج"
+    },
+    "main_cart": {
+      "name": "کارٹ",
+      "show_accelerated": "تیز چیک آؤٹ بٹن دکھائیں",
+      "show_note": "آرڈر نوٹ دکھائیں"
+    },
+    "main_blog": {
+      "name": "بلاگ",
+      "eyebrow": "بالائی سرخی",
+      "intro": "تعارف",
+      "show_tags": "موضوع کے فلٹرز دکھائیں",
+      "feature_first": "تازہ ترین کہانی نمایاں کریں",
+      "articles_per_page": "فی صفحہ کہانیاں",
+      "show_excerpt": "اقتباس دکھائیں",
+      "show_author": "مصنف دکھائیں"
+    },
+    "main_article": {
+      "name": "مضمون",
+      "show_image": "نمایاں تصویر دکھائیں"
+    },
+    "main_page": {
+      "name": "صفحہ",
+      "eyebrow": "بالائی سرخی",
+      "width": "مواد کی چوڑائی",
+      "width_narrow": "پڑھنے کی چوڑائی",
+      "width_wide": "پوری چوڑائی"
+    },
+    "main_contact": {
+      "name": "رابطہ فارم",
+      "show_phone": "فون فیلڈ دکھائیں",
+      "show_order_number": "آرڈر نمبر فیلڈ دکھائیں",
+      "detail": "رابطے کی تفصیل",
+      "detail_label": "لیبل",
+      "detail_value": "تفصیل",
+      "image": "تصویر",
+      "char_limit": "پیغام کے حروف کی حد",
+      "image_heading": "تصویری بیان",
+      "show_location": "اسٹور کا مقام دکھائیں",
+      "show_store_email": "اسٹور کا ای میل دکھائیں",
+      "show_topics": "موضوع کے اختیارات دکھائیں"
+    },
+    "main_list_collections": {
+      "name": "کلیکشنز کی فہرست",
+      "layout": "لے آؤٹ",
+      "layout_index": "انڈیکس",
+      "layout_grid": "گرڈ",
+      "per_page": "فی صفحہ کلیکشنز",
+      "layout_large": "Large",
+      "show_header": "صفحے کی سرخی دکھائیں",
+      "show_header_info": "اس فہرست کے اوپر بینر سیکشن ہونے پر بند کر دیں۔",
+      "show_view_toggle": "خریداروں کو مناظر تبدیل کرنے دیں",
+      "show_view_toggle_info": "گرڈ، فہرست اور بڑا بٹن دکھاتا ہے۔ خریدار کا انتخاب اس کے آلے پر یاد رکھا جاتا ہے۔"
+    },
+    "main_404": {
+      "name": "404 صفحہ",
+      "image": "تصویر"
+    },
+    "main_password": {
+      "name": "پاس ورڈ صفحہ",
+      "logo": "لوگو",
+      "logo_height": "لوگو کی اونچائی",
+      "image": "تصویر",
+      "image_info": "بڑی اسکرینوں پر پیغام کے ساتھ دکھائی جاتی ہے۔ اگر آپ کوئی دوسری تصویر منتخب نہ کریں تو آپ کے برانڈ کی کور تصویر استعمال ہوتی ہے۔"
+    },
+    "collections_banner": {
+      "eyebrow": "بالائی سرخی",
+      "heading": "سرخی",
+      "text": "تعارف",
+      "name": "کلیکشنز بینر"
+    },
+    "main_login": {
+      "name": "Customer login"
+    },
+    "main_register": {
+      "name": "Customer registration"
+    },
+    "main_account": {
+      "name": "Customer account"
+    },
+    "main_order": {
+      "name": "Customer order"
+    },
+    "main_addresses": {
+      "name": "Customer addresses"
+    },
+    "main_activate_account": {
+      "name": "Activate account"
+    },
+    "main_reset_password": {
+      "name": "Reset password"
+    }
+  },
+  "general": {
+    "background": "Background",
+    "buttons": "Buttons",
+    "cards": "Cards",
+    "color": "Color",
+    "collection": "Collection",
+    "default": "Default",
+    "forms": "Forms",
+    "link": "Link",
+    "pill": "Pill",
+    "rounded": "Rounded",
+    "sharp": "Sharp",
+    "size": "Size",
+    "small": "Small",
+    "style": "Style",
+    "text_style": "Text style",
+    "transparent": "Transparent",
+    "video": "Video",
+    "alignment": "صف بندی",
+    "none": "None",
+    "medium": "Medium",
+    "large": "Large",
+    "corner_radius": "Corner radius"
+  },
+  "direction": {
+    "start": "آغاز",
+    "center": "درمیان",
+    "end": "اختتام"
+  },
+  "variants": {
+    "typography_size": {
+      "2xl": "2XL",
+      "xl": "XL",
+      "l": "L",
+      "m": "M",
+      "s": "S"
+    },
+    "text_style": {
+      "display": "Display",
+      "heading_xl": "Heading extra large",
+      "heading_lg": "Heading large",
+      "heading_md": "Heading medium",
+      "heading_sm": "Heading small",
+      "body_lg": "Body large",
+      "body": "Body",
+      "body_sm": "Body small",
+      "overline": "Overline"
+    },
+    "quantity_selector": {
+      "outlined": "Outlined",
+      "filled": "Filled"
+    },
+    "button": {
+      "custom": "Custom",
+      "outline": "Outline",
+      "plain": "Plain",
+      "primary": "Primary",
+      "secondary": "Secondary"
+    },
+    "variant_picker": {
+      "style": {
+        "swatch": "Swatch",
+        "buttons": "Buttons",
+        "dropdown": "Dropdown"
+      }
+    }
+  },
+  "blocks": {
+    "heading": "سرخی",
+    "overline": "Overline",
+    "button": "Button",
+    "container": "Container",
+    "container_settings": {
+      "fill": "Fill",
+      "fill_info": "Automatic keeps the existing background.",
+      "fill_automatic": "Automatic",
+      "background_image": "Background image",
+      "padding": "Padding",
+      "padding_small": "Small",
+      "padding_medium": "Medium",
+      "padding_large": "Large",
+      "padding_extra_large": "Extra large"
+    },
+    "featured_collection": "Featured collection",
+    "image": "Image",
+    "link": "Link",
+    "image_settings": {
+      "image": "Image",
+      "aspect_ratio": "Ratio",
+      "auto": "Auto",
+      "square": "Square",
+      "portrait": "Portrait"
+    },
+    "logo": "Logo",
+    "logo_settings": {
+      "image": "Logo image",
+      "image_info": "Custom logo image for this placement.",
+      "height_info": "Only applied when the custom size option is selected.",
+      "size": "Size",
+      "size_small": "Small",
+      "size_medium": "Medium",
+      "size_large": "Large",
+      "size_custom": "Custom",
+      "height": "Logo height"
+    },
+    "main_menu": "مرکزی مینو",
+    "basic_menu": "بنیادی مینو",
+    "header": "Header",
+    "footer": "Footer",
+    "menu_settings": {
+      "menu": "Menu",
+      "menu_info": "Pick which navigation menu to display.",
+      "dropdown_color": "Dropdown color",
+      "mega_menu": "میگا مینو",
+      "mega_menu_info": "ذیلی لنکس کی ایک سطح والے مینو آئٹمز بڑے ٹائپ اور پیش نظارہ تصویر کے ساتھ مکمل چوڑائی والا پینل کھولتے ہیں۔ گہرے مینوز معیاری ڈراپ ڈاؤن برقرار رکھتے ہیں۔"
+    },
+    "card": "Card",
+    "product_card": "Product Card",
+    "collection_card": "Collection Card",
+    "article_card": "Article Card",
+    "text": "Text",
+    "richtext": "رچ ٹیکسٹ",
+    "video": "Video",
+    "video_settings": {
+      "vimeo_id": "Vimeo ID",
+      "youtube_id": "YouTube ID",
+      "ratio": "Ratio",
+      "ratio_auto": "Auto",
+      "ratio_square": "Square",
+      "ratio_video": "Video (16:9)",
+      "ratio_portrait": "Portrait (3:4)",
+      "autoplay": "Autoplay",
+      "loop": "Loop",
+      "muted": "Muted",
+      "plays_inline": "Plays inline",
+      "pause_on_hover": "Pause on hover"
+    },
+    "pagination": "Pagination",
+    "predictive_search": "Predictive search",
+    "price": "Price",
+    "quantity_selector": "Quantity selector",
+    "quantity_selector_settings": {
+      "button_color": "Button color"
+    },
+    "variant_picker_settings": {
+      "shape": "Shape",
+      "shape_square": "Square",
+      "shape_rounded": "Rounded",
+      "shape_circle": "Circle"
+    },
+    "variant_picker": "Variant picker",
+    "gift_card": "گفٹ کارڈ"
+  },
+  "typography": {
+    "primary_font": "Primary font",
+    "secondary_font": "Secondary font"
+  },
+  "shopify_library": {
+    "blocks": {
+      "_quick_view": "فوری جائزہ",
+      "article_card": "Article Card",
+      "card": "Card",
+      "collection_card": "Collection Card",
+      "product_card": "Product Card",
+      "_quick_add_settings": {
+        "primary": "Primary",
+        "secondary": "Secondary",
+        "outline": "Outline",
+        "plain": "Plain",
+        "custom": "Custom",
+        "background_color": "پس منظر کا رنگ",
+        "label": "بٹن کا لیبل",
+        "variant": "بٹن کا انداز"
+      },
+      "_quick_view_settings": {
+        "primary": "Primary",
+        "secondary": "Secondary",
+        "outline": "Outline",
+        "plain": "Plain",
+        "custom": "Custom",
+        "background_color": "پس منظر کا رنگ",
+        "label": "بٹن کا لیبل",
+        "variant": "بٹن کا انداز"
+      },
+      "_quick_add": "فوری شامل کریں"
+    },
+    "direction": {
+      "center": "درمیان",
+      "end": "اختتام",
+      "start": "آغاز"
+    },
+    "general": {
+      "alignment": "صف بندی",
+      "color": "Color",
+      "corner_radius": "Corner radius",
+      "default": "Default",
+      "large": "Large",
+      "none": "None",
+      "rounded": "Rounded"
+    }
+  }
+}

@@ -1,0 +1,237 @@
+{%- comment -%}
+  Goal navigator. A slim row of goal tiles above the collection, each with its time of day, so shoppers hop between
+  training goals. The tile for the collection being browsed lights up with an accent rule and "Now viewing".
+  Reads --scheme-* so the overlay and text follow the chosen color scheme. Mobile scrolls sideways with snap.
+{%- endcomment -%}
+{%- liquid
+  assign scheme = section.settings.color_scheme.id | default: 'scheme-1'
+  assign goal_count = section.blocks.size
+  case goal_count
+    when 1
+      assign cols = 'md:grid-cols-1'
+    when 2
+      assign cols = 'md:grid-cols-2'
+    when 3
+      assign cols = 'md:grid-cols-3'
+    when 5
+      assign cols = 'md:grid-cols-5'
+    when 6
+      assign cols = 'md:grid-cols-6'
+    else
+      assign cols = 'md:grid-cols-4'
+  endcase
+-%}
+
+{% style %}
+  #shopify-section-{{ section.id }} .cgoals__image { transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1), filter 600ms ease; }
+  #shopify-section-{{ section.id }} .cgoals__link:hover .cgoals__image,
+  #shopify-section-{{ section.id }} .cgoals__link:focus-visible .cgoals__image { transform: scale(1.06); }
+  #shopify-section-{{ section.id }} .cgoals__link:not([aria-current]) .cgoals__image { filter: saturate(0.75) brightness(0.85); }
+  #shopify-section-{{ section.id }} .cgoals__link:hover .cgoals__image { filter: none; }
+  #shopify-section-{{ section.id }} .cgoals__rule { transition: width 500ms cubic-bezier(0.22, 1, 0.36, 1); }
+  #shopify-section-{{ section.id }} .cgoals__link:hover .cgoals__rule,
+  #shopify-section-{{ section.id }} .cgoals__link:focus-visible .cgoals__rule { width: 3rem; }
+  #shopify-section-{{ section.id }} .cgoals__track { scrollbar-width: none; }
+  #shopify-section-{{ section.id }} .cgoals__track::-webkit-scrollbar { display: none; }
+  @media (prefers-reduced-motion: reduce) {
+    #shopify-section-{{ section.id }} .cgoals__image,
+    #shopify-section-{{ section.id }} .cgoals__rule { transition: none; }
+    #shopify-section-{{ section.id }} .cgoals__link:hover .cgoals__image { transform: none; }
+  }
+{% endstyle %}
+
+<nav class="color-{{ scheme }}" aria-labelledby="cgoals-label-{{ section.id }}">
+  <div class="max-w-page mx-auto px-margin pt-8 md:pt-10 pb-8 md:pb-10">
+    <div class="flex items-center justify-between gap-4 pb-5">
+      <p id="cgoals-label-{{ section.id }}" class="m-0 flex items-center gap-3 text-xs uppercase tracking-[0.2em] text-[var(--scheme-muted)]">
+        <span class="block w-8 h-px bg-current" aria-hidden="true"></span>
+        {{ section.settings.eyebrow | escape }}
+      </p>
+      {%- if section.settings.show_all -%}
+        <a
+          href="{{ routes.all_products_collection_url }}"
+          class="group/all inline-flex min-h-touch-target items-center gap-3 text-xs uppercase tracking-[0.2em] text-[var(--scheme-fg)] no-underline hover:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--scheme-fg)] motion-safe:transition-opacity"
+          {% if collection.handle == 'all' %} aria-current="page" {% endif %}
+        >
+          {{ 'sections.collection_goals.view_all' | t }}
+          <span class="block h-px w-6 bg-current motion-safe:transition-[width] motion-safe:duration-500 group-hover/all:w-10" aria-hidden="true"></span>
+        </a>
+      {%- endif -%}
+    </div>
+
+    {%- if goal_count > 0 -%}
+      <ul role="list" class="cgoals__track m-0 p-0 list-none grid grid-cols-2 gap-1 {{ cols }}">
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign goal_collection = block.settings.collection
+            assign goal_image = block.settings.image | default: goal_collection.featured_image
+            assign goal_title = block.settings.title | default: goal_collection.title
+            assign goal_url = goal_collection.url | default: routes.all_products_collection_url
+            assign is_current = false
+            if goal_collection != blank and collection.handle == goal_collection.handle
+              assign is_current = true
+            endif
+            assign focal_style = 'object-position: ' | append: goal_image.presentation.focal_point
+          -%}
+          <li class="min-w-0" {{ block.shopify_attributes }}>
+            <a
+              href="{{ goal_url }}"
+              class="cgoals__link relative isolate flex aspect-square sm:aspect-[4/3] md:aspect-[16/10] flex-col justify-between overflow-hidden no-underline text-[var(--scheme-fg)] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--scheme-fg)]"
+              {% if is_current %} aria-current="page" {% endif %}
+            >
+              <div class="absolute inset-0 -z-20 bg-[var(--scheme-bg)]">
+                {%- if goal_image != blank -%}
+                  {{
+                    goal_image
+                    | image_url: width: 900
+                    | image_tag:
+                      widths: '300,450,600,900',
+                      sizes: '(min-width: 768px) 25vw, 50vw',
+                      loading: 'lazy',
+                      class: 'cgoals__image size-full object-cover',
+                      style: focal_style,
+                      alt: ''
+                  }}
+                {%- else -%}
+                  {% render 'placeholder-texture', kind: 'hero', seed: forloop.index, class: 'cgoals__image absolute inset-0 size-full aspect-auto' %}
+                {%- endif -%}
+              </div>
+              <div class="absolute inset-0 -z-10 bg-linear-to-t from-[var(--scheme-bg)] via-[var(--scheme-bg)]/40 to-transparent opacity-90" aria-hidden="true"></div>
+              {%- if is_current -%}
+                <span class="absolute inset-x-0 top-0 h-1 bg-accent" aria-hidden="true"></span>
+              {%- endif -%}
+
+              <span class="flex items-center justify-between gap-3 p-3 sm:p-4 lg:p-5">
+                {%- if block.settings.timestamp != blank -%}
+                  <span class="text-xs font-medium tracking-[0.2em] tabular-nums">{{ block.settings.timestamp | escape }}</span>
+                {%- else -%}
+                  <span></span>
+                {%- endif -%}
+                {%- if is_current -%}
+                  <span class="inline-flex items-center gap-2 bg-accent px-2 py-1 text-[0.65rem] font-medium uppercase tracking-[0.18em] text-black">{{ 'sections.collection_goals.current' | t }}</span>
+                {%- endif -%}
+              </span>
+
+              <span class="flex flex-col gap-2 p-3 sm:p-4 lg:p-5">
+                <span class="font-heading text-xl sm:text-2xl md:text-xl lg:text-2xl xl:text-3xl leading-none tracking-tight text-balance break-words hyphens-auto min-w-0">{{ goal_title | escape }}</span>
+                <span class="flex items-center gap-3 text-xs uppercase tracking-[0.18em] text-[var(--scheme-muted)]">
+                  <span class="cgoals__rule block h-px {% if is_current %} w-12 bg-accent {% else %} w-6 bg-current {% endif %}" aria-hidden="true"></span>
+                  {%- if section.settings.show_count and goal_collection != blank -%}
+                    {{ 'sections.goals.products_count' | t: count: goal_collection.products_count }}
+                  {%- endif -%}
+                </span>
+              </span>
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+</nav>
+
+{% schema %}
+{
+  "name": "t:sections.collection_goals.name",
+  "tag": "div",
+  "enabled_on": {
+    "templates": [
+      "collection",
+      "search",
+      "blog"
+    ]
+  },
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.chapter.color_scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:sections.collection_goals.eyebrow",
+      "default": "Train for"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_count",
+      "label": "t:sections.collection_goals.show_count",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_all",
+      "label": "t:sections.collection_goals.show_all",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "goal",
+      "name": "t:sections.collection_goals.goal",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "t:sections.collection_goals.collection",
+          "info": "t:sections.collection_goals.collection_info"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:sections.collection_goals.image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:sections.collection_goals.title",
+          "info": "t:sections.collection_goals.title_info"
+        },
+        {
+          "type": "text",
+          "id": "timestamp",
+          "label": "t:sections.collection_goals.timestamp",
+          "info": "t:sections.collection_goals.timestamp_info"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "t:sections.collection_goals.name",
+      "blocks": [
+        {
+          "type": "goal",
+          "settings": {
+            "title": "Essentials",
+            "timestamp": ""
+          }
+        },
+        {
+          "type": "goal",
+          "settings": {
+            "title": "Signature",
+            "timestamp": ""
+          }
+        },
+        {
+          "type": "goal",
+          "settings": {
+            "title": "New Arrivals",
+            "timestamp": ""
+          }
+        },
+        {
+          "type": "goal",
+          "settings": {
+            "title": "Accessories",
+            "timestamp": ""
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
