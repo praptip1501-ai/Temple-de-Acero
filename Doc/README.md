@@ -50,5 +50,5 @@ If you are setting up your store for the first time, follow this recommended seq
 * **Author:** Nonstop Infotech
 * **Support Contact:** `vaibhavlonbale.nonstop@gmail.com`
 * **Online Documentation:** [https://nonstop-infotect-pvt-ltd.gitbook.io/nonstop-infotect-pvt-ltd-docs](https://nonstop-infotect-pvt-ltd.gitbook.io/nonstop-infotect-pvt-ltd-docs)
-* **Support Portal:** [https://nonstop-infotect-pvt-ltd.gitbook.io/nonstop-infotect-pvt-ltd-docs/support](https://nonstop-infotect-pvt-ltd.gitbook.io/nonstop-infotect-pvt-ltd-docs/support)
+* **Support Portal:** [https://nonstop-infotect-pvt-ltd.gitbook.io/nonstop-infotect-pvt-ltd-docs/support-and-diagnostics/support](https://nonstop-infotect-pvt-ltd.gitbook.io/nonstop-infotect-pvt-ltd-docs/support-and-diagnostics/support)
 * **Contact Page:** [https://www.nonstopinfotech.com/contact-us/](https://www.nonstopinfotech.com/contact-us/)

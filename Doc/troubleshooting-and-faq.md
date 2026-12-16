@@ -38,4 +38,4 @@ Acero automatically respects visitors' operating system **Reduced Motion** acces
 ---
 
 ## Still Stuck?
-Visit the **[Support Portal](./support.md)** (`https://nonstop-infotect-pvt-ltd.gitbook.io/nonstop-infotect-pvt-ltd-docs/support`) or reach us directly at `vaibhavlonbale.nonstop@gmail.com`.
+Visit the **[Support Portal](./support.md)** (`https://nonstop-infotect-pvt-ltd.gitbook.io/nonstop-infotect-pvt-ltd-docs/support-and-diagnostics/support`) or reach us directly at `vaibhavlonbale.nonstop@gmail.com`.

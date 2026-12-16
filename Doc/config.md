@@ -19,7 +19,7 @@ Complete technical reference for all **3 files** in `config/`: `settings_schema.
 | `theme_version` | `1.0.0` | Semantic version used by `shopify theme package` |
 | `theme_author` | `Nonstop Infotech` | Developer / studio name |
 | `theme_documentation_url` | `https://nonstop-infotect-pvt-ltd.gitbook.io/nonstop-infotect-pvt-ltd-docs` | Required public Help Center URL (host externally outside private repos) |
-| `theme_support_url` | `https://nonstop-infotect-pvt-ltd.gitbook.io/nonstop-infotect-pvt-ltd-docs/support` | Required public merchant support contact URL (or use `theme_support_email`, never both) |
+| `theme_support_url` | `https://nonstop-infotect-pvt-ltd.gitbook.io/nonstop-infotect-pvt-ltd-docs/support-and-diagnostics/support` | Required public merchant support contact URL (or use `theme_support_email`, never both) |
 
 ### Global Theme Editor Settings Panels
 
