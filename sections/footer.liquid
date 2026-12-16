@@ -32,7 +32,8 @@
                   {%- assign brand_height = block.settings.logo_height | default: 48 -%}
                   {%- assign brand_width = brand_logo.width | times: brand_height | divided_by: brand_logo.height -%}
                   {%- assign brand_alt = brand_logo.alt | default: shop.name -%}
-                  {{ brand_logo | image_url: height: 192 | image_tag: height: brand_height, width: brand_width, alt: brand_alt, loading: 'lazy', class: 'block w-auto' }}
+                  {%- assign brand_style = 'height: ' | append: brand_height | append: 'px; width: auto; max-width: 100%; align-self: flex-start; object-fit: contain; aspect-ratio: ' | append: brand_logo.aspect_ratio | append: ';' -%}
+                  {{ brand_logo | image_url: height: 192 | image_tag: height: brand_height, width: brand_width, alt: brand_alt, loading: 'lazy', class: 'block w-auto max-w-full', style: brand_style }}
                 {%- endif -%}
                 {%- if block.settings.text != blank -%}
                   <div class="max-w-sm text-base text-[var(--scheme-muted)] text-pretty [&_p]:m-0 [&_a]:text-current">{{ block.settings.text }}</div>

@@ -17,9 +17,10 @@
         "brand": {
           "type": "brand",
           "settings": {
-            "logo_height": 56,
+            "logo_height": 80,
             "text": "<p>Clean, honest formulas and training gear for strength, endurance and recovery.</p>",
-            "show_social": true
+            "show_social": true,
+            "logo": "shopify://shop_images/temple-de-acero-logo-transparent_b28bef51-049b-438b-b31c-0bad367e8f68.png"
           }
         },
         "menu-shop": {
