@@ -148,7 +148,10 @@
   "footer": {
     "payment_methods": "我们接受的付款方式",
     "quick_links": "快速链接",
-    "policies": "政策"
+    "policies": "政策",
+    "previous_collections": "上一组系列",
+    "next_collections": "下一组系列",
+    "collection_placeholder": "系列名称"
   },
   "gift_card": {
     "code_label": "礼品卡代码",

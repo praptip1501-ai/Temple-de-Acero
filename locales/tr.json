@@ -148,7 +148,10 @@
   "footer": {
     "payment_methods": "Kabul ettiğimiz ödeme yöntemleri",
     "quick_links": "Hızlı bağlantılar",
-    "policies": "Politikalar"
+    "policies": "Politikalar",
+    "previous_collections": "Önceki koleksiyonlar",
+    "next_collections": "Sonraki koleksiyonlar",
+    "collection_placeholder": "Koleksiyon adı"
   },
   "gift_card": {
     "code_label": "Hediye kartı kodu",

@@ -73,7 +73,11 @@
       "hide_newsletter_on_home_info": "ホームページの最後にすでに独自の登録チャプターがある場合に使用すると、お客様に表示されるフォームが1つになります。",
       "wordmark_text": "ワードマークテキスト",
       "wordmark_text_info": "著作権表示行にも使用されます。ストア名を使用する場合は空欄のままにしてください。",
-      "enable_follow_on_shop": "Follow on Shopを有効にする"
+      "enable_follow_on_shop": "Follow on Shopを有効にする",
+      "collections": "コレクションスライダー",
+      "collection_list": "コレクション",
+      "collection_list_info": "空欄にすると、商品があるコレクションが表示されます。",
+      "collections_limit": "コレクションの最大数"
     },
     "custom_liquid": {
       "name": "カスタムLiquid",

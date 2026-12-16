@@ -139,3 +139,114 @@ html[data-motion='off'] :is(.footer-link, .footer-submit, .social-icons__link) {
 @media (prefers-reduced-motion: reduce) {
   .footer-field::after { transition: none; }
 }
+
+/* ---------- Collection slider block: a slow continuous strip of short landscape tiles, with a pause control ---------- */
+/* WCAG 2.2.2: motion that runs longer than 5s is pausable; it also pauses on hover and focus, and sits still
+   (as a swipeable row) under reduced motion or when the theme's motion setting is off. */
+s-footer-rail { display: flex; }
+
+.footer-rail__viewport {
+  overflow: hidden;
+  /* Soft fade at both ends so tiles drift in and out instead of being cut off. */
+  mask-image: linear-gradient(to right, transparent, #000 1.5rem, #000 calc(100% - 1.5rem), transparent);
+}
+
+.footer-rail__track { display: flex; width: max-content; }
+
+.footer-rail__list {
+  display: flex;
+  flex-shrink: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Spacing lives on each tile (not a gap) so the two halves of the track are exactly equal and the loop is seamless. */
+.footer-rail__item { flex: none; padding-inline-end: 0.75rem; }
+
+.footer-rail__card {
+  position: relative;
+  display: block;
+  width: 10rem;
+  height: 7.5rem;
+  overflow: hidden;
+  color: #F0F0E7;
+  text-decoration: none;
+  background: color-mix(in srgb, var(--scheme-fg, #F0F0E7) 6%, transparent);
+}
+
+.footer-rail__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+svg.footer-rail__image { fill: color-mix(in srgb, var(--scheme-fg, #F0F0E7) 30%, transparent); }
+
+/* Name on a dark scrim, set like the column headings beside it. */
+.footer-rail__card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgb(0 0 0 / 0.72), rgb(0 0 0 / 0) 60%);
+  pointer-events: none;
+}
+.footer-rail__title {
+  position: absolute;
+  z-index: 1;
+  inset-inline: 0.75rem;
+  inset-block-end: 0.625rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+@media (hover: hover) {
+  .footer-rail__card:hover .footer-rail__image { transform: scale(1.06); }
+}
+.footer-rail__card:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
+
+.footer-rail__toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: -0.875rem -0.875rem -0.875rem 0;
+  padding: 0;
+  background: transparent;
+  color: var(--scheme-muted, currentColor);
+  border: 0;
+  cursor: pointer;
+}
+.footer-rail__toggle:hover { color: var(--scheme-fg, currentColor); }
+.footer-rail__toggle:focus-visible { outline: 2px solid currentColor; outline-offset: -6px; }
+.footer-rail__icon-play { display: none; }
+s-footer-rail[data-paused] .footer-rail__icon-pause { display: none; }
+s-footer-rail[data-paused] .footer-rail__icon-play { display: block; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-motion='on'] .footer-rail__track { animation: footer-rail-scroll var(--rail-duration, 40s) linear infinite; }
+  html[data-motion='on'][dir='rtl'] .footer-rail__track { animation-name: footer-rail-scroll-rtl; }
+  html[data-motion='on'] s-footer-rail[data-paused] .footer-rail__track,
+  html[data-motion='on'] .footer-rail__viewport:hover .footer-rail__track,
+  html[data-motion='on'] .footer-rail__viewport:focus-within .footer-rail__track { animation-play-state: paused; }
+}
+
+@keyframes footer-rail-scroll { to { transform: translateX(-50%); } }
+@keyframes footer-rail-scroll-rtl { to { transform: translateX(50%); } }
+
+/* Still: show each collection once as a swipeable row, without the loop copies or the pause control. */
+@media (prefers-reduced-motion: reduce) {
+  .footer-rail__list--clone, .footer-rail__item--repeat, .footer-rail__toggle { display: none; }
+  .footer-rail__viewport { overflow-x: auto; scrollbar-width: none; mask-image: none; }
+  .footer-rail__image { transition: none; }
+}
+html[data-motion='off'] .footer-rail__list--clone,
+html[data-motion='off'] .footer-rail__item--repeat,
+html[data-motion='off'] .footer-rail__toggle { display: none; }
+html[data-motion='off'] .footer-rail__viewport { overflow-x: auto; scrollbar-width: none; mask-image: none; }
+html[data-motion='off'] .footer-rail__image { transition: none; }

@@ -148,7 +148,10 @@
   "footer": {
     "payment_methods": "Hyväksymämme maksutavat",
     "quick_links": "Pikalinkit",
-    "policies": "Käytännöt"
+    "policies": "Käytännöt",
+    "previous_collections": "Edelliset kokoelmat",
+    "next_collections": "Seuraavat kokoelmat",
+    "collection_placeholder": "Kokoelman nimi"
   },
   "gift_card": {
     "code_label": "Lahjakortin koodi",

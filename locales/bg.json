@@ -148,7 +148,10 @@
   "footer": {
     "payment_methods": "Приемани методи на плащане",
     "quick_links": "Бързи връзки",
-    "policies": "Политики"
+    "policies": "Политики",
+    "previous_collections": "Предишни колекции",
+    "next_collections": "Следващи колекции",
+    "collection_placeholder": "Име на колекцията"
   },
   "gift_card": {
     "code_label": "Код на картата за подарък",

@@ -73,7 +73,11 @@
       "hide_newsletter_on_home_info": "اس وقت استعمال کریں جب ہوم پیج پہلے ہی اپنے سائن اپ باب پر ختم ہوتا ہو، تاکہ خریداروں کو دو کے بجائے ایک ہی فارم نظر آئے۔",
       "wordmark_text": "ورڈ مارک متن",
       "wordmark_text_info": "کاپی رائٹ لائن میں بھی استعمال ہوتا ہے۔ اسٹور کا نام استعمال کرنے کے لیے خالی چھوڑ دیں۔",
-      "enable_follow_on_shop": "Follow on Shop فعال کریں"
+      "enable_follow_on_shop": "Follow on Shop فعال کریں",
+      "collections": "کلیکشن سلائیڈر",
+      "collection_list": "کلیکشنز",
+      "collection_list_info": "پروڈکٹس والے کلیکشنز دکھانے کے لیے خالی چھوڑ دیں۔",
+      "collections_limit": "زیادہ سے زیادہ کلیکشنز"
     },
     "custom_liquid": {
       "name": "حسب ضرورت Liquid",

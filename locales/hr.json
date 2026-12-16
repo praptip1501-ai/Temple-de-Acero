@@ -153,7 +153,10 @@
   "footer": {
     "payment_methods": "Načini plaćanja koje prihvaćamo",
     "quick_links": "Brze poveznice",
-    "policies": "Pravila"
+    "policies": "Pravila",
+    "previous_collections": "Prethodne kolekcije",
+    "next_collections": "Sljedeće kolekcije",
+    "collection_placeholder": "Naziv kolekcije"
   },
   "gift_card": {
     "code_label": "Kôd poklon-kartice",

@@ -148,7 +148,10 @@
   "footer": {
     "payment_methods": "วิธีการชำระเงินที่เรารับ",
     "quick_links": "ลิงก์ด่วน",
-    "policies": "นโยบาย"
+    "policies": "นโยบาย",
+    "previous_collections": "คอลเลกชันก่อนหน้า",
+    "next_collections": "คอลเลกชันถัดไป",
+    "collection_placeholder": "ชื่อคอลเลกชัน"
   },
   "gift_card": {
     "code_label": "รหัสบัตรของขวัญ",

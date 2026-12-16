@@ -148,7 +148,10 @@
   "footer": {
     "payment_methods": "Akzeptierte Zahlungsarten",
     "quick_links": "Quick-Links",
-    "policies": "Richtlinien"
+    "policies": "Richtlinien",
+    "previous_collections": "Vorherige Kollektionen",
+    "next_collections": "Nächste Kollektionen",
+    "collection_placeholder": "Name der Kollektion"
   },
   "gift_card": {
     "code_label": "Geschenkkartencode",

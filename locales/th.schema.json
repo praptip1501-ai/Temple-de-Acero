@@ -73,7 +73,11 @@
       "hide_newsletter_on_home_info": "ใช้เมื่อหน้าแรกจบด้วยส่วนสมัครรับข่าวสารของตัวเองอยู่แล้ว เพื่อให้ลูกค้าเห็นแบบฟอร์มเพียงแบบเดียว",
       "wordmark_text": "ข้อความเวิร์ดมาร์ก",
       "wordmark_text_info": "ใช้ในบรรทัดลิขสิทธิ์ด้วย เว้นว่างไว้เพื่อใช้ชื่อร้านค้า",
-      "enable_follow_on_shop": "เปิดใช้ Follow on Shop"
+      "enable_follow_on_shop": "เปิดใช้ Follow on Shop",
+      "collections": "สไลเดอร์คอลเลกชัน",
+      "collection_list": "คอลเลกชัน",
+      "collection_list_info": "เว้นว่างไว้เพื่อแสดงคอลเลกชันที่มีสินค้า",
+      "collections_limit": "จำนวนคอลเลกชันสูงสุด"
     },
     "custom_liquid": {
       "name": "Liquid ที่กำหนดเอง",

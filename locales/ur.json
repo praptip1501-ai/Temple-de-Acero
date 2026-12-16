@@ -148,7 +148,10 @@
   "footer": {
     "payment_methods": "ادائیگی کے طریقے جو ہم قبول کرتے ہیں",
     "quick_links": "فوری لنکس",
-    "policies": "پالیسیز"
+    "policies": "پالیسیز",
+    "previous_collections": "پچھلے کلیکشنز",
+    "next_collections": "اگلے کلیکشنز",
+    "collection_placeholder": "کلیکشن کا نام"
   },
   "gift_card": {
     "code_label": "گفٹ کارڈ کوڈ",

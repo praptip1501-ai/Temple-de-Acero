@@ -148,7 +148,10 @@
   "footer": {
     "payment_methods": "Τρόποι πληρωμής που δεχόμαστε",
     "quick_links": "Γρήγοροι σύνδεσμοι",
-    "policies": "Πολιτικές"
+    "policies": "Πολιτικές",
+    "previous_collections": "Προηγούμενες συλλογές",
+    "next_collections": "Επόμενες συλλογές",
+    "collection_placeholder": "Όνομα συλλογής"
   },
   "gift_card": {
     "code_label": "Κωδικός δωροκάρτας",

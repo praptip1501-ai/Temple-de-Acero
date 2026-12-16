@@ -73,7 +73,11 @@
       "hide_newsletter_on_home_info": "Använd när startsidan redan avslutas med ett eget registreringskapitel, så att kunderna bara ser ett formulär.",
       "wordmark_text": "Ordmärkestext",
       "wordmark_text_info": "Används även i copyright-raden. Lämna tomt för att använda butikens namn.",
-      "enable_follow_on_shop": "Aktivera Follow on Shop"
+      "enable_follow_on_shop": "Aktivera Follow on Shop",
+      "collections": "Kollektionsreglage",
+      "collection_list": "Kollektioner",
+      "collection_list_info": "Lämna tomt för att visa dina kollektioner som har produkter.",
+      "collections_limit": "Max antal kollektioner"
     },
     "custom_liquid": {
       "name": "Anpassad Liquid",

@@ -158,7 +158,10 @@
   "footer": {
     "payment_methods": "Priimami mokėjimo būdai",
     "quick_links": "Spartieji saitai",
-    "policies": "Politikos"
+    "policies": "Politikos",
+    "previous_collections": "Ankstesnės kolekcijos",
+    "next_collections": "Kitos kolekcijos",
+    "collection_placeholder": "Kolekcijos pavadinimas"
   },
   "gift_card": {
     "code_label": "Dovanų kortelės kodas",

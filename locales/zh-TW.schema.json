@@ -73,7 +73,11 @@
       "hide_newsletter_on_home_info": "當首頁已經以自己的訂閱章節結尾時使用，讓顧客只看到一份表單。",
       "wordmark_text": "文字標誌文字",
       "wordmark_text_info": "亦用於版權列。留空則使用商店名稱。",
-      "enable_follow_on_shop": "啟用 Follow on Shop"
+      "enable_follow_on_shop": "啟用 Follow on Shop",
+      "collections": "系列滑桿",
+      "collection_list": "系列",
+      "collection_list_info": "留空即可顯示含有商品的系列。",
+      "collections_limit": "最大系列數"
     },
     "custom_liquid": {
       "name": "自訂 Liquid",

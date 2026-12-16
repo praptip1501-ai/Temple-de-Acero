@@ -148,7 +148,10 @@
   "footer": {
     "payment_methods": "Metode de plată acceptate",
     "quick_links": "Linkuri rapide",
-    "policies": "Politici"
+    "policies": "Politici",
+    "previous_collections": "Colecțiile anterioare",
+    "next_collections": "Colecțiile următoare",
+    "collection_placeholder": "Numele colecției"
   },
   "gift_card": {
     "code_label": "Codul cardului cadou",

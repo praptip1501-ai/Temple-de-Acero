@@ -73,7 +73,11 @@
       "hide_newsletter_on_home_info": "À utiliser lorsque la page d'accueil se termine déjà par son propre chapitre d'inscription, afin que les clients ne voient qu'un seul formulaire.",
       "wordmark_text": "Texte du logotype",
       "wordmark_text_info": "Également utilisé dans la ligne de droits d'auteur. Laissez vide pour utiliser le nom de la boutique.",
-      "enable_follow_on_shop": "Activer Follow on Shop"
+      "enable_follow_on_shop": "Activer Follow on Shop",
+      "collections": "Carrousel de collections",
+      "collection_list": "Collections",
+      "collection_list_info": "Laissez vide pour afficher vos collections qui contiennent des produits.",
+      "collections_limit": "Nombre maximal de collections"
     },
     "custom_liquid": {
       "name": "Liquid personnalisé",

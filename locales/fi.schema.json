@@ -73,7 +73,11 @@
       "hide_newsletter_on_home_info": "Käytä, kun etusivu päättyy jo omaan tilauslukuunsa, jotta asiakkaat näkevät vain yhden lomakkeen.",
       "wordmark_text": "Sanamerkkiteksti",
       "wordmark_text_info": "Käytetään myös tekijänoikeusrivillä. Jätä tyhjäksi käyttääksesi kaupan nimeä.",
-      "enable_follow_on_shop": "Ota Follow on Shop käyttöön"
+      "enable_follow_on_shop": "Ota Follow on Shop käyttöön",
+      "collections": "Kokoelmaliukusäädin",
+      "collection_list": "Kokoelmat",
+      "collection_list_info": "Jätä tyhjäksi, niin näytetään kokoelmat, joissa on tuotteita.",
+      "collections_limit": "Kokoelmien enimmäismäärä"
     },
     "custom_liquid": {
       "name": "Mukautettu Liquid",

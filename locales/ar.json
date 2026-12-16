@@ -168,7 +168,10 @@
   "footer": {
     "payment_methods": "طرق الدفع التي نقبلها",
     "quick_links": "روابط سريعة",
-    "policies": "السياسات"
+    "policies": "السياسات",
+    "previous_collections": "المجموعات السابقة",
+    "next_collections": "المجموعات التالية",
+    "collection_placeholder": "اسم المجموعة"
   },
   "gift_card": {
     "code_label": "رمز بطاقة الهدية",

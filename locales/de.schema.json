@@ -73,7 +73,11 @@
       "hide_newsletter_on_home_info": "Verwende diese Option, wenn die Startseite bereits mit einem eigenen Anmeldekapitel endet, damit Kunden nur ein Formular sehen.",
       "wordmark_text": "Wortmarken-Text",
       "wordmark_text_info": "Wird auch in der Copyright-Zeile verwendet. Leer lassen, um den Shop-Namen zu verwenden.",
-      "enable_follow_on_shop": "Follow on Shop aktivieren"
+      "enable_follow_on_shop": "Follow on Shop aktivieren",
+      "collections": "Kollektions-Slider",
+      "collection_list": "Kollektionen",
+      "collection_list_info": "Leer lassen, um deine Kollektionen mit Produkten anzuzeigen.",
+      "collections_limit": "Maximale Anzahl an Kollektionen"
     },
     "custom_liquid": {
       "name": "Benutzerdefiniertes Liquid",

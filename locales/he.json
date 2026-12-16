@@ -153,7 +153,10 @@
   "footer": {
     "payment_methods": "אמצעי תשלום שאנחנו מקבלים",
     "quick_links": "קישורים מהירים",
-    "policies": "מדיניות"
+    "policies": "מדיניות",
+    "previous_collections": "הקולקציות הקודמות",
+    "next_collections": "הקולקציות הבאות",
+    "collection_placeholder": "שם הקולקציה"
   },
   "gift_card": {
     "code_label": "קוד כרטיס המתנה",

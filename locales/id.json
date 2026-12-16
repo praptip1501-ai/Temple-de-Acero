@@ -148,7 +148,10 @@
   "footer": {
     "payment_methods": "Metode pembayaran yang kami terima",
     "quick_links": "Tautan cepat",
-    "policies": "Kebijakan"
+    "policies": "Kebijakan",
+    "previous_collections": "Koleksi sebelumnya",
+    "next_collections": "Koleksi berikutnya",
+    "collection_placeholder": "Nama koleksi"
   },
   "gift_card": {
     "code_label": "Kode kartu hadiah",

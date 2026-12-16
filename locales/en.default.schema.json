@@ -230,7 +230,11 @@
       "text_block": "Text",
       "hide_newsletter_on_home": "Hide newsletter sign-up on the homepage",
       "hide_newsletter_on_home_info": "Use when the homepage already ends with its own sign-up chapter, so shoppers see one form, not two.",
-      "enable_follow_on_shop": "Enable Follow on Shop"
+      "enable_follow_on_shop": "Enable Follow on Shop",
+      "collections": "Collection slider",
+      "collection_list": "Collections",
+      "collection_list_info": "Leave empty to show your collections that have products.",
+      "collections_limit": "Maximum collections"
     },
     "custom_liquid": {
       "name": "Custom Liquid",

@@ -73,7 +73,11 @@
       "hide_newsletter_on_home_info": "استخدمه عندما تنتهي الصفحة الرئيسية بفصل اشتراك خاص بها، حتى يرى المتسوقون نموذجًا واحدًا فقط.",
       "wordmark_text": "نص الشعار النصي",
       "wordmark_text_info": "يُستخدم أيضًا في سطر حقوق النشر. اتركه فارغًا لاستخدام اسم المتجر.",
-      "enable_follow_on_shop": "تفعيل Follow on Shop"
+      "enable_follow_on_shop": "تفعيل Follow on Shop",
+      "collections": "شريط المجموعات",
+      "collection_list": "المجموعات",
+      "collection_list_info": "اتركه فارغًا لعرض مجموعاتك التي تحتوي على منتجات.",
+      "collections_limit": "الحد الأقصى للمجموعات"
     },
     "custom_liquid": {
       "name": "Liquid مخصص",

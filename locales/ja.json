@@ -148,7 +148,10 @@
   "footer": {
     "payment_methods": "ご利用いただける決済方法",
     "quick_links": "クイックリンク",
-    "policies": "ポリシー"
+    "policies": "ポリシー",
+    "previous_collections": "前のコレクション",
+    "next_collections": "次のコレクション",
+    "collection_placeholder": "コレクション名"
   },
   "gift_card": {
     "code_label": "ギフトカードコード",

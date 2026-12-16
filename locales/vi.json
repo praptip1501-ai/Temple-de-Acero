@@ -148,7 +148,10 @@
   "footer": {
     "payment_methods": "Phương thức thanh toán được chấp nhận",
     "quick_links": "Liên kết nhanh",
-    "policies": "Chính sách"
+    "policies": "Chính sách",
+    "previous_collections": "Bộ sưu tập trước",
+    "next_collections": "Bộ sưu tập tiếp theo",
+    "collection_placeholder": "Tên bộ sưu tập"
   },
   "gift_card": {
     "code_label": "Mã thẻ quà tặng",

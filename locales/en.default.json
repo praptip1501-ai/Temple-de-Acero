@@ -199,7 +199,10 @@
   "footer": {
     "quick_links": "Quick links",
     "policies": "Policies",
-    "payment_methods": "Payment methods we accept"
+    "payment_methods": "Payment methods we accept",
+    "previous_collections": "Previous collections",
+    "next_collections": "Next collections",
+    "collection_placeholder": "Collection name"
   },
   "gift_card": {
     "add_to_apple_wallet": "Add to Apple Wallet",

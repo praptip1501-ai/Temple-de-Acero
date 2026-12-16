@@ -73,7 +73,11 @@
       "hide_newsletter_on_home_info": "Ana sayfa zaten kendi kayıt bölümüyle bitiyorsa kullanın; böylece müşteriler iki değil, tek bir form görür.",
       "wordmark_text": "Kelime işareti metni",
       "wordmark_text_info": "Telif hakkı satırında da kullanılır. Mağaza adını kullanmak için boş bırakın.",
-      "enable_follow_on_shop": "Follow on Shop'u etkinleştir"
+      "enable_follow_on_shop": "Follow on Shop'u etkinleştir",
+      "collections": "Koleksiyon kaydırıcısı",
+      "collection_list": "Koleksiyonlar",
+      "collection_list_info": "Ürün içeren koleksiyonlarınızı göstermek için boş bırakın.",
+      "collections_limit": "Maksimum koleksiyon sayısı"
     },
     "custom_liquid": {
       "name": "Özel Liquid",

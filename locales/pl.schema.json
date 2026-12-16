@@ -73,7 +73,11 @@
       "hide_newsletter_on_home_info": "Użyj, gdy strona główna kończy się już własnym rozdziałem z zapisem, aby klienci widzieli tylko jeden formularz.",
       "wordmark_text": "Tekst logotypu",
       "wordmark_text_info": "Używany również w wierszu praw autorskich. Pozostaw puste, aby użyć nazwy sklepu.",
-      "enable_follow_on_shop": "Włącz Follow on Shop"
+      "enable_follow_on_shop": "Włącz Follow on Shop",
+      "collections": "Suwak kolekcji",
+      "collection_list": "Kolekcje",
+      "collection_list_info": "Pozostaw puste, aby wyświetlić kolekcje zawierające produkty.",
+      "collections_limit": "Maksymalna liczba kolekcji"
     },
     "custom_liquid": {
       "name": "Niestandardowy kod Liquid",

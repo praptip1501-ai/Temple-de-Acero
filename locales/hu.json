@@ -148,7 +148,10 @@
   "footer": {
     "payment_methods": "Elfogadott fizetési módok",
     "quick_links": "Gyorslinkek",
-    "policies": "Szabályzatok"
+    "policies": "Szabályzatok",
+    "previous_collections": "Előző kollekciók",
+    "next_collections": "Következő kollekciók",
+    "collection_placeholder": "Kollekció neve"
   },
   "gift_card": {
     "code_label": "Ajándékkártya-kód",

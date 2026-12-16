@@ -148,7 +148,10 @@
   "footer": {
     "payment_methods": "Formas de pagamento aceitas",
     "quick_links": "Links rápidos",
-    "policies": "Políticas"
+    "policies": "Políticas",
+    "previous_collections": "Coleções anteriores",
+    "next_collections": "Próximas coleções",
+    "collection_placeholder": "Nome da coleção"
   },
   "gift_card": {
     "code_label": "Código do vale-presente",

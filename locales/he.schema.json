@@ -73,7 +73,11 @@
       "hide_newsletter_on_home_info": "כדאי להשתמש באפשרות זו כשדף הבית כבר מסתיים בפרק הרשמה משלו, כדי שהלקוחות יראו טופס אחד בלבד.",
       "wordmark_text": "טקסט לוגו מילולי",
       "wordmark_text_info": "משמש גם בשורת זכויות היוצרים. השאר ריק כדי להשתמש בשם החנות.",
-      "enable_follow_on_shop": "הפעלת Follow on Shop"
+      "enable_follow_on_shop": "הפעלת Follow on Shop",
+      "collections": "סליידר קולקציות",
+      "collection_list": "קולקציות",
+      "collection_list_info": "השאירו ריק כדי להציג את הקולקציות שיש בהן מוצרים.",
+      "collections_limit": "מספר קולקציות מרבי"
     },
     "custom_liquid": {
       "name": "Liquid מותאם אישית",

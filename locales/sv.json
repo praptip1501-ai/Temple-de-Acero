@@ -148,7 +148,10 @@
   "footer": {
     "payment_methods": "Betalningsmetoder vi accepterar",
     "quick_links": "Snabblänkar",
-    "policies": "Policyer"
+    "policies": "Policyer",
+    "previous_collections": "Föregående kollektioner",
+    "next_collections": "Nästa kollektioner",
+    "collection_placeholder": "Kollektionsnamn"
   },
   "gift_card": {
     "code_label": "Presentkortskod",

@@ -158,7 +158,10 @@
   "footer": {
     "payment_methods": "Přijímané platební metody",
     "quick_links": "Rychlé odkazy",
-    "policies": "Zásady"
+    "policies": "Zásady",
+    "previous_collections": "Předchozí kolekce",
+    "next_collections": "Další kolekce",
+    "collection_placeholder": "Název kolekce"
   },
   "gift_card": {
     "code_label": "Kód dárkové karty",

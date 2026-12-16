@@ -73,7 +73,11 @@
       "hide_newsletter_on_home_info": "Brug denne, når forsiden allerede slutter med sit eget tilmeldingskapitel, så kunderne kun ser én formular.",
       "wordmark_text": "Ordmaerke-tekst",
       "wordmark_text_info": "Bruges også i copyright-linjen. Lad feltet være tomt for at bruge butiksnavnet.",
-      "enable_follow_on_shop": "Aktivér Follow on Shop"
+      "enable_follow_on_shop": "Aktivér Follow on Shop",
+      "collections": "Kollektionsslider",
+      "collection_list": "Kollektioner",
+      "collection_list_info": "Lad stå tom for at vise dine kollektioner med produkter.",
+      "collections_limit": "Maksimalt antal kollektioner"
     },
     "custom_liquid": {
       "name": "Tilpasset Liquid",

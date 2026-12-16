@@ -148,7 +148,10 @@
   "footer": {
     "payment_methods": "Betalingsmåter vi godtar",
     "quick_links": "Hurtigkoblinger",
-    "policies": "Retningslinjer"
+    "policies": "Retningslinjer",
+    "previous_collections": "Forrige kolleksjoner",
+    "next_collections": "Neste kolleksjoner",
+    "collection_placeholder": "Kolleksjonsnavn"
   },
   "gift_card": {
     "code_label": "Gavekortkode",

@@ -148,7 +148,10 @@
   "footer": {
     "payment_methods": "Betaalmethoden die we accepteren",
     "quick_links": "Snelle links",
-    "policies": "Beleidsregels"
+    "policies": "Beleidsregels",
+    "previous_collections": "Vorige collecties",
+    "next_collections": "Volgende collecties",
+    "collection_placeholder": "Collectienaam"
   },
   "gift_card": {
     "code_label": "Cadeauboncode",

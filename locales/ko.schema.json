@@ -73,7 +73,11 @@
       "hide_newsletter_on_home_info": "홈페이지가 이미 자체 가입 챕터로 끝나는 경우에 사용하면 고객에게 양식이 하나만 표시됩니다.",
       "wordmark_text": "워드마크 텍스트",
       "wordmark_text_info": "저작권 표시 줄에도 사용됩니다. 스토어 이름을 사용하려면 비워 두세요.",
-      "enable_follow_on_shop": "Follow on Shop 활성화"
+      "enable_follow_on_shop": "Follow on Shop 활성화",
+      "collections": "컬렉션 슬라이더",
+      "collection_list": "컬렉션",
+      "collection_list_info": "비워 두면 제품이 있는 컬렉션이 표시됩니다.",
+      "collections_limit": "최대 컬렉션 수"
     },
     "custom_liquid": {
       "name": "사용자 지정 Liquid",

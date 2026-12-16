@@ -148,7 +148,10 @@
   "footer": {
     "payment_methods": "Betalingsmetoder, vi accepterer",
     "quick_links": "Hurtige links",
-    "policies": "Politikker"
+    "policies": "Politikker",
+    "previous_collections": "Forrige kollektioner",
+    "next_collections": "Næste kollektioner",
+    "collection_placeholder": "Kollektionsnavn"
   },
   "gift_card": {
     "code_label": "Gavekortkode",

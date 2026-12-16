@@ -148,7 +148,10 @@
   "footer": {
     "payment_methods": "결제 수단",
     "quick_links": "빠른 링크",
-    "policies": "정책"
+    "policies": "정책",
+    "previous_collections": "이전 컬렉션",
+    "next_collections": "다음 컬렉션",
+    "collection_placeholder": "컬렉션 이름"
   },
   "gift_card": {
     "code_label": "기프트 카드 코드",

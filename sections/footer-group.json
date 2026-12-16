@@ -42,13 +42,27 @@
             "heading": "Notes from the gym",
             "text": "<p>New formulas, restocks and training notes. Unsubscribe any time.</p>"
           }
+        },
+        "collections": {
+          "type": "collections",
+          "settings": {
+            "heading": "Collections",
+            "collection_list": [
+              "strength",
+              "endurance",
+              "recovery",
+              "everyday"
+            ],
+            "limit": 6
+          }
         }
       },
       "block_order": [
         "brand",
         "menu-shop",
         "menu-help",
-        "newsletter"
+        "newsletter",
+        "collections"
       ],
       "settings": {
         "color_scheme": "scheme-1",

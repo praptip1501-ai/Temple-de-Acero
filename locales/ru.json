@@ -158,7 +158,10 @@
   "footer": {
     "payment_methods": "Принимаемые способы оплаты",
     "quick_links": "Быстрые ссылки",
-    "policies": "Политики"
+    "policies": "Политики",
+    "previous_collections": "Предыдущие коллекции",
+    "next_collections": "Следующие коллекции",
+    "collection_placeholder": "Название коллекции"
   },
   "gift_card": {
     "code_label": "Код подарочной карты",
