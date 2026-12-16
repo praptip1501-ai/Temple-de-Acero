@@ -20,5 +20,6 @@ Complete documentation for the **Acero** Shopify Online Store 2.0 theme, organiz
 ---
 
 ## Need Help?
+- **Online Documentation:** [https://nonstop-infotect-pvt-ltd.gitbook.io/nonstop-infotect-pvt-ltd-docs](https://nonstop-infotect-pvt-ltd.gitbook.io/nonstop-infotect-pvt-ltd-docs)
 - **Theme Support:** [https://www.nonstopinfotech.com/contact-us/](https://www.nonstopinfotech.com/contact-us/)
 - **Support Scope & Changelog:** See [Merchant Help Center](./merchant-guide.md#6-support-policy--changelog)
