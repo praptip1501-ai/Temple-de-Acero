@@ -61,11 +61,13 @@
     "comment_form_title": "הוסף תגובה",
     "comments_count": {
       "one": "תגובה אחת",
+      "two": "שתי תגובות",
       "other": "{{ count }} תגובות"
     },
     "no_articles": "אין עדיין מאמרים.",
     "articles_count": {
       "one": "כתבה אחת",
+      "two": "שתי כתבות",
       "other": "{{ count }} כתבות"
     },
     "coming_soon": "בקרוב",
@@ -95,10 +97,12 @@
     "empty_description": "נראה שעדיין לא הוספת פריטים לעגלה.",
     "icon_label": {
       "one": "עגלה (פריט אחד)",
+      "two": "עגלה (שני פריטים)",
       "other": "עגלה ({{ count }} פריטים)"
     },
     "item_count": {
       "one": "פריט אחד בעגלה",
+      "two": "שני פריטים בעגלה",
       "other": "{{ count }} פריטים בעגלה"
     },
     "item_removed": "הפריט הוסר מהעגלה",
@@ -120,8 +124,10 @@
     "total_label": "סכום משוער",
     "drawer_count_unit": {
       "one": "פריט",
+      "two": "פריטים",
       "other": "פריטים"
-    }
+    },
+    "taxes_included_shipping_at_checkout": "כולל מס. דמי המשלוח יחושבו בקופה."
   },
   "contact": {
     "order_number": "מספר הזמנה (לא חובה)",
@@ -217,7 +223,7 @@
     "added_to_cart": "המוצר נוסף לעגלה",
     "sold_out": "אזל מהמלאי",
     "description": "תיאור",
-    "view_image": "הצג תמונה: {{ title }}",
+    "view_image": "הצגת תמונה: {{ title }}",
     "image_zoom": "תמונת מוצר מוגדלת",
     "previous_media": "התמונה הקודמת",
     "next_media": "התמונה הבאה",
@@ -254,6 +260,7 @@
     "view_all_results": "הצג את כל התוצאות",
     "results_count_announcement": {
       "one": "תוצאה אחת זמינה",
+      "two": "שתי תוצאות זמינות",
       "other": "{{ count }} תוצאות זמינות"
     },
     "no_results_announcement": "לא נמצאו תוצאות עבור {{ terms }}",
@@ -261,6 +268,7 @@
     "no_results": "לא נמצאו תוצאות עבור {{ terms }}",
     "live_results_announcement": {
       "one": "נמצאה תוצאה אחת עבור {{ terms }}",
+      "two": "נמצאו שתי תוצאות עבור {{ terms }}",
       "other": "נמצאו {{ count }} תוצאות עבור {{ terms }}"
     },
     "live_no_results_announcement": "לא נמצאו תוצאות עבור {{ terms }}",
@@ -285,7 +293,8 @@
     },
     "goals": {
       "products_count": {
-        "one": "מוצר {{ count }}",
+        "one": "מוצר אחד",
+        "two": "שני מוצרים",
         "other": "{{ count }} מוצרים"
       }
     },
@@ -345,22 +354,23 @@
     "no_collections": "לא נמצאו קולקציות.",
     "no_products": "לא נמצאו מוצרים.",
     "products_count": {
-      "one": "1 product",
-      "other": "{{ count }} products"
+      "one": "מוצר אחד",
+      "two": "שני מוצרים",
+      "other": "{{ count }} מוצרים"
     },
     "filter": "Filter",
     "filters": "Filters",
-    "active_filters": "Active filters",
-    "clear_all": "Clear all",
+    "active_filters": "מסננים פעילים",
+    "clear_all": "ניקוי הכול",
     "remove_filter": "Remove {{ filter }}",
-    "show_results": "Show results",
+    "show_results": "הצגת תוצאות",
     "value_unavailable": "Unavailable",
-    "price_min": "Min price",
-    "price_max": "Max price",
+    "price_min": "מחיר מינימלי",
+    "price_max": "מחיר מקסימלי",
     "price_to": "to",
     "sort_by": "Sort by",
     "filtering": {
-      "show_more": "Show more"
+      "show_more": "הצגת עוד"
     },
     "view_all": "הצג הכל",
     "view_grid": "רשת",
@@ -397,8 +407,9 @@
   },
   "filters": {
     "active_count": {
-      "one": "1 active filter",
-      "other": "{{ count }} active filters"
+      "one": "מסנן פעיל אחד",
+      "two": "שני מסננים פעילים",
+      "other": "{{ count }} מסננים פעילים"
     }
   },
   "forms": {
@@ -439,57 +450,57 @@
   },
   "customer": {
     "account_fallback": "Account",
-    "log_out": "Log out",
+    "log_out": "התנתקות",
     "login_page": {
       "cancel": "Cancel",
-      "create_account": "Create account",
+      "create_account": "יצירת חשבון",
       "email": "Email",
-      "forgot_password": "Forgot your password?",
+      "forgot_password": "שכחת את הסיסמה?",
       "guest_continue": "Continue",
-      "guest_title": "Continue as a guest",
+      "guest_title": "המשך כאורח",
       "password": "Password",
       "sign_in": "Sign in",
       "submit": "Submit",
       "title": "Login"
     },
     "recover_password": {
-      "title": "Reset your password",
-      "subtext": "We will send you an email to reset your password",
-      "success": "We've sent you an email with a link to update your password."
+      "title": "איפוס הסיסמה",
+      "subtext": "נשלח לך אימייל לאיפוס הסיסמה",
+      "success": "שלחנו לך אימייל עם קישור לעדכון הסיסמה."
     },
     "register": {
-      "title": "Create account",
-      "first_name": "First name",
-      "last_name": "Last name",
+      "title": "יצירת חשבון",
+      "first_name": "שם פרטי",
+      "last_name": "שם משפחה",
       "email": "Email",
       "password": "Password",
       "submit": "Create"
     },
     "account": {
       "title": "Account",
-      "details": "Account details",
-      "view_addresses": "View addresses",
-      "return": "Return to Account details"
+      "details": "פרטי החשבון",
+      "view_addresses": "הצגת כתובות",
+      "return": "חזרה לפרטי החשבון"
     },
     "orders": {
-      "title": "Order history",
+      "title": "היסטוריית הזמנות",
       "order_number": "Order",
-      "order_number_link": "Order number {{ number }}",
+      "order_number_link": "הזמנה מספר {{ number }}",
       "date": "Date",
-      "payment_status": "Payment status",
-      "fulfillment_status": "Fulfillment status",
+      "payment_status": "סטטוס תשלום",
+      "fulfillment_status": "סטטוס משלוח",
       "total": "Total",
-      "none": "You haven't placed any orders yet."
+      "none": "עדיין לא ביצעת הזמנות."
     },
     "order": {
       "title": "Order {{ name }}",
       "date_html": "Placed on {{ date }}",
-      "cancelled_html": "Order Cancelled on {{ date }}",
+      "cancelled_html": "ההזמנה בוטלה ב-{{ date }}",
       "cancelled_reason": "Reason: {{ reason }}",
-      "billing_address": "Billing Address",
-      "payment_status": "Payment Status",
-      "shipping_address": "Shipping Address",
-      "fulfillment_status": "Fulfillment Status",
+      "billing_address": "כתובת לחיוב",
+      "payment_status": "סטטוס תשלום",
+      "shipping_address": "כתובת למשלוח",
+      "fulfillment_status": "סטטוס משלוח",
       "discount": "Discount",
       "shipping": "Shipping",
       "tax": "Tax",
@@ -499,46 +510,46 @@
       "quantity": "Quantity",
       "total": "Total",
       "fulfilled_at_html": "Fulfilled {{ date }}",
-      "track_shipment": "Track shipment",
+      "track_shipment": "מעקב אחר המשלוח",
       "subtotal": "Subtotal"
     },
     "addresses": {
       "title": "Addresses",
       "default": "Default",
-      "add_new": "Add a new address",
-      "edit_address": "Edit address",
-      "first_name": "First name",
-      "last_name": "Last name",
+      "add_new": "הוספת כתובת חדשה",
+      "edit_address": "עריכת כתובת",
+      "first_name": "שם פרטי",
+      "last_name": "שם משפחה",
       "company": "Company",
       "address1": "Address 1",
       "address2": "Address 2",
       "city": "City",
       "country": "Country/region",
       "province": "Province",
-      "zip": "Postal/ZIP code",
+      "zip": "מיקוד",
       "phone": "Phone",
-      "set_default": "Set as default address",
-      "add": "Add address",
-      "update": "Update address",
+      "set_default": "הגדרה ככתובת ברירת מחדל",
+      "add": "הוספת כתובת",
+      "update": "עדכון כתובת",
       "cancel": "Cancel",
       "edit": "Edit",
       "delete": "Delete",
-      "delete_confirm": "Are you sure you wish to delete this address?"
+      "delete_confirm": "בטוח שברצונך למחוק את הכתובת הזו?"
     },
     "activate_account": {
-      "title": "Activate account",
-      "subtext": "Create your password to activate your account.",
+      "title": "הפעלת החשבון",
+      "subtext": "יש ליצור סיסמה כדי להפעיל את החשבון.",
       "password": "Password",
-      "password_confirm": "Confirm password",
-      "submit": "Activate account",
-      "cancel": "Decline invitation"
+      "password_confirm": "אישור סיסמה",
+      "submit": "הפעלת החשבון",
+      "cancel": "דחיית ההזמנה"
     },
     "reset_password": {
-      "title": "Reset account password",
-      "subtext": "Enter a new password",
+      "title": "איפוס סיסמת החשבון",
+      "subtext": "יש להזין סיסמה חדשה",
       "password": "Password",
-      "password_confirm": "Confirm password",
-      "submit": "Reset password"
+      "password_confirm": "אישור סיסמה",
+      "submit": "איפוס סיסמה"
     }
   }
 }

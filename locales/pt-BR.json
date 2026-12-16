@@ -121,7 +121,8 @@
     "drawer_count_unit": {
       "one": "item",
       "other": "itens"
-    }
+    },
+    "taxes_included_shipping_at_checkout": "Tributos incluídos. Frete calculado no checkout."
   },
   "contact": {
     "order_number": "Número do pedido (opcional)",
@@ -217,8 +218,8 @@
     "added_to_cart": "Adicionado ao carrinho",
     "sold_out": "Esgotado",
     "description": "Descrição",
-    "view_image": "View image: {{ title }}",
-    "image_zoom": "Expanded product image",
+    "view_image": "Ver imagem: {{ title }}",
+    "image_zoom": "Imagem do produto ampliada",
     "previous_media": "Imagem anterior",
     "next_media": "Próxima imagem",
     "previous_video": "Vídeo anterior",
@@ -260,10 +261,10 @@
     "results_for": "{{ count }} resultados encontrados para {{ terms }}",
     "no_results": "Nenhum resultado encontrado para {{ terms }}",
     "live_results_announcement": {
-      "one": "{{ count }} result found for {{ terms }}",
-      "other": "{{ count }} results found for {{ terms }}"
+      "one": "{{ count }} resultado para {{ terms }}",
+      "other": "{{ count }} resultados para {{ terms }}"
     },
-    "live_no_results_announcement": "No results found for {{ terms }}",
+    "live_no_results_announcement": "Nenhum resultado para {{ terms }}",
     "browse_heading": "Comprar por objetivo",
     "no_results_hint": "Verifique a ortografia, tente uma palavra mais ampla ou comece por um objetivo.",
     "articles_heading": "Journal",
@@ -408,9 +409,9 @@
     "char_limit_reached": "{{ limit }} / {{ limit }} caracteres. Esse é o limite para uma mensagem."
   },
   "localization": {
-    "form_label": "Region and language",
+    "form_label": "Região e idioma",
     "language": "Language",
-    "country_region_currency": "Country/region and currency",
+    "country_region_currency": "País/região e moeda",
     "update_language": "Atualizar"
   },
   "home": {
@@ -439,57 +440,57 @@
   },
   "customer": {
     "account_fallback": "Account",
-    "log_out": "Log out",
+    "log_out": "Sair",
     "login_page": {
       "cancel": "Cancel",
-      "create_account": "Create account",
+      "create_account": "Criar conta",
       "email": "Email",
-      "forgot_password": "Forgot your password?",
+      "forgot_password": "Esqueceu sua senha?",
       "guest_continue": "Continue",
-      "guest_title": "Continue as a guest",
+      "guest_title": "Continuar como convidado",
       "password": "Password",
       "sign_in": "Sign in",
       "submit": "Submit",
       "title": "Login"
     },
     "recover_password": {
-      "title": "Reset your password",
-      "subtext": "We will send you an email to reset your password",
-      "success": "We've sent you an email with a link to update your password."
+      "title": "Redefinir sua senha",
+      "subtext": "Enviaremos um e-mail para você redefinir sua senha",
+      "success": "Enviamos um e-mail com um link para atualizar sua senha."
     },
     "register": {
-      "title": "Create account",
-      "first_name": "First name",
-      "last_name": "Last name",
+      "title": "Criar conta",
+      "first_name": "Nome",
+      "last_name": "Sobrenome",
       "email": "Email",
       "password": "Password",
       "submit": "Create"
     },
     "account": {
       "title": "Account",
-      "details": "Account details",
-      "view_addresses": "View addresses",
-      "return": "Return to Account details"
+      "details": "Detalhes da conta",
+      "view_addresses": "Ver endereços",
+      "return": "Voltar para detalhes da conta"
     },
     "orders": {
-      "title": "Order history",
+      "title": "Histórico de pedidos",
       "order_number": "Order",
-      "order_number_link": "Order number {{ number }}",
+      "order_number_link": "Pedido número {{ number }}",
       "date": "Date",
-      "payment_status": "Payment status",
-      "fulfillment_status": "Fulfillment status",
+      "payment_status": "Status do pagamento",
+      "fulfillment_status": "Status de processamento",
       "total": "Total",
-      "none": "You haven't placed any orders yet."
+      "none": "Você ainda não fez nenhum pedido."
     },
     "order": {
       "title": "Order {{ name }}",
       "date_html": "Placed on {{ date }}",
-      "cancelled_html": "Order Cancelled on {{ date }}",
+      "cancelled_html": "Pedido cancelado em {{ date }}",
       "cancelled_reason": "Reason: {{ reason }}",
-      "billing_address": "Billing Address",
-      "payment_status": "Payment Status",
-      "shipping_address": "Shipping Address",
-      "fulfillment_status": "Fulfillment Status",
+      "billing_address": "Endereço de cobrança",
+      "payment_status": "Status do pagamento",
+      "shipping_address": "Endereço de entrega",
+      "fulfillment_status": "Status de processamento",
       "discount": "Discount",
       "shipping": "Shipping",
       "tax": "Tax",
@@ -499,46 +500,46 @@
       "quantity": "Quantity",
       "total": "Total",
       "fulfilled_at_html": "Fulfilled {{ date }}",
-      "track_shipment": "Track shipment",
+      "track_shipment": "Rastrear envio",
       "subtotal": "Subtotal"
     },
     "addresses": {
       "title": "Addresses",
       "default": "Default",
-      "add_new": "Add a new address",
-      "edit_address": "Edit address",
-      "first_name": "First name",
-      "last_name": "Last name",
+      "add_new": "Adicionar novo endereço",
+      "edit_address": "Editar endereço",
+      "first_name": "Nome",
+      "last_name": "Sobrenome",
       "company": "Company",
       "address1": "Address 1",
       "address2": "Address 2",
       "city": "City",
       "country": "Country/region",
       "province": "Province",
-      "zip": "Postal/ZIP code",
+      "zip": "CEP",
       "phone": "Phone",
-      "set_default": "Set as default address",
-      "add": "Add address",
-      "update": "Update address",
+      "set_default": "Definir como endereço padrão",
+      "add": "Adicionar endereço",
+      "update": "Atualizar endereço",
       "cancel": "Cancel",
       "edit": "Edit",
       "delete": "Delete",
-      "delete_confirm": "Are you sure you wish to delete this address?"
+      "delete_confirm": "Tem certeza de que deseja excluir este endereço?"
     },
     "activate_account": {
-      "title": "Activate account",
-      "subtext": "Create your password to activate your account.",
+      "title": "Ativar conta",
+      "subtext": "Crie sua senha para ativar sua conta.",
       "password": "Password",
-      "password_confirm": "Confirm password",
-      "submit": "Activate account",
-      "cancel": "Decline invitation"
+      "password_confirm": "Confirmar senha",
+      "submit": "Ativar conta",
+      "cancel": "Recusar convite"
     },
     "reset_password": {
-      "title": "Reset account password",
-      "subtext": "Enter a new password",
+      "title": "Redefinir senha da conta",
+      "subtext": "Digite uma nova senha",
       "password": "Password",
-      "password_confirm": "Confirm password",
-      "submit": "Reset password"
+      "password_confirm": "Confirmar senha",
+      "submit": "Redefinir senha"
     }
   }
 }

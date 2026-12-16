@@ -37,7 +37,10 @@
     "secondary_background": "Toissijainen tausta",
     "accent": "Korostusväri",
     "button_label": "Painikkeen teksti",
-    "background_gradient": "Taustan liukuväri"
+    "background_gradient": "Taustan liukuväri",
+    "favicon": "Favicon",
+    "favicon_image": "Favicon-kuva",
+    "favicon_info": "Näkyy selaimen välilehdillä ja kirjanmerkeissä. Käytä neliön muotoista kuvaa, jonka koko on vähintään 32 × 32 px. Jos kenttä on tyhjä, käytetään brändiasetustesi faviconia."
   },
   "sections": {
     "groups": {
@@ -70,7 +73,7 @@
       "hide_newsletter_on_home_info": "Käytä, kun etusivu päättyy jo omaan tilauslukuunsa, jotta asiakkaat näkevät vain yhden lomakkeen.",
       "wordmark_text": "Sanamerkkiteksti",
       "wordmark_text_info": "Käytetään myös tekijänoikeusrivillä. Jätä tyhjäksi käyttääksesi kaupan nimeä.",
-      "enable_follow_on_shop": "Enable Follow on Shop"
+      "enable_follow_on_shop": "Ota Follow on Shop käyttöön"
     },
     "custom_liquid": {
       "name": "Mukautettu Liquid",
@@ -117,10 +120,10 @@
       "button_style": "Tyyli",
       "style_primary": "Ensisijainen",
       "style_secondary": "Toissijainen",
-      "button_label_1": "First button label",
-      "button_link_1": "First button link",
-      "button_label_2": "Second button label",
-      "button_link_2": "Second button link"
+      "button_label_1": "Ensimmäisen painikkeen teksti",
+      "button_link_1": "Ensimmäisen painikkeen linkki",
+      "button_label_2": "Toisen painikkeen teksti",
+      "button_link_2": "Toisen painikkeen linkki"
     },
     "ticker": {
       "name": "Vierivä teksti",
@@ -213,7 +216,9 @@
       "spec_value": "Arvo",
       "custom_liquid": "Mukautettu Liquid",
       "custom_liquid_label": "Liquid-koodi",
-      "custom_liquid_info": "Lisää sovellusten koodinpätkiä tai muuta Liquid-koodia."
+      "custom_liquid_info": "Lisää sovellusten koodinpätkiä tai muuta Liquid-koodia.",
+      "prefer_rich_media": "Näytä video tai 3D-malli ensin",
+      "prefer_rich_media_info": "Jos tuotteella on video tai 3D-malli, se korvaa pääkuvan."
     },
     "label": {
       "name": "Ravintoarvomerkintä",
@@ -229,7 +234,8 @@
       "row_other": "Toisen sarakkeen arvo",
       "row_emphasis": "Korosta tämä rivi",
       "footnote": "Alaviite",
-      "footnote_info": "Näytä vain lukuja, jotka voit todentaa."
+      "footnote_info": "Näytä vain lukuja, jotka voit todentaa.",
+      "caption": "Taulukon otsikko"
     },
     "stacks": {
       "name": "Tuotepaketit",
@@ -514,25 +520,25 @@
       "name": "Kokoelmabanneri"
     },
     "main_login": {
-      "name": "Customer login"
+      "name": "Asiakkaan kirjautuminen"
     },
     "main_register": {
-      "name": "Customer registration"
+      "name": "Asiakkaan rekisteröityminen"
     },
     "main_account": {
-      "name": "Customer account"
+      "name": "Asiakastili"
     },
     "main_order": {
-      "name": "Customer order"
+      "name": "Asiakkaan tilaus"
     },
     "main_addresses": {
-      "name": "Customer addresses"
+      "name": "Asiakkaan osoitteet"
     },
     "main_activate_account": {
-      "name": "Activate account"
+      "name": "Aktivoi tili"
     },
     "main_reset_password": {
-      "name": "Reset password"
+      "name": "Nollaa salasana"
     }
   },
   "general": {

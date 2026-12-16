@@ -37,7 +37,10 @@
     "secondary_background": "次要背景",
     "accent": "强调色",
     "button_label": "按钮标签",
-    "background_gradient": "背景渐变"
+    "background_gradient": "背景渐变",
+    "favicon": "网站图标",
+    "favicon_image": "网站图标图片",
+    "favicon_info": "显示在浏览器标签页和书签中。请使用至少 32 × 32 像素的方形图片。留空时将使用品牌设置中的网站图标。"
   },
   "sections": {
     "groups": {
@@ -70,7 +73,7 @@
       "hide_newsletter_on_home_info": "当主页已经以自己的订阅章节结尾时使用，这样顾客只会看到一个表单。",
       "wordmark_text": "文字标识文本",
       "wordmark_text_info": "也用于版权行。留空则使用商店名称。",
-      "enable_follow_on_shop": "Enable Follow on Shop"
+      "enable_follow_on_shop": "启用 Follow on Shop"
     },
     "custom_liquid": {
       "name": "自定义 Liquid",
@@ -117,10 +120,10 @@
       "button_style": "样式",
       "style_primary": "主要",
       "style_secondary": "次要",
-      "button_label_1": "First button label",
-      "button_link_1": "First button link",
-      "button_label_2": "Second button label",
-      "button_link_2": "Second button link"
+      "button_label_1": "第一个按钮标签",
+      "button_link_1": "第一个按钮链接",
+      "button_label_2": "第二个按钮标签",
+      "button_link_2": "第二个按钮链接"
     },
     "ticker": {
       "name": "滚动字幕",
@@ -213,7 +216,9 @@
       "spec_value": "值",
       "custom_liquid": "自定义 Liquid",
       "custom_liquid_label": "Liquid 代码",
-      "custom_liquid_info": "添加应用代码片段或其他 Liquid 代码。"
+      "custom_liquid_info": "添加应用代码片段或其他 Liquid 代码。",
+      "prefer_rich_media": "优先显示视频或 3D 模型",
+      "prefer_rich_media_info": "当产品有视频或 3D 模型时，它会取代主图片。"
     },
     "label": {
       "name": "营养标签",
@@ -229,7 +234,8 @@
       "row_other": "第二列的值",
       "row_emphasis": "突出显示此行",
       "footnote": "脚注",
-      "footnote_info": "仅显示您能核实的数据。"
+      "footnote_info": "仅显示您能核实的数据。",
+      "caption": "表格标题"
     },
     "stacks": {
       "name": "产品组合",
@@ -514,25 +520,25 @@
       "name": "产品系列横幅"
     },
     "main_login": {
-      "name": "Customer login"
+      "name": "客户登录"
     },
     "main_register": {
-      "name": "Customer registration"
+      "name": "客户注册"
     },
     "main_account": {
-      "name": "Customer account"
+      "name": "客户账户"
     },
     "main_order": {
-      "name": "Customer order"
+      "name": "客户订单"
     },
     "main_addresses": {
-      "name": "Customer addresses"
+      "name": "客户地址"
     },
     "main_activate_account": {
-      "name": "Activate account"
+      "name": "激活账户"
     },
     "main_reset_password": {
-      "name": "Reset password"
+      "name": "重置密码"
     }
   },
   "general": {

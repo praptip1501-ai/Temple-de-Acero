@@ -5,7 +5,6 @@
 {%- endcomment -%}
 {%- liquid
   assign current_variant = product.selected_or_first_available_variant
-  assign qv_image = current_variant.featured_image | default: product.featured_image
   assign form_id = 'quick-view-form-' | append: product.id
   assign error_id = 'quick-view-error-' | append: product.id
   assign select_id = 'quick-view-variant-' | append: product.id
@@ -17,14 +16,41 @@
 
 <div data-quick-add-source>
   <div class="grid gap-6 sm:grid-cols-2 sm:gap-8">
-    <div class="relative aspect-[4/5] overflow-hidden rounded-card bg-surface-secondary">
-      {%- if qv_image != blank -%}
-        {%- assign qv_focal = 'object-position: ' | append: qv_image.presentation.focal_point -%}
-        {{ qv_image | image_url: width: 900 | image_tag: widths: '400,600,900', sizes: '(min-width: 640px) 400px, 90vw', class: 'size-full object-cover', style: qv_focal, alt: qv_image.alt }}
-      {%- else -%}
+    {%- comment -%}
+      Rich product media (Theme Store requirement): every image, video, YouTube/Vimeo clip and 3D model, in a swipeable row.
+      The selected variant's media leads; the rest follow in product order.
+    {%- endcomment -%}
+    {%- liquid
+      assign lead_media = current_variant.featured_media | default: product.featured_media
+      assign model_media = product.media | where: 'media_type', 'model'
+    -%}
+    {%- if product.media.size > 0 -%}
+      <s-product-media class="block min-w-0">
+        <ul
+          class="m-0 p-0 list-none flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain rounded-card [scrollbar-width:thin] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
+          role="region"
+          aria-label="{{ 'product.media_gallery' | t }}"
+          tabindex="0"
+        >
+          <li class="relative shrink-0 basis-full snap-start aspect-[4/5] overflow-hidden bg-surface-secondary" data-media-type="{{ lead_media.media_type }}">
+            {% render 'product-media-frame', media: lead_media, product: product, sizes: '(min-width: 640px) 400px, 90vw', widths: '400,600,900', loading: 'eager' %}
+          </li>
+          {%- for media in product.media limit: 10 -%}
+            {%- if media.id == lead_media.id -%}{%- continue -%}{%- endif -%}
+            <li class="relative shrink-0 basis-full snap-start aspect-[4/5] overflow-hidden bg-surface-secondary" data-media-type="{{ media.media_type }}">
+              {% render 'product-media-frame', media: media, product: product, sizes: '(min-width: 640px) 400px, 90vw', widths: '400,600,900' %}
+            </li>
+          {%- endfor -%}
+        </ul>
+        {%- if model_media.size > 0 -%}
+          <script type="application/json" data-product-models>{{ model_media | json }}</script>
+        {%- endif -%}
+      </s-product-media>
+    {%- else -%}
+      <div class="relative aspect-[4/5] overflow-hidden rounded-card bg-surface-secondary">
         {% render 'placeholder-texture', kind: 'product', seed: 1, class: 'absolute inset-0 size-full aspect-auto opacity-60' %}
-      {%- endif -%}
-    </div>
+      </div>
+    {%- endif -%}
 
     <div class="flex min-w-0 flex-col gap-5">
       <div class="flex flex-col gap-3">

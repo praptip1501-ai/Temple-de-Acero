@@ -60,13 +60,17 @@
     "comment_form_submit": "Objavi",
     "comment_form_title": "Dodaj komentar",
     "comments_count": {
-      "one": "1 komentar",
-      "other": "Komentarji: {{ count }}"
+      "one": "{{ count }} komentar",
+      "two": "{{ count }} komentarja",
+      "few": "{{ count }} komentarji",
+      "other": "{{ count }} komentarjev"
     },
     "no_articles": "Ni še nobenih člankov.",
     "articles_count": {
-      "one": "1 zgodba",
-      "other": "{{ count }} zgodb"
+      "one": "{{ count }} članek",
+      "two": "{{ count }} članka",
+      "few": "{{ count }} članki",
+      "other": "{{ count }} člankov"
     },
     "coming_soon": "Kmalu",
     "empty_cta": "Raziščite ponudbo",
@@ -94,12 +98,16 @@
     "empty": "Vaša košarica je prazna.",
     "empty_description": "Videti je, da v košarico še niste dodali nobenega izdelka.",
     "icon_label": {
-      "one": "Košarica (1 kos)",
-      "other": "Košarica (število kosov: {{ count }})"
+      "one": "Košarica ({{ count }} izdelek)",
+      "two": "Košarica ({{ count }} izdelka)",
+      "few": "Košarica ({{ count }} izdelki)",
+      "other": "Košarica ({{ count }} izdelkov)"
     },
     "item_count": {
-      "one": "1 kos v košarici",
-      "other": "Število kosov v košarici: {{ count }}"
+      "one": "{{ count }} izdelek v košarici",
+      "two": "{{ count }} izdelka v košarici",
+      "few": "{{ count }} izdelki v košarici",
+      "other": "{{ count }} izdelkov v košarici"
     },
     "item_removed": "Kos je odstranjen iz košarice",
     "updated": "Košarica je posodobljena",
@@ -120,8 +128,11 @@
     "total_label": "Ocenjeni znesek",
     "drawer_count_unit": {
       "one": "izdelek",
+      "two": "izdelka",
+      "few": "izdelki",
       "other": "izdelkov"
-    }
+    },
+    "taxes_included_shipping_at_checkout": "Davek je vključen. Dostava se izračuna ob zaključku nakupa."
   },
   "contact": {
     "order_number": "Številka naročila (neobvezno)",
@@ -217,8 +228,8 @@
     "added_to_cart": "Dodano v košarico",
     "sold_out": "Razprodano",
     "description": "Opis",
-    "view_image": "View image: {{ title }}",
-    "image_zoom": "Expanded product image",
+    "view_image": "Prikaži sliko: {{ title }}",
+    "image_zoom": "Povečana slika izdelka",
     "previous_media": "Prejšnja slika",
     "next_media": "Naslednja slika",
     "previous_video": "Prejšnji videoposnetek",
@@ -253,17 +264,21 @@
     "results_heading": "Rezultati iskanja",
     "view_all_results": "Prikaži vse rezultate",
     "results_count_announcement": {
-      "one": "Na voljo je 1 rezultat",
-      "other": "Število rezultatov na voljo: {{ count }}"
+      "one": "Na voljo je {{ count }} rezultat",
+      "two": "Na voljo sta {{ count }} rezultata",
+      "few": "Na voljo so {{ count }} rezultati",
+      "other": "Na voljo je {{ count }} rezultatov"
     },
     "no_results_announcement": "Za »{{ terms }}« ni rezultatov.",
     "results_for": "Število najdenih rezultatov za »{{ terms }}«: {{ count }}",
     "no_results": "Za »{{ terms }}« ni rezultatov.",
     "live_results_announcement": {
-      "one": "{{ count }} result found for {{ terms }}",
-      "other": "{{ count }} results found for {{ terms }}"
+      "one": "Za {{ terms }} je bil najden {{ count }} rezultat",
+      "two": "Za {{ terms }} sta bila najdena {{ count }} rezultata",
+      "few": "Za {{ terms }} so bili najdeni {{ count }} rezultati",
+      "other": "Za {{ terms }} je bilo najdenih {{ count }} rezultatov"
     },
-    "live_no_results_announcement": "No results found for {{ terms }}",
+    "live_no_results_announcement": "Za {{ terms }} ni rezultatov",
     "browse_heading": "Nakupujte po cilju",
     "no_results_hint": "Preverite črkovanje, poskusite s širšo besedo ali začnite pri cilju.",
     "articles_heading": "Journal",
@@ -286,6 +301,8 @@
     "goals": {
       "products_count": {
         "one": "{{ count }} izdelek",
+        "two": "{{ count }} izdelka",
+        "few": "{{ count }} izdelki",
         "other": "{{ count }} izdelkov"
       }
     },
@@ -345,8 +362,10 @@
     "no_collections": "Ni bilo mogoče najti nobenih zbirk.",
     "no_products": "Noben izdelek se ne ujema z izbranimi filtri.",
     "products_count": {
-      "one": "1 izdelek",
-      "other": "Izdelki: {{ count }}"
+      "one": "{{ count }} izdelek",
+      "two": "{{ count }} izdelka",
+      "few": "{{ count }} izdelki",
+      "other": "{{ count }} izdelkov"
     },
     "filter": "Filtriraj",
     "filters": "Filtri",
@@ -397,8 +416,10 @@
   },
   "filters": {
     "active_count": {
-      "one": "1 aktiven filter",
-      "other": "Aktivni filtri: {{ count }}"
+      "one": "{{ count }} aktiven filter",
+      "two": "{{ count }} aktivna filtra",
+      "few": "{{ count }} aktivni filtri",
+      "other": "{{ count }} aktivnih filtrov"
     }
   },
   "forms": {
@@ -408,9 +429,9 @@
     "char_limit_reached": "{{ limit }} / {{ limit }} znakov. To je omejitev za eno sporočilo."
   },
   "localization": {
-    "form_label": "Region and language",
+    "form_label": "Regija in jezik",
     "language": "Language",
-    "country_region_currency": "Country/region and currency",
+    "country_region_currency": "Država/regija in valuta",
     "update_language": "Posodobi"
   },
   "home": {
@@ -439,57 +460,57 @@
   },
   "customer": {
     "account_fallback": "Account",
-    "log_out": "Log out",
+    "log_out": "Odjava",
     "login_page": {
       "cancel": "Cancel",
-      "create_account": "Create account",
+      "create_account": "Ustvari račun",
       "email": "Email",
-      "forgot_password": "Forgot your password?",
+      "forgot_password": "Ste pozabili geslo?",
       "guest_continue": "Continue",
-      "guest_title": "Continue as a guest",
+      "guest_title": "Nadaljuj kot gost",
       "password": "Password",
       "sign_in": "Sign in",
       "submit": "Submit",
       "title": "Login"
     },
     "recover_password": {
-      "title": "Reset your password",
-      "subtext": "We will send you an email to reset your password",
-      "success": "We've sent you an email with a link to update your password."
+      "title": "Ponastavi geslo",
+      "subtext": "Poslali vam bomo e-poštno sporočilo za ponastavitev gesla",
+      "success": "Poslali smo vam e-poštno sporočilo s povezavo za posodobitev gesla."
     },
     "register": {
-      "title": "Create account",
-      "first_name": "First name",
-      "last_name": "Last name",
+      "title": "Ustvari račun",
+      "first_name": "Ime",
+      "last_name": "Priimek",
       "email": "Email",
       "password": "Password",
       "submit": "Create"
     },
     "account": {
       "title": "Account",
-      "details": "Account details",
-      "view_addresses": "View addresses",
-      "return": "Return to Account details"
+      "details": "Podrobnosti računa",
+      "view_addresses": "Prikaži naslove",
+      "return": "Nazaj na podrobnosti računa"
     },
     "orders": {
-      "title": "Order history",
+      "title": "Zgodovina naročil",
       "order_number": "Order",
-      "order_number_link": "Order number {{ number }}",
+      "order_number_link": "Naročilo številka {{ number }}",
       "date": "Date",
-      "payment_status": "Payment status",
-      "fulfillment_status": "Fulfillment status",
+      "payment_status": "Stanje plačila",
+      "fulfillment_status": "Stanje izpolnitve",
       "total": "Total",
-      "none": "You haven't placed any orders yet."
+      "none": "Niste še oddali nobenega naročila."
     },
     "order": {
       "title": "Order {{ name }}",
       "date_html": "Placed on {{ date }}",
-      "cancelled_html": "Order Cancelled on {{ date }}",
+      "cancelled_html": "Naročilo preklicano {{ date }}",
       "cancelled_reason": "Reason: {{ reason }}",
-      "billing_address": "Billing Address",
-      "payment_status": "Payment Status",
-      "shipping_address": "Shipping Address",
-      "fulfillment_status": "Fulfillment Status",
+      "billing_address": "Naslov za račun",
+      "payment_status": "Stanje plačila",
+      "shipping_address": "Naslov za dostavo",
+      "fulfillment_status": "Stanje izpolnitve",
       "discount": "Discount",
       "shipping": "Shipping",
       "tax": "Tax",
@@ -499,46 +520,46 @@
       "quantity": "Quantity",
       "total": "Total",
       "fulfilled_at_html": "Fulfilled {{ date }}",
-      "track_shipment": "Track shipment",
+      "track_shipment": "Sledi pošiljki",
       "subtotal": "Subtotal"
     },
     "addresses": {
       "title": "Addresses",
       "default": "Default",
-      "add_new": "Add a new address",
-      "edit_address": "Edit address",
-      "first_name": "First name",
-      "last_name": "Last name",
+      "add_new": "Dodaj nov naslov",
+      "edit_address": "Uredi naslov",
+      "first_name": "Ime",
+      "last_name": "Priimek",
       "company": "Company",
       "address1": "Address 1",
       "address2": "Address 2",
       "city": "City",
       "country": "Country/region",
       "province": "Province",
-      "zip": "Postal/ZIP code",
+      "zip": "Poštna številka",
       "phone": "Phone",
-      "set_default": "Set as default address",
-      "add": "Add address",
-      "update": "Update address",
+      "set_default": "Nastavi kot privzeti naslov",
+      "add": "Dodaj naslov",
+      "update": "Posodobi naslov",
       "cancel": "Cancel",
       "edit": "Edit",
       "delete": "Delete",
-      "delete_confirm": "Are you sure you wish to delete this address?"
+      "delete_confirm": "Ali ste prepričani, da želite izbrisati ta naslov?"
     },
     "activate_account": {
-      "title": "Activate account",
-      "subtext": "Create your password to activate your account.",
+      "title": "Aktiviraj račun",
+      "subtext": "Ustvarite geslo, da aktivirate račun.",
       "password": "Password",
-      "password_confirm": "Confirm password",
-      "submit": "Activate account",
-      "cancel": "Decline invitation"
+      "password_confirm": "Potrdi geslo",
+      "submit": "Aktiviraj račun",
+      "cancel": "Zavrni povabilo"
     },
     "reset_password": {
-      "title": "Reset account password",
-      "subtext": "Enter a new password",
+      "title": "Ponastavi geslo računa",
+      "subtext": "Vnesite novo geslo",
       "password": "Password",
-      "password_confirm": "Confirm password",
-      "submit": "Reset password"
+      "password_confirm": "Potrdi geslo",
+      "submit": "Ponastavi geslo"
     }
   }
 }

@@ -121,7 +121,8 @@
     "drawer_count_unit": {
       "one": "sản phẩm",
       "other": "sản phẩm"
-    }
+    },
+    "taxes_included_shipping_at_checkout": "Đã bao gồm thuế. Phí vận chuyển được tính khi thanh toán."
   },
   "contact": {
     "order_number": "Mã đơn hàng (không bắt buộc)",
@@ -217,8 +218,8 @@
     "added_to_cart": "Đã thêm vào giỏ hàng",
     "sold_out": "Hết hàng",
     "description": "Mô tả",
-    "view_image": "View image: {{ title }}",
-    "image_zoom": "Expanded product image",
+    "view_image": "Xem hình ảnh: {{ title }}",
+    "image_zoom": "Hình ảnh sản phẩm phóng to",
     "previous_media": "Hình ảnh trước",
     "next_media": "Hình ảnh tiếp theo",
     "previous_video": "Video trước",
@@ -260,10 +261,10 @@
     "results_for": "Tìm thấy {{ count }} kết quả cho {{ terms }}",
     "no_results": "Không tìm thấy kết quả nào cho {{ terms }}",
     "live_results_announcement": {
-      "one": "{{ count }} result found for {{ terms }}",
-      "other": "{{ count }} results found for {{ terms }}"
+      "one": "Tìm thấy {{ count }} kết quả cho {{ terms }}",
+      "other": "Tìm thấy {{ count }} kết quả cho {{ terms }}"
     },
-    "live_no_results_announcement": "No results found for {{ terms }}",
+    "live_no_results_announcement": "Không tìm thấy kết quả cho {{ terms }}",
     "browse_heading": "Mua theo mục tiêu",
     "no_results_hint": "Kiểm tra lại chính tả, thử từ khóa rộng hơn hoặc bắt đầu từ một mục tiêu.",
     "articles_heading": "Journal",
@@ -408,9 +409,9 @@
     "char_limit_reached": "{{ limit }} / {{ limit }} ký tự. Đây là giới hạn cho một tin nhắn."
   },
   "localization": {
-    "form_label": "Region and language",
+    "form_label": "Khu vực và ngôn ngữ",
     "language": "Language",
-    "country_region_currency": "Country/region and currency",
+    "country_region_currency": "Quốc gia/khu vực và đơn vị tiền tệ",
     "update_language": "Cập nhật"
   },
   "home": {
@@ -439,57 +440,57 @@
   },
   "customer": {
     "account_fallback": "Account",
-    "log_out": "Log out",
+    "log_out": "Đăng xuất",
     "login_page": {
       "cancel": "Cancel",
-      "create_account": "Create account",
+      "create_account": "Tạo tài khoản",
       "email": "Email",
-      "forgot_password": "Forgot your password?",
+      "forgot_password": "Quên mật khẩu?",
       "guest_continue": "Continue",
-      "guest_title": "Continue as a guest",
+      "guest_title": "Tiếp tục với tư cách khách",
       "password": "Password",
       "sign_in": "Sign in",
       "submit": "Submit",
       "title": "Login"
     },
     "recover_password": {
-      "title": "Reset your password",
-      "subtext": "We will send you an email to reset your password",
-      "success": "We've sent you an email with a link to update your password."
+      "title": "Đặt lại mật khẩu",
+      "subtext": "Chúng tôi sẽ gửi email để bạn đặt lại mật khẩu",
+      "success": "Chúng tôi đã gửi email kèm liên kết để cập nhật mật khẩu của bạn."
     },
     "register": {
-      "title": "Create account",
-      "first_name": "First name",
-      "last_name": "Last name",
+      "title": "Tạo tài khoản",
+      "first_name": "Tên",
+      "last_name": "Họ",
       "email": "Email",
       "password": "Password",
       "submit": "Create"
     },
     "account": {
       "title": "Account",
-      "details": "Account details",
-      "view_addresses": "View addresses",
-      "return": "Return to Account details"
+      "details": "Thông tin tài khoản",
+      "view_addresses": "Xem địa chỉ",
+      "return": "Quay lại thông tin tài khoản"
     },
     "orders": {
-      "title": "Order history",
+      "title": "Lịch sử đơn hàng",
       "order_number": "Order",
-      "order_number_link": "Order number {{ number }}",
+      "order_number_link": "Đơn hàng số {{ number }}",
       "date": "Date",
-      "payment_status": "Payment status",
-      "fulfillment_status": "Fulfillment status",
+      "payment_status": "Trạng thái thanh toán",
+      "fulfillment_status": "Trạng thái giao hàng",
       "total": "Total",
-      "none": "You haven't placed any orders yet."
+      "none": "Bạn chưa đặt đơn hàng nào."
     },
     "order": {
       "title": "Order {{ name }}",
       "date_html": "Placed on {{ date }}",
-      "cancelled_html": "Order Cancelled on {{ date }}",
+      "cancelled_html": "Đơn hàng đã hủy vào {{ date }}",
       "cancelled_reason": "Reason: {{ reason }}",
-      "billing_address": "Billing Address",
-      "payment_status": "Payment Status",
-      "shipping_address": "Shipping Address",
-      "fulfillment_status": "Fulfillment Status",
+      "billing_address": "Địa chỉ thanh toán",
+      "payment_status": "Trạng thái thanh toán",
+      "shipping_address": "Địa chỉ giao hàng",
+      "fulfillment_status": "Trạng thái giao hàng",
       "discount": "Discount",
       "shipping": "Shipping",
       "tax": "Tax",
@@ -499,46 +500,46 @@
       "quantity": "Quantity",
       "total": "Total",
       "fulfilled_at_html": "Fulfilled {{ date }}",
-      "track_shipment": "Track shipment",
+      "track_shipment": "Theo dõi lô hàng",
       "subtotal": "Subtotal"
     },
     "addresses": {
       "title": "Addresses",
       "default": "Default",
-      "add_new": "Add a new address",
-      "edit_address": "Edit address",
-      "first_name": "First name",
-      "last_name": "Last name",
+      "add_new": "Thêm địa chỉ mới",
+      "edit_address": "Sửa địa chỉ",
+      "first_name": "Tên",
+      "last_name": "Họ",
       "company": "Company",
       "address1": "Address 1",
       "address2": "Address 2",
       "city": "City",
       "country": "Country/region",
       "province": "Province",
-      "zip": "Postal/ZIP code",
+      "zip": "Mã bưu chính",
       "phone": "Phone",
-      "set_default": "Set as default address",
-      "add": "Add address",
-      "update": "Update address",
+      "set_default": "Đặt làm địa chỉ mặc định",
+      "add": "Thêm địa chỉ",
+      "update": "Cập nhật địa chỉ",
       "cancel": "Cancel",
       "edit": "Edit",
       "delete": "Delete",
-      "delete_confirm": "Are you sure you wish to delete this address?"
+      "delete_confirm": "Bạn có chắc muốn xóa địa chỉ này không?"
     },
     "activate_account": {
-      "title": "Activate account",
-      "subtext": "Create your password to activate your account.",
+      "title": "Kích hoạt tài khoản",
+      "subtext": "Tạo mật khẩu để kích hoạt tài khoản của bạn.",
       "password": "Password",
-      "password_confirm": "Confirm password",
-      "submit": "Activate account",
-      "cancel": "Decline invitation"
+      "password_confirm": "Xác nhận mật khẩu",
+      "submit": "Kích hoạt tài khoản",
+      "cancel": "Từ chối lời mời"
     },
     "reset_password": {
-      "title": "Reset account password",
-      "subtext": "Enter a new password",
+      "title": "Đặt lại mật khẩu tài khoản",
+      "subtext": "Nhập mật khẩu mới",
       "password": "Password",
-      "password_confirm": "Confirm password",
-      "submit": "Reset password"
+      "password_confirm": "Xác nhận mật khẩu",
+      "submit": "Đặt lại mật khẩu"
     }
   }
 }

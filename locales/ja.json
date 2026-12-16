@@ -121,7 +121,8 @@
     "drawer_count_unit": {
       "one": "点",
       "other": "点"
-    }
+    },
+    "taxes_included_shipping_at_checkout": "税込み。配送料はチェックアウト時に計算されます。"
   },
   "contact": {
     "order_number": "注文番号（任意）",
@@ -217,8 +218,8 @@
     "added_to_cart": "カートに追加しました",
     "sold_out": "売り切れ",
     "description": "説明",
-    "view_image": "View image: {{ title }}",
-    "image_zoom": "Expanded product image",
+    "view_image": "画像を表示: {{ title }}",
+    "image_zoom": "拡大した商品画像",
     "previous_media": "前の画像",
     "next_media": "次の画像",
     "previous_video": "前の動画",
@@ -260,10 +261,10 @@
     "results_for": "{{ terms }} の検索結果が {{ count }} 件見つかりました",
     "no_results": "{{ terms }} の検索結果はありません",
     "live_results_announcement": {
-      "one": "{{ count }} result found for {{ terms }}",
-      "other": "{{ count }} results found for {{ terms }}"
+      "one": "「{{ terms }}」の検索結果: {{ count }}件",
+      "other": "「{{ terms }}」の検索結果: {{ count }}件"
     },
-    "live_no_results_announcement": "No results found for {{ terms }}",
+    "live_no_results_announcement": "「{{ terms }}」の検索結果はありません",
     "browse_heading": "目的から探す",
     "no_results_hint": "スペルを確認するか、より一般的な言葉で検索、または目的から探してみてください。",
     "articles_heading": "Journal",
@@ -408,9 +409,9 @@
     "char_limit_reached": "{{ limit }} / {{ limit }} 文字。1件のメッセージの上限に達しました。"
   },
   "localization": {
-    "form_label": "Region and language",
+    "form_label": "地域と言語",
     "language": "Language",
-    "country_region_currency": "Country/region and currency",
+    "country_region_currency": "国/地域と通貨",
     "update_language": "更新"
   },
   "home": {
@@ -439,57 +440,57 @@
   },
   "customer": {
     "account_fallback": "Account",
-    "log_out": "Log out",
+    "log_out": "ログアウト",
     "login_page": {
       "cancel": "Cancel",
-      "create_account": "Create account",
+      "create_account": "アカウントを作成",
       "email": "Email",
-      "forgot_password": "Forgot your password?",
+      "forgot_password": "パスワードをお忘れですか？",
       "guest_continue": "Continue",
-      "guest_title": "Continue as a guest",
+      "guest_title": "ゲストとして続行",
       "password": "Password",
       "sign_in": "Sign in",
       "submit": "Submit",
       "title": "Login"
     },
     "recover_password": {
-      "title": "Reset your password",
-      "subtext": "We will send you an email to reset your password",
-      "success": "We've sent you an email with a link to update your password."
+      "title": "パスワードをリセット",
+      "subtext": "パスワードをリセットするためのメールをお送りします",
+      "success": "パスワードを更新するためのリンクをメールでお送りしました。"
     },
     "register": {
-      "title": "Create account",
-      "first_name": "First name",
-      "last_name": "Last name",
+      "title": "アカウントを作成",
+      "first_name": "名",
+      "last_name": "姓",
       "email": "Email",
       "password": "Password",
       "submit": "Create"
     },
     "account": {
       "title": "Account",
-      "details": "Account details",
-      "view_addresses": "View addresses",
-      "return": "Return to Account details"
+      "details": "アカウント詳細",
+      "view_addresses": "住所を表示",
+      "return": "アカウント詳細に戻る"
     },
     "orders": {
-      "title": "Order history",
+      "title": "注文履歴",
       "order_number": "Order",
-      "order_number_link": "Order number {{ number }}",
+      "order_number_link": "注文番号 {{ number }}",
       "date": "Date",
-      "payment_status": "Payment status",
-      "fulfillment_status": "Fulfillment status",
+      "payment_status": "支払いステータス",
+      "fulfillment_status": "配送ステータス",
       "total": "Total",
-      "none": "You haven't placed any orders yet."
+      "none": "まだ注文はありません。"
     },
     "order": {
       "title": "Order {{ name }}",
       "date_html": "Placed on {{ date }}",
-      "cancelled_html": "Order Cancelled on {{ date }}",
+      "cancelled_html": "{{ date }}に注文がキャンセルされました",
       "cancelled_reason": "Reason: {{ reason }}",
-      "billing_address": "Billing Address",
-      "payment_status": "Payment Status",
-      "shipping_address": "Shipping Address",
-      "fulfillment_status": "Fulfillment Status",
+      "billing_address": "請求先住所",
+      "payment_status": "支払いステータス",
+      "shipping_address": "配送先住所",
+      "fulfillment_status": "配送ステータス",
       "discount": "Discount",
       "shipping": "Shipping",
       "tax": "Tax",
@@ -499,46 +500,46 @@
       "quantity": "Quantity",
       "total": "Total",
       "fulfilled_at_html": "Fulfilled {{ date }}",
-      "track_shipment": "Track shipment",
+      "track_shipment": "配送状況を確認",
       "subtotal": "Subtotal"
     },
     "addresses": {
       "title": "Addresses",
       "default": "Default",
-      "add_new": "Add a new address",
-      "edit_address": "Edit address",
-      "first_name": "First name",
-      "last_name": "Last name",
+      "add_new": "新しい住所を追加",
+      "edit_address": "住所を編集",
+      "first_name": "名",
+      "last_name": "姓",
       "company": "Company",
       "address1": "Address 1",
       "address2": "Address 2",
       "city": "City",
       "country": "Country/region",
       "province": "Province",
-      "zip": "Postal/ZIP code",
+      "zip": "郵便番号",
       "phone": "Phone",
-      "set_default": "Set as default address",
-      "add": "Add address",
-      "update": "Update address",
+      "set_default": "デフォルトの住所に設定",
+      "add": "住所を追加",
+      "update": "住所を更新",
       "cancel": "Cancel",
       "edit": "Edit",
       "delete": "Delete",
-      "delete_confirm": "Are you sure you wish to delete this address?"
+      "delete_confirm": "この住所を削除してもよろしいですか？"
     },
     "activate_account": {
-      "title": "Activate account",
-      "subtext": "Create your password to activate your account.",
+      "title": "アカウントを有効化",
+      "subtext": "アカウントを有効化するにはパスワードを作成してください。",
       "password": "Password",
-      "password_confirm": "Confirm password",
-      "submit": "Activate account",
-      "cancel": "Decline invitation"
+      "password_confirm": "パスワードを確認",
+      "submit": "アカウントを有効化",
+      "cancel": "招待を辞退"
     },
     "reset_password": {
-      "title": "Reset account password",
-      "subtext": "Enter a new password",
+      "title": "アカウントのパスワードをリセット",
+      "subtext": "新しいパスワードを入力",
       "password": "Password",
-      "password_confirm": "Confirm password",
-      "submit": "Reset password"
+      "password_confirm": "パスワードを確認",
+      "submit": "パスワードをリセット"
     }
   }
 }

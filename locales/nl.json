@@ -121,7 +121,8 @@
     "drawer_count_unit": {
       "one": "artikel",
       "other": "artikelen"
-    }
+    },
+    "taxes_included_shipping_at_checkout": "Inclusief belasting. Verzendkosten worden berekend bij het afrekenen."
   },
   "contact": {
     "order_number": "Bestelnummer (optioneel)",
@@ -217,8 +218,8 @@
     "added_to_cart": "Toegevoegd aan winkelwagen",
     "sold_out": "Uitverkocht",
     "description": "Beschrijving",
-    "view_image": "View image: {{ title }}",
-    "image_zoom": "Expanded product image",
+    "view_image": "Afbeelding bekijken: {{ title }}",
+    "image_zoom": "Vergrote productafbeelding",
     "previous_media": "Vorige afbeelding",
     "next_media": "Volgende afbeelding",
     "previous_video": "Vorige video",
@@ -260,10 +261,10 @@
     "results_for": "{{ count }} resultaten gevonden voor {{ terms }}",
     "no_results": "Geen resultaten gevonden voor {{ terms }}",
     "live_results_announcement": {
-      "one": "{{ count }} result found for {{ terms }}",
-      "other": "{{ count }} results found for {{ terms }}"
+      "one": "{{ count }} resultaat gevonden voor {{ terms }}",
+      "other": "{{ count }} resultaten gevonden voor {{ terms }}"
     },
-    "live_no_results_announcement": "No results found for {{ terms }}",
+    "live_no_results_announcement": "Geen resultaten gevonden voor {{ terms }}",
     "browse_heading": "Winkel op doel",
     "no_results_hint": "Controleer de spelling, probeer een breder woord of begin bij een doel.",
     "articles_heading": "Journal",
@@ -408,9 +409,9 @@
     "char_limit_reached": "{{ limit }} / {{ limit }} tekens. Dat is de limiet voor één bericht."
   },
   "localization": {
-    "form_label": "Region and language",
+    "form_label": "Regio en taal",
     "language": "Language",
-    "country_region_currency": "Country/region and currency",
+    "country_region_currency": "Land/regio en valuta",
     "update_language": "Bijwerken"
   },
   "home": {
@@ -439,57 +440,57 @@
   },
   "customer": {
     "account_fallback": "Account",
-    "log_out": "Log out",
+    "log_out": "Uitloggen",
     "login_page": {
       "cancel": "Cancel",
-      "create_account": "Create account",
+      "create_account": "Account aanmaken",
       "email": "Email",
-      "forgot_password": "Forgot your password?",
+      "forgot_password": "Wachtwoord vergeten?",
       "guest_continue": "Continue",
-      "guest_title": "Continue as a guest",
+      "guest_title": "Doorgaan als gast",
       "password": "Password",
       "sign_in": "Sign in",
       "submit": "Submit",
       "title": "Login"
     },
     "recover_password": {
-      "title": "Reset your password",
-      "subtext": "We will send you an email to reset your password",
-      "success": "We've sent you an email with a link to update your password."
+      "title": "Je wachtwoord opnieuw instellen",
+      "subtext": "We sturen je een e-mail om je wachtwoord opnieuw in te stellen",
+      "success": "We hebben je een e-mail gestuurd met een link om je wachtwoord bij te werken."
     },
     "register": {
-      "title": "Create account",
-      "first_name": "First name",
-      "last_name": "Last name",
+      "title": "Account aanmaken",
+      "first_name": "Voornaam",
+      "last_name": "Achternaam",
       "email": "Email",
       "password": "Password",
       "submit": "Create"
     },
     "account": {
       "title": "Account",
-      "details": "Account details",
-      "view_addresses": "View addresses",
-      "return": "Return to Account details"
+      "details": "Accountgegevens",
+      "view_addresses": "Adressen bekijken",
+      "return": "Terug naar accountgegevens"
     },
     "orders": {
-      "title": "Order history",
+      "title": "Bestelgeschiedenis",
       "order_number": "Order",
-      "order_number_link": "Order number {{ number }}",
+      "order_number_link": "Bestelnummer {{ number }}",
       "date": "Date",
-      "payment_status": "Payment status",
-      "fulfillment_status": "Fulfillment status",
+      "payment_status": "Betalingsstatus",
+      "fulfillment_status": "Verzendstatus",
       "total": "Total",
-      "none": "You haven't placed any orders yet."
+      "none": "Je hebt nog geen bestellingen geplaatst."
     },
     "order": {
       "title": "Order {{ name }}",
       "date_html": "Placed on {{ date }}",
-      "cancelled_html": "Order Cancelled on {{ date }}",
+      "cancelled_html": "Bestelling geannuleerd op {{ date }}",
       "cancelled_reason": "Reason: {{ reason }}",
-      "billing_address": "Billing Address",
-      "payment_status": "Payment Status",
-      "shipping_address": "Shipping Address",
-      "fulfillment_status": "Fulfillment Status",
+      "billing_address": "Factuuradres",
+      "payment_status": "Betalingsstatus",
+      "shipping_address": "Verzendadres",
+      "fulfillment_status": "Verzendstatus",
       "discount": "Discount",
       "shipping": "Shipping",
       "tax": "Tax",
@@ -499,46 +500,46 @@
       "quantity": "Quantity",
       "total": "Total",
       "fulfilled_at_html": "Fulfilled {{ date }}",
-      "track_shipment": "Track shipment",
+      "track_shipment": "Zending volgen",
       "subtotal": "Subtotal"
     },
     "addresses": {
       "title": "Addresses",
       "default": "Default",
-      "add_new": "Add a new address",
-      "edit_address": "Edit address",
-      "first_name": "First name",
-      "last_name": "Last name",
+      "add_new": "Nieuw adres toevoegen",
+      "edit_address": "Adres bewerken",
+      "first_name": "Voornaam",
+      "last_name": "Achternaam",
       "company": "Company",
       "address1": "Address 1",
       "address2": "Address 2",
       "city": "City",
       "country": "Country/region",
       "province": "Province",
-      "zip": "Postal/ZIP code",
+      "zip": "Postcode",
       "phone": "Phone",
-      "set_default": "Set as default address",
-      "add": "Add address",
-      "update": "Update address",
+      "set_default": "Instellen als standaardadres",
+      "add": "Adres toevoegen",
+      "update": "Adres bijwerken",
       "cancel": "Cancel",
       "edit": "Edit",
       "delete": "Delete",
-      "delete_confirm": "Are you sure you wish to delete this address?"
+      "delete_confirm": "Weet je zeker dat je dit adres wilt verwijderen?"
     },
     "activate_account": {
-      "title": "Activate account",
-      "subtext": "Create your password to activate your account.",
+      "title": "Account activeren",
+      "subtext": "Maak een wachtwoord aan om je account te activeren.",
       "password": "Password",
-      "password_confirm": "Confirm password",
-      "submit": "Activate account",
-      "cancel": "Decline invitation"
+      "password_confirm": "Wachtwoord bevestigen",
+      "submit": "Account activeren",
+      "cancel": "Uitnodiging weigeren"
     },
     "reset_password": {
-      "title": "Reset account password",
-      "subtext": "Enter a new password",
+      "title": "Accountwachtwoord opnieuw instellen",
+      "subtext": "Voer een nieuw wachtwoord in",
       "password": "Password",
-      "password_confirm": "Confirm password",
-      "submit": "Reset password"
+      "password_confirm": "Wachtwoord bevestigen",
+      "submit": "Wachtwoord opnieuw instellen"
     }
   }
 }

@@ -60,12 +60,16 @@
     "comment_form_submit": "Odoslať",
     "comment_form_title": "Pridať komentár",
     "comments_count": {
-      "one": "1 komentár",
-      "other": "Komentáre: {{ count }}"
+      "one": "{{ count }} komentár",
+      "few": "{{ count }} komentáre",
+      "many": "{{ count }} komentára",
+      "other": "{{ count }} komentárov"
     },
     "no_articles": "Zatiaľ žiadne články.",
     "articles_count": {
-      "one": "1 článok",
+      "one": "{{ count }} článok",
+      "few": "{{ count }} články",
+      "many": "{{ count }} článku",
       "other": "{{ count }} článkov"
     },
     "coming_soon": "Čoskoro",
@@ -94,12 +98,16 @@
     "empty": "Košík je prázdny.",
     "empty_description": "Zdá sa, že ste si do košíka zatiaľ nič nepridali.",
     "icon_label": {
-      "one": "Košík (1 položka)",
-      "other": "Košík (počet položiek: {{ count }})"
+      "one": "Košík ({{ count }} položka)",
+      "few": "Košík ({{ count }} položky)",
+      "many": "Košík ({{ count }} položky)",
+      "other": "Košík ({{ count }} položiek)"
     },
     "item_count": {
-      "one": "1 položka v košíku",
-      "other": "Položky v košíku: {{ count }}"
+      "one": "{{ count }} položka v košíku",
+      "few": "{{ count }} položky v košíku",
+      "many": "{{ count }} položky v košíku",
+      "other": "{{ count }} položiek v košíku"
     },
     "item_removed": "Položka sa odstránila z košíka",
     "updated": "Košík sa aktualizoval",
@@ -120,8 +128,11 @@
     "total_label": "Odhadovaná celková suma",
     "drawer_count_unit": {
       "one": "položka",
+      "few": "položky",
+      "many": "položky",
       "other": "položiek"
-    }
+    },
+    "taxes_included_shipping_at_checkout": "Vrátane dane. Doprava sa vypočíta pri pokladni."
   },
   "contact": {
     "order_number": "Číslo objednávky (nepovinné)",
@@ -217,8 +228,8 @@
     "added_to_cart": "Pridané do košíka",
     "sold_out": "Vypredané",
     "description": "Popis",
-    "view_image": "View image: {{ title }}",
-    "image_zoom": "Expanded product image",
+    "view_image": "Zobraziť obrázok: {{ title }}",
+    "image_zoom": "Zväčšený obrázok produktu",
     "previous_media": "Predchádzajúci obrázok",
     "next_media": "Ďalší obrázok",
     "previous_video": "Predchádzajúce video",
@@ -253,17 +264,21 @@
     "results_heading": "Výsledky vyhľadávania",
     "view_all_results": "Zobraziť všetky výsledky",
     "results_count_announcement": {
-      "one": "1 dostupný výsledok",
-      "other": "Dostupné výsledky: {{ count }}"
+      "one": "K dispozícii je {{ count }} výsledok",
+      "few": "K dispozícii sú {{ count }} výsledky",
+      "many": "K dispozícii je {{ count }} výsledku",
+      "other": "K dispozícii je {{ count }} výsledkov"
     },
     "no_results_announcement": "Pre výraz {{ terms }} sa nenašli žiadne výsledky",
     "results_for": "Nájdené výsledky pre {{ terms }}: {{ count }}",
     "no_results": "Pre výraz {{ terms }} sa nenašli žiadne výsledky",
     "live_results_announcement": {
-      "one": "{{ count }} result found for {{ terms }}",
-      "other": "{{ count }} results found for {{ terms }}"
+      "one": "Pre {{ terms }} sa našiel {{ count }} výsledok",
+      "few": "Pre {{ terms }} sa našli {{ count }} výsledky",
+      "many": "Pre {{ terms }} sa našlo {{ count }} výsledku",
+      "other": "Pre {{ terms }} sa našlo {{ count }} výsledkov"
     },
-    "live_no_results_announcement": "No results found for {{ terms }}",
+    "live_no_results_announcement": "Pre {{ terms }} sa nenašli žiadne výsledky",
     "browse_heading": "Nakupovať podľa cieľa",
     "no_results_hint": "Skontrolujte pravopis, skúste všeobecnejšie slovo alebo začnite od cieľa.",
     "articles_heading": "Journal",
@@ -286,6 +301,8 @@
     "goals": {
       "products_count": {
         "one": "{{ count }} produkt",
+        "few": "{{ count }} produkty",
+        "many": "{{ count }} produktu",
         "other": "{{ count }} produktov"
       }
     },
@@ -345,8 +362,10 @@
     "no_collections": "Nenašli sa žiadne kolekcie.",
     "no_products": "Zvoleným filtrom nevyhovujú žiadne produkty.",
     "products_count": {
-      "one": "1 produkt",
-      "other": "Produkty: {{ count }}"
+      "one": "{{ count }} produkt",
+      "few": "{{ count }} produkty",
+      "many": "{{ count }} produktu",
+      "other": "{{ count }} produktov"
     },
     "filter": "Filtrovať",
     "filters": "Filtre",
@@ -397,8 +416,10 @@
   },
   "filters": {
     "active_count": {
-      "one": "1 aktívny filter",
-      "other": "Aktívne filtre: {{ count }}"
+      "one": "{{ count }} aktívny filter",
+      "few": "{{ count }} aktívne filtre",
+      "many": "{{ count }} aktívneho filtra",
+      "other": "{{ count }} aktívnych filtrov"
     }
   },
   "forms": {
@@ -408,9 +429,9 @@
     "char_limit_reached": "{{ limit }} / {{ limit }} znakov. Toto je limit pre jednu správu."
   },
   "localization": {
-    "form_label": "Region and language",
+    "form_label": "Oblasť a jazyk",
     "language": "Language",
-    "country_region_currency": "Country/region and currency",
+    "country_region_currency": "Krajina/oblasť a mena",
     "update_language": "Aktualizovať"
   },
   "home": {
@@ -439,57 +460,57 @@
   },
   "customer": {
     "account_fallback": "Account",
-    "log_out": "Log out",
+    "log_out": "Odhlásiť sa",
     "login_page": {
       "cancel": "Cancel",
-      "create_account": "Create account",
+      "create_account": "Vytvoriť účet",
       "email": "Email",
-      "forgot_password": "Forgot your password?",
+      "forgot_password": "Zabudli ste heslo?",
       "guest_continue": "Continue",
-      "guest_title": "Continue as a guest",
+      "guest_title": "Pokračovať ako hosť",
       "password": "Password",
       "sign_in": "Sign in",
       "submit": "Submit",
       "title": "Login"
     },
     "recover_password": {
-      "title": "Reset your password",
-      "subtext": "We will send you an email to reset your password",
-      "success": "We've sent you an email with a link to update your password."
+      "title": "Obnoviť heslo",
+      "subtext": "Pošleme vám e-mail na obnovenie hesla",
+      "success": "Poslali sme vám e-mail s odkazom na zmenu hesla."
     },
     "register": {
-      "title": "Create account",
-      "first_name": "First name",
-      "last_name": "Last name",
+      "title": "Vytvoriť účet",
+      "first_name": "Meno",
+      "last_name": "Priezvisko",
       "email": "Email",
       "password": "Password",
       "submit": "Create"
     },
     "account": {
       "title": "Account",
-      "details": "Account details",
-      "view_addresses": "View addresses",
-      "return": "Return to Account details"
+      "details": "Údaje o účte",
+      "view_addresses": "Zobraziť adresy",
+      "return": "Späť na údaje o účte"
     },
     "orders": {
-      "title": "Order history",
+      "title": "História objednávok",
       "order_number": "Order",
-      "order_number_link": "Order number {{ number }}",
+      "order_number_link": "Objednávka číslo {{ number }}",
       "date": "Date",
-      "payment_status": "Payment status",
-      "fulfillment_status": "Fulfillment status",
+      "payment_status": "Stav platby",
+      "fulfillment_status": "Stav doručenia",
       "total": "Total",
-      "none": "You haven't placed any orders yet."
+      "none": "Zatiaľ ste nezadali žiadnu objednávku."
     },
     "order": {
       "title": "Order {{ name }}",
       "date_html": "Placed on {{ date }}",
-      "cancelled_html": "Order Cancelled on {{ date }}",
+      "cancelled_html": "Objednávka zrušená {{ date }}",
       "cancelled_reason": "Reason: {{ reason }}",
-      "billing_address": "Billing Address",
-      "payment_status": "Payment Status",
-      "shipping_address": "Shipping Address",
-      "fulfillment_status": "Fulfillment Status",
+      "billing_address": "Fakturačná adresa",
+      "payment_status": "Stav platby",
+      "shipping_address": "Doručovacia adresa",
+      "fulfillment_status": "Stav doručenia",
       "discount": "Discount",
       "shipping": "Shipping",
       "tax": "Tax",
@@ -499,46 +520,46 @@
       "quantity": "Quantity",
       "total": "Total",
       "fulfilled_at_html": "Fulfilled {{ date }}",
-      "track_shipment": "Track shipment",
+      "track_shipment": "Sledovať zásielku",
       "subtotal": "Subtotal"
     },
     "addresses": {
       "title": "Addresses",
       "default": "Default",
-      "add_new": "Add a new address",
-      "edit_address": "Edit address",
-      "first_name": "First name",
-      "last_name": "Last name",
+      "add_new": "Pridať novú adresu",
+      "edit_address": "Upraviť adresu",
+      "first_name": "Meno",
+      "last_name": "Priezvisko",
       "company": "Company",
       "address1": "Address 1",
       "address2": "Address 2",
       "city": "City",
       "country": "Country/region",
       "province": "Province",
-      "zip": "Postal/ZIP code",
+      "zip": "PSČ",
       "phone": "Phone",
-      "set_default": "Set as default address",
-      "add": "Add address",
-      "update": "Update address",
+      "set_default": "Nastaviť ako predvolenú adresu",
+      "add": "Pridať adresu",
+      "update": "Aktualizovať adresu",
       "cancel": "Cancel",
       "edit": "Edit",
       "delete": "Delete",
-      "delete_confirm": "Are you sure you wish to delete this address?"
+      "delete_confirm": "Naozaj chcete odstrániť túto adresu?"
     },
     "activate_account": {
-      "title": "Activate account",
-      "subtext": "Create your password to activate your account.",
+      "title": "Aktivovať účet",
+      "subtext": "Vytvorte si heslo a aktivujte svoj účet.",
       "password": "Password",
-      "password_confirm": "Confirm password",
-      "submit": "Activate account",
-      "cancel": "Decline invitation"
+      "password_confirm": "Potvrdiť heslo",
+      "submit": "Aktivovať účet",
+      "cancel": "Odmietnuť pozvánku"
     },
     "reset_password": {
-      "title": "Reset account password",
-      "subtext": "Enter a new password",
+      "title": "Obnoviť heslo k účtu",
+      "subtext": "Zadajte nové heslo",
       "password": "Password",
-      "password_confirm": "Confirm password",
-      "submit": "Reset password"
+      "password_confirm": "Potvrdiť heslo",
+      "submit": "Obnoviť heslo"
     }
   }
 }

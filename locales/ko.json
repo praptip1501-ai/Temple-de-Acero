@@ -121,7 +121,8 @@
     "drawer_count_unit": {
       "one": "개",
       "other": "개"
-    }
+    },
+    "taxes_included_shipping_at_checkout": "세금 포함. 배송료는 결제 시 계산됩니다."
   },
   "contact": {
     "order_number": "주문 번호(선택 사항)",
@@ -217,8 +218,8 @@
     "added_to_cart": "카트에 추가됨",
     "sold_out": "품절",
     "description": "설명",
-    "view_image": "View image: {{ title }}",
-    "image_zoom": "Expanded product image",
+    "view_image": "이미지 보기: {{ title }}",
+    "image_zoom": "확대된 제품 이미지",
     "previous_media": "이전 이미지",
     "next_media": "다음 이미지",
     "previous_video": "이전 동영상",
@@ -260,10 +261,10 @@
     "results_for": "{{ terms }}에 대한 검색 결과 {{ count }}개",
     "no_results": "{{ terms }}에 대한 검색 결과가 없습니다.",
     "live_results_announcement": {
-      "one": "{{ count }} result found for {{ terms }}",
-      "other": "{{ count }} results found for {{ terms }}"
+      "one": "{{ terms }}에 대한 결과 {{ count }}개",
+      "other": "{{ terms }}에 대한 결과 {{ count }}개"
     },
-    "live_no_results_announcement": "No results found for {{ terms }}",
+    "live_no_results_announcement": "{{ terms }}에 대한 결과가 없습니다",
     "browse_heading": "목표별 쇼핑",
     "no_results_hint": "철자를 확인하거나 더 넓은 검색어를 입력하거나 목표에서 시작해 보세요.",
     "articles_heading": "Journal",
@@ -408,9 +409,9 @@
     "char_limit_reached": "{{ limit }} / {{ limit }}자. 한 메시지의 최대 글자 수입니다."
   },
   "localization": {
-    "form_label": "Region and language",
+    "form_label": "지역 및 언어",
     "language": "Language",
-    "country_region_currency": "Country/region and currency",
+    "country_region_currency": "국가/지역 및 통화",
     "update_language": "업데이트"
   },
   "home": {
@@ -439,57 +440,57 @@
   },
   "customer": {
     "account_fallback": "Account",
-    "log_out": "Log out",
+    "log_out": "로그아웃",
     "login_page": {
       "cancel": "Cancel",
-      "create_account": "Create account",
+      "create_account": "계정 만들기",
       "email": "Email",
-      "forgot_password": "Forgot your password?",
+      "forgot_password": "비밀번호를 잊으셨나요?",
       "guest_continue": "Continue",
-      "guest_title": "Continue as a guest",
+      "guest_title": "게스트로 계속",
       "password": "Password",
       "sign_in": "Sign in",
       "submit": "Submit",
       "title": "Login"
     },
     "recover_password": {
-      "title": "Reset your password",
-      "subtext": "We will send you an email to reset your password",
-      "success": "We've sent you an email with a link to update your password."
+      "title": "비밀번호 재설정",
+      "subtext": "비밀번호 재설정 이메일을 보내드립니다",
+      "success": "비밀번호를 업데이트할 수 있는 링크를 이메일로 보내드렸습니다."
     },
     "register": {
-      "title": "Create account",
-      "first_name": "First name",
-      "last_name": "Last name",
+      "title": "계정 만들기",
+      "first_name": "이름",
+      "last_name": "성",
       "email": "Email",
       "password": "Password",
       "submit": "Create"
     },
     "account": {
       "title": "Account",
-      "details": "Account details",
-      "view_addresses": "View addresses",
-      "return": "Return to Account details"
+      "details": "계정 정보",
+      "view_addresses": "주소 보기",
+      "return": "계정 정보로 돌아가기"
     },
     "orders": {
-      "title": "Order history",
+      "title": "주문 내역",
       "order_number": "Order",
-      "order_number_link": "Order number {{ number }}",
+      "order_number_link": "주문 번호 {{ number }}",
       "date": "Date",
-      "payment_status": "Payment status",
-      "fulfillment_status": "Fulfillment status",
+      "payment_status": "결제 상태",
+      "fulfillment_status": "배송 상태",
       "total": "Total",
-      "none": "You haven't placed any orders yet."
+      "none": "아직 주문하신 내역이 없습니다."
     },
     "order": {
       "title": "Order {{ name }}",
       "date_html": "Placed on {{ date }}",
-      "cancelled_html": "Order Cancelled on {{ date }}",
+      "cancelled_html": "{{ date }}에 주문 취소됨",
       "cancelled_reason": "Reason: {{ reason }}",
-      "billing_address": "Billing Address",
-      "payment_status": "Payment Status",
-      "shipping_address": "Shipping Address",
-      "fulfillment_status": "Fulfillment Status",
+      "billing_address": "청구지 주소",
+      "payment_status": "결제 상태",
+      "shipping_address": "배송지 주소",
+      "fulfillment_status": "배송 상태",
       "discount": "Discount",
       "shipping": "Shipping",
       "tax": "Tax",
@@ -499,46 +500,46 @@
       "quantity": "Quantity",
       "total": "Total",
       "fulfilled_at_html": "Fulfilled {{ date }}",
-      "track_shipment": "Track shipment",
+      "track_shipment": "배송 조회",
       "subtotal": "Subtotal"
     },
     "addresses": {
       "title": "Addresses",
       "default": "Default",
-      "add_new": "Add a new address",
-      "edit_address": "Edit address",
-      "first_name": "First name",
-      "last_name": "Last name",
+      "add_new": "새 주소 추가",
+      "edit_address": "주소 편집",
+      "first_name": "이름",
+      "last_name": "성",
       "company": "Company",
       "address1": "Address 1",
       "address2": "Address 2",
       "city": "City",
       "country": "Country/region",
       "province": "Province",
-      "zip": "Postal/ZIP code",
+      "zip": "우편번호",
       "phone": "Phone",
-      "set_default": "Set as default address",
-      "add": "Add address",
-      "update": "Update address",
+      "set_default": "기본 주소로 설정",
+      "add": "주소 추가",
+      "update": "주소 업데이트",
       "cancel": "Cancel",
       "edit": "Edit",
       "delete": "Delete",
-      "delete_confirm": "Are you sure you wish to delete this address?"
+      "delete_confirm": "이 주소를 삭제하시겠습니까?"
     },
     "activate_account": {
-      "title": "Activate account",
-      "subtext": "Create your password to activate your account.",
+      "title": "계정 활성화",
+      "subtext": "계정을 활성화하려면 비밀번호를 만드세요.",
       "password": "Password",
-      "password_confirm": "Confirm password",
-      "submit": "Activate account",
-      "cancel": "Decline invitation"
+      "password_confirm": "비밀번호 확인",
+      "submit": "계정 활성화",
+      "cancel": "초대 거절"
     },
     "reset_password": {
-      "title": "Reset account password",
-      "subtext": "Enter a new password",
+      "title": "계정 비밀번호 재설정",
+      "subtext": "새 비밀번호 입력",
       "password": "Password",
-      "password_confirm": "Confirm password",
-      "submit": "Reset password"
+      "password_confirm": "비밀번호 확인",
+      "submit": "비밀번호 재설정"
     }
   }
 }

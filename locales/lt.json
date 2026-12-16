@@ -60,13 +60,17 @@
     "comment_form_submit": "Paskelbti",
     "comment_form_title": "Pridėti komentarą",
     "comments_count": {
-      "one": "1 komentaras",
-      "other": "Komentarų: {{ count }}"
+      "one": "{{ count }} komentaras",
+      "few": "{{ count }} komentarai",
+      "many": "{{ count }} komentaro",
+      "other": "{{ count }} komentarų"
     },
     "no_articles": "Straipsnių dar nėra.",
     "articles_count": {
-      "one": "1 istorija",
-      "other": "{{ count }} istorijos"
+      "one": "{{ count }} straipsnis",
+      "few": "{{ count }} straipsniai",
+      "many": "{{ count }} straipsnio",
+      "other": "{{ count }} straipsnių"
     },
     "coming_soon": "Netrukus",
     "empty_cta": "Peržiūrėti asortimentą",
@@ -94,12 +98,16 @@
     "empty": "Jūsų krepšelis tuščias.",
     "empty_description": "Panašu, kad į krepšelį dar nieko neįdėjote.",
     "icon_label": {
-      "one": "Krepšelis (1 prekė)",
-      "other": "Krepšelis (prekių: {{ count }})"
+      "one": "Krepšelis ({{ count }} prekė)",
+      "few": "Krepšelis ({{ count }} prekės)",
+      "many": "Krepšelis ({{ count }} prekės)",
+      "other": "Krepšelis ({{ count }} prekių)"
     },
     "item_count": {
-      "one": "Krepšelyje 1 prekė",
-      "other": "Krepšelyje prekių: {{ count }}"
+      "one": "{{ count }} prekė krepšelyje",
+      "few": "{{ count }} prekės krepšelyje",
+      "many": "{{ count }} prekės krepšelyje",
+      "other": "{{ count }} prekių krepšelyje"
     },
     "item_removed": "Prekė pašalinta iš krepšelio",
     "updated": "Krepšelis atnaujintas",
@@ -120,8 +128,11 @@
     "total_label": "Numatoma suma",
     "drawer_count_unit": {
       "one": "prekė",
-      "other": "prekės"
-    }
+      "few": "prekės",
+      "many": "prekės",
+      "other": "prekių"
+    },
+    "taxes_included_shipping_at_checkout": "Įskaitant mokesčius. Pristatymo kaina apskaičiuojama atsiskaitant."
   },
   "contact": {
     "order_number": "Užsakymo numeris (neprivaloma)",
@@ -217,8 +228,8 @@
     "added_to_cart": "Įdėta į krepšelį",
     "sold_out": "Išparduota",
     "description": "Aprašymas",
-    "view_image": "View image: {{ title }}",
-    "image_zoom": "Expanded product image",
+    "view_image": "Peržiūrėti vaizdą: {{ title }}",
+    "image_zoom": "Padidintas produkto vaizdas",
     "previous_media": "Ankstesnis vaizdas",
     "next_media": "Kitas vaizdas",
     "previous_video": "Ankstesnis vaizdo įrašas",
@@ -253,17 +264,21 @@
     "results_heading": "Paieškos rezultatai",
     "view_all_results": "Žiūrėti visus rezultatus",
     "results_count_announcement": {
-      "one": "Rastas 1 rezultatas",
-      "other": "Rasta rezultatų: {{ count }}"
+      "one": "Pasiekiamas {{ count }} rezultatas",
+      "few": "Pasiekiami {{ count }} rezultatai",
+      "many": "Pasiekiama {{ count }} rezultato",
+      "other": "Pasiekiama {{ count }} rezultatų"
     },
     "no_results_announcement": "Pagal užklausą „{{ terms }}“ rezultatų nerasta",
     "results_for": "Pagal užklausą „{{ terms }}“ rasta rezultatų: {{ count }}",
     "no_results": "Pagal užklausą „{{ terms }}“ rezultatų nerasta",
     "live_results_announcement": {
-      "one": "{{ count }} result found for {{ terms }}",
-      "other": "{{ count }} results found for {{ terms }}"
+      "one": "Pagal {{ terms }} rastas {{ count }} rezultatas",
+      "few": "Pagal {{ terms }} rasti {{ count }} rezultatai",
+      "many": "Pagal {{ terms }} rasta {{ count }} rezultato",
+      "other": "Pagal {{ terms }} rasta {{ count }} rezultatų"
     },
-    "live_no_results_announcement": "No results found for {{ terms }}",
+    "live_no_results_announcement": "Pagal {{ terms }} rezultatų nerasta",
     "browse_heading": "Apsipirkite pagal tikslą",
     "no_results_hint": "Patikrinkite rašybą, pabandykite bendresnį žodį arba pradėkite nuo tikslo.",
     "articles_heading": "Journal",
@@ -285,8 +300,10 @@
     },
     "goals": {
       "products_count": {
-        "one": "{{ count }} prekė",
-        "other": "{{ count }} prekės"
+        "one": "{{ count }} produktas",
+        "few": "{{ count }} produktai",
+        "many": "{{ count }} produkto",
+        "other": "{{ count }} produktų"
       }
     },
     "range": {
@@ -345,8 +362,10 @@
     "no_collections": "Kolekcijų nerasta.",
     "no_products": "Jokie produktai neatitinka pasirinktų filtrų.",
     "products_count": {
-      "one": "1 produktas",
-      "other": "Produktų: {{ count }}"
+      "one": "{{ count }} produktas",
+      "few": "{{ count }} produktai",
+      "many": "{{ count }} produkto",
+      "other": "{{ count }} produktų"
     },
     "filter": "Filtruoti",
     "filters": "Filtrai",
@@ -397,8 +416,10 @@
   },
   "filters": {
     "active_count": {
-      "one": "1 aktyvus filtras",
-      "other": "Aktyvių filtrų: {{ count }}"
+      "one": "{{ count }} aktyvus filtras",
+      "few": "{{ count }} aktyvūs filtrai",
+      "many": "{{ count }} aktyvaus filtro",
+      "other": "{{ count }} aktyvių filtrų"
     }
   },
   "forms": {
@@ -408,9 +429,9 @@
     "char_limit_reached": "{{ limit }} / {{ limit }} simbolių. Tai vienos žinutės limitas."
   },
   "localization": {
-    "form_label": "Region and language",
+    "form_label": "Regionas ir kalba",
     "language": "Language",
-    "country_region_currency": "Country/region and currency",
+    "country_region_currency": "Šalis / regionas ir valiuta",
     "update_language": "Atnaujinti"
   },
   "home": {
@@ -439,57 +460,57 @@
   },
   "customer": {
     "account_fallback": "Account",
-    "log_out": "Log out",
+    "log_out": "Atsijungti",
     "login_page": {
       "cancel": "Cancel",
-      "create_account": "Create account",
+      "create_account": "Sukurti paskyrą",
       "email": "Email",
-      "forgot_password": "Forgot your password?",
+      "forgot_password": "Pamiršote slaptažodį?",
       "guest_continue": "Continue",
-      "guest_title": "Continue as a guest",
+      "guest_title": "Tęsti kaip svečias",
       "password": "Password",
       "sign_in": "Sign in",
       "submit": "Submit",
       "title": "Login"
     },
     "recover_password": {
-      "title": "Reset your password",
-      "subtext": "We will send you an email to reset your password",
-      "success": "We've sent you an email with a link to update your password."
+      "title": "Atkurti slaptažodį",
+      "subtext": "Atsiųsime el. laišką slaptažodžiui atkurti",
+      "success": "Atsiuntėme el. laišką su nuoroda slaptažodžiui atnaujinti."
     },
     "register": {
-      "title": "Create account",
-      "first_name": "First name",
-      "last_name": "Last name",
+      "title": "Sukurti paskyrą",
+      "first_name": "Vardas",
+      "last_name": "Pavardė",
       "email": "Email",
       "password": "Password",
       "submit": "Create"
     },
     "account": {
       "title": "Account",
-      "details": "Account details",
-      "view_addresses": "View addresses",
-      "return": "Return to Account details"
+      "details": "Paskyros informacija",
+      "view_addresses": "Peržiūrėti adresus",
+      "return": "Grįžti į paskyros informaciją"
     },
     "orders": {
-      "title": "Order history",
+      "title": "Užsakymų istorija",
       "order_number": "Order",
-      "order_number_link": "Order number {{ number }}",
+      "order_number_link": "Užsakymo numeris {{ number }}",
       "date": "Date",
-      "payment_status": "Payment status",
-      "fulfillment_status": "Fulfillment status",
+      "payment_status": "Mokėjimo būsena",
+      "fulfillment_status": "Pristatymo būsena",
       "total": "Total",
-      "none": "You haven't placed any orders yet."
+      "none": "Dar nepateikėte jokių užsakymų."
     },
     "order": {
       "title": "Order {{ name }}",
       "date_html": "Placed on {{ date }}",
-      "cancelled_html": "Order Cancelled on {{ date }}",
+      "cancelled_html": "Užsakymas atšauktas {{ date }}",
       "cancelled_reason": "Reason: {{ reason }}",
-      "billing_address": "Billing Address",
-      "payment_status": "Payment Status",
-      "shipping_address": "Shipping Address",
-      "fulfillment_status": "Fulfillment Status",
+      "billing_address": "Atsiskaitymo adresas",
+      "payment_status": "Mokėjimo būsena",
+      "shipping_address": "Pristatymo adresas",
+      "fulfillment_status": "Pristatymo būsena",
       "discount": "Discount",
       "shipping": "Shipping",
       "tax": "Tax",
@@ -499,46 +520,46 @@
       "quantity": "Quantity",
       "total": "Total",
       "fulfilled_at_html": "Fulfilled {{ date }}",
-      "track_shipment": "Track shipment",
+      "track_shipment": "Sekti siuntą",
       "subtotal": "Subtotal"
     },
     "addresses": {
       "title": "Addresses",
       "default": "Default",
-      "add_new": "Add a new address",
-      "edit_address": "Edit address",
-      "first_name": "First name",
-      "last_name": "Last name",
+      "add_new": "Pridėti naują adresą",
+      "edit_address": "Redaguoti adresą",
+      "first_name": "Vardas",
+      "last_name": "Pavardė",
       "company": "Company",
       "address1": "Address 1",
       "address2": "Address 2",
       "city": "City",
       "country": "Country/region",
       "province": "Province",
-      "zip": "Postal/ZIP code",
+      "zip": "Pašto kodas",
       "phone": "Phone",
-      "set_default": "Set as default address",
-      "add": "Add address",
-      "update": "Update address",
+      "set_default": "Nustatyti kaip numatytąjį adresą",
+      "add": "Pridėti adresą",
+      "update": "Atnaujinti adresą",
       "cancel": "Cancel",
       "edit": "Edit",
       "delete": "Delete",
-      "delete_confirm": "Are you sure you wish to delete this address?"
+      "delete_confirm": "Ar tikrai norite ištrinti šį adresą?"
     },
     "activate_account": {
-      "title": "Activate account",
-      "subtext": "Create your password to activate your account.",
+      "title": "Aktyvinti paskyrą",
+      "subtext": "Sukurkite slaptažodį, kad aktyvintumėte paskyrą.",
       "password": "Password",
-      "password_confirm": "Confirm password",
-      "submit": "Activate account",
-      "cancel": "Decline invitation"
+      "password_confirm": "Patvirtinti slaptažodį",
+      "submit": "Aktyvinti paskyrą",
+      "cancel": "Atmesti kvietimą"
     },
     "reset_password": {
-      "title": "Reset account password",
-      "subtext": "Enter a new password",
+      "title": "Atkurti paskyros slaptažodį",
+      "subtext": "Įveskite naują slaptažodį",
       "password": "Password",
-      "password_confirm": "Confirm password",
-      "submit": "Reset password"
+      "password_confirm": "Patvirtinti slaptažodį",
+      "submit": "Atkurti slaptažodį"
     }
   }
 }

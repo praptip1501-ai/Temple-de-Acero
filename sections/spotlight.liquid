@@ -7,13 +7,33 @@
 {{ 'section-spotlight.css' | asset_url | stylesheet_tag }}
 <script type="module" src="{{ 'section-spotlight.js' | asset_url }}"></script>
 <script type="module" src="{{ 's-product-form.js' | asset_url }}"></script>
+<script type="module" src="{{ 's-product-media.js' | asset_url }}"></script>
 
 {%- liquid
   assign scheme = section.settings.color_scheme.id | default: 'scheme-2'
   assign product = section.settings.product
   assign current_variant = product.selected_or_first_available_variant
-  assign main_image = product.featured_media.preview_image
-  assign detail_image = product.media[1].preview_image
+  # Rich product media (Theme Store requirement): the main frame shows the featured media of any type, or, with
+  # "Show video or 3D model first" on, the product's first video or 3D model.
+  assign main_media = product.featured_media
+  if section.settings.prefer_rich_media
+    for media in product.media
+      if media.media_type != 'image'
+        assign main_media = media
+        break
+      endif
+    endfor
+  endif
+  assign main_image = main_media.preview_image
+  assign model_media = product.media | where: 'media_type', 'model'
+  # The detail inset is the first image other than the main media.
+  assign detail_image = nil
+  for media in product.media
+    if media.media_type == 'image' and media.id != main_media.id
+      assign detail_image = media.preview_image
+      break
+    endif
+  endfor
   assign main_focal = 'object-position: ' | append: main_image.presentation.focal_point
   assign detail_focal = 'object-position: ' | append: detail_image.presentation.focal_point
   assign media_order = ''
@@ -47,7 +67,14 @@
     <div class="grid gap-12 md:grid-cols-12 md:gap-16 items-start">
       <div class="spotlight__media relative md:col-span-7 {{ media_order }}">
         <div class="relative aspect-[4/5] overflow-hidden bg-[var(--color-surface)]">
-          {%- if main_image != blank -%}
+          {%- if main_media != blank and main_media.media_type != 'image' -%}
+            <s-product-media class="absolute inset-0 block">
+              {% render 'product-media-frame', media: main_media, product: product, sizes: '(min-width: 1280px) 720px, (min-width: 768px) 58vw, 100vw', widths: '600,900,1200,1500,1800' %}
+              {%- if model_media.size > 0 -%}
+                <script type="application/json" data-product-models>{{ model_media | json }}</script>
+              {%- endif -%}
+            </s-product-media>
+          {%- elsif main_image != blank -%}
             {{
               main_image
               | image_url: width: 1800
@@ -238,6 +265,13 @@
       "type": "checkbox",
       "id": "show_detail",
       "label": "t:sections.spotlight.show_detail",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "prefer_rich_media",
+      "label": "t:sections.spotlight.prefer_rich_media",
+      "info": "t:sections.spotlight.prefer_rich_media_info",
       "default": true
     },
     {

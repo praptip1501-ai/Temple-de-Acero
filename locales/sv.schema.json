@@ -37,7 +37,10 @@
     "secondary_background": "Sekundär bakgrund",
     "accent": "Accent",
     "button_label": "Knappetikett",
-    "background_gradient": "Bakgrundsgradient"
+    "background_gradient": "Bakgrundsgradient",
+    "favicon": "Favicon",
+    "favicon_image": "Favicon-bild",
+    "favicon_info": "Visas i webbläsarflikar och bokmärken. Använd en kvadratisk bild på minst 32 × 32 px. Om fältet är tomt används faviconen från dina varumärkesinställningar."
   },
   "sections": {
     "groups": {
@@ -70,7 +73,7 @@
       "hide_newsletter_on_home_info": "Använd när startsidan redan avslutas med ett eget registreringskapitel, så att kunderna bara ser ett formulär.",
       "wordmark_text": "Ordmärkestext",
       "wordmark_text_info": "Används även i copyright-raden. Lämna tomt för att använda butikens namn.",
-      "enable_follow_on_shop": "Enable Follow on Shop"
+      "enable_follow_on_shop": "Aktivera Follow on Shop"
     },
     "custom_liquid": {
       "name": "Anpassad Liquid",
@@ -117,10 +120,10 @@
       "button_style": "Stil",
       "style_primary": "Primär",
       "style_secondary": "Sekundär",
-      "button_label_1": "First button label",
-      "button_link_1": "First button link",
-      "button_label_2": "Second button label",
-      "button_link_2": "Second button link"
+      "button_label_1": "Text på första knappen",
+      "button_link_1": "Länk för första knappen",
+      "button_label_2": "Text på andra knappen",
+      "button_link_2": "Länk för andra knappen"
     },
     "ticker": {
       "name": "Rullande text",
@@ -213,7 +216,9 @@
       "spec_value": "Värde",
       "custom_liquid": "Anpassad Liquid",
       "custom_liquid_label": "Liquid-kod",
-      "custom_liquid_info": "Lägg till appkodavsnitt eller annan Liquid-kod."
+      "custom_liquid_info": "Lägg till appkodavsnitt eller annan Liquid-kod.",
+      "prefer_rich_media": "Visa video eller 3D-modell först",
+      "prefer_rich_media_info": "När produkten har en video eller 3D-modell ersätter den huvudbilden."
     },
     "label": {
       "name": "Näringsetikett",
@@ -229,7 +234,8 @@
       "row_other": "Värde i andra kolumnen",
       "row_emphasis": "Framhäv den här raden",
       "footnote": "Fotnot",
-      "footnote_info": "Visa bara siffror som du kan styrka."
+      "footnote_info": "Visa bara siffror som du kan styrka.",
+      "caption": "Tabellrubrik"
     },
     "stacks": {
       "name": "Produktpaket",
@@ -514,25 +520,25 @@
       "name": "Kollektionsbanner"
     },
     "main_login": {
-      "name": "Customer login"
+      "name": "Kundinloggning"
     },
     "main_register": {
-      "name": "Customer registration"
+      "name": "Kundregistrering"
     },
     "main_account": {
-      "name": "Customer account"
+      "name": "Kundkonto"
     },
     "main_order": {
-      "name": "Customer order"
+      "name": "Kundbeställning"
     },
     "main_addresses": {
-      "name": "Customer addresses"
+      "name": "Kundadresser"
     },
     "main_activate_account": {
-      "name": "Activate account"
+      "name": "Aktivera konto"
     },
     "main_reset_password": {
-      "name": "Reset password"
+      "name": "Återställ lösenord"
     }
   },
   "general": {

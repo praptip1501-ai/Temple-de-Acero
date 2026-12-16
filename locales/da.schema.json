@@ -37,7 +37,10 @@
     "secondary_background": "Sekundær baggrund",
     "accent": "Accent",
     "button_label": "Knaptekst",
-    "background_gradient": "Baggrundsgradient"
+    "background_gradient": "Baggrundsgradient",
+    "favicon": "Favicon",
+    "favicon_image": "Favicon-billede",
+    "favicon_info": "Vises i browserfaner og bogmærker. Brug et kvadratisk billede på mindst 32 × 32 px. Hvis feltet er tomt, bruges favicon fra dine brandindstillinger."
   },
   "sections": {
     "groups": {
@@ -70,7 +73,7 @@
       "hide_newsletter_on_home_info": "Brug denne, når forsiden allerede slutter med sit eget tilmeldingskapitel, så kunderne kun ser én formular.",
       "wordmark_text": "Ordmaerke-tekst",
       "wordmark_text_info": "Bruges også i copyright-linjen. Lad feltet være tomt for at bruge butiksnavnet.",
-      "enable_follow_on_shop": "Enable Follow on Shop"
+      "enable_follow_on_shop": "Aktivér Follow on Shop"
     },
     "custom_liquid": {
       "name": "Tilpasset Liquid",
@@ -117,10 +120,10 @@
       "button_style": "Stil",
       "style_primary": "Primær",
       "style_secondary": "Sekundær",
-      "button_label_1": "First button label",
-      "button_link_1": "First button link",
-      "button_label_2": "Second button label",
-      "button_link_2": "Second button link"
+      "button_label_1": "Tekst på første knap",
+      "button_link_1": "Link på første knap",
+      "button_label_2": "Tekst på anden knap",
+      "button_link_2": "Link på anden knap"
     },
     "ticker": {
       "name": "Rullebånd",
@@ -213,7 +216,9 @@
       "spec_value": "Værdi",
       "custom_liquid": "Tilpasset Liquid",
       "custom_liquid_label": "Liquid-kode",
-      "custom_liquid_info": "Tilføj appuddrag eller anden Liquid-kode."
+      "custom_liquid_info": "Tilføj appuddrag eller anden Liquid-kode.",
+      "prefer_rich_media": "Vis video eller 3D-model først",
+      "prefer_rich_media_info": "Når produktet har en video eller 3D-model, erstatter den hovedbilledet."
     },
     "label": {
       "name": "Næringsdeklaration",
@@ -229,7 +234,8 @@
       "row_other": "Værdi i anden kolonne",
       "row_emphasis": "Fremhæv denne række",
       "footnote": "Fodnote",
-      "footnote_info": "Vis kun tal, du kan dokumentere."
+      "footnote_info": "Vis kun tal, du kan dokumentere.",
+      "caption": "Tabeltitel"
     },
     "stacks": {
       "name": "Produktpakker",
@@ -514,25 +520,25 @@
       "name": "Kollektionsbanner"
     },
     "main_login": {
-      "name": "Customer login"
+      "name": "Kundelogin"
     },
     "main_register": {
-      "name": "Customer registration"
+      "name": "Kunderegistrering"
     },
     "main_account": {
-      "name": "Customer account"
+      "name": "Kundekonto"
     },
     "main_order": {
-      "name": "Customer order"
+      "name": "Kundeordre"
     },
     "main_addresses": {
-      "name": "Customer addresses"
+      "name": "Kundeadresser"
     },
     "main_activate_account": {
-      "name": "Activate account"
+      "name": "Aktivér konto"
     },
     "main_reset_password": {
-      "name": "Reset password"
+      "name": "Nulstil adgangskode"
     }
   },
   "general": {

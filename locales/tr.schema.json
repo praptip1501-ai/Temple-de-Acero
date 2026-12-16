@@ -37,7 +37,10 @@
     "secondary_background": "İkincil arka plan",
     "accent": "Vurgu",
     "button_label": "Düğme etiketi",
-    "background_gradient": "Arka plan gradyanı"
+    "background_gradient": "Arka plan gradyanı",
+    "favicon": "Favicon",
+    "favicon_image": "Favicon görseli",
+    "favicon_info": "Tarayıcı sekmelerinde ve yer imlerinde gösterilir. En az 32 × 32 piksel boyutunda kare bir görsel kullanın. Boş bırakılırsa marka ayarlarınızdaki favicon kullanılır."
   },
   "sections": {
     "groups": {
@@ -70,7 +73,7 @@
       "hide_newsletter_on_home_info": "Ana sayfa zaten kendi kayıt bölümüyle bitiyorsa kullanın; böylece müşteriler iki değil, tek bir form görür.",
       "wordmark_text": "Kelime işareti metni",
       "wordmark_text_info": "Telif hakkı satırında da kullanılır. Mağaza adını kullanmak için boş bırakın.",
-      "enable_follow_on_shop": "Enable Follow on Shop"
+      "enable_follow_on_shop": "Follow on Shop'u etkinleştir"
     },
     "custom_liquid": {
       "name": "Özel Liquid",
@@ -117,10 +120,10 @@
       "button_style": "Stil",
       "style_primary": "Birincil",
       "style_secondary": "İkincil",
-      "button_label_1": "First button label",
-      "button_link_1": "First button link",
-      "button_label_2": "Second button label",
-      "button_link_2": "Second button link"
+      "button_label_1": "Birinci düğme etiketi",
+      "button_link_1": "Birinci düğme bağlantısı",
+      "button_label_2": "İkinci düğme etiketi",
+      "button_link_2": "İkinci düğme bağlantısı"
     },
     "ticker": {
       "name": "Kayan bant",
@@ -213,7 +216,9 @@
       "spec_value": "Değer",
       "custom_liquid": "Özel Liquid",
       "custom_liquid_label": "Liquid kodu",
-      "custom_liquid_info": "Uygulama kod parçacıkları veya başka Liquid kodu ekleyin."
+      "custom_liquid_info": "Uygulama kod parçacıkları veya başka Liquid kodu ekleyin.",
+      "prefer_rich_media": "Önce videoyu veya 3D modeli göster",
+      "prefer_rich_media_info": "Ürünün bir videosu veya 3D modeli varsa ana görselin yerini alır."
     },
     "label": {
       "name": "Besin değeri etiketi",
@@ -229,7 +234,8 @@
       "row_other": "İkinci sütun değeri",
       "row_emphasis": "Bu satırı vurgula",
       "footnote": "Dipnot",
-      "footnote_info": "Yalnızca doğrulayabileceğiniz değerleri gösterin."
+      "footnote_info": "Yalnızca doğrulayabileceğiniz değerleri gösterin.",
+      "caption": "Tablo başlığı"
     },
     "stacks": {
       "name": "Ürün setleri",
@@ -514,25 +520,25 @@
       "name": "Koleksiyonlar banner'ı"
     },
     "main_login": {
-      "name": "Customer login"
+      "name": "Müşteri girişi"
     },
     "main_register": {
-      "name": "Customer registration"
+      "name": "Müşteri kaydı"
     },
     "main_account": {
-      "name": "Customer account"
+      "name": "Müşteri hesabı"
     },
     "main_order": {
-      "name": "Customer order"
+      "name": "Müşteri siparişi"
     },
     "main_addresses": {
-      "name": "Customer addresses"
+      "name": "Müşteri adresleri"
     },
     "main_activate_account": {
-      "name": "Activate account"
+      "name": "Hesabı etkinleştir"
     },
     "main_reset_password": {
-      "name": "Reset password"
+      "name": "Şifreyi sıfırla"
     }
   },
   "general": {

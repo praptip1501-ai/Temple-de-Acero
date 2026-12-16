@@ -121,7 +121,8 @@
     "drawer_count_unit": {
       "one": "produs",
       "other": "produse"
-    }
+    },
+    "taxes_included_shipping_at_checkout": "Taxe incluse. Costul de livrare se calculează la finalizarea comenzii."
   },
   "contact": {
     "order_number": "Număr comandă (opțional)",
@@ -217,8 +218,8 @@
     "added_to_cart": "Adăugat în coș",
     "sold_out": "Stoc epuizat",
     "description": "Descriere",
-    "view_image": "View image: {{ title }}",
-    "image_zoom": "Expanded product image",
+    "view_image": "Vezi imaginea: {{ title }}",
+    "image_zoom": "Imagine mărită a produsului",
     "previous_media": "Imaginea anterioară",
     "next_media": "Imaginea următoare",
     "previous_video": "Videoclipul anterior",
@@ -260,10 +261,10 @@
     "results_for": "{{ count }} rezultate găsite pentru {{ terms }}",
     "no_results": "Niciun rezultat găsit pentru {{ terms }}",
     "live_results_announcement": {
-      "one": "{{ count }} result found for {{ terms }}",
-      "other": "{{ count }} results found for {{ terms }}"
+      "one": "{{ count }} rezultat pentru {{ terms }}",
+      "other": "{{ count }} rezultate pentru {{ terms }}"
     },
-    "live_no_results_announcement": "No results found for {{ terms }}",
+    "live_no_results_announcement": "Niciun rezultat pentru {{ terms }}",
     "browse_heading": "Cumpără după obiectiv",
     "no_results_hint": "Verifică ortografia, încearcă un cuvânt mai general sau pornește de la un obiectiv.",
     "articles_heading": "Journal",
@@ -408,9 +409,9 @@
     "char_limit_reached": "{{ limit }} / {{ limit }} caractere. Aceasta este limita pentru un mesaj."
   },
   "localization": {
-    "form_label": "Region and language",
+    "form_label": "Regiune și limbă",
     "language": "Language",
-    "country_region_currency": "Country/region and currency",
+    "country_region_currency": "Țară/regiune și monedă",
     "update_language": "Actualizare"
   },
   "home": {
@@ -439,57 +440,57 @@
   },
   "customer": {
     "account_fallback": "Account",
-    "log_out": "Log out",
+    "log_out": "Deconectare",
     "login_page": {
       "cancel": "Cancel",
-      "create_account": "Create account",
+      "create_account": "Creează cont",
       "email": "Email",
-      "forgot_password": "Forgot your password?",
+      "forgot_password": "Ți-ai uitat parola?",
       "guest_continue": "Continue",
-      "guest_title": "Continue as a guest",
+      "guest_title": "Continuă ca invitat",
       "password": "Password",
       "sign_in": "Sign in",
       "submit": "Submit",
       "title": "Login"
     },
     "recover_password": {
-      "title": "Reset your password",
-      "subtext": "We will send you an email to reset your password",
-      "success": "We've sent you an email with a link to update your password."
+      "title": "Resetează parola",
+      "subtext": "Îți vom trimite un e-mail pentru resetarea parolei",
+      "success": "Ți-am trimis un e-mail cu un link pentru actualizarea parolei."
     },
     "register": {
-      "title": "Create account",
-      "first_name": "First name",
-      "last_name": "Last name",
+      "title": "Creează cont",
+      "first_name": "Prenume",
+      "last_name": "Nume",
       "email": "Email",
       "password": "Password",
       "submit": "Create"
     },
     "account": {
       "title": "Account",
-      "details": "Account details",
-      "view_addresses": "View addresses",
-      "return": "Return to Account details"
+      "details": "Detaliile contului",
+      "view_addresses": "Vezi adresele",
+      "return": "Înapoi la detaliile contului"
     },
     "orders": {
-      "title": "Order history",
+      "title": "Istoricul comenzilor",
       "order_number": "Order",
-      "order_number_link": "Order number {{ number }}",
+      "order_number_link": "Comanda numărul {{ number }}",
       "date": "Date",
-      "payment_status": "Payment status",
-      "fulfillment_status": "Fulfillment status",
+      "payment_status": "Starea plății",
+      "fulfillment_status": "Starea livrării",
       "total": "Total",
-      "none": "You haven't placed any orders yet."
+      "none": "Nu ai plasat încă nicio comandă."
     },
     "order": {
       "title": "Order {{ name }}",
       "date_html": "Placed on {{ date }}",
-      "cancelled_html": "Order Cancelled on {{ date }}",
+      "cancelled_html": "Comandă anulată pe {{ date }}",
       "cancelled_reason": "Reason: {{ reason }}",
-      "billing_address": "Billing Address",
-      "payment_status": "Payment Status",
-      "shipping_address": "Shipping Address",
-      "fulfillment_status": "Fulfillment Status",
+      "billing_address": "Adresa de facturare",
+      "payment_status": "Starea plății",
+      "shipping_address": "Adresa de livrare",
+      "fulfillment_status": "Starea livrării",
       "discount": "Discount",
       "shipping": "Shipping",
       "tax": "Tax",
@@ -499,46 +500,46 @@
       "quantity": "Quantity",
       "total": "Total",
       "fulfilled_at_html": "Fulfilled {{ date }}",
-      "track_shipment": "Track shipment",
+      "track_shipment": "Urmărește livrarea",
       "subtotal": "Subtotal"
     },
     "addresses": {
       "title": "Addresses",
       "default": "Default",
-      "add_new": "Add a new address",
-      "edit_address": "Edit address",
-      "first_name": "First name",
-      "last_name": "Last name",
+      "add_new": "Adaugă o adresă nouă",
+      "edit_address": "Editează adresa",
+      "first_name": "Prenume",
+      "last_name": "Nume",
       "company": "Company",
       "address1": "Address 1",
       "address2": "Address 2",
       "city": "City",
       "country": "Country/region",
       "province": "Province",
-      "zip": "Postal/ZIP code",
+      "zip": "Cod poștal",
       "phone": "Phone",
-      "set_default": "Set as default address",
-      "add": "Add address",
-      "update": "Update address",
+      "set_default": "Setează ca adresă implicită",
+      "add": "Adaugă adresa",
+      "update": "Actualizează adresa",
       "cancel": "Cancel",
       "edit": "Edit",
       "delete": "Delete",
-      "delete_confirm": "Are you sure you wish to delete this address?"
+      "delete_confirm": "Sigur vrei să ștergi această adresă?"
     },
     "activate_account": {
-      "title": "Activate account",
-      "subtext": "Create your password to activate your account.",
+      "title": "Activează contul",
+      "subtext": "Creează o parolă pentru a-ți activa contul.",
       "password": "Password",
-      "password_confirm": "Confirm password",
-      "submit": "Activate account",
-      "cancel": "Decline invitation"
+      "password_confirm": "Confirmă parola",
+      "submit": "Activează contul",
+      "cancel": "Refuză invitația"
     },
     "reset_password": {
-      "title": "Reset account password",
-      "subtext": "Enter a new password",
+      "title": "Resetează parola contului",
+      "subtext": "Introdu o parolă nouă",
       "password": "Password",
-      "password_confirm": "Confirm password",
-      "submit": "Reset password"
+      "password_confirm": "Confirmă parola",
+      "submit": "Resetează parola"
     }
   }
 }

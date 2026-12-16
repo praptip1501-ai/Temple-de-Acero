@@ -50,8 +50,37 @@
 {%- comment -%} font-display swap prevents FOIT on text-LCP templates. {%- endcomment -%}
 <style>
   {{ settings.type_primary_font | font_face: font_display: 'swap' }}
+  {%- comment -%} Bold, italic and bold italic faces for each font (Theme Store requirement), so <strong>, <em> and RTE content never fall back to faux styles. font_modify returns nil when the family lacks that face. {%- endcomment -%}
+  {%- liquid
+    assign body_bold = settings.type_primary_font | font_modify: 'weight', 'bold'
+    assign body_italic = settings.type_primary_font | font_modify: 'style', 'italic'
+    assign body_bold_italic = body_bold | font_modify: 'style', 'italic'
+    if body_bold
+      echo body_bold | font_face: font_display: 'swap'
+    endif
+    if body_italic
+      echo body_italic | font_face: font_display: 'swap'
+    endif
+    if body_bold_italic
+      echo body_bold_italic | font_face: font_display: 'swap'
+    endif
+  -%}
   {%- unless heading_face_id == body_face_id -%}
     {{ settings.type_heading_font | font_face: font_display: 'swap' }}
+    {%- liquid
+      assign heading_bold = settings.type_heading_font | font_modify: 'weight', 'bold'
+      assign heading_italic = settings.type_heading_font | font_modify: 'style', 'italic'
+      assign heading_bold_italic = heading_bold | font_modify: 'style', 'italic'
+      if heading_bold
+        echo heading_bold | font_face: font_display: 'swap'
+      endif
+      if heading_italic
+        echo heading_italic | font_face: font_display: 'swap'
+      endif
+      if heading_bold_italic
+        echo heading_bold_italic | font_face: font_display: 'swap'
+      endif
+    -%}
   {%- endunless -%}
   :root {
     --font-body: {{ settings.type_primary_font.family }}, {{ settings.type_primary_font.fallback_families }};

@@ -121,7 +121,8 @@
     "drawer_count_unit": {
       "one": "артикул",
       "other": "артикула"
-    }
+    },
+    "taxes_included_shipping_at_checkout": "С включен данък. Доставката се изчислява при плащане."
   },
   "contact": {
     "order_number": "Номер на поръчка (по избор)",
@@ -217,8 +218,8 @@
     "added_to_cart": "Добавено в количката",
     "sold_out": "Изчерпано",
     "description": "Описание",
-    "view_image": "View image: {{ title }}",
-    "image_zoom": "Expanded product image",
+    "view_image": "Преглед на изображение: {{ title }}",
+    "image_zoom": "Увеличено изображение на продукта",
     "previous_media": "Предишно изображение",
     "next_media": "Следващо изображение",
     "previous_video": "Предишно видео",
@@ -260,10 +261,10 @@
     "results_for": "Намерени са {{ count }} резултата за {{ terms }}",
     "no_results": "Няма намерени резултати за {{ terms }}",
     "live_results_announcement": {
-      "one": "{{ count }} result found for {{ terms }}",
-      "other": "{{ count }} results found for {{ terms }}"
+      "one": "{{ count }} резултат за {{ terms }}",
+      "other": "{{ count }} резултата за {{ terms }}"
     },
-    "live_no_results_announcement": "No results found for {{ terms }}",
+    "live_no_results_announcement": "Няма резултати за {{ terms }}",
     "browse_heading": "Пазарувайте по цел",
     "no_results_hint": "Проверете правописа, опитайте по-обща дума или започнете от цел.",
     "articles_heading": "Journal",
@@ -408,9 +409,9 @@
     "char_limit_reached": "{{ limit }} / {{ limit }} знака. Това е лимитът за едно съобщение."
   },
   "localization": {
-    "form_label": "Region and language",
+    "form_label": "Регион и език",
     "language": "Language",
-    "country_region_currency": "Country/region and currency",
+    "country_region_currency": "Държава/регион и валута",
     "update_language": "Актуализиране"
   },
   "home": {
@@ -439,57 +440,57 @@
   },
   "customer": {
     "account_fallback": "Account",
-    "log_out": "Log out",
+    "log_out": "Изход",
     "login_page": {
       "cancel": "Cancel",
-      "create_account": "Create account",
+      "create_account": "Създаване на акаунт",
       "email": "Email",
-      "forgot_password": "Forgot your password?",
+      "forgot_password": "Забравили сте паролата си?",
       "guest_continue": "Continue",
-      "guest_title": "Continue as a guest",
+      "guest_title": "Продължете като гост",
       "password": "Password",
       "sign_in": "Sign in",
       "submit": "Submit",
       "title": "Login"
     },
     "recover_password": {
-      "title": "Reset your password",
-      "subtext": "We will send you an email to reset your password",
-      "success": "We've sent you an email with a link to update your password."
+      "title": "Нулиране на паролата",
+      "subtext": "Ще ви изпратим имейл за нулиране на паролата",
+      "success": "Изпратихме ви имейл с връзка за промяна на паролата."
     },
     "register": {
-      "title": "Create account",
-      "first_name": "First name",
-      "last_name": "Last name",
+      "title": "Създаване на акаунт",
+      "first_name": "Име",
+      "last_name": "Фамилия",
       "email": "Email",
       "password": "Password",
       "submit": "Create"
     },
     "account": {
       "title": "Account",
-      "details": "Account details",
-      "view_addresses": "View addresses",
-      "return": "Return to Account details"
+      "details": "Данни за акаунта",
+      "view_addresses": "Преглед на адресите",
+      "return": "Обратно към данните за акаунта"
     },
     "orders": {
-      "title": "Order history",
+      "title": "История на поръчките",
       "order_number": "Order",
-      "order_number_link": "Order number {{ number }}",
+      "order_number_link": "Поръчка номер {{ number }}",
       "date": "Date",
-      "payment_status": "Payment status",
-      "fulfillment_status": "Fulfillment status",
+      "payment_status": "Статус на плащането",
+      "fulfillment_status": "Статус на изпълнението",
       "total": "Total",
-      "none": "You haven't placed any orders yet."
+      "none": "Все още нямате поръчки."
     },
     "order": {
       "title": "Order {{ name }}",
       "date_html": "Placed on {{ date }}",
-      "cancelled_html": "Order Cancelled on {{ date }}",
+      "cancelled_html": "Поръчката е анулирана на {{ date }}",
       "cancelled_reason": "Reason: {{ reason }}",
-      "billing_address": "Billing Address",
-      "payment_status": "Payment Status",
-      "shipping_address": "Shipping Address",
-      "fulfillment_status": "Fulfillment Status",
+      "billing_address": "Адрес за фактуриране",
+      "payment_status": "Статус на плащането",
+      "shipping_address": "Адрес за доставка",
+      "fulfillment_status": "Статус на изпълнението",
       "discount": "Discount",
       "shipping": "Shipping",
       "tax": "Tax",
@@ -499,46 +500,46 @@
       "quantity": "Quantity",
       "total": "Total",
       "fulfilled_at_html": "Fulfilled {{ date }}",
-      "track_shipment": "Track shipment",
+      "track_shipment": "Проследяване на пратката",
       "subtotal": "Subtotal"
     },
     "addresses": {
       "title": "Addresses",
       "default": "Default",
-      "add_new": "Add a new address",
-      "edit_address": "Edit address",
-      "first_name": "First name",
-      "last_name": "Last name",
+      "add_new": "Добавяне на нов адрес",
+      "edit_address": "Редактиране на адреса",
+      "first_name": "Име",
+      "last_name": "Фамилия",
       "company": "Company",
       "address1": "Address 1",
       "address2": "Address 2",
       "city": "City",
       "country": "Country/region",
       "province": "Province",
-      "zip": "Postal/ZIP code",
+      "zip": "Пощенски код",
       "phone": "Phone",
-      "set_default": "Set as default address",
-      "add": "Add address",
-      "update": "Update address",
+      "set_default": "Задаване като адрес по подразбиране",
+      "add": "Добавяне на адрес",
+      "update": "Актуализиране на адреса",
       "cancel": "Cancel",
       "edit": "Edit",
       "delete": "Delete",
-      "delete_confirm": "Are you sure you wish to delete this address?"
+      "delete_confirm": "Наистина ли искате да изтриете този адрес?"
     },
     "activate_account": {
-      "title": "Activate account",
-      "subtext": "Create your password to activate your account.",
+      "title": "Активиране на акаунта",
+      "subtext": "Създайте парола, за да активирате акаунта си.",
       "password": "Password",
-      "password_confirm": "Confirm password",
-      "submit": "Activate account",
-      "cancel": "Decline invitation"
+      "password_confirm": "Потвърждение на паролата",
+      "submit": "Активиране на акаунта",
+      "cancel": "Отхвърляне на поканата"
     },
     "reset_password": {
-      "title": "Reset account password",
-      "subtext": "Enter a new password",
+      "title": "Нулиране на паролата за акаунта",
+      "subtext": "Въведете нова парола",
       "password": "Password",
-      "password_confirm": "Confirm password",
-      "submit": "Reset password"
+      "password_confirm": "Потвърждение на паролата",
+      "submit": "Нулиране на паролата"
     }
   }
 }

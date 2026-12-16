@@ -121,7 +121,8 @@
     "drawer_count_unit": {
       "one": "آئٹم",
       "other": "آئٹمز"
-    }
+    },
+    "taxes_included_shipping_at_checkout": "ٹیکس شامل ہے۔ شپنگ کا حساب چیک آؤٹ پر کیا جاتا ہے۔"
   },
   "contact": {
     "order_number": "آرڈر نمبر (اختیاری)",
@@ -218,7 +219,7 @@
     "sold_out": "اسٹاک ختم",
     "description": "تفصیل",
     "view_image": "تصویر دیکھیں: {{ title }}",
-    "image_zoom": "پروڈکٹ کی بڑھی ہوئی تصویر",
+    "image_zoom": "پروڈکٹ کی بڑی تصویر",
     "previous_media": "پچھلی تصویر",
     "next_media": "اگلی تصویر",
     "previous_video": "پچھلی ویڈیو",
@@ -260,10 +261,10 @@
     "results_for": "{{ terms }} کے لیے {{ count }} نتائج ملے",
     "no_results": "{{ terms }} کے لیے کوئی نتائج نہیں ملے",
     "live_results_announcement": {
-      "one": "{{ terms }} کے لیے ایک نتیجہ ملا",
+      "one": "{{ terms }} کے لیے {{ count }} نتیجہ ملا",
       "other": "{{ terms }} کے لیے {{ count }} نتائج ملے"
     },
-    "live_no_results_announcement": "{{ terms }} کے لیے کوئی نتائج نہیں ملے",
+    "live_no_results_announcement": "{{ terms }} کے لیے کوئی نتیجہ نہیں ملا",
     "browse_heading": "مقصد کے مطابق خریداری کریں",
     "no_results_hint": "ہجے چیک کریں، کوئی وسیع لفظ آزمائیں، یا کسی مقصد سے شروع کریں۔",
     "articles_heading": "Journal",
@@ -350,17 +351,17 @@
     },
     "filter": "Filter",
     "filters": "Filters",
-    "active_filters": "Active filters",
-    "clear_all": "Clear all",
+    "active_filters": "فعال فلٹرز",
+    "clear_all": "سب صاف کریں",
     "remove_filter": "Remove {{ filter }}",
-    "show_results": "Show results",
+    "show_results": "نتائج دکھائیں",
     "value_unavailable": "Unavailable",
-    "price_min": "Min price",
-    "price_max": "Max price",
+    "price_min": "کم از کم قیمت",
+    "price_max": "زیادہ سے زیادہ قیمت",
     "price_to": "to",
     "sort_by": "Sort by",
     "filtering": {
-      "show_more": "Show more"
+      "show_more": "مزید دکھائیں"
     },
     "view_all": "سب دیکھیں",
     "view_grid": "گرڈ",
@@ -397,8 +398,8 @@
   },
   "filters": {
     "active_count": {
-      "one": "1 active filter",
-      "other": "{{ count }} active filters"
+      "one": "1 فعال فلٹر",
+      "other": "{{ count }} فعال فلٹرز"
     }
   },
   "forms": {
@@ -408,9 +409,9 @@
     "char_limit_reached": "{{ limit }} / {{ limit }} حروف۔ یہ ایک پیغام کی حد ہے۔"
   },
   "localization": {
-    "form_label": "ریجن اور زبان",
+    "form_label": "علاقہ اور زبان",
     "language": "زبان",
-    "country_region_currency": "ملک/ریجن اور کرنسی",
+    "country_region_currency": "ملک/علاقہ اور کرنسی",
     "update_language": "اپ ڈیٹ کریں"
   },
   "home": {
@@ -439,57 +440,57 @@
   },
   "customer": {
     "account_fallback": "Account",
-    "log_out": "Log out",
+    "log_out": "لاگ آؤٹ کریں",
     "login_page": {
       "cancel": "Cancel",
-      "create_account": "Create account",
+      "create_account": "اکاؤنٹ بنائیں",
       "email": "Email",
-      "forgot_password": "Forgot your password?",
+      "forgot_password": "اپنا پاس ورڈ بھول گئے؟",
       "guest_continue": "Continue",
-      "guest_title": "Continue as a guest",
+      "guest_title": "بطور مہمان جاری رکھیں",
       "password": "Password",
       "sign_in": "Sign in",
       "submit": "Submit",
       "title": "Login"
     },
     "recover_password": {
-      "title": "Reset your password",
-      "subtext": "We will send you an email to reset your password",
-      "success": "We've sent you an email with a link to update your password."
+      "title": "اپنا پاس ورڈ ری سیٹ کریں",
+      "subtext": "ہم آپ کو پاس ورڈ ری سیٹ کرنے کے لیے ای میل بھیجیں گے",
+      "success": "ہم نے آپ کو پاس ورڈ اپ ڈیٹ کرنے کے لنک کے ساتھ ای میل بھیج دی ہے۔"
     },
     "register": {
-      "title": "Create account",
-      "first_name": "First name",
-      "last_name": "Last name",
+      "title": "اکاؤنٹ بنائیں",
+      "first_name": "پہلا نام",
+      "last_name": "آخری نام",
       "email": "Email",
       "password": "Password",
       "submit": "Create"
     },
     "account": {
       "title": "Account",
-      "details": "Account details",
-      "view_addresses": "View addresses",
-      "return": "Return to Account details"
+      "details": "اکاؤنٹ کی تفصیلات",
+      "view_addresses": "پتے دیکھیں",
+      "return": "اکاؤنٹ کی تفصیلات پر واپس جائیں"
     },
     "orders": {
-      "title": "Order history",
+      "title": "آرڈر کی تاریخچہ",
       "order_number": "Order",
-      "order_number_link": "Order number {{ number }}",
+      "order_number_link": "آرڈر نمبر {{ number }}",
       "date": "Date",
-      "payment_status": "Payment status",
-      "fulfillment_status": "Fulfillment status",
+      "payment_status": "ادائیگی کی حیثیت",
+      "fulfillment_status": "ترسیل کی حیثیت",
       "total": "Total",
-      "none": "You haven't placed any orders yet."
+      "none": "آپ نے ابھی تک کوئی آرڈر نہیں دیا۔"
     },
     "order": {
       "title": "Order {{ name }}",
       "date_html": "Placed on {{ date }}",
-      "cancelled_html": "Order Cancelled on {{ date }}",
+      "cancelled_html": "آرڈر {{ date }} کو منسوخ ہوا",
       "cancelled_reason": "Reason: {{ reason }}",
-      "billing_address": "Billing Address",
-      "payment_status": "Payment Status",
-      "shipping_address": "Shipping Address",
-      "fulfillment_status": "Fulfillment Status",
+      "billing_address": "بلنگ کا پتہ",
+      "payment_status": "ادائیگی کی حیثیت",
+      "shipping_address": "شپنگ کا پتہ",
+      "fulfillment_status": "ترسیل کی حیثیت",
       "discount": "Discount",
       "shipping": "Shipping",
       "tax": "Tax",
@@ -499,46 +500,46 @@
       "quantity": "Quantity",
       "total": "Total",
       "fulfilled_at_html": "Fulfilled {{ date }}",
-      "track_shipment": "Track shipment",
+      "track_shipment": "شپمنٹ ٹریک کریں",
       "subtotal": "Subtotal"
     },
     "addresses": {
       "title": "Addresses",
       "default": "Default",
-      "add_new": "Add a new address",
-      "edit_address": "Edit address",
-      "first_name": "First name",
-      "last_name": "Last name",
+      "add_new": "نیا پتہ شامل کریں",
+      "edit_address": "پتہ ترمیم کریں",
+      "first_name": "پہلا نام",
+      "last_name": "آخری نام",
       "company": "Company",
       "address1": "Address 1",
       "address2": "Address 2",
       "city": "City",
       "country": "Country/region",
       "province": "Province",
-      "zip": "Postal/ZIP code",
+      "zip": "پوسٹل کوڈ",
       "phone": "Phone",
-      "set_default": "Set as default address",
-      "add": "Add address",
-      "update": "Update address",
+      "set_default": "بطور ڈیفالٹ پتہ سیٹ کریں",
+      "add": "پتہ شامل کریں",
+      "update": "پتہ اپ ڈیٹ کریں",
       "cancel": "Cancel",
       "edit": "Edit",
       "delete": "Delete",
-      "delete_confirm": "Are you sure you wish to delete this address?"
+      "delete_confirm": "کیا آپ واقعی یہ پتہ حذف کرنا چاہتے ہیں؟"
     },
     "activate_account": {
-      "title": "Activate account",
-      "subtext": "Create your password to activate your account.",
+      "title": "اکاؤنٹ فعال کریں",
+      "subtext": "اپنا اکاؤنٹ فعال کرنے کے لیے پاس ورڈ بنائیں۔",
       "password": "Password",
-      "password_confirm": "Confirm password",
-      "submit": "Activate account",
-      "cancel": "Decline invitation"
+      "password_confirm": "پاس ورڈ کی تصدیق کریں",
+      "submit": "اکاؤنٹ فعال کریں",
+      "cancel": "دعوت مسترد کریں"
     },
     "reset_password": {
-      "title": "Reset account password",
-      "subtext": "Enter a new password",
+      "title": "اکاؤنٹ کا پاس ورڈ ری سیٹ کریں",
+      "subtext": "نیا پاس ورڈ درج کریں",
       "password": "Password",
-      "password_confirm": "Confirm password",
-      "submit": "Reset password"
+      "password_confirm": "پاس ورڈ کی تصدیق کریں",
+      "submit": "پاس ورڈ ری سیٹ کریں"
     }
   }
 }

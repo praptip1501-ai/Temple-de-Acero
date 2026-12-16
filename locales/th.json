@@ -121,7 +121,8 @@
     "drawer_count_unit": {
       "one": "รายการ",
       "other": "รายการ"
-    }
+    },
+    "taxes_included_shipping_at_checkout": "รวมภาษีแล้ว ค่าจัดส่งคำนวณเมื่อชำระเงิน"
   },
   "contact": {
     "order_number": "หมายเลขคำสั่งซื้อ (ไม่บังคับ)",
@@ -217,8 +218,8 @@
     "added_to_cart": "เพิ่มลงในตะกร้าสินค้าแล้ว",
     "sold_out": "สินค้าหมด",
     "description": "คำอธิบาย",
-    "view_image": "View image: {{ title }}",
-    "image_zoom": "Expanded product image",
+    "view_image": "ดูรูปภาพ: {{ title }}",
+    "image_zoom": "รูปภาพสินค้าขยาย",
     "previous_media": "รูปภาพก่อนหน้า",
     "next_media": "รูปภาพถัดไป",
     "previous_video": "วิดีโอก่อนหน้า",
@@ -260,10 +261,10 @@
     "results_for": "พบ {{ count }} ผลลัพธ์สำหรับ {{ terms }}",
     "no_results": "ไม่พบผลลัพธ์สำหรับ {{ terms }}",
     "live_results_announcement": {
-      "one": "{{ count }} result found for {{ terms }}",
-      "other": "{{ count }} results found for {{ terms }}"
+      "one": "พบ {{ count }} ผลลัพธ์สำหรับ {{ terms }}",
+      "other": "พบ {{ count }} ผลลัพธ์สำหรับ {{ terms }}"
     },
-    "live_no_results_announcement": "No results found for {{ terms }}",
+    "live_no_results_announcement": "ไม่พบผลลัพธ์สำหรับ {{ terms }}",
     "browse_heading": "เลือกซื้อตามเป้าหมาย",
     "no_results_hint": "ตรวจสอบตัวสะกด ลองใช้คำที่กว้างขึ้น หรือเริ่มต้นจากเป้าหมาย",
     "articles_heading": "Journal",
@@ -408,9 +409,9 @@
     "char_limit_reached": "{{ limit }} / {{ limit }} อักขระ ถึงขีดจำกัดสำหรับหนึ่งข้อความแล้ว"
   },
   "localization": {
-    "form_label": "Region and language",
+    "form_label": "ภูมิภาคและภาษา",
     "language": "Language",
-    "country_region_currency": "Country/region and currency",
+    "country_region_currency": "ประเทศ/ภูมิภาคและสกุลเงิน",
     "update_language": "อัปเดต"
   },
   "home": {
@@ -439,57 +440,57 @@
   },
   "customer": {
     "account_fallback": "Account",
-    "log_out": "Log out",
+    "log_out": "ออกจากระบบ",
     "login_page": {
       "cancel": "Cancel",
-      "create_account": "Create account",
+      "create_account": "สร้างบัญชี",
       "email": "Email",
-      "forgot_password": "Forgot your password?",
+      "forgot_password": "ลืมรหัสผ่านใช่ไหม",
       "guest_continue": "Continue",
-      "guest_title": "Continue as a guest",
+      "guest_title": "ดำเนินการต่อในฐานะผู้เยี่ยมชม",
       "password": "Password",
       "sign_in": "Sign in",
       "submit": "Submit",
       "title": "Login"
     },
     "recover_password": {
-      "title": "Reset your password",
-      "subtext": "We will send you an email to reset your password",
-      "success": "We've sent you an email with a link to update your password."
+      "title": "รีเซ็ตรหัสผ่าน",
+      "subtext": "เราจะส่งอีเมลให้คุณเพื่อรีเซ็ตรหัสผ่าน",
+      "success": "เราได้ส่งอีเมลพร้อมลิงก์สำหรับอัปเดตรหัสผ่านให้คุณแล้ว"
     },
     "register": {
-      "title": "Create account",
-      "first_name": "First name",
-      "last_name": "Last name",
+      "title": "สร้างบัญชี",
+      "first_name": "ชื่อ",
+      "last_name": "นามสกุล",
       "email": "Email",
       "password": "Password",
       "submit": "Create"
     },
     "account": {
       "title": "Account",
-      "details": "Account details",
-      "view_addresses": "View addresses",
-      "return": "Return to Account details"
+      "details": "รายละเอียดบัญชี",
+      "view_addresses": "ดูที่อยู่",
+      "return": "กลับไปที่รายละเอียดบัญชี"
     },
     "orders": {
-      "title": "Order history",
+      "title": "ประวัติคำสั่งซื้อ",
       "order_number": "Order",
-      "order_number_link": "Order number {{ number }}",
+      "order_number_link": "คำสั่งซื้อหมายเลข {{ number }}",
       "date": "Date",
-      "payment_status": "Payment status",
-      "fulfillment_status": "Fulfillment status",
+      "payment_status": "สถานะการชำระเงิน",
+      "fulfillment_status": "สถานะการจัดส่ง",
       "total": "Total",
-      "none": "You haven't placed any orders yet."
+      "none": "คุณยังไม่มีคำสั่งซื้อ"
     },
     "order": {
       "title": "Order {{ name }}",
       "date_html": "Placed on {{ date }}",
-      "cancelled_html": "Order Cancelled on {{ date }}",
+      "cancelled_html": "คำสั่งซื้อถูกยกเลิกเมื่อ {{ date }}",
       "cancelled_reason": "Reason: {{ reason }}",
-      "billing_address": "Billing Address",
-      "payment_status": "Payment Status",
-      "shipping_address": "Shipping Address",
-      "fulfillment_status": "Fulfillment Status",
+      "billing_address": "ที่อยู่สำหรับเรียกเก็บเงิน",
+      "payment_status": "สถานะการชำระเงิน",
+      "shipping_address": "ที่อยู่สำหรับจัดส่ง",
+      "fulfillment_status": "สถานะการจัดส่ง",
       "discount": "Discount",
       "shipping": "Shipping",
       "tax": "Tax",
@@ -499,46 +500,46 @@
       "quantity": "Quantity",
       "total": "Total",
       "fulfilled_at_html": "Fulfilled {{ date }}",
-      "track_shipment": "Track shipment",
+      "track_shipment": "ติดตามการจัดส่ง",
       "subtotal": "Subtotal"
     },
     "addresses": {
       "title": "Addresses",
       "default": "Default",
-      "add_new": "Add a new address",
-      "edit_address": "Edit address",
-      "first_name": "First name",
-      "last_name": "Last name",
+      "add_new": "เพิ่มที่อยู่ใหม่",
+      "edit_address": "แก้ไขที่อยู่",
+      "first_name": "ชื่อ",
+      "last_name": "นามสกุล",
       "company": "Company",
       "address1": "Address 1",
       "address2": "Address 2",
       "city": "City",
       "country": "Country/region",
       "province": "Province",
-      "zip": "Postal/ZIP code",
+      "zip": "รหัสไปรษณีย์",
       "phone": "Phone",
-      "set_default": "Set as default address",
-      "add": "Add address",
-      "update": "Update address",
+      "set_default": "ตั้งเป็นที่อยู่เริ่มต้น",
+      "add": "เพิ่มที่อยู่",
+      "update": "อัปเดตที่อยู่",
       "cancel": "Cancel",
       "edit": "Edit",
       "delete": "Delete",
-      "delete_confirm": "Are you sure you wish to delete this address?"
+      "delete_confirm": "คุณแน่ใจหรือไม่ว่าต้องการลบที่อยู่นี้"
     },
     "activate_account": {
-      "title": "Activate account",
-      "subtext": "Create your password to activate your account.",
+      "title": "เปิดใช้งานบัญชี",
+      "subtext": "สร้างรหัสผ่านเพื่อเปิดใช้งานบัญชีของคุณ",
       "password": "Password",
-      "password_confirm": "Confirm password",
-      "submit": "Activate account",
-      "cancel": "Decline invitation"
+      "password_confirm": "ยืนยันรหัสผ่าน",
+      "submit": "เปิดใช้งานบัญชี",
+      "cancel": "ปฏิเสธคำเชิญ"
     },
     "reset_password": {
-      "title": "Reset account password",
-      "subtext": "Enter a new password",
+      "title": "รีเซ็ตรหัสผ่านบัญชี",
+      "subtext": "ป้อนรหัสผ่านใหม่",
       "password": "Password",
-      "password_confirm": "Confirm password",
-      "submit": "Reset password"
+      "password_confirm": "ยืนยันรหัสผ่าน",
+      "submit": "รีเซ็ตรหัสผ่าน"
     }
   }
 }

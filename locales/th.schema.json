@@ -37,7 +37,10 @@
     "secondary_background": "พื้นหลังรอง",
     "accent": "สีเน้น",
     "button_label": "ป้ายกำกับปุ่ม",
-    "background_gradient": "การไล่ระดับสีพื้นหลัง"
+    "background_gradient": "การไล่ระดับสีพื้นหลัง",
+    "favicon": "ไอคอนเว็บไซต์",
+    "favicon_image": "รูปภาพไอคอนเว็บไซต์",
+    "favicon_info": "แสดงในแท็บเบราว์เซอร์และบุ๊กมาร์ก ใช้รูปภาพสี่เหลี่ยมจัตุรัสขนาดอย่างน้อย 32 × 32 พิกเซล หากเว้นว่างไว้ ระบบจะใช้ไอคอนเว็บไซต์จากการตั้งค่าแบรนด์ของคุณ"
   },
   "sections": {
     "groups": {
@@ -70,7 +73,7 @@
       "hide_newsletter_on_home_info": "ใช้เมื่อหน้าแรกจบด้วยส่วนสมัครรับข่าวสารของตัวเองอยู่แล้ว เพื่อให้ลูกค้าเห็นแบบฟอร์มเพียงแบบเดียว",
       "wordmark_text": "ข้อความเวิร์ดมาร์ก",
       "wordmark_text_info": "ใช้ในบรรทัดลิขสิทธิ์ด้วย เว้นว่างไว้เพื่อใช้ชื่อร้านค้า",
-      "enable_follow_on_shop": "Enable Follow on Shop"
+      "enable_follow_on_shop": "เปิดใช้ Follow on Shop"
     },
     "custom_liquid": {
       "name": "Liquid ที่กำหนดเอง",
@@ -117,10 +120,10 @@
       "button_style": "สไตล์",
       "style_primary": "หลัก",
       "style_secondary": "รอง",
-      "button_label_1": "First button label",
-      "button_link_1": "First button link",
-      "button_label_2": "Second button label",
-      "button_link_2": "Second button link"
+      "button_label_1": "ข้อความปุ่มแรก",
+      "button_link_1": "ลิงก์ปุ่มแรก",
+      "button_label_2": "ข้อความปุ่มที่สอง",
+      "button_link_2": "ลิงก์ปุ่มที่สอง"
     },
     "ticker": {
       "name": "แถบข้อความเลื่อน",
@@ -213,7 +216,9 @@
       "spec_value": "ค่า",
       "custom_liquid": "Liquid ที่กำหนดเอง",
       "custom_liquid_label": "โค้ด Liquid",
-      "custom_liquid_info": "เพิ่มส่วนย่อยโค้ดของแอปหรือโค้ด Liquid อื่นๆ"
+      "custom_liquid_info": "เพิ่มส่วนย่อยโค้ดของแอปหรือโค้ด Liquid อื่นๆ",
+      "prefer_rich_media": "แสดงวิดีโอหรือโมเดล 3 มิติก่อน",
+      "prefer_rich_media_info": "เมื่อสินค้ามีวิดีโอหรือโมเดล 3 มิติ จะแสดงแทนรูปภาพหลัก"
     },
     "label": {
       "name": "ฉลากโภชนาการ",
@@ -229,7 +234,8 @@
       "row_other": "ค่าในคอลัมน์ที่สอง",
       "row_emphasis": "เน้นแถวนี้",
       "footnote": "เชิงอรรถ",
-      "footnote_info": "แสดงเฉพาะตัวเลขที่คุณตรวจสอบได้"
+      "footnote_info": "แสดงเฉพาะตัวเลขที่คุณตรวจสอบได้",
+      "caption": "ชื่อตาราง"
     },
     "stacks": {
       "name": "ชุดสินค้า",
@@ -514,25 +520,25 @@
       "name": "แบนเนอร์คอลเลกชัน"
     },
     "main_login": {
-      "name": "Customer login"
+      "name": "การเข้าสู่ระบบของลูกค้า"
     },
     "main_register": {
-      "name": "Customer registration"
+      "name": "การลงทะเบียนลูกค้า"
     },
     "main_account": {
-      "name": "Customer account"
+      "name": "บัญชีลูกค้า"
     },
     "main_order": {
-      "name": "Customer order"
+      "name": "คำสั่งซื้อของลูกค้า"
     },
     "main_addresses": {
-      "name": "Customer addresses"
+      "name": "ที่อยู่ของลูกค้า"
     },
     "main_activate_account": {
-      "name": "Activate account"
+      "name": "เปิดใช้งานบัญชี"
     },
     "main_reset_password": {
-      "name": "Reset password"
+      "name": "รีเซ็ตรหัสผ่าน"
     }
   },
   "general": {

@@ -121,7 +121,8 @@
     "drawer_count_unit": {
       "one": "vara",
       "other": "varor"
-    }
+    },
+    "taxes_included_shipping_at_checkout": "Inklusive moms. Frakt beräknas i kassan."
   },
   "contact": {
     "order_number": "Ordernummer (valfritt)",
@@ -217,8 +218,8 @@
     "added_to_cart": "Tillagd i varukorg",
     "sold_out": "Slutsåld",
     "description": "Beskrivning",
-    "view_image": "View image: {{ title }}",
-    "image_zoom": "Expanded product image",
+    "view_image": "Visa bild: {{ title }}",
+    "image_zoom": "Förstorad produktbild",
     "previous_media": "Föregående bild",
     "next_media": "Nästa bild",
     "previous_video": "Föregående video",
@@ -260,10 +261,10 @@
     "results_for": "{{ count }} resultat hittades för {{ terms }}",
     "no_results": "Inga resultat hittades för {{ terms }}",
     "live_results_announcement": {
-      "one": "{{ count }} result found for {{ terms }}",
-      "other": "{{ count }} results found for {{ terms }}"
+      "one": "{{ count }} resultat hittades för {{ terms }}",
+      "other": "{{ count }} resultat hittades för {{ terms }}"
     },
-    "live_no_results_announcement": "No results found for {{ terms }}",
+    "live_no_results_announcement": "Inga resultat hittades för {{ terms }}",
     "browse_heading": "Handla efter mål",
     "no_results_hint": "Kontrollera stavningen, prova ett bredare ord eller börja från ett mål.",
     "articles_heading": "Journal",
@@ -408,9 +409,9 @@
     "char_limit_reached": "{{ limit }} / {{ limit }} tecken. Det är gränsen för ett meddelande."
   },
   "localization": {
-    "form_label": "Region and language",
+    "form_label": "Region och språk",
     "language": "Language",
-    "country_region_currency": "Country/region and currency",
+    "country_region_currency": "Land/region och valuta",
     "update_language": "Uppdatera"
   },
   "home": {
@@ -439,57 +440,57 @@
   },
   "customer": {
     "account_fallback": "Account",
-    "log_out": "Log out",
+    "log_out": "Logga ut",
     "login_page": {
       "cancel": "Cancel",
-      "create_account": "Create account",
+      "create_account": "Skapa konto",
       "email": "Email",
-      "forgot_password": "Forgot your password?",
+      "forgot_password": "Har du glömt ditt lösenord?",
       "guest_continue": "Continue",
-      "guest_title": "Continue as a guest",
+      "guest_title": "Fortsätt som gäst",
       "password": "Password",
       "sign_in": "Sign in",
       "submit": "Submit",
       "title": "Login"
     },
     "recover_password": {
-      "title": "Reset your password",
-      "subtext": "We will send you an email to reset your password",
-      "success": "We've sent you an email with a link to update your password."
+      "title": "Återställ ditt lösenord",
+      "subtext": "Vi skickar ett mejl så att du kan återställa ditt lösenord",
+      "success": "Vi har skickat ett mejl med en länk för att uppdatera ditt lösenord."
     },
     "register": {
-      "title": "Create account",
-      "first_name": "First name",
-      "last_name": "Last name",
+      "title": "Skapa konto",
+      "first_name": "Förnamn",
+      "last_name": "Efternamn",
       "email": "Email",
       "password": "Password",
       "submit": "Create"
     },
     "account": {
       "title": "Account",
-      "details": "Account details",
-      "view_addresses": "View addresses",
-      "return": "Return to Account details"
+      "details": "Kontouppgifter",
+      "view_addresses": "Visa adresser",
+      "return": "Tillbaka till kontouppgifter"
     },
     "orders": {
-      "title": "Order history",
+      "title": "Orderhistorik",
       "order_number": "Order",
-      "order_number_link": "Order number {{ number }}",
+      "order_number_link": "Ordernummer {{ number }}",
       "date": "Date",
-      "payment_status": "Payment status",
-      "fulfillment_status": "Fulfillment status",
+      "payment_status": "Betalningsstatus",
+      "fulfillment_status": "Leveransstatus",
       "total": "Total",
-      "none": "You haven't placed any orders yet."
+      "none": "Du har inte lagt några beställningar än."
     },
     "order": {
       "title": "Order {{ name }}",
       "date_html": "Placed on {{ date }}",
-      "cancelled_html": "Order Cancelled on {{ date }}",
+      "cancelled_html": "Beställningen avbröts {{ date }}",
       "cancelled_reason": "Reason: {{ reason }}",
-      "billing_address": "Billing Address",
-      "payment_status": "Payment Status",
-      "shipping_address": "Shipping Address",
-      "fulfillment_status": "Fulfillment Status",
+      "billing_address": "Faktureringsadress",
+      "payment_status": "Betalningsstatus",
+      "shipping_address": "Leveransadress",
+      "fulfillment_status": "Leveransstatus",
       "discount": "Discount",
       "shipping": "Shipping",
       "tax": "Tax",
@@ -499,46 +500,46 @@
       "quantity": "Quantity",
       "total": "Total",
       "fulfilled_at_html": "Fulfilled {{ date }}",
-      "track_shipment": "Track shipment",
+      "track_shipment": "Spåra försändelse",
       "subtotal": "Subtotal"
     },
     "addresses": {
       "title": "Addresses",
       "default": "Default",
-      "add_new": "Add a new address",
-      "edit_address": "Edit address",
-      "first_name": "First name",
-      "last_name": "Last name",
+      "add_new": "Lägg till en ny adress",
+      "edit_address": "Redigera adress",
+      "first_name": "Förnamn",
+      "last_name": "Efternamn",
       "company": "Company",
       "address1": "Address 1",
       "address2": "Address 2",
       "city": "City",
       "country": "Country/region",
       "province": "Province",
-      "zip": "Postal/ZIP code",
+      "zip": "Postnummer",
       "phone": "Phone",
-      "set_default": "Set as default address",
-      "add": "Add address",
-      "update": "Update address",
+      "set_default": "Ange som standardadress",
+      "add": "Lägg till adress",
+      "update": "Uppdatera adress",
       "cancel": "Cancel",
       "edit": "Edit",
       "delete": "Delete",
-      "delete_confirm": "Are you sure you wish to delete this address?"
+      "delete_confirm": "Är du säker på att du vill radera den här adressen?"
     },
     "activate_account": {
-      "title": "Activate account",
-      "subtext": "Create your password to activate your account.",
+      "title": "Aktivera konto",
+      "subtext": "Skapa ditt lösenord för att aktivera ditt konto.",
       "password": "Password",
-      "password_confirm": "Confirm password",
-      "submit": "Activate account",
-      "cancel": "Decline invitation"
+      "password_confirm": "Bekräfta lösenord",
+      "submit": "Aktivera konto",
+      "cancel": "Avböj inbjudan"
     },
     "reset_password": {
-      "title": "Reset account password",
-      "subtext": "Enter a new password",
+      "title": "Återställ kontots lösenord",
+      "subtext": "Ange ett nytt lösenord",
       "password": "Password",
-      "password_confirm": "Confirm password",
-      "submit": "Reset password"
+      "password_confirm": "Bekräfta lösenord",
+      "submit": "Återställ lösenord"
     }
   }
 }

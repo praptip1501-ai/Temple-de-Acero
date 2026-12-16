@@ -54,31 +54,31 @@
         "nutrition": {
           "type": "nutrition",
           "settings": {
-            "heading": "Specifications",
-            "serving": "Standard unit",
-            "rows": "<p>*Material | Cotton & Alloy</p><p>Weight | 240 g</p><p>Finish | Matte</p><p>Origin | Crafted in small runs</p>",
-            "footnote": "<p>Example specifications. Edit or connect dynamic sources in the theme editor.</p>"
+            "heading": "Nutrition facts",
+            "serving": "{{ product.metafields.custom.nutrition_serving.value }}",
+            "rows": "{{ product.metafields.custom.nutrition_rows | metafield_tag }}",
+            "footnote": ""
           }
         },
         "spec_serving": {
           "type": "spec",
           "settings": {
-            "label": "Dimensions",
-            "value": "Compact everyday size"
+            "label": "Serving size",
+            "value": "{{ product.metafields.custom.serving_size.value }}"
           }
         },
         "spec_take": {
           "type": "spec",
           "settings": {
-            "label": "Care",
-            "value": "Easy wipe clean"
+            "label": "When to take",
+            "value": "{{ product.metafields.custom.when_to_take.value }}"
           }
         },
         "how_to_use": {
           "type": "collapsible",
           "settings": {
-            "heading": "Details & Care",
-            "content": "<p>Add care instructions, sizing notes, or material highlights here.</p>",
+            "heading": "How to use",
+            "content": "{{ product.metafields.custom.how_to_use | metafield_tag }}",
             "open": false,
             "placement": "media"
           }
@@ -167,7 +167,7 @@
         "batch": {
           "type": "promise",
           "settings": {
-            "icon": "shield",
+            "icon": "check",
             "title": "Quality guarantee",
             "text": "<p>Every product is crafted and inspected for lasting reliability.</p>"
           }

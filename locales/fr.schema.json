@@ -37,7 +37,10 @@
     "secondary_background": "Arrière-plan secondaire",
     "accent": "Couleur d'accent",
     "button_label": "Libellé du bouton",
-    "background_gradient": "Dégradé d'arrière-plan"
+    "background_gradient": "Dégradé d'arrière-plan",
+    "favicon": "Favicon",
+    "favicon_image": "Image du favicon",
+    "favicon_info": "S'affiche dans les onglets et les favoris du navigateur. Utilisez une image carrée d'au moins 32 × 32 px. Si ce champ est vide, le favicon de vos paramètres de marque est utilisé."
   },
   "sections": {
     "groups": {
@@ -70,7 +73,7 @@
       "hide_newsletter_on_home_info": "À utiliser lorsque la page d'accueil se termine déjà par son propre chapitre d'inscription, afin que les clients ne voient qu'un seul formulaire.",
       "wordmark_text": "Texte du logotype",
       "wordmark_text_info": "Également utilisé dans la ligne de droits d'auteur. Laissez vide pour utiliser le nom de la boutique.",
-      "enable_follow_on_shop": "Enable Follow on Shop"
+      "enable_follow_on_shop": "Activer Follow on Shop"
     },
     "custom_liquid": {
       "name": "Liquid personnalisé",
@@ -117,10 +120,10 @@
       "button_style": "Style",
       "style_primary": "Principal",
       "style_secondary": "Secondaire",
-      "button_label_1": "First button label",
-      "button_link_1": "First button link",
-      "button_label_2": "Second button label",
-      "button_link_2": "Second button link"
+      "button_label_1": "Texte du premier bouton",
+      "button_link_1": "Lien du premier bouton",
+      "button_label_2": "Texte du deuxième bouton",
+      "button_link_2": "Lien du deuxième bouton"
     },
     "ticker": {
       "name": "Bandeau défilant",
@@ -213,7 +216,9 @@
       "spec_value": "Valeur",
       "custom_liquid": "Liquid personnalisé",
       "custom_liquid_label": "Code Liquid",
-      "custom_liquid_info": "Ajoutez des extraits de code d'applications ou d'autres codes Liquid."
+      "custom_liquid_info": "Ajoutez des extraits de code d'applications ou d'autres codes Liquid.",
+      "prefer_rich_media": "Afficher d'abord la vidéo ou le modèle 3D",
+      "prefer_rich_media_info": "Lorsque le produit possède une vidéo ou un modèle 3D, celui-ci remplace l'image principale."
     },
     "label": {
       "name": "Étiquette nutritionnelle",
@@ -229,7 +234,8 @@
       "row_other": "Valeur de la deuxième colonne",
       "row_emphasis": "Mettre cette ligne en évidence",
       "footnote": "Note de bas de page",
-      "footnote_info": "N'affichez que des valeurs que vous pouvez vérifier."
+      "footnote_info": "N'affichez que des valeurs que vous pouvez vérifier.",
+      "caption": "Titre du tableau"
     },
     "stacks": {
       "name": "Ensembles de produits",
@@ -514,25 +520,25 @@
       "name": "Bannière des collections"
     },
     "main_login": {
-      "name": "Customer login"
+      "name": "Connexion client"
     },
     "main_register": {
-      "name": "Customer registration"
+      "name": "Inscription client"
     },
     "main_account": {
-      "name": "Customer account"
+      "name": "Compte client"
     },
     "main_order": {
-      "name": "Customer order"
+      "name": "Commande client"
     },
     "main_addresses": {
-      "name": "Customer addresses"
+      "name": "Adresses client"
     },
     "main_activate_account": {
-      "name": "Activate account"
+      "name": "Activer le compte"
     },
     "main_reset_password": {
-      "name": "Reset password"
+      "name": "Réinitialiser le mot de passe"
     }
   },
   "general": {

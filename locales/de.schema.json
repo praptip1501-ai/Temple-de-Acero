@@ -37,7 +37,10 @@
     "secondary_background": "Sekundärer Hintergrund",
     "accent": "Akzent",
     "button_label": "Schaltflächentext",
-    "background_gradient": "Hintergrundverlauf"
+    "background_gradient": "Hintergrundverlauf",
+    "favicon": "Favicon",
+    "favicon_image": "Favicon-Bild",
+    "favicon_info": "Wird in Browser-Tabs und Lesezeichen angezeigt. Verwende ein quadratisches Bild mit mindestens 32 × 32 px. Bleibt das Feld leer, wird das Favicon aus deinen Markeneinstellungen verwendet."
   },
   "sections": {
     "groups": {
@@ -70,7 +73,7 @@
       "hide_newsletter_on_home_info": "Verwende diese Option, wenn die Startseite bereits mit einem eigenen Anmeldekapitel endet, damit Kunden nur ein Formular sehen.",
       "wordmark_text": "Wortmarken-Text",
       "wordmark_text_info": "Wird auch in der Copyright-Zeile verwendet. Leer lassen, um den Shop-Namen zu verwenden.",
-      "enable_follow_on_shop": "Enable Follow on Shop"
+      "enable_follow_on_shop": "Follow on Shop aktivieren"
     },
     "custom_liquid": {
       "name": "Benutzerdefiniertes Liquid",
@@ -117,10 +120,10 @@
       "button_style": "Stil",
       "style_primary": "Primär",
       "style_secondary": "Sekundär",
-      "button_label_1": "First button label",
-      "button_link_1": "First button link",
-      "button_label_2": "Second button label",
-      "button_link_2": "Second button link"
+      "button_label_1": "Beschriftung der ersten Schaltfläche",
+      "button_link_1": "Link der ersten Schaltfläche",
+      "button_label_2": "Beschriftung der zweiten Schaltfläche",
+      "button_link_2": "Link der zweiten Schaltfläche"
     },
     "ticker": {
       "name": "Laufband",
@@ -213,7 +216,9 @@
       "spec_value": "Wert",
       "custom_liquid": "Benutzerdefiniertes Liquid",
       "custom_liquid_label": "Liquid-Code",
-      "custom_liquid_info": "Füge App-Snippets oder anderen Liquid-Code hinzu."
+      "custom_liquid_info": "Füge App-Snippets oder anderen Liquid-Code hinzu.",
+      "prefer_rich_media": "Video oder 3D-Modell zuerst anzeigen",
+      "prefer_rich_media_info": "Wenn das Produkt ein Video oder 3D-Modell hat, ersetzt es das Hauptbild."
     },
     "label": {
       "name": "Nährwertetikett",
@@ -229,7 +234,8 @@
       "row_other": "Wert der zweiten Spalte",
       "row_emphasis": "Diese Zeile hervorheben",
       "footnote": "Fußnote",
-      "footnote_info": "Zeige nur Werte, die du belegen kannst."
+      "footnote_info": "Zeige nur Werte, die du belegen kannst.",
+      "caption": "Tabellentitel"
     },
     "stacks": {
       "name": "Produkt-Sets",
@@ -514,25 +520,25 @@
       "name": "Kollektionen-Banner"
     },
     "main_login": {
-      "name": "Customer login"
+      "name": "Kundenanmeldung"
     },
     "main_register": {
-      "name": "Customer registration"
+      "name": "Kundenregistrierung"
     },
     "main_account": {
-      "name": "Customer account"
+      "name": "Kundenkonto"
     },
     "main_order": {
-      "name": "Customer order"
+      "name": "Kundenbestellung"
     },
     "main_addresses": {
-      "name": "Customer addresses"
+      "name": "Kundenadressen"
     },
     "main_activate_account": {
-      "name": "Activate account"
+      "name": "Konto aktivieren"
     },
     "main_reset_password": {
-      "name": "Reset password"
+      "name": "Passwort zurücksetzen"
     }
   },
   "general": {

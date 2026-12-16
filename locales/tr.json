@@ -121,7 +121,8 @@
     "drawer_count_unit": {
       "one": "ürün",
       "other": "ürün"
-    }
+    },
+    "taxes_included_shipping_at_checkout": "Vergi dahil. Kargo ücreti ödeme sırasında hesaplanır."
   },
   "contact": {
     "order_number": "Sipariş numarası (isteğe bağlı)",
@@ -217,8 +218,8 @@
     "added_to_cart": "Sepete eklendi",
     "sold_out": "Tükendi",
     "description": "Açıklama",
-    "view_image": "View image: {{ title }}",
-    "image_zoom": "Expanded product image",
+    "view_image": "Görseli görüntüle: {{ title }}",
+    "image_zoom": "Büyütülmüş ürün görseli",
     "previous_media": "Önceki görsel",
     "next_media": "Sonraki görsel",
     "previous_video": "Önceki video",
@@ -260,10 +261,10 @@
     "results_for": "{{ terms }} için {{ count }} sonuç bulundu",
     "no_results": "{{ terms }} için sonuç bulunamadı",
     "live_results_announcement": {
-      "one": "{{ count }} result found for {{ terms }}",
-      "other": "{{ count }} results found for {{ terms }}"
+      "one": "{{ terms }} için {{ count }} sonuç bulundu",
+      "other": "{{ terms }} için {{ count }} sonuç bulundu"
     },
-    "live_no_results_announcement": "No results found for {{ terms }}",
+    "live_no_results_announcement": "{{ terms }} için sonuç bulunamadı",
     "browse_heading": "Hedefe göre alışveriş yapın",
     "no_results_hint": "Yazımı kontrol edin, daha genel bir kelime deneyin veya bir hedeften başlayın.",
     "articles_heading": "Journal",
@@ -408,9 +409,9 @@
     "char_limit_reached": "{{ limit }} / {{ limit }} karakter. Tek bir mesaj için sınır budur."
   },
   "localization": {
-    "form_label": "Region and language",
+    "form_label": "Bölge ve dil",
     "language": "Language",
-    "country_region_currency": "Country/region and currency",
+    "country_region_currency": "Ülke/bölge ve para birimi",
     "update_language": "Güncelle"
   },
   "home": {
@@ -439,57 +440,57 @@
   },
   "customer": {
     "account_fallback": "Account",
-    "log_out": "Log out",
+    "log_out": "Çıkış yap",
     "login_page": {
       "cancel": "Cancel",
-      "create_account": "Create account",
+      "create_account": "Hesap oluştur",
       "email": "Email",
-      "forgot_password": "Forgot your password?",
+      "forgot_password": "Şifrenizi mi unuttunuz?",
       "guest_continue": "Continue",
-      "guest_title": "Continue as a guest",
+      "guest_title": "Misafir olarak devam et",
       "password": "Password",
       "sign_in": "Sign in",
       "submit": "Submit",
       "title": "Login"
     },
     "recover_password": {
-      "title": "Reset your password",
-      "subtext": "We will send you an email to reset your password",
-      "success": "We've sent you an email with a link to update your password."
+      "title": "Şifrenizi sıfırlayın",
+      "subtext": "Şifrenizi sıfırlamanız için size e-posta göndereceğiz",
+      "success": "Şifrenizi güncellemeniz için bağlantı içeren bir e-posta gönderdik."
     },
     "register": {
-      "title": "Create account",
-      "first_name": "First name",
-      "last_name": "Last name",
+      "title": "Hesap oluştur",
+      "first_name": "Ad",
+      "last_name": "Soyadı",
       "email": "Email",
       "password": "Password",
       "submit": "Create"
     },
     "account": {
       "title": "Account",
-      "details": "Account details",
-      "view_addresses": "View addresses",
-      "return": "Return to Account details"
+      "details": "Hesap bilgileri",
+      "view_addresses": "Adresleri görüntüle",
+      "return": "Hesap bilgilerine dön"
     },
     "orders": {
-      "title": "Order history",
+      "title": "Sipariş geçmişi",
       "order_number": "Order",
-      "order_number_link": "Order number {{ number }}",
+      "order_number_link": "Sipariş numarası {{ number }}",
       "date": "Date",
-      "payment_status": "Payment status",
-      "fulfillment_status": "Fulfillment status",
+      "payment_status": "Ödeme durumu",
+      "fulfillment_status": "Gönderim durumu",
       "total": "Total",
-      "none": "You haven't placed any orders yet."
+      "none": "Henüz sipariş vermediniz."
     },
     "order": {
       "title": "Order {{ name }}",
       "date_html": "Placed on {{ date }}",
-      "cancelled_html": "Order Cancelled on {{ date }}",
+      "cancelled_html": "Sipariş {{ date }} tarihinde iptal edildi",
       "cancelled_reason": "Reason: {{ reason }}",
-      "billing_address": "Billing Address",
-      "payment_status": "Payment Status",
-      "shipping_address": "Shipping Address",
-      "fulfillment_status": "Fulfillment Status",
+      "billing_address": "Fatura adresi",
+      "payment_status": "Ödeme durumu",
+      "shipping_address": "Teslimat adresi",
+      "fulfillment_status": "Gönderim durumu",
       "discount": "Discount",
       "shipping": "Shipping",
       "tax": "Tax",
@@ -499,46 +500,46 @@
       "quantity": "Quantity",
       "total": "Total",
       "fulfilled_at_html": "Fulfilled {{ date }}",
-      "track_shipment": "Track shipment",
+      "track_shipment": "Gönderiyi takip et",
       "subtotal": "Subtotal"
     },
     "addresses": {
       "title": "Addresses",
       "default": "Default",
-      "add_new": "Add a new address",
-      "edit_address": "Edit address",
-      "first_name": "First name",
-      "last_name": "Last name",
+      "add_new": "Yeni adres ekle",
+      "edit_address": "Adresi düzenle",
+      "first_name": "Ad",
+      "last_name": "Soyadı",
       "company": "Company",
       "address1": "Address 1",
       "address2": "Address 2",
       "city": "City",
       "country": "Country/region",
       "province": "Province",
-      "zip": "Postal/ZIP code",
+      "zip": "Posta kodu",
       "phone": "Phone",
-      "set_default": "Set as default address",
-      "add": "Add address",
-      "update": "Update address",
+      "set_default": "Varsayılan adres olarak ayarla",
+      "add": "Adres ekle",
+      "update": "Adresi güncelle",
       "cancel": "Cancel",
       "edit": "Edit",
       "delete": "Delete",
-      "delete_confirm": "Are you sure you wish to delete this address?"
+      "delete_confirm": "Bu adresi silmek istediğinizden emin misiniz?"
     },
     "activate_account": {
-      "title": "Activate account",
-      "subtext": "Create your password to activate your account.",
+      "title": "Hesabı etkinleştir",
+      "subtext": "Hesabınızı etkinleştirmek için şifre oluşturun.",
       "password": "Password",
-      "password_confirm": "Confirm password",
-      "submit": "Activate account",
-      "cancel": "Decline invitation"
+      "password_confirm": "Şifreyi onayla",
+      "submit": "Hesabı etkinleştir",
+      "cancel": "Daveti reddet"
     },
     "reset_password": {
-      "title": "Reset account password",
-      "subtext": "Enter a new password",
+      "title": "Hesap şifresini sıfırla",
+      "subtext": "Yeni şifre girin",
       "password": "Password",
-      "password_confirm": "Confirm password",
-      "submit": "Reset password"
+      "password_confirm": "Şifreyi onayla",
+      "submit": "Şifreyi sıfırla"
     }
   }
 }

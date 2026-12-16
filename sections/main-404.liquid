@@ -37,8 +37,8 @@
         {{ section.settings.image | image_url: width: 1400 | image_tag: widths: '500,800,1100,1400', sizes: '(min-width: 768px) 38vw, 92vw', loading: 'lazy', class: 'size-full object-cover', style: nf_focal }}
       {%- else -%}
         {%- comment -%}
-          Geometric Horizon compass / balance arch on a ruled datum platform. With motion on,
-          the dial needle eases slightly off-center and settles back onto the ruled baseline.
+          Loaded barbell on a ruled lifting platform. With motion on, the bar is pulled off the floor,
+          tips under the load, and drops back onto the platform: a missed lift.
         {%- endcomment -%}
         <div class="nf-lift absolute inset-0 flex items-center justify-center" aria-hidden="true">
           <svg viewBox="0 0 200 250" class="w-4/5 text-current overflow-visible" fill="none" stroke="currentColor" stroke-linejoin="round">
@@ -46,13 +46,16 @@
             <line x1="6" y1="204" x2="194" y2="204" stroke-width="1" opacity="0.3"/>
             <line x1="70" y1="196" x2="70" y2="204" stroke-width="1" opacity="0.3"/>
             <line x1="130" y1="196" x2="130" y2="204" stroke-width="1" opacity="0.3"/>
+            <ellipse class="nf-lift__shadow" cx="100" cy="199" rx="82" ry="2" fill="currentColor" stroke="none" opacity="0.18"/>
             <g class="nf-lift__bar">
-              <circle cx="100" cy="134" r="52" stroke-width="1.5"/>
-              <circle cx="100" cy="134" r="36" stroke-width="0.85" stroke-dasharray="3 4" opacity="0.5"/>
-              <line x1="100" y1="68" x2="100" y2="196" stroke-width="1" opacity="0.45"/>
-              <line x1="34" y1="134" x2="166" y2="134" stroke-width="1" opacity="0.45"/>
-              <line x1="100" y1="134" x2="136" y2="98" stroke-width="2" stroke-linecap="round"/>
-              <circle cx="100" cy="134" r="5" fill="var(--scheme-accent, var(--color-accent))" stroke="none"/>
+              <line x1="4" y1="151" x2="196" y2="151" stroke-width="2.5" stroke-linecap="round"/>
+              <line x1="80" y1="151" x2="120" y2="151" stroke-width="5" stroke-dasharray="1.5 2.5" opacity="0.45"/>
+              <rect x="24" y="106" width="12" height="90" stroke-width="1.5"/>
+              <rect x="38" y="118" width="9" height="66" stroke-width="1.5"/>
+              <rect x="49" y="144" width="5" height="14" fill="var(--scheme-accent, var(--color-accent))" stroke="none"/>
+              <rect x="164" y="106" width="12" height="90" stroke-width="1.5"/>
+              <rect x="153" y="118" width="9" height="66" stroke-width="1.5"/>
+              <rect x="146" y="144" width="5" height="14" fill="var(--scheme-accent, var(--color-accent))" stroke="none"/>
             </g>
           </svg>
         </div>
@@ -60,15 +63,27 @@
           @media (prefers-reduced-motion: no-preference) {
             html[data-motion='on'] .nf-lift__bar {
               transform-box: view-box;
-              transform-origin: 100px 134px;
-              animation: nf-lift-attempt 6s cubic-bezier(0.45, 0, 0.2, 1) infinite;
+              transform-origin: 100px 196px;
+              animation: nf-lift-attempt 5s cubic-bezier(0.45, 0, 0.2, 1) infinite;
+            }
+            html[data-motion='on'] .nf-lift__shadow {
+              transform-box: view-box;
+              transform-origin: 100px 199px;
+              animation: nf-lift-shadow 5s cubic-bezier(0.45, 0, 0.2, 1) infinite;
             }
           }
           @keyframes nf-lift-attempt {
-            0%, 20% { transform: rotate(0deg); }
-            45% { transform: rotate(-18deg); }
-            65% { transform: rotate(10deg); }
-            80%, 100% { transform: rotate(0deg); }
+            0%, 15% { transform: translateY(0) rotate(0deg); }
+            40% { transform: translateY(-58px) rotate(0deg); }
+            52% { transform: translateY(-50px) rotate(-7deg); }
+            62% { transform: translateY(-44px) rotate(5deg); }
+            74% { transform: translateY(0) rotate(0deg); }
+            79% { transform: translateY(-6px) rotate(0deg); }
+            84%, 100% { transform: translateY(0) rotate(0deg); }
+          }
+          @keyframes nf-lift-shadow {
+            0%, 15%, 74%, 84%, 100% { transform: scaleX(1); opacity: 0.18; }
+            40%, 62% { transform: scaleX(0.7); opacity: 0.08; }
           }
         {% endstyle %}
       {%- endif -%}

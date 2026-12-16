@@ -13,6 +13,7 @@
       "type": "main-contact",
       "settings": {
         "eyebrow": "Theme support",
+        "image": "shopify://shop_images/tda-prime-shaker-sunrise.png",
         "image_heading": "Stuck on a setting? Tell us what you are building and we will help.",
         "char_limit": 1000,
         "show_topics": false,
@@ -29,7 +30,7 @@
           "type": "question",
           "settings": {
             "question": "Where can I find the theme documentation?",
-            "answer": "<p>See our online theme documentation for full guides covering installation, theme settings, sections, and blocks.</p>",
+            "answer": "<p>The <a href=\"https://nonstop-infotect-pvt-ltd.gitbook.io/nonstop-infotect-pvt-ltd-docs\">theme documentation</a> covers installation, theme settings, sections and blocks.</p>",
             "open": true
           }
         },
@@ -57,7 +58,7 @@
         "contact_text": "<p>If your question is not answered here, the form above reaches the theme team.</p>",
         "contact_label": "",
         "contact_link": "",
-        "color_scheme": "scheme-1"
+        "color_scheme": "obsidian"
       }
     }
   },

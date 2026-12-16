@@ -60,12 +60,16 @@
     "comment_form_submit": "Опубликовать",
     "comment_form_title": "Добавить комментарий",
     "comments_count": {
-      "one": "1 комментарий",
-      "other": "Комментариев: {{ count }}"
+      "one": "{{ count }} комментарий",
+      "few": "{{ count }} комментария",
+      "many": "{{ count }} комментариев",
+      "other": "{{ count }} комментариев"
     },
     "no_articles": "Пока нет статей.",
     "articles_count": {
-      "one": "1 статья",
+      "one": "{{ count }} статья",
+      "few": "{{ count }} статьи",
+      "many": "{{ count }} статей",
       "other": "{{ count }} статей"
     },
     "coming_soon": "Скоро",
@@ -94,12 +98,16 @@
     "empty": "Ваша корзина пуста.",
     "empty_description": "Похоже, вы ещё ничего не добавили в корзину.",
     "icon_label": {
-      "one": "Корзина (1 товар)",
-      "other": "Корзина (товаров: {{ count }})"
+      "one": "Корзина ({{ count }} товар)",
+      "few": "Корзина ({{ count }} товара)",
+      "many": "Корзина ({{ count }} товаров)",
+      "other": "Корзина ({{ count }} товаров)"
     },
     "item_count": {
-      "one": "1 товар в корзине",
-      "other": "Товаров в корзине: {{ count }}"
+      "one": "{{ count }} товар в корзине",
+      "few": "{{ count }} товара в корзине",
+      "many": "{{ count }} товаров в корзине",
+      "other": "{{ count }} товаров в корзине"
     },
     "item_removed": "Товар удалён из корзины",
     "updated": "Корзина обновлена",
@@ -120,8 +128,11 @@
     "total_label": "Предварительный итог",
     "drawer_count_unit": {
       "one": "товар",
+      "few": "товара",
+      "many": "товаров",
       "other": "товаров"
-    }
+    },
+    "taxes_included_shipping_at_checkout": "Налог включен. Стоимость доставки рассчитывается при оформлении заказа."
   },
   "contact": {
     "order_number": "Номер заказа (необязательно)",
@@ -217,8 +228,8 @@
     "added_to_cart": "Добавлено в корзину",
     "sold_out": "Распродано",
     "description": "Описание",
-    "view_image": "View image: {{ title }}",
-    "image_zoom": "Expanded product image",
+    "view_image": "Посмотреть изображение: {{ title }}",
+    "image_zoom": "Увеличенное изображение товара",
     "previous_media": "Предыдущее изображение",
     "next_media": "Следующее изображение",
     "previous_video": "Предыдущее видео",
@@ -253,17 +264,21 @@
     "results_heading": "Результаты поиска",
     "view_all_results": "Смотреть все результаты",
     "results_count_announcement": {
-      "one": "Доступен 1 результат",
-      "other": "Доступно результатов: {{ count }}"
+      "one": "Доступен {{ count }} результат",
+      "few": "Доступно {{ count }} результата",
+      "many": "Доступно {{ count }} результатов",
+      "other": "Доступно {{ count }} результатов"
     },
     "no_results_announcement": "Нет результатов по запросу «{{ terms }}»",
     "results_for": "Результатов по запросу «{{ terms }}»: {{ count }}",
     "no_results": "Нет результатов по запросу «{{ terms }}»",
     "live_results_announcement": {
-      "one": "{{ count }} result found for {{ terms }}",
-      "other": "{{ count }} results found for {{ terms }}"
+      "one": "По запросу {{ terms }} найден {{ count }} результат",
+      "few": "По запросу {{ terms }} найдено {{ count }} результата",
+      "many": "По запросу {{ terms }} найдено {{ count }} результатов",
+      "other": "По запросу {{ terms }} найдено {{ count }} результатов"
     },
-    "live_no_results_announcement": "No results found for {{ terms }}",
+    "live_no_results_announcement": "По запросу {{ terms }} ничего не найдено",
     "browse_heading": "Покупки по цели",
     "no_results_hint": "Проверьте орфографию, попробуйте более общее слово или начните с цели.",
     "articles_heading": "Journal",
@@ -286,6 +301,8 @@
     "goals": {
       "products_count": {
         "one": "{{ count }} товар",
+        "few": "{{ count }} товара",
+        "many": "{{ count }} товаров",
         "other": "{{ count }} товаров"
       }
     },
@@ -345,8 +362,10 @@
     "no_collections": "Коллекции не найдены.",
     "no_products": "Ни один товар не соответствует выбранным фильтрам.",
     "products_count": {
-      "one": "1 товар",
-      "other": "Товаров: {{ count }}"
+      "one": "{{ count }} товар",
+      "few": "{{ count }} товара",
+      "many": "{{ count }} товаров",
+      "other": "{{ count }} товаров"
     },
     "filter": "Фильтр",
     "filters": "Фильтры",
@@ -397,8 +416,10 @@
   },
   "filters": {
     "active_count": {
-      "one": "1 активный фильтр",
-      "other": "Активных фильтров: {{ count }}"
+      "one": "{{ count }} активный фильтр",
+      "few": "{{ count }} активных фильтра",
+      "many": "{{ count }} активных фильтров",
+      "other": "{{ count }} активных фильтров"
     }
   },
   "forms": {
@@ -408,9 +429,9 @@
     "char_limit_reached": "{{ limit }} / {{ limit }} символов. Это лимит для одного сообщения."
   },
   "localization": {
-    "form_label": "Region and language",
+    "form_label": "Регион и язык",
     "language": "Language",
-    "country_region_currency": "Country/region and currency",
+    "country_region_currency": "Страна/регион и валюта",
     "update_language": "Обновить"
   },
   "home": {
@@ -439,57 +460,57 @@
   },
   "customer": {
     "account_fallback": "Account",
-    "log_out": "Log out",
+    "log_out": "Выйти",
     "login_page": {
       "cancel": "Cancel",
-      "create_account": "Create account",
+      "create_account": "Создать аккаунт",
       "email": "Email",
-      "forgot_password": "Forgot your password?",
+      "forgot_password": "Забыли пароль?",
       "guest_continue": "Continue",
-      "guest_title": "Continue as a guest",
+      "guest_title": "Продолжить как гость",
       "password": "Password",
       "sign_in": "Sign in",
       "submit": "Submit",
       "title": "Login"
     },
     "recover_password": {
-      "title": "Reset your password",
-      "subtext": "We will send you an email to reset your password",
-      "success": "We've sent you an email with a link to update your password."
+      "title": "Сброс пароля",
+      "subtext": "Мы отправим вам письмо для сброса пароля",
+      "success": "Мы отправили вам письмо со ссылкой для смены пароля."
     },
     "register": {
-      "title": "Create account",
-      "first_name": "First name",
-      "last_name": "Last name",
+      "title": "Создать аккаунт",
+      "first_name": "Имя",
+      "last_name": "Фамилия",
       "email": "Email",
       "password": "Password",
       "submit": "Create"
     },
     "account": {
       "title": "Account",
-      "details": "Account details",
-      "view_addresses": "View addresses",
-      "return": "Return to Account details"
+      "details": "Данные аккаунта",
+      "view_addresses": "Посмотреть адреса",
+      "return": "Вернуться к данным аккаунта"
     },
     "orders": {
-      "title": "Order history",
+      "title": "История заказов",
       "order_number": "Order",
-      "order_number_link": "Order number {{ number }}",
+      "order_number_link": "Заказ № {{ number }}",
       "date": "Date",
-      "payment_status": "Payment status",
-      "fulfillment_status": "Fulfillment status",
+      "payment_status": "Статус оплаты",
+      "fulfillment_status": "Статус доставки",
       "total": "Total",
-      "none": "You haven't placed any orders yet."
+      "none": "Вы еще не сделали ни одного заказа."
     },
     "order": {
       "title": "Order {{ name }}",
       "date_html": "Placed on {{ date }}",
-      "cancelled_html": "Order Cancelled on {{ date }}",
+      "cancelled_html": "Заказ отменен {{ date }}",
       "cancelled_reason": "Reason: {{ reason }}",
-      "billing_address": "Billing Address",
-      "payment_status": "Payment Status",
-      "shipping_address": "Shipping Address",
-      "fulfillment_status": "Fulfillment Status",
+      "billing_address": "Платежный адрес",
+      "payment_status": "Статус оплаты",
+      "shipping_address": "Адрес доставки",
+      "fulfillment_status": "Статус доставки",
       "discount": "Discount",
       "shipping": "Shipping",
       "tax": "Tax",
@@ -499,46 +520,46 @@
       "quantity": "Quantity",
       "total": "Total",
       "fulfilled_at_html": "Fulfilled {{ date }}",
-      "track_shipment": "Track shipment",
+      "track_shipment": "Отследить отправление",
       "subtotal": "Subtotal"
     },
     "addresses": {
       "title": "Addresses",
       "default": "Default",
-      "add_new": "Add a new address",
-      "edit_address": "Edit address",
-      "first_name": "First name",
-      "last_name": "Last name",
+      "add_new": "Добавить новый адрес",
+      "edit_address": "Изменить адрес",
+      "first_name": "Имя",
+      "last_name": "Фамилия",
       "company": "Company",
       "address1": "Address 1",
       "address2": "Address 2",
       "city": "City",
       "country": "Country/region",
       "province": "Province",
-      "zip": "Postal/ZIP code",
+      "zip": "Почтовый индекс",
       "phone": "Phone",
-      "set_default": "Set as default address",
-      "add": "Add address",
-      "update": "Update address",
+      "set_default": "Сделать основным адресом",
+      "add": "Добавить адрес",
+      "update": "Обновить адрес",
       "cancel": "Cancel",
       "edit": "Edit",
       "delete": "Delete",
-      "delete_confirm": "Are you sure you wish to delete this address?"
+      "delete_confirm": "Удалить этот адрес?"
     },
     "activate_account": {
-      "title": "Activate account",
-      "subtext": "Create your password to activate your account.",
+      "title": "Активировать аккаунт",
+      "subtext": "Создайте пароль, чтобы активировать аккаунт.",
       "password": "Password",
-      "password_confirm": "Confirm password",
-      "submit": "Activate account",
-      "cancel": "Decline invitation"
+      "password_confirm": "Подтвердите пароль",
+      "submit": "Активировать аккаунт",
+      "cancel": "Отклонить приглашение"
     },
     "reset_password": {
-      "title": "Reset account password",
-      "subtext": "Enter a new password",
+      "title": "Сброс пароля аккаунта",
+      "subtext": "Введите новый пароль",
       "password": "Password",
-      "password_confirm": "Confirm password",
-      "submit": "Reset password"
+      "password_confirm": "Подтвердите пароль",
+      "submit": "Сбросить пароль"
     }
   }
 }

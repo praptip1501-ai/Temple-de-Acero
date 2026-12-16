@@ -121,7 +121,8 @@
     "drawer_count_unit": {
       "one": "είδος",
       "other": "είδη"
-    }
+    },
+    "taxes_included_shipping_at_checkout": "Συμπεριλαμβάνεται φόρος. Τα μεταφορικά υπολογίζονται κατά την ολοκλήρωση της αγοράς."
   },
   "contact": {
     "order_number": "Αριθμός παραγγελίας (προαιρετικό)",
@@ -217,8 +218,8 @@
     "added_to_cart": "Προστέθηκε στο καλάθι",
     "sold_out": "Εξαντλήθηκε",
     "description": "Περιγραφή",
-    "view_image": "View image: {{ title }}",
-    "image_zoom": "Expanded product image",
+    "view_image": "Προβολή εικόνας: {{ title }}",
+    "image_zoom": "Μεγεθυμένη εικόνα προϊόντος",
     "previous_media": "Προηγούμενη εικόνα",
     "next_media": "Επόμενη εικόνα",
     "previous_video": "Προηγούμενο βίντεο",
@@ -260,10 +261,10 @@
     "results_for": "Βρέθηκαν {{ count }} αποτελέσματα για: {{ terms }}",
     "no_results": "Δεν βρέθηκαν αποτελέσματα για: {{ terms }}",
     "live_results_announcement": {
-      "one": "{{ count }} result found for {{ terms }}",
-      "other": "{{ count }} results found for {{ terms }}"
+      "one": "{{ count }} αποτέλεσμα για {{ terms }}",
+      "other": "{{ count }} αποτελέσματα για {{ terms }}"
     },
-    "live_no_results_announcement": "No results found for {{ terms }}",
+    "live_no_results_announcement": "Κανένα αποτέλεσμα για {{ terms }}",
     "browse_heading": "Αγορά ανά στόχο",
     "no_results_hint": "Ελέγξτε την ορθογραφία, δοκιμάστε μια πιο γενική λέξη ή ξεκινήστε από έναν στόχο.",
     "articles_heading": "Journal",
@@ -408,9 +409,9 @@
     "char_limit_reached": "{{ limit }} / {{ limit }} χαρακτήρες. Αυτό είναι το όριο για ένα μήνυμα."
   },
   "localization": {
-    "form_label": "Region and language",
+    "form_label": "Περιοχή και γλώσσα",
     "language": "Language",
-    "country_region_currency": "Country/region and currency",
+    "country_region_currency": "Χώρα/περιοχή και νόμισμα",
     "update_language": "Ενημέρωση"
   },
   "home": {
@@ -439,57 +440,57 @@
   },
   "customer": {
     "account_fallback": "Account",
-    "log_out": "Log out",
+    "log_out": "Αποσύνδεση",
     "login_page": {
       "cancel": "Cancel",
-      "create_account": "Create account",
+      "create_account": "Δημιουργία λογαριασμού",
       "email": "Email",
-      "forgot_password": "Forgot your password?",
+      "forgot_password": "Ξεχάσατε τον κωδικό σας;",
       "guest_continue": "Continue",
-      "guest_title": "Continue as a guest",
+      "guest_title": "Συνέχεια ως επισκέπτης",
       "password": "Password",
       "sign_in": "Sign in",
       "submit": "Submit",
       "title": "Login"
     },
     "recover_password": {
-      "title": "Reset your password",
-      "subtext": "We will send you an email to reset your password",
-      "success": "We've sent you an email with a link to update your password."
+      "title": "Επαναφορά κωδικού πρόσβασης",
+      "subtext": "Θα σας στείλουμε email για επαναφορά του κωδικού σας",
+      "success": "Σας στείλαμε email με σύνδεσμο για ενημέρωση του κωδικού σας."
     },
     "register": {
-      "title": "Create account",
-      "first_name": "First name",
-      "last_name": "Last name",
+      "title": "Δημιουργία λογαριασμού",
+      "first_name": "Όνομα",
+      "last_name": "Επώνυμο",
       "email": "Email",
       "password": "Password",
       "submit": "Create"
     },
     "account": {
       "title": "Account",
-      "details": "Account details",
-      "view_addresses": "View addresses",
-      "return": "Return to Account details"
+      "details": "Στοιχεία λογαριασμού",
+      "view_addresses": "Προβολή διευθύνσεων",
+      "return": "Επιστροφή στα στοιχεία λογαριασμού"
     },
     "orders": {
-      "title": "Order history",
+      "title": "Ιστορικό παραγγελιών",
       "order_number": "Order",
-      "order_number_link": "Order number {{ number }}",
+      "order_number_link": "Παραγγελία αρ. {{ number }}",
       "date": "Date",
-      "payment_status": "Payment status",
-      "fulfillment_status": "Fulfillment status",
+      "payment_status": "Κατάσταση πληρωμής",
+      "fulfillment_status": "Κατάσταση αποστολής",
       "total": "Total",
-      "none": "You haven't placed any orders yet."
+      "none": "Δεν έχετε κάνει ακόμα καμία παραγγελία."
     },
     "order": {
       "title": "Order {{ name }}",
       "date_html": "Placed on {{ date }}",
-      "cancelled_html": "Order Cancelled on {{ date }}",
+      "cancelled_html": "Η παραγγελία ακυρώθηκε στις {{ date }}",
       "cancelled_reason": "Reason: {{ reason }}",
-      "billing_address": "Billing Address",
-      "payment_status": "Payment Status",
-      "shipping_address": "Shipping Address",
-      "fulfillment_status": "Fulfillment Status",
+      "billing_address": "Διεύθυνση χρέωσης",
+      "payment_status": "Κατάσταση πληρωμής",
+      "shipping_address": "Διεύθυνση αποστολής",
+      "fulfillment_status": "Κατάσταση αποστολής",
       "discount": "Discount",
       "shipping": "Shipping",
       "tax": "Tax",
@@ -499,46 +500,46 @@
       "quantity": "Quantity",
       "total": "Total",
       "fulfilled_at_html": "Fulfilled {{ date }}",
-      "track_shipment": "Track shipment",
+      "track_shipment": "Παρακολούθηση αποστολής",
       "subtotal": "Subtotal"
     },
     "addresses": {
       "title": "Addresses",
       "default": "Default",
-      "add_new": "Add a new address",
-      "edit_address": "Edit address",
-      "first_name": "First name",
-      "last_name": "Last name",
+      "add_new": "Προσθήκη νέας διεύθυνσης",
+      "edit_address": "Επεξεργασία διεύθυνσης",
+      "first_name": "Όνομα",
+      "last_name": "Επώνυμο",
       "company": "Company",
       "address1": "Address 1",
       "address2": "Address 2",
       "city": "City",
       "country": "Country/region",
       "province": "Province",
-      "zip": "Postal/ZIP code",
+      "zip": "Ταχυδρομικός κώδικας",
       "phone": "Phone",
-      "set_default": "Set as default address",
-      "add": "Add address",
-      "update": "Update address",
+      "set_default": "Ορισμός ως προεπιλεγμένης",
+      "add": "Προσθήκη διεύθυνσης",
+      "update": "Ενημέρωση διεύθυνσης",
       "cancel": "Cancel",
       "edit": "Edit",
       "delete": "Delete",
-      "delete_confirm": "Are you sure you wish to delete this address?"
+      "delete_confirm": "Θέλετε σίγουρα να διαγράψετε αυτήν τη διεύθυνση;"
     },
     "activate_account": {
-      "title": "Activate account",
-      "subtext": "Create your password to activate your account.",
+      "title": "Ενεργοποίηση λογαριασμού",
+      "subtext": "Δημιουργήστε κωδικό για να ενεργοποιήσετε τον λογαριασμό σας.",
       "password": "Password",
-      "password_confirm": "Confirm password",
-      "submit": "Activate account",
-      "cancel": "Decline invitation"
+      "password_confirm": "Επιβεβαίωση κωδικού",
+      "submit": "Ενεργοποίηση λογαριασμού",
+      "cancel": "Απόρριψη πρόσκλησης"
     },
     "reset_password": {
-      "title": "Reset account password",
-      "subtext": "Enter a new password",
+      "title": "Επαναφορά κωδικού λογαριασμού",
+      "subtext": "Εισαγάγετε νέο κωδικό",
       "password": "Password",
-      "password_confirm": "Confirm password",
-      "submit": "Reset password"
+      "password_confirm": "Επιβεβαίωση κωδικού",
+      "submit": "Επαναφορά κωδικού"
     }
   }
 }

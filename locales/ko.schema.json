@@ -37,7 +37,10 @@
     "secondary_background": "보조 배경",
     "accent": "강조 색상",
     "button_label": "버튼 레이블",
-    "background_gradient": "배경 그라데이션"
+    "background_gradient": "배경 그라데이션",
+    "favicon": "파비콘",
+    "favicon_image": "파비콘 이미지",
+    "favicon_info": "브라우저 탭과 북마크에 표시됩니다. 32 × 32px 이상의 정사각형 이미지를 사용하세요. 비워 두면 브랜드 설정의 파비콘이 사용됩니다."
   },
   "sections": {
     "groups": {
@@ -70,7 +73,7 @@
       "hide_newsletter_on_home_info": "홈페이지가 이미 자체 가입 챕터로 끝나는 경우에 사용하면 고객에게 양식이 하나만 표시됩니다.",
       "wordmark_text": "워드마크 텍스트",
       "wordmark_text_info": "저작권 표시 줄에도 사용됩니다. 스토어 이름을 사용하려면 비워 두세요.",
-      "enable_follow_on_shop": "Enable Follow on Shop"
+      "enable_follow_on_shop": "Follow on Shop 활성화"
     },
     "custom_liquid": {
       "name": "사용자 지정 Liquid",
@@ -117,10 +120,10 @@
       "button_style": "스타일",
       "style_primary": "기본",
       "style_secondary": "보조",
-      "button_label_1": "First button label",
-      "button_link_1": "First button link",
-      "button_label_2": "Second button label",
-      "button_link_2": "Second button link"
+      "button_label_1": "첫 번째 버튼 레이블",
+      "button_link_1": "첫 번째 버튼 링크",
+      "button_label_2": "두 번째 버튼 레이블",
+      "button_link_2": "두 번째 버튼 링크"
     },
     "ticker": {
       "name": "티커",
@@ -213,7 +216,9 @@
       "spec_value": "값",
       "custom_liquid": "사용자 지정 Liquid",
       "custom_liquid_label": "Liquid 코드",
-      "custom_liquid_info": "앱 스니펫이나 기타 Liquid 코드를 추가하세요."
+      "custom_liquid_info": "앱 스니펫이나 기타 Liquid 코드를 추가하세요.",
+      "prefer_rich_media": "동영상 또는 3D 모델 먼저 표시",
+      "prefer_rich_media_info": "제품에 동영상 또는 3D 모델이 있으면 기본 이미지를 대체합니다."
     },
     "label": {
       "name": "영양 정보 라벨",
@@ -229,7 +234,8 @@
       "row_other": "두 번째 열 값",
       "row_emphasis": "이 행 강조",
       "footnote": "각주",
-      "footnote_info": "확인할 수 있는 수치만 표시하세요."
+      "footnote_info": "확인할 수 있는 수치만 표시하세요.",
+      "caption": "표 제목"
     },
     "stacks": {
       "name": "제품 세트",
@@ -514,25 +520,25 @@
       "name": "컬렉션 배너"
     },
     "main_login": {
-      "name": "Customer login"
+      "name": "고객 로그인"
     },
     "main_register": {
-      "name": "Customer registration"
+      "name": "고객 등록"
     },
     "main_account": {
-      "name": "Customer account"
+      "name": "고객 계정"
     },
     "main_order": {
-      "name": "Customer order"
+      "name": "고객 주문"
     },
     "main_addresses": {
-      "name": "Customer addresses"
+      "name": "고객 주소"
     },
     "main_activate_account": {
-      "name": "Activate account"
+      "name": "계정 활성화"
     },
     "main_reset_password": {
-      "name": "Reset password"
+      "name": "비밀번호 재설정"
     }
   },
   "general": {

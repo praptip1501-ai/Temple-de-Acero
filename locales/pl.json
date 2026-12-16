@@ -60,12 +60,16 @@
     "comment_form_submit": "Opublikuj",
     "comment_form_title": "Dodaj komentarz",
     "comments_count": {
-      "one": "1 komentarz",
-      "other": "Komentarze: {{ count }}"
+      "one": "{{ count }} komentarz",
+      "few": "{{ count }} komentarze",
+      "many": "{{ count }} komentarzy",
+      "other": "{{ count }} komentarzy"
     },
     "no_articles": "Brak artykułów.",
     "articles_count": {
-      "one": "1 artykuł",
+      "one": "{{ count }} artykuł",
+      "few": "{{ count }} artykuły",
+      "many": "{{ count }} artykułów",
       "other": "{{ count }} artykułów"
     },
     "coming_soon": "Wkrótce",
@@ -94,12 +98,16 @@
     "empty": "Twój koszyk jest pusty.",
     "empty_description": "Wygląda na to, że nie dodano jeszcze żadnych produktów do koszyka.",
     "icon_label": {
-      "one": "Koszyk (1 pozycja)",
-      "other": "Koszyk (pozycje: {{ count }})"
+      "one": "Koszyk ({{ count }} produkt)",
+      "few": "Koszyk ({{ count }} produkty)",
+      "many": "Koszyk ({{ count }} produktów)",
+      "other": "Koszyk ({{ count }} produktów)"
     },
     "item_count": {
-      "one": "1 pozycja w koszyku",
-      "other": "Pozycje w koszyku: {{ count }}"
+      "one": "{{ count }} produkt w koszyku",
+      "few": "{{ count }} produkty w koszyku",
+      "many": "{{ count }} produktów w koszyku",
+      "other": "{{ count }} produktów w koszyku"
     },
     "item_removed": "Usunięto pozycję z koszyka",
     "updated": "Zaktualizowano koszyk",
@@ -120,8 +128,11 @@
     "total_label": "Szacowana suma",
     "drawer_count_unit": {
       "one": "produkt",
+      "few": "produkty",
+      "many": "produktów",
       "other": "produktów"
-    }
+    },
+    "taxes_included_shipping_at_checkout": "Podatek wliczony. Koszt wysyłki obliczany przy kasie."
   },
   "contact": {
     "order_number": "Numer zamówienia (opcjonalnie)",
@@ -217,8 +228,8 @@
     "added_to_cart": "Dodano do koszyka",
     "sold_out": "Wyprzedano",
     "description": "Opis",
-    "view_image": "View image: {{ title }}",
-    "image_zoom": "Expanded product image",
+    "view_image": "Zobacz obraz: {{ title }}",
+    "image_zoom": "Powiększony obraz produktu",
     "previous_media": "Poprzedni obraz",
     "next_media": "Następny obraz",
     "previous_video": "Poprzedni film",
@@ -253,17 +264,21 @@
     "results_heading": "Wyniki wyszukiwania",
     "view_all_results": "Wyświetl wszystkie wyniki",
     "results_count_announcement": {
-      "one": "Dostępny 1 wynik",
-      "other": "Dostępne wyniki: {{ count }}"
+      "one": "Dostępny {{ count }} wynik",
+      "few": "Dostępne {{ count }} wyniki",
+      "many": "Dostępnych {{ count }} wyników",
+      "other": "Dostępnych {{ count }} wyników"
     },
     "no_results_announcement": "Brak wyników dla: {{ terms }}",
     "results_for": "Liczba wyników dla {{ terms }}: {{ count }}",
     "no_results": "Brak wyników dla: {{ terms }}",
     "live_results_announcement": {
-      "one": "{{ count }} result found for {{ terms }}",
-      "other": "{{ count }} results found for {{ terms }}"
+      "one": "Znaleziono {{ count }} wynik dla {{ terms }}",
+      "few": "Znaleziono {{ count }} wyniki dla {{ terms }}",
+      "many": "Znaleziono {{ count }} wyników dla {{ terms }}",
+      "other": "Znaleziono {{ count }} wyników dla {{ terms }}"
     },
-    "live_no_results_announcement": "No results found for {{ terms }}",
+    "live_no_results_announcement": "Brak wyników dla {{ terms }}",
     "browse_heading": "Kupuj według celu",
     "no_results_hint": "Sprawdź pisownię, spróbuj szerszego hasła lub zacznij od celu.",
     "articles_heading": "Journal",
@@ -286,6 +301,8 @@
     "goals": {
       "products_count": {
         "one": "{{ count }} produkt",
+        "few": "{{ count }} produkty",
+        "many": "{{ count }} produktów",
         "other": "{{ count }} produktów"
       }
     },
@@ -345,8 +362,10 @@
     "no_collections": "Nie znaleziono kolekcji.",
     "no_products": "Brak produktów pasujących do wybranych filtrów.",
     "products_count": {
-      "one": "1 produkt",
-      "other": "Produkty: {{ count }}"
+      "one": "{{ count }} produkt",
+      "few": "{{ count }} produkty",
+      "many": "{{ count }} produktów",
+      "other": "{{ count }} produktów"
     },
     "filter": "Filtruj",
     "filters": "Filtry",
@@ -397,8 +416,10 @@
   },
   "filters": {
     "active_count": {
-      "one": "1 aktywny filtr",
-      "other": "Aktywne filtry: {{ count }}"
+      "one": "{{ count }} aktywny filtr",
+      "few": "{{ count }} aktywne filtry",
+      "many": "{{ count }} aktywnych filtrów",
+      "other": "{{ count }} aktywnych filtrów"
     }
   },
   "forms": {
@@ -408,9 +429,9 @@
     "char_limit_reached": "{{ limit }} / {{ limit }} znaków. To limit dla jednej wiadomości."
   },
   "localization": {
-    "form_label": "Region and language",
+    "form_label": "Region i język",
     "language": "Language",
-    "country_region_currency": "Country/region and currency",
+    "country_region_currency": "Kraj/region i waluta",
     "update_language": "Aktualizuj"
   },
   "home": {
@@ -439,57 +460,57 @@
   },
   "customer": {
     "account_fallback": "Account",
-    "log_out": "Log out",
+    "log_out": "Wyloguj się",
     "login_page": {
       "cancel": "Cancel",
-      "create_account": "Create account",
+      "create_account": "Utwórz konto",
       "email": "Email",
-      "forgot_password": "Forgot your password?",
+      "forgot_password": "Nie pamiętasz hasła?",
       "guest_continue": "Continue",
-      "guest_title": "Continue as a guest",
+      "guest_title": "Kontynuuj jako gość",
       "password": "Password",
       "sign_in": "Sign in",
       "submit": "Submit",
       "title": "Login"
     },
     "recover_password": {
-      "title": "Reset your password",
-      "subtext": "We will send you an email to reset your password",
-      "success": "We've sent you an email with a link to update your password."
+      "title": "Zresetuj hasło",
+      "subtext": "Wyślemy Ci e-mail umożliwiający zresetowanie hasła",
+      "success": "Wysłaliśmy Ci e-mail z linkiem do zmiany hasła."
     },
     "register": {
-      "title": "Create account",
-      "first_name": "First name",
-      "last_name": "Last name",
+      "title": "Utwórz konto",
+      "first_name": "Imię",
+      "last_name": "Nazwisko",
       "email": "Email",
       "password": "Password",
       "submit": "Create"
     },
     "account": {
       "title": "Account",
-      "details": "Account details",
-      "view_addresses": "View addresses",
-      "return": "Return to Account details"
+      "details": "Dane konta",
+      "view_addresses": "Zobacz adresy",
+      "return": "Wróć do danych konta"
     },
     "orders": {
-      "title": "Order history",
+      "title": "Historia zamówień",
       "order_number": "Order",
-      "order_number_link": "Order number {{ number }}",
+      "order_number_link": "Zamówienie nr {{ number }}",
       "date": "Date",
-      "payment_status": "Payment status",
-      "fulfillment_status": "Fulfillment status",
+      "payment_status": "Status płatności",
+      "fulfillment_status": "Status realizacji",
       "total": "Total",
-      "none": "You haven't placed any orders yet."
+      "none": "Nie złożono jeszcze żadnych zamówień."
     },
     "order": {
       "title": "Order {{ name }}",
       "date_html": "Placed on {{ date }}",
-      "cancelled_html": "Order Cancelled on {{ date }}",
+      "cancelled_html": "Zamówienie anulowane {{ date }}",
       "cancelled_reason": "Reason: {{ reason }}",
-      "billing_address": "Billing Address",
-      "payment_status": "Payment Status",
-      "shipping_address": "Shipping Address",
-      "fulfillment_status": "Fulfillment Status",
+      "billing_address": "Adres rozliczeniowy",
+      "payment_status": "Status płatności",
+      "shipping_address": "Adres wysyłki",
+      "fulfillment_status": "Status realizacji",
       "discount": "Discount",
       "shipping": "Shipping",
       "tax": "Tax",
@@ -499,46 +520,46 @@
       "quantity": "Quantity",
       "total": "Total",
       "fulfilled_at_html": "Fulfilled {{ date }}",
-      "track_shipment": "Track shipment",
+      "track_shipment": "Śledź przesyłkę",
       "subtotal": "Subtotal"
     },
     "addresses": {
       "title": "Addresses",
       "default": "Default",
-      "add_new": "Add a new address",
-      "edit_address": "Edit address",
-      "first_name": "First name",
-      "last_name": "Last name",
+      "add_new": "Dodaj nowy adres",
+      "edit_address": "Edytuj adres",
+      "first_name": "Imię",
+      "last_name": "Nazwisko",
       "company": "Company",
       "address1": "Address 1",
       "address2": "Address 2",
       "city": "City",
       "country": "Country/region",
       "province": "Province",
-      "zip": "Postal/ZIP code",
+      "zip": "Kod pocztowy",
       "phone": "Phone",
-      "set_default": "Set as default address",
-      "add": "Add address",
-      "update": "Update address",
+      "set_default": "Ustaw jako adres domyślny",
+      "add": "Dodaj adres",
+      "update": "Zaktualizuj adres",
       "cancel": "Cancel",
       "edit": "Edit",
       "delete": "Delete",
-      "delete_confirm": "Are you sure you wish to delete this address?"
+      "delete_confirm": "Czy na pewno chcesz usunąć ten adres?"
     },
     "activate_account": {
-      "title": "Activate account",
-      "subtext": "Create your password to activate your account.",
+      "title": "Aktywuj konto",
+      "subtext": "Utwórz hasło, aby aktywować konto.",
       "password": "Password",
-      "password_confirm": "Confirm password",
-      "submit": "Activate account",
-      "cancel": "Decline invitation"
+      "password_confirm": "Potwierdź hasło",
+      "submit": "Aktywuj konto",
+      "cancel": "Odrzuć zaproszenie"
     },
     "reset_password": {
-      "title": "Reset account password",
-      "subtext": "Enter a new password",
+      "title": "Zresetuj hasło do konta",
+      "subtext": "Wpisz nowe hasło",
       "password": "Password",
-      "password_confirm": "Confirm password",
-      "submit": "Reset password"
+      "password_confirm": "Potwierdź hasło",
+      "submit": "Zresetuj hasło"
     }
   }
 }

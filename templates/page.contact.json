@@ -96,7 +96,7 @@
         "batch": {
           "type": "promise",
           "settings": {
-            "icon": "shield",
+            "icon": "check",
             "title": "Quality guarantee",
             "text": "<p>Every product is crafted and inspected for lasting reliability.</p>"
           }

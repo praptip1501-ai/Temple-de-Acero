@@ -2,7 +2,7 @@
   Renders essential meta tags for SEO, Open Graph, Twitter Cards, structured data, and the page title.
   Automatically adapts og:type based on the current page type (product, article, or website).
   Adds noindex,follow robots directives for search, cart, 404, and tag-filtered collection pages.
-  Includes favicon from shop brand settings.
+  Includes the favicon from theme settings, falling back to the shop brand settings favicon.
 
   @example
   {% render 'meta-tags' %}
@@ -12,9 +12,11 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 
-{%- if shop.brand.favicon -%}
-  <link rel="icon" type="image/png" href="{{ shop.brand.favicon | image_url: width: 32, height: 32 }}">
-  <link rel="apple-touch-icon" href="{{ shop.brand.favicon | image_url: width: 180, height: 180 }}">
+{%- comment -%} Theme setting favicon (Theme settings > Favicon) wins; the brand settings favicon is the fallback. {%- endcomment -%}
+{%- assign favicon = settings.favicon | default: shop.brand.favicon -%}
+{%- if favicon != blank -%}
+  <link rel="icon" type="image/png" href="{{ favicon | image_url: width: 32, height: 32 }}">
+  <link rel="apple-touch-icon" href="{{ favicon | image_url: width: 180, height: 180 }}">
 {%- endif -%}
 
 {%- liquid

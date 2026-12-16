@@ -67,7 +67,23 @@
           {%- if option_style == 'cards' -%}
             {%- liquid
               assign value_id = option_id | append: '-' | append: forloop.index
-              assign card_image = value.variant.featured_media.preview_image | default: value.swatch.image
+              # Pick the photo with if/else rather than `default`, which some renderers (the theme editor preview) turn into text.
+              assign card_image = nil
+              if value.variant.featured_media != blank
+                # Read the photo from the product's own media (as the gallery thumbnails do) so every renderer resolves it.
+                assign card_media_id = value.variant.featured_media.id
+                for media in product.media
+                  if media.id == card_media_id
+                    assign card_image = media.preview_image
+                    break
+                  endif
+                endfor
+                if card_image == blank
+                  assign card_image = value.variant.featured_media.preview_image
+                endif
+              elsif value.swatch.image != blank
+                assign card_image = value.swatch.image
+              endif
             -%}
             <input
               id="{{ value_id }}"
@@ -80,7 +96,9 @@
             >
             <label for="{{ value_id }}" class="pdp-card{% unless value.available %} pdp-card--unavailable{% endunless %}">
               <span class="pdp-card__media" aria-hidden="true">
-                {{ card_image | image_url: width: 240 | image_tag: widths: '120,240', sizes: '64px', loading: 'lazy', alt: '', class: 'size-full object-cover' }}
+                {%- if card_image != blank -%}
+                  {{ card_image | image_url: width: 240 | image_tag: widths: '120,240', sizes: '64px', loading: 'lazy', alt: '', class: 'size-full object-cover' }}
+                {%- endif -%}
               </span>
               <span class="pdp-card__text">
                 <span class="pdp-card__name">{{ value | escape }}</span>

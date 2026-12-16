@@ -121,7 +121,8 @@
     "drawer_count_unit": {
       "one": "vare",
       "other": "varer"
-    }
+    },
+    "taxes_included_shipping_at_checkout": "Inklusive moms. Fragt beregnes ved betaling."
   },
   "contact": {
     "order_number": "Ordrenummer (valgfrit)",
@@ -217,8 +218,8 @@
     "added_to_cart": "Lagt i indkøbskurven",
     "sold_out": "Udsolgt",
     "description": "Beskrivelse",
-    "view_image": "View image: {{ title }}",
-    "image_zoom": "Expanded product image",
+    "view_image": "Se billede: {{ title }}",
+    "image_zoom": "Forstørret produktbillede",
     "previous_media": "Forrige billede",
     "next_media": "Næste billede",
     "previous_video": "Forrige video",
@@ -260,10 +261,10 @@
     "results_for": "{{ count }} resultater fundet for {{ terms }}",
     "no_results": "Ingen resultater fundet for {{ terms }}",
     "live_results_announcement": {
-      "one": "{{ count }} result found for {{ terms }}",
-      "other": "{{ count }} results found for {{ terms }}"
+      "one": "{{ count }} resultat fundet for {{ terms }}",
+      "other": "{{ count }} resultater fundet for {{ terms }}"
     },
-    "live_no_results_announcement": "No results found for {{ terms }}",
+    "live_no_results_announcement": "Ingen resultater fundet for {{ terms }}",
     "browse_heading": "Shop efter mål",
     "no_results_hint": "Tjek stavningen, prøv et bredere ord, eller start fra et mål.",
     "articles_heading": "Journal",
@@ -408,9 +409,9 @@
     "char_limit_reached": "{{ limit }} / {{ limit }} tegn. Det er grænsen for én besked."
   },
   "localization": {
-    "form_label": "Region and language",
+    "form_label": "Område og sprog",
     "language": "Language",
-    "country_region_currency": "Country/region and currency",
+    "country_region_currency": "Land/område og valuta",
     "update_language": "Opdater"
   },
   "home": {
@@ -439,57 +440,57 @@
   },
   "customer": {
     "account_fallback": "Account",
-    "log_out": "Log out",
+    "log_out": "Log ud",
     "login_page": {
       "cancel": "Cancel",
-      "create_account": "Create account",
+      "create_account": "Opret konto",
       "email": "Email",
-      "forgot_password": "Forgot your password?",
+      "forgot_password": "Har du glemt din adgangskode?",
       "guest_continue": "Continue",
-      "guest_title": "Continue as a guest",
+      "guest_title": "Fortsæt som gæst",
       "password": "Password",
       "sign_in": "Sign in",
       "submit": "Submit",
       "title": "Login"
     },
     "recover_password": {
-      "title": "Reset your password",
-      "subtext": "We will send you an email to reset your password",
-      "success": "We've sent you an email with a link to update your password."
+      "title": "Nulstil din adgangskode",
+      "subtext": "Vi sender dig en e-mail, så du kan nulstille din adgangskode",
+      "success": "Vi har sendt dig en e-mail med et link til at opdatere din adgangskode."
     },
     "register": {
-      "title": "Create account",
-      "first_name": "First name",
-      "last_name": "Last name",
+      "title": "Opret konto",
+      "first_name": "Fornavn",
+      "last_name": "Efternavn",
       "email": "Email",
       "password": "Password",
       "submit": "Create"
     },
     "account": {
       "title": "Account",
-      "details": "Account details",
-      "view_addresses": "View addresses",
-      "return": "Return to Account details"
+      "details": "Kontooplysninger",
+      "view_addresses": "Se adresser",
+      "return": "Tilbage til kontooplysninger"
     },
     "orders": {
-      "title": "Order history",
+      "title": "Ordrehistorik",
       "order_number": "Order",
-      "order_number_link": "Order number {{ number }}",
+      "order_number_link": "Ordrenummer {{ number }}",
       "date": "Date",
-      "payment_status": "Payment status",
-      "fulfillment_status": "Fulfillment status",
+      "payment_status": "Betalingsstatus",
+      "fulfillment_status": "Leveringsstatus",
       "total": "Total",
-      "none": "You haven't placed any orders yet."
+      "none": "Du har ikke afgivet nogen ordrer endnu."
     },
     "order": {
       "title": "Order {{ name }}",
       "date_html": "Placed on {{ date }}",
-      "cancelled_html": "Order Cancelled on {{ date }}",
+      "cancelled_html": "Ordre annulleret den {{ date }}",
       "cancelled_reason": "Reason: {{ reason }}",
-      "billing_address": "Billing Address",
-      "payment_status": "Payment Status",
-      "shipping_address": "Shipping Address",
-      "fulfillment_status": "Fulfillment Status",
+      "billing_address": "Faktureringsadresse",
+      "payment_status": "Betalingsstatus",
+      "shipping_address": "Leveringsadresse",
+      "fulfillment_status": "Leveringsstatus",
       "discount": "Discount",
       "shipping": "Shipping",
       "tax": "Tax",
@@ -499,46 +500,46 @@
       "quantity": "Quantity",
       "total": "Total",
       "fulfilled_at_html": "Fulfilled {{ date }}",
-      "track_shipment": "Track shipment",
+      "track_shipment": "Spor forsendelse",
       "subtotal": "Subtotal"
     },
     "addresses": {
       "title": "Addresses",
       "default": "Default",
-      "add_new": "Add a new address",
-      "edit_address": "Edit address",
-      "first_name": "First name",
-      "last_name": "Last name",
+      "add_new": "Tilføj en ny adresse",
+      "edit_address": "Rediger adresse",
+      "first_name": "Fornavn",
+      "last_name": "Efternavn",
       "company": "Company",
       "address1": "Address 1",
       "address2": "Address 2",
       "city": "City",
       "country": "Country/region",
       "province": "Province",
-      "zip": "Postal/ZIP code",
+      "zip": "Postnummer",
       "phone": "Phone",
-      "set_default": "Set as default address",
-      "add": "Add address",
-      "update": "Update address",
+      "set_default": "Angiv som standardadresse",
+      "add": "Tilføj adresse",
+      "update": "Opdater adresse",
       "cancel": "Cancel",
       "edit": "Edit",
       "delete": "Delete",
-      "delete_confirm": "Are you sure you wish to delete this address?"
+      "delete_confirm": "Er du sikker på, at du vil slette denne adresse?"
     },
     "activate_account": {
-      "title": "Activate account",
-      "subtext": "Create your password to activate your account.",
+      "title": "Aktivér konto",
+      "subtext": "Opret din adgangskode for at aktivere din konto.",
       "password": "Password",
-      "password_confirm": "Confirm password",
-      "submit": "Activate account",
-      "cancel": "Decline invitation"
+      "password_confirm": "Bekræft adgangskode",
+      "submit": "Aktivér konto",
+      "cancel": "Afvis invitation"
     },
     "reset_password": {
-      "title": "Reset account password",
-      "subtext": "Enter a new password",
+      "title": "Nulstil kontoens adgangskode",
+      "subtext": "Angiv en ny adgangskode",
       "password": "Password",
-      "password_confirm": "Confirm password",
-      "submit": "Reset password"
+      "password_confirm": "Bekræft adgangskode",
+      "submit": "Nulstil adgangskode"
     }
   }
 }

@@ -6,6 +6,7 @@
     {% render 'import-map' %}
     {% render 'meta-tags' %}
     {{ 'styles.min.css' | asset_url | stylesheet_tag: preload: true }}
+    {{ 'buy-it-now.css' | asset_url | stylesheet_tag }}
     {% render 'theme-styles' %}
 
 

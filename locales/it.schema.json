@@ -37,7 +37,10 @@
     "secondary_background": "Sfondo secondario",
     "accent": "Accento",
     "button_label": "Etichetta pulsante",
-    "background_gradient": "Sfumatura sfondo"
+    "background_gradient": "Sfumatura sfondo",
+    "favicon": "Favicon",
+    "favicon_image": "Immagine favicon",
+    "favicon_info": "Viene mostrata nelle schede e nei segnalibri del browser. Usa un'immagine quadrata di almeno 32 × 32 px. Se il campo è vuoto, viene usata la favicon delle impostazioni del brand."
   },
   "sections": {
     "groups": {
@@ -70,7 +73,7 @@
       "hide_newsletter_on_home_info": "Usala quando la home page termina già con un proprio capitolo di iscrizione, così i clienti vedono un solo modulo.",
       "wordmark_text": "Testo del logotipo",
       "wordmark_text_info": "Usato anche nella riga del copyright. Lascia vuoto per usare il nome del negozio.",
-      "enable_follow_on_shop": "Enable Follow on Shop"
+      "enable_follow_on_shop": "Attiva Follow on Shop"
     },
     "custom_liquid": {
       "name": "Liquid personalizzato",
@@ -117,10 +120,10 @@
       "button_style": "Stile",
       "style_primary": "Principale",
       "style_secondary": "Secondario",
-      "button_label_1": "First button label",
-      "button_link_1": "First button link",
-      "button_label_2": "Second button label",
-      "button_link_2": "Second button link"
+      "button_label_1": "Testo del primo pulsante",
+      "button_link_1": "Link del primo pulsante",
+      "button_label_2": "Testo del secondo pulsante",
+      "button_link_2": "Link del secondo pulsante"
     },
     "ticker": {
       "name": "Testo scorrevole",
@@ -213,7 +216,9 @@
       "spec_value": "Valore",
       "custom_liquid": "Liquid personalizzato",
       "custom_liquid_label": "Codice Liquid",
-      "custom_liquid_info": "Aggiungi snippet di app o altro codice Liquid."
+      "custom_liquid_info": "Aggiungi snippet di app o altro codice Liquid.",
+      "prefer_rich_media": "Mostra prima il video o il modello 3D",
+      "prefer_rich_media_info": "Se il prodotto ha un video o un modello 3D, questo sostituisce l'immagine principale."
     },
     "label": {
       "name": "Etichetta nutrizionale",
@@ -229,7 +234,8 @@
       "row_other": "Valore della seconda colonna",
       "row_emphasis": "Evidenzia questa riga",
       "footnote": "Nota a piè di pagina",
-      "footnote_info": "Mostra solo valori che puoi verificare."
+      "footnote_info": "Mostra solo valori che puoi verificare.",
+      "caption": "Titolo della tabella"
     },
     "stacks": {
       "name": "Set di prodotti",
@@ -514,25 +520,25 @@
       "name": "Banner collezioni"
     },
     "main_login": {
-      "name": "Customer login"
+      "name": "Accesso cliente"
     },
     "main_register": {
-      "name": "Customer registration"
+      "name": "Registrazione cliente"
     },
     "main_account": {
-      "name": "Customer account"
+      "name": "Account cliente"
     },
     "main_order": {
-      "name": "Customer order"
+      "name": "Ordine cliente"
     },
     "main_addresses": {
-      "name": "Customer addresses"
+      "name": "Indirizzi cliente"
     },
     "main_activate_account": {
-      "name": "Activate account"
+      "name": "Attiva account"
     },
     "main_reset_password": {
-      "name": "Reset password"
+      "name": "Reimposta password"
     }
   },
   "general": {

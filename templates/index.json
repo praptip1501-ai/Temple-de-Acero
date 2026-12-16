@@ -16,7 +16,8 @@
         "content_position": "bottom-start",
         "overlay": 70,
         "timestamp": "",
-        "next_label": ""
+        "next_label": "",
+        "image": "shopify://shop_images/tda-hero-dawn-gym.png"
       },
       "blocks": {
         "heading": {
@@ -29,7 +30,7 @@
         "text": {
           "type": "text",
           "settings": {
-            "text": "<p>Considered essentials designed to work cleanly from morning to night.</p>"
+            "text": "<p>Clean, honest formulas for strength, endurance and recovery, from the first rep to the last.</p>"
           }
         },
         "buttons": {
@@ -37,7 +38,7 @@
           "settings": {
             "label_1": "Shop the range",
             "link_1": "/collections/all",
-            "label_2": "Explore collections",
+            "label_2": "Shop by goal",
             "link_2": "/collections"
           }
         }
@@ -60,29 +61,29 @@
         "item-1": {
           "type": "item",
           "settings": {
-            "text": "Featured collection",
-            "link": ""
+            "text": "Strength",
+            "link": "/collections/strength"
           }
         },
         "item-2": {
           "type": "item",
           "settings": {
-            "text": "New arrivals",
-            "link": ""
+            "text": "Endurance",
+            "link": "/collections/endurance"
           }
         },
         "item-3": {
           "type": "item",
           "settings": {
-            "text": "Everyday essentials",
-            "link": ""
+            "text": "Recovery",
+            "link": "/collections/recovery"
           }
         },
         "item-4": {
           "type": "item",
           "settings": {
-            "text": "Curated sets",
-            "link": ""
+            "text": "Everyday",
+            "link": "/collections/everyday"
           }
         }
       },
@@ -100,32 +101,36 @@
         "color_scheme": "scheme-1",
         "timestamp": "",
         "heading": "Start here",
-        "intro": "<p>Three intentional details that anchor every piece from the start.</p>",
-        "next_label": ""
+        "intro": "<p>Three steps that shape every session, and the formulas built for each one.</p>",
+        "next_label": "",
+        "image": "shopify://shop_images/tda-prime-shaker-sunrise.png"
       },
       "blocks": {
         "step-1": {
           "type": "step",
           "settings": {
             "label": "01",
-            "heading": "Design",
-            "text": "<p>Clean proportions and purposeful construction built for daily use.</p>"
+            "heading": "Fuel",
+            "text": "<p>Pre-workout and hydration to start the session strong.</p>",
+            "image": "shopify://shop_images/tda-hydrate-sachets.png"
           }
         },
         "step-2": {
           "type": "step",
           "settings": {
             "label": "02",
-            "heading": "Craft",
-            "text": "<p>Finished in small runs with close attention to material weight and touch.</p>"
+            "heading": "Train",
+            "text": "<p>Protein and creatine to back every lift.</p>",
+            "image": "shopify://shop_images/tda-ignite-preworkout-scoop.png"
           }
         },
         "step-3": {
           "type": "step",
           "settings": {
             "label": "03",
-            "heading": "Utility",
-            "text": "<p>Made to pair effortlessly across the rest of your everyday routine.</p>"
+            "heading": "Recover",
+            "text": "<p>Recovery blends for the hours after training.</p>",
+            "image": "shopify://shop_images/tda-goal-everyday.png"
           }
         },
         "button": {
@@ -148,8 +153,8 @@
       "settings": {
         "color_scheme": "scheme-2",
         "timestamp": "",
-        "heading": "Shop by category",
-        "intro": "<p>Start with what fits your routine. Everything else follows.</p>",
+        "heading": "Shop by goal",
+        "intro": "<p>Start with what you are training for. Everything else follows.</p>",
         "show_count": false,
         "next_label": ""
       },
@@ -157,33 +162,37 @@
         "goal-1": {
           "type": "goal",
           "settings": {
-            "title": "Essentials",
-            "text": "Core pieces designed for dependable everyday use.",
-            "collection": ""
+            "title": "Strength",
+            "text": "Protein, creatine and pre-workout for heavy days.",
+            "collection": "strength",
+            "image": "shopify://shop_images/tda-goal-strength.png"
           }
         },
         "goal-2": {
           "type": "goal",
           "settings": {
-            "title": "Signature",
-            "text": "Flagship releases defined by form and longevity.",
-            "collection": ""
+            "title": "Endurance",
+            "text": "Carbs, electrolytes and BCAAs for long efforts.",
+            "collection": "endurance",
+            "image": "shopify://shop_images/tda-goal-endurance.png"
           }
         },
         "goal-3": {
           "type": "goal",
           "settings": {
-            "title": "New Arrivals",
-            "text": "The latest additions to the seasonal collection.",
-            "collection": ""
+            "title": "Recovery",
+            "text": "Blends for the hours after training and before sleep.",
+            "collection": "recovery",
+            "image": "shopify://shop_images/tda-goal-recovery.png"
           }
         },
         "goal-4": {
           "type": "goal",
           "settings": {
-            "title": "Accessories",
-            "text": "Practical companions for work, travel and home.",
-            "collection": ""
+            "title": "Everyday",
+            "text": "Greens, bars and gear for every day of the week.",
+            "collection": "everyday",
+            "image": "shopify://shop_images/tda-goal-everyday.png"
           }
         }
       },
@@ -200,8 +209,8 @@
         "color_scheme": "scheme-2",
         "timestamp": "",
         "heading": "The range",
-        "intro": "<p>Everything we make, laid out in one line.</p>",
-        "collection": "",
+        "intro": "<p>The everyday line, laid out in one place.</p>",
+        "collection": "everyday",
         "products_to_show": 8,
         "show_vendor": false,
         "view_all": "View all",
@@ -236,22 +245,22 @@
         "spec_1": {
           "type": "spec",
           "settings": {
-            "label": "Dimensions",
-            "value": "Compact profile"
+            "label": "Serving size",
+            "value": "1 scoop, 30 g"
           }
         },
         "spec_2": {
           "type": "spec",
           "settings": {
-            "label": "Materials",
-            "value": "Durable finish"
+            "label": "Protein",
+            "value": "24 g per serving"
           }
         },
         "spec_3": {
           "type": "spec",
           "settings": {
-            "label": "Care",
-            "value": "Built to last"
+            "label": "When to take",
+            "value": "Within an hour after training"
           }
         }
       },
@@ -266,7 +275,7 @@
         "spec_3"
       ],
       "settings": {
-        "product": "",
+        "product": "isolate-whey-protein",
         "image_position": "start",
         "show_detail": true,
         "color_scheme": "scheme-2",
@@ -281,46 +290,55 @@
         "r1": {
           "type": "row",
           "settings": {
-            "label": "Materials",
-            "ours": "Natural grain",
-            "other": "Synthetic mix",
+            "label": "Energy",
+            "ours": "112 kcal",
+            "other": "",
             "emphasis": true
           }
         },
         "r2": {
           "type": "row",
           "settings": {
-            "label": "Hardware",
-            "ours": "Machined alloy",
-            "other": "Cast plastic",
-            "emphasis": false
+            "label": "Protein",
+            "ours": "24 g",
+            "other": "",
+            "emphasis": true
           }
         },
         "r3": {
           "type": "row",
           "settings": {
-            "label": "Stitching",
-            "ours": "Reinforced",
-            "other": "Standard",
+            "label": "Carbohydrate",
+            "ours": "2 g",
+            "other": "",
             "emphasis": false
           }
         },
         "r4": {
           "type": "row",
           "settings": {
-            "label": "Packaging",
-            "ours": "Recyclable",
-            "other": "Mixed film",
+            "label": "Sugars",
+            "ours": "1 g",
+            "other": "",
             "emphasis": false
           }
         },
         "r5": {
           "type": "row",
           "settings": {
-            "label": "Origin",
-            "ours": "Small-batch",
-            "other": "Mass-market",
-            "emphasis": true
+            "label": "Fat",
+            "ours": "0.5 g",
+            "other": "",
+            "emphasis": false
+          }
+        },
+        "r6": {
+          "type": "row",
+          "settings": {
+            "label": "Sodium",
+            "ours": "90 mg",
+            "other": "",
+            "emphasis": false
           }
         }
       },
@@ -329,19 +347,21 @@
         "r2",
         "r3",
         "r4",
-        "r5"
+        "r5",
+        "r6"
       ],
       "settings": {
         "color_scheme": "scheme-3",
         "timestamp": "",
-        "heading": "Compare details",
-        "intro": "<p>Every detail listed plainly, side by side.</p>",
-        "serving": "Standard specification",
-        "column_ours": "Ours",
-        "show_other": true,
+        "heading": "What is in the scoop",
+        "intro": "<p>Isolate Whey Protein, listed plainly.</p>",
+        "serving": "Per serving (30 g)",
+        "column_ours": "Amount",
+        "show_other": false,
         "column_other": "Typical",
-        "footnote": "<p>Example comparison values. Replace with your own product specifications.</p>",
-        "next_label": ""
+        "footnote": "",
+        "next_label": "",
+        "caption": "Nutrition facts"
       }
     },
     "stacks": {
@@ -350,17 +370,24 @@
         "s1": {
           "type": "stack",
           "settings": {
-            "title": "The essentials set",
-            "text": "Core pieces designed to work together.",
-            "products": []
+            "title": "The strength stack",
+            "text": "Pre-workout, protein and creatine for heavy days.",
+            "products": [
+              "ignite-pre-workout",
+              "isolate-whey-protein",
+              "creatine-monohydrate"
+            ]
           }
         },
         "s2": {
           "type": "stack",
           "settings": {
-            "title": "The daily pair",
-            "text": "Two complementary favorites for a simpler routine.",
-            "products": []
+            "title": "The long-session pair",
+            "text": "Fuel and electrolytes for efforts over an hour.",
+            "products": [
+              "endurance-carb-gel",
+              "hydrate-electrolytes"
+            ]
           }
         }
       },
@@ -383,20 +410,20 @@
         "heading": {
           "type": "heading",
           "settings": {
-            "heading": "Built to last"
+            "heading": "Recovery starts tonight"
           }
         },
         "text": {
           "type": "text",
           "settings": {
-            "text": "<p>Made with enduring materials that earn their keep over years of use.</p>"
+            "text": "<p>Night Recover Blend, taken in the hour before sleep.</p>"
           }
         },
         "button": {
           "type": "button",
           "settings": {
-            "label": "Explore all",
-            "link": "/collections/all"
+            "label": "Shop recovery",
+            "link": "/collections/recovery"
           }
         }
       },
@@ -410,7 +437,8 @@
         "overlay": 15,
         "color_scheme": "scheme-1",
         "timestamp": "",
-        "next_label": ""
+        "next_label": "",
+        "image": "shopify://shop_images/tda-recover-night.png"
       }
     },
     "close": {

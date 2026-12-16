@@ -37,7 +37,10 @@
     "secondary_background": "サブ背景",
     "accent": "アクセント",
     "button_label": "ボタンラベル",
-    "background_gradient": "背景のグラデーション"
+    "background_gradient": "背景のグラデーション",
+    "favicon": "ファビコン",
+    "favicon_image": "ファビコン画像",
+    "favicon_info": "ブラウザのタブやブックマークに表示されます。32 × 32 px以上の正方形の画像を使用してください。空欄の場合は、ブランド設定のファビコンが使用されます。"
   },
   "sections": {
     "groups": {
@@ -70,7 +73,7 @@
       "hide_newsletter_on_home_info": "ホームページの最後にすでに独自の登録チャプターがある場合に使用すると、お客様に表示されるフォームが1つになります。",
       "wordmark_text": "ワードマークテキスト",
       "wordmark_text_info": "著作権表示行にも使用されます。ストア名を使用する場合は空欄のままにしてください。",
-      "enable_follow_on_shop": "Enable Follow on Shop"
+      "enable_follow_on_shop": "Follow on Shopを有効にする"
     },
     "custom_liquid": {
       "name": "カスタムLiquid",
@@ -117,10 +120,10 @@
       "button_style": "スタイル",
       "style_primary": "プライマリ",
       "style_secondary": "セカンダリ",
-      "button_label_1": "First button label",
-      "button_link_1": "First button link",
-      "button_label_2": "Second button label",
-      "button_link_2": "Second button link"
+      "button_label_1": "1つ目のボタンのラベル",
+      "button_link_1": "1つ目のボタンのリンク",
+      "button_label_2": "2つ目のボタンのラベル",
+      "button_link_2": "2つ目のボタンのリンク"
     },
     "ticker": {
       "name": "ティッカー",
@@ -213,7 +216,9 @@
       "spec_value": "値",
       "custom_liquid": "カスタムLiquid",
       "custom_liquid_label": "Liquidコード",
-      "custom_liquid_info": "アプリのスニペットやその他のLiquidコードを追加します。"
+      "custom_liquid_info": "アプリのスニペットやその他のLiquidコードを追加します。",
+      "prefer_rich_media": "動画または3Dモデルを先に表示",
+      "prefer_rich_media_info": "商品に動画または3Dモデルがある場合、メイン画像の代わりに表示されます。"
     },
     "label": {
       "name": "栄養成分表示",
@@ -229,7 +234,8 @@
       "row_other": "2列目の値",
       "row_emphasis": "この行を強調する",
       "footnote": "脚注",
-      "footnote_info": "確認できる数値のみを表示してください。"
+      "footnote_info": "確認できる数値のみを表示してください。",
+      "caption": "表のタイトル"
     },
     "stacks": {
       "name": "商品セット",
@@ -514,25 +520,25 @@
       "name": "コレクションバナー"
     },
     "main_login": {
-      "name": "Customer login"
+      "name": "顧客ログイン"
     },
     "main_register": {
-      "name": "Customer registration"
+      "name": "顧客登録"
     },
     "main_account": {
-      "name": "Customer account"
+      "name": "顧客アカウント"
     },
     "main_order": {
-      "name": "Customer order"
+      "name": "顧客の注文"
     },
     "main_addresses": {
-      "name": "Customer addresses"
+      "name": "顧客の住所"
     },
     "main_activate_account": {
-      "name": "Activate account"
+      "name": "アカウントを有効化"
     },
     "main_reset_password": {
-      "name": "Reset password"
+      "name": "パスワードをリセット"
     }
   },
   "general": {

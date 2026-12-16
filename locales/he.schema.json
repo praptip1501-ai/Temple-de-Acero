@@ -31,13 +31,16 @@
     "social_x": "X (Twitter)",
     "social_pinterest": "Pinterest",
     "social_strava": "Strava",
-    "border_radius": "Border radius",
+    "border_radius": "רדיוס מסגרת",
     "colors": "Colors",
     "fonts": "Fonts",
     "secondary_background": "רקע משני",
     "accent": "צבע הדגשה",
     "button_label": "תווית כפתור",
-    "background_gradient": "מעבר צבע ברקע"
+    "background_gradient": "מעבר צבע ברקע",
+    "favicon": "סמל אתר",
+    "favicon_image": "תמונת סמל אתר",
+    "favicon_info": "מוצג בכרטיסיות הדפדפן ובסימניות. יש להשתמש בתמונה ריבועית בגודל 32 × 32 פיקסלים לפחות. אם השדה ריק, ייעשה שימוש בסמל האתר מהגדרות המותג שלך."
   },
   "sections": {
     "groups": {
@@ -70,7 +73,7 @@
       "hide_newsletter_on_home_info": "כדאי להשתמש באפשרות זו כשדף הבית כבר מסתיים בפרק הרשמה משלו, כדי שהלקוחות יראו טופס אחד בלבד.",
       "wordmark_text": "טקסט לוגו מילולי",
       "wordmark_text_info": "משמש גם בשורת זכויות היוצרים. השאר ריק כדי להשתמש בשם החנות.",
-      "enable_follow_on_shop": "Enable Follow on Shop"
+      "enable_follow_on_shop": "הפעלת Follow on Shop"
     },
     "custom_liquid": {
       "name": "Liquid מותאם אישית",
@@ -117,10 +120,10 @@
       "button_style": "סגנון",
       "style_primary": "ראשי",
       "style_secondary": "משני",
-      "button_label_1": "First button label",
-      "button_link_1": "First button link",
-      "button_label_2": "Second button label",
-      "button_link_2": "Second button link"
+      "button_label_1": "תווית הכפתור הראשון",
+      "button_link_1": "קישור הכפתור הראשון",
+      "button_label_2": "תווית הכפתור השני",
+      "button_link_2": "קישור הכפתור השני"
     },
     "ticker": {
       "name": "סרט נע",
@@ -213,7 +216,9 @@
       "spec_value": "ערך",
       "custom_liquid": "Liquid מותאם אישית",
       "custom_liquid_label": "קוד Liquid",
-      "custom_liquid_info": "אפשר להוסיף קטעי קוד של אפליקציות או קוד Liquid אחר."
+      "custom_liquid_info": "אפשר להוסיף קטעי קוד של אפליקציות או קוד Liquid אחר.",
+      "prefer_rich_media": "הצגת סרטון או מודל תלת־ממדי קודם",
+      "prefer_rich_media_info": "כשיש למוצר סרטון או מודל תלת־ממדי, הוא מחליף את התמונה הראשית."
     },
     "label": {
       "name": "תווית תזונתית",
@@ -229,7 +234,8 @@
       "row_other": "ערך בעמודה השנייה",
       "row_emphasis": "הדגשת השורה הזו",
       "footnote": "הערת שוליים",
-      "footnote_info": "יש להציג רק נתונים שאפשר לאמת."
+      "footnote_info": "יש להציג רק נתונים שאפשר לאמת.",
+      "caption": "כותרת הטבלה"
     },
     "stacks": {
       "name": "ערכות מוצרים",
@@ -514,25 +520,25 @@
       "name": "באנר קולקציות"
     },
     "main_login": {
-      "name": "Customer login"
+      "name": "התחברות לקוח"
     },
     "main_register": {
-      "name": "Customer registration"
+      "name": "הרשמת לקוח"
     },
     "main_account": {
-      "name": "Customer account"
+      "name": "חשבון לקוח"
     },
     "main_order": {
-      "name": "Customer order"
+      "name": "הזמנת לקוח"
     },
     "main_addresses": {
-      "name": "Customer addresses"
+      "name": "כתובות לקוח"
     },
     "main_activate_account": {
-      "name": "Activate account"
+      "name": "הפעלת חשבון"
     },
     "main_reset_password": {
-      "name": "Reset password"
+      "name": "איפוס סיסמה"
     }
   },
   "general": {
@@ -550,14 +556,14 @@
     "size": "Size",
     "small": "Small",
     "style": "Style",
-    "text_style": "Text style",
+    "text_style": "סגנון טקסט",
     "transparent": "Transparent",
     "video": "Video",
     "alignment": "יישור",
     "none": "None",
     "medium": "Medium",
     "large": "Large",
-    "corner_radius": "Corner radius"
+    "corner_radius": "רדיוס פינות"
   },
   "direction": {
     "start": "התחלה",
@@ -574,13 +580,13 @@
     },
     "text_style": {
       "display": "Display",
-      "heading_xl": "Heading extra large",
-      "heading_lg": "Heading large",
-      "heading_md": "Heading medium",
-      "heading_sm": "Heading small",
-      "body_lg": "Body large",
+      "heading_xl": "כותרת גדולה במיוחד",
+      "heading_lg": "כותרת גדולה",
+      "heading_md": "כותרת בינונית",
+      "heading_sm": "כותרת קטנה",
+      "body_lg": "גוף טקסט גדול",
       "body": "Body",
-      "body_sm": "Body small",
+      "body_sm": "גוף טקסט קטן",
       "overline": "Overline"
     },
     "quantity_selector": {
@@ -609,16 +615,16 @@
     "container": "Container",
     "container_settings": {
       "fill": "Fill",
-      "fill_info": "Automatic keeps the existing background.",
+      "fill_info": "האפשרות האוטומטית שומרת על הרקע הקיים.",
       "fill_automatic": "Automatic",
-      "background_image": "Background image",
+      "background_image": "תמונת רקע",
       "padding": "Padding",
       "padding_small": "Small",
       "padding_medium": "Medium",
       "padding_large": "Large",
-      "padding_extra_large": "Extra large"
+      "padding_extra_large": "גדול במיוחד"
     },
-    "featured_collection": "Featured collection",
+    "featured_collection": "קולקציה מומלצת",
     "image": "Image",
     "link": "Link",
     "image_settings": {
@@ -630,15 +636,15 @@
     },
     "logo": "Logo",
     "logo_settings": {
-      "image": "Logo image",
-      "image_info": "Custom logo image for this placement.",
-      "height_info": "Only applied when the custom size option is selected.",
+      "image": "תמונת לוגו",
+      "image_info": "תמונת לוגו מותאמת למיקום הזה.",
+      "height_info": "חל רק כשנבחרת אפשרות הגודל המותאם.",
       "size": "Size",
       "size_small": "Small",
       "size_medium": "Medium",
       "size_large": "Large",
       "size_custom": "Custom",
-      "height": "Logo height"
+      "height": "גובה הלוגו"
     },
     "main_menu": "תפריט ראשי",
     "basic_menu": "תפריט בסיסי",
@@ -646,15 +652,15 @@
     "footer": "Footer",
     "menu_settings": {
       "menu": "Menu",
-      "menu_info": "Pick which navigation menu to display.",
-      "dropdown_color": "Dropdown color",
+      "menu_info": "יש לבחור איזה תפריט ניווט להציג.",
+      "dropdown_color": "צבע התפריט הנפתח",
       "mega_menu": "מגה-תפריט",
       "mega_menu_info": "פריטי תפריט עם רמה אחת של קישורי משנה פותחים חלונית ברוחב מלא עם טיפוגרפיה גדולה ותמונת תצוגה מקדימה. תפריטים עמוקים יותר שומרים על התפריט הנפתח הרגיל."
     },
     "card": "Card",
-    "product_card": "Product Card",
-    "collection_card": "Collection Card",
-    "article_card": "Article Card",
+    "product_card": "כרטיס מוצר",
+    "collection_card": "כרטיס קולקציה",
+    "article_card": "כרטיס כתבה",
     "text": "Text",
     "richtext": "טקסט עשיר",
     "video": "Video",
@@ -669,15 +675,15 @@
       "autoplay": "Autoplay",
       "loop": "Loop",
       "muted": "Muted",
-      "plays_inline": "Plays inline",
-      "pause_on_hover": "Pause on hover"
+      "plays_inline": "הפעלה בתוך הדף",
+      "pause_on_hover": "השהיה במעבר עכבר"
     },
     "pagination": "Pagination",
-    "predictive_search": "Predictive search",
+    "predictive_search": "חיפוש חזוי",
     "price": "Price",
-    "quantity_selector": "Quantity selector",
+    "quantity_selector": "בורר כמות",
     "quantity_selector_settings": {
-      "button_color": "Button color"
+      "button_color": "צבע הכפתור"
     },
     "variant_picker_settings": {
       "shape": "Shape",
@@ -685,20 +691,20 @@
       "shape_rounded": "Rounded",
       "shape_circle": "Circle"
     },
-    "variant_picker": "Variant picker",
+    "variant_picker": "בורר וריאציות",
     "gift_card": "כרטיס מתנה"
   },
   "typography": {
-    "primary_font": "Primary font",
-    "secondary_font": "Secondary font"
+    "primary_font": "גופן ראשי",
+    "secondary_font": "גופן משני"
   },
   "shopify_library": {
     "blocks": {
       "_quick_view": "תצוגה מהירה",
-      "article_card": "Article Card",
+      "article_card": "כרטיס כתבה",
       "card": "Card",
-      "collection_card": "Collection Card",
-      "product_card": "Product Card",
+      "collection_card": "כרטיס קולקציה",
+      "product_card": "כרטיס מוצר",
       "_quick_add_settings": {
         "primary": "Primary",
         "secondary": "Secondary",
@@ -729,7 +735,7 @@
     "general": {
       "alignment": "יישור",
       "color": "Color",
-      "corner_radius": "Corner radius",
+      "corner_radius": "רדיוס פינות",
       "default": "Default",
       "large": "Large",
       "none": "None",

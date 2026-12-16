@@ -93,7 +93,13 @@
                     </div>
                   {%- endif -%}
 
-                  <p class="m-0 text-xs text-[var(--scheme-muted)] text-pretty">{{ 'cart.taxes_and_shipping_at_checkout' | t }}</p>
+                  <p class="m-0 text-xs text-[var(--scheme-muted)] text-pretty">
+                    {%- if cart.taxes_included -%}
+                      {{- 'cart.taxes_included_shipping_at_checkout' | t -}}
+                    {%- else -%}
+                      {{- 'cart.taxes_and_shipping_at_checkout' | t -}}
+                    {%- endif -%}
+                  </p>
 
                   {% render 'cart-discount-code', cart_id: 'cart', input_id: 'cart-discount-input', class: 'pt-2' %}
 

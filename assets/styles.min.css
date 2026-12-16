@@ -305,6 +305,9 @@
   .inset-x-0 {
     inset-inline: 0;
   }
+  .inset-x-3 {
+    inset-inline: calc(var(--spacing) * 3);
+  }
   .inset-x-5 {
     inset-inline: calc(var(--spacing) * 5);
   }
@@ -1463,6 +1466,9 @@
   .bg-accent {
     background-color: var(--color-accent);
   }
+  .bg-black {
+    background-color: var(--color-black);
+  }
   .bg-black\/25 {
     background-color: color-mix(in srgb, #000 25%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
@@ -1546,25 +1552,10 @@
     --tw-gradient-from: var(--color-surface);
     --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
   }
-  .from-surface\/85 {
-    --tw-gradient-from: color-mix(in srgb, #1D2422 85%, transparent);
-    @supports (color: color-mix(in lab, red, red)) {
-      --tw-gradient-from: color-mix(in oklab, var(--color-surface) 85%, transparent);
-    }
-    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
-  }
   .via-\[var\(--scheme-bg\)\]\/40 {
     --tw-gradient-via: var(--scheme-bg);
     @supports (color: color-mix(in lab, red, red)) {
       --tw-gradient-via: color-mix(in oklab, var(--scheme-bg) 40%, transparent);
-    }
-    --tw-gradient-via-stops: var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-via) var(--tw-gradient-via-position), var(--tw-gradient-to) var(--tw-gradient-to-position);
-    --tw-gradient-stops: var(--tw-gradient-via-stops);
-  }
-  .via-surface\/25 {
-    --tw-gradient-via: color-mix(in srgb, #1D2422 25%, transparent);
-    @supports (color: color-mix(in lab, red, red)) {
-      --tw-gradient-via: color-mix(in oklab, var(--color-surface) 25%, transparent);
     }
     --tw-gradient-via-stops: var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-via) var(--tw-gradient-via-position), var(--tw-gradient-to) var(--tw-gradient-to-position);
     --tw-gradient-stops: var(--tw-gradient-via-stops);
@@ -3013,16 +3004,6 @@
       outline-color: var(--color-accent);
     }
   }
-  .aria-disabled\:pointer-events-none {
-    &[aria-disabled="true"] {
-      pointer-events: none;
-    }
-  }
-  .aria-disabled\:opacity-50 {
-    &[aria-disabled="true"] {
-      opacity: 50%;
-    }
-  }
   .aria-pressed\:bg-\[var\(--scheme-fg\)\] {
     &[aria-pressed="true"] {
       background-color: var(--scheme-fg);
@@ -4303,6 +4284,12 @@
   .\[\&_a\]\:underline-offset-4 {
     & a {
       text-underline-offset: 4px;
+    }
+  }
+  .\[\&_model-viewer\]\:size-full {
+    & model-viewer {
+      width: 100%;
+      height: 100%;
     }
   }
   .\[\&_p\]\:m-0 {

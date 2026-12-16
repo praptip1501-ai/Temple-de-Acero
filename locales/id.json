@@ -121,7 +121,8 @@
     "drawer_count_unit": {
       "one": "item",
       "other": "item"
-    }
+    },
+    "taxes_included_shipping_at_checkout": "Termasuk pajak. Biaya pengiriman dihitung saat checkout."
   },
   "contact": {
     "order_number": "Nomor pesanan (opsional)",
@@ -217,8 +218,8 @@
     "added_to_cart": "Ditambahkan ke keranjang",
     "sold_out": "Habis terjual",
     "description": "Deskripsi",
-    "view_image": "View image: {{ title }}",
-    "image_zoom": "Expanded product image",
+    "view_image": "Lihat gambar: {{ title }}",
+    "image_zoom": "Gambar produk diperbesar",
     "previous_media": "Gambar sebelumnya",
     "next_media": "Gambar berikutnya",
     "previous_video": "Video sebelumnya",
@@ -260,10 +261,10 @@
     "results_for": "{{ count }} hasil ditemukan untuk {{ terms }}",
     "no_results": "Tidak ada hasil yang ditemukan untuk {{ terms }}",
     "live_results_announcement": {
-      "one": "{{ count }} result found for {{ terms }}",
-      "other": "{{ count }} results found for {{ terms }}"
+      "one": "{{ count }} hasil untuk {{ terms }}",
+      "other": "{{ count }} hasil untuk {{ terms }}"
     },
-    "live_no_results_announcement": "No results found for {{ terms }}",
+    "live_no_results_announcement": "Tidak ada hasil untuk {{ terms }}",
     "browse_heading": "Belanja berdasarkan tujuan",
     "no_results_hint": "Periksa ejaan, coba kata yang lebih umum, atau mulai dari tujuan.",
     "articles_heading": "Journal",
@@ -408,9 +409,9 @@
     "char_limit_reached": "{{ limit }} / {{ limit }} karakter. Itu batas maksimal untuk satu pesan."
   },
   "localization": {
-    "form_label": "Region and language",
+    "form_label": "Wilayah dan bahasa",
     "language": "Language",
-    "country_region_currency": "Country/region and currency",
+    "country_region_currency": "Negara/wilayah dan mata uang",
     "update_language": "Perbarui"
   },
   "home": {
@@ -439,57 +440,57 @@
   },
   "customer": {
     "account_fallback": "Account",
-    "log_out": "Log out",
+    "log_out": "Keluar",
     "login_page": {
       "cancel": "Cancel",
-      "create_account": "Create account",
+      "create_account": "Buat akun",
       "email": "Email",
-      "forgot_password": "Forgot your password?",
+      "forgot_password": "Lupa kata sandi?",
       "guest_continue": "Continue",
-      "guest_title": "Continue as a guest",
+      "guest_title": "Lanjutkan sebagai tamu",
       "password": "Password",
       "sign_in": "Sign in",
       "submit": "Submit",
       "title": "Login"
     },
     "recover_password": {
-      "title": "Reset your password",
-      "subtext": "We will send you an email to reset your password",
-      "success": "We've sent you an email with a link to update your password."
+      "title": "Atur ulang kata sandi",
+      "subtext": "Kami akan mengirim email untuk mengatur ulang kata sandi Anda",
+      "success": "Kami telah mengirim email berisi tautan untuk memperbarui kata sandi Anda."
     },
     "register": {
-      "title": "Create account",
-      "first_name": "First name",
-      "last_name": "Last name",
+      "title": "Buat akun",
+      "first_name": "Nama depan",
+      "last_name": "Nama belakang",
       "email": "Email",
       "password": "Password",
       "submit": "Create"
     },
     "account": {
       "title": "Account",
-      "details": "Account details",
-      "view_addresses": "View addresses",
-      "return": "Return to Account details"
+      "details": "Detail akun",
+      "view_addresses": "Lihat alamat",
+      "return": "Kembali ke detail akun"
     },
     "orders": {
-      "title": "Order history",
+      "title": "Riwayat pesanan",
       "order_number": "Order",
-      "order_number_link": "Order number {{ number }}",
+      "order_number_link": "Nomor pesanan {{ number }}",
       "date": "Date",
-      "payment_status": "Payment status",
-      "fulfillment_status": "Fulfillment status",
+      "payment_status": "Status pembayaran",
+      "fulfillment_status": "Status pengiriman",
       "total": "Total",
-      "none": "You haven't placed any orders yet."
+      "none": "Anda belum melakukan pesanan."
     },
     "order": {
       "title": "Order {{ name }}",
       "date_html": "Placed on {{ date }}",
-      "cancelled_html": "Order Cancelled on {{ date }}",
+      "cancelled_html": "Pesanan dibatalkan pada {{ date }}",
       "cancelled_reason": "Reason: {{ reason }}",
-      "billing_address": "Billing Address",
-      "payment_status": "Payment Status",
-      "shipping_address": "Shipping Address",
-      "fulfillment_status": "Fulfillment Status",
+      "billing_address": "Alamat penagihan",
+      "payment_status": "Status pembayaran",
+      "shipping_address": "Alamat pengiriman",
+      "fulfillment_status": "Status pengiriman",
       "discount": "Discount",
       "shipping": "Shipping",
       "tax": "Tax",
@@ -499,46 +500,46 @@
       "quantity": "Quantity",
       "total": "Total",
       "fulfilled_at_html": "Fulfilled {{ date }}",
-      "track_shipment": "Track shipment",
+      "track_shipment": "Lacak kiriman",
       "subtotal": "Subtotal"
     },
     "addresses": {
       "title": "Addresses",
       "default": "Default",
-      "add_new": "Add a new address",
-      "edit_address": "Edit address",
-      "first_name": "First name",
-      "last_name": "Last name",
+      "add_new": "Tambahkan alamat baru",
+      "edit_address": "Edit alamat",
+      "first_name": "Nama depan",
+      "last_name": "Nama belakang",
       "company": "Company",
       "address1": "Address 1",
       "address2": "Address 2",
       "city": "City",
       "country": "Country/region",
       "province": "Province",
-      "zip": "Postal/ZIP code",
+      "zip": "Kode pos",
       "phone": "Phone",
-      "set_default": "Set as default address",
-      "add": "Add address",
-      "update": "Update address",
+      "set_default": "Jadikan alamat default",
+      "add": "Tambahkan alamat",
+      "update": "Perbarui alamat",
       "cancel": "Cancel",
       "edit": "Edit",
       "delete": "Delete",
-      "delete_confirm": "Are you sure you wish to delete this address?"
+      "delete_confirm": "Yakin ingin menghapus alamat ini?"
     },
     "activate_account": {
-      "title": "Activate account",
-      "subtext": "Create your password to activate your account.",
+      "title": "Aktifkan akun",
+      "subtext": "Buat kata sandi untuk mengaktifkan akun Anda.",
       "password": "Password",
-      "password_confirm": "Confirm password",
-      "submit": "Activate account",
-      "cancel": "Decline invitation"
+      "password_confirm": "Konfirmasi kata sandi",
+      "submit": "Aktifkan akun",
+      "cancel": "Tolak undangan"
     },
     "reset_password": {
-      "title": "Reset account password",
-      "subtext": "Enter a new password",
+      "title": "Atur ulang kata sandi akun",
+      "subtext": "Masukkan kata sandi baru",
       "password": "Password",
-      "password_confirm": "Confirm password",
-      "submit": "Reset password"
+      "password_confirm": "Konfirmasi kata sandi",
+      "submit": "Atur ulang kata sandi"
     }
   }
 }

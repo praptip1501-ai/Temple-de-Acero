@@ -8,6 +8,10 @@
 {%- liquid
   assign scheme = section.settings.color_scheme.id | default: 'scheme-3'
   assign show_other = section.settings.show_other
+  assign caption_text = section.settings.caption
+  if caption_text == blank
+    assign caption_text = 'sections.label.caption' | t
+  endif
 -%}
 
 <section
@@ -31,14 +35,14 @@
     <div class="label__panel md:col-span-7 md:col-start-6 border-[3px] border-current p-5 md:p-8">
       <table class="w-full border-collapse tabular-nums">
         <caption class="label__caption text-start pb-3">
-          <span class="block font-heading text-4xl md:text-5xl leading-none tracking-tight">{{ 'sections.label.caption' | t }}</span>
+          <span class="block font-heading text-4xl md:text-5xl leading-none tracking-tight">{{ caption_text | escape }}</span>
           {%- if section.settings.serving != blank -%}
             <span class="block pt-3 text-sm">{{ section.settings.serving | escape }}</span>
           {%- endif -%}
         </caption>
         <thead>
           <tr class="label__head border-t-[10px] border-current">
-            <th scope="col" class="py-2 text-start text-xs font-medium uppercase tracking-[0.18em]"><span class="sr-only">{{ 'sections.label.caption' | t }}</span></th>
+            <th scope="col" class="py-2 text-start text-xs font-medium uppercase tracking-[0.18em]"><span class="sr-only">{{ caption_text | escape }}</span></th>
             <th scope="col" class="py-2 ps-4 text-end text-xs font-semibold uppercase tracking-[0.18em]">{{ section.settings.column_ours | escape }}</th>
             {%- if show_other -%}
               <th scope="col" class="py-2 ps-4 text-end text-xs font-medium uppercase tracking-[0.18em] text-[var(--scheme-muted)]">{{ section.settings.column_other | escape }}</th>
@@ -94,6 +98,12 @@
       "id": "intro",
       "label": "t:sections.label.intro",
       "default": "<p>Nothing hidden behind a proprietary blend. Every figure, per serving.</p>"
+    },
+    {
+      "type": "text",
+      "id": "caption",
+      "label": "t:sections.label.caption",
+      "default": "Specifications comparison"
     },
     {
       "type": "text",

@@ -18,7 +18,7 @@
           "type": "brand",
           "settings": {
             "logo_height": 56,
-            "text": "<p>Thoughtfully crafted essentials built for everyday clarity and lasting utility.</p>",
+            "text": "<p>Clean, honest formulas and training gear for strength, endurance and recovery.</p>",
             "show_social": true
           }
         },
@@ -39,8 +39,8 @@
         "newsletter": {
           "type": "newsletter",
           "settings": {
-            "heading": "Notes from the studio",
-            "text": "<p>New releases, restocks and journal updates. Unsubscribe any time.</p>"
+            "heading": "Notes from the gym",
+            "text": "<p>New formulas, restocks and training notes. Unsubscribe any time.</p>"
           }
         }
       },
@@ -53,7 +53,7 @@
       "settings": {
         "color_scheme": "scheme-1",
         "show_wordmark": true,
-        "wordmark_text": "",
+        "wordmark_text": "ACERO",
         "show_localization": true,
         "show_payment_icons": true,
         "show_policies": true,

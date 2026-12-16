@@ -1,0 +1,79 @@
+{% doc %}
+  One product media of any type, filling its positioned parent: image (cover, honoring the focal point), uploaded video,
+  YouTube/Vimeo, or 3D model with a View in your space button. Used where a compact frame shows product media outside the
+  main gallery (quick view, product spotlight). Wrap the frames in <s-product-media> so 3D models load their viewer UI and
+  videos pause when a surrounding dialog closes.
+
+  @param {object} media - The product media.
+  @param {object} product - The product.
+  @param {string} [sizes] - Image sizes attribute. Default: '100vw'.
+  @param {string} [widths] - Image srcset widths. Default: '400,600,900,1200'.
+  @param {string} [loading] - 'lazy' (default) or 'eager'.
+
+  @example
+  {% render 'product-media-frame', media: product.featured_media, product: product, sizes: '50vw' %}
+{% enddoc %}
+{%- liquid
+  assign preview = media.preview_image
+  assign media_label = media.alt | default: preview.alt | default: product.title
+  assign focal_style = 'object-position: ' | append: preview.presentation.focal_point
+  assign sizes = sizes | default: '100vw'
+  assign widths = widths | default: '400,600,900,1200'
+  assign loading = loading | default: 'lazy'
+-%}
+{%- case media.media_type -%}
+  {%- when 'image' -%}
+    {{
+      media
+      | image_url: width: 1200
+      | image_tag:
+        widths: widths,
+        sizes: sizes,
+        loading: loading,
+        class: 'absolute inset-0 size-full object-cover',
+        style: focal_style,
+        alt: media_label
+    }}
+
+  {%- when 'video' -%}
+    {{
+      media
+      | video_tag:
+        image_size: '1200x',
+        controls: true,
+        preload: 'none',
+        playsinline: true,
+        class: 'absolute inset-0 size-full object-cover bg-black'
+    }}
+
+  {%- when 'external_video' -%}
+    {%- if media.host == 'youtube' -%}
+      {%- assign video_src = media | external_video_url: rel: 0, modestbranding: 1, enablejsapi: 1 -%}
+    {%- else -%}
+      {%- assign video_src = media | external_video_url -%}
+    {%- endif -%}
+    <iframe
+      src="{{ video_src }}"
+      title="{{ media_label | escape }}"
+      class="absolute inset-0 size-full border-0 bg-black"
+      loading="lazy"
+      allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+      allowfullscreen
+      data-product-media-iframe
+    ></iframe>
+
+  {%- when 'model' -%}
+    <div class="absolute inset-0 [&_model-viewer]:size-full">
+      {{ media | model_viewer_tag: image_size: '1200x', reveal: 'interaction', toggleable: true, data-model-id: media.id }}
+    </div>
+    <button
+      type="button"
+      class="absolute inset-x-3 bottom-3 inline-flex items-center justify-center min-h-11 px-4 text-xs font-medium uppercase tracking-[0.18em] border border-current bg-[var(--color-surface)] text-[var(--color-on-surface)] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
+      data-shopify-xr
+      data-shopify-model3d-id="{{ media.id }}"
+      data-shopify-title="{{ product.title | escape }}"
+      data-shopify-xr-hidden
+    >
+      {{ 'product.view_in_space' | t }}
+    </button>
+{%- endcase -%}

@@ -134,7 +134,8 @@
     "free_shipping_remaining_html": "You are <strong>{{ amount }}</strong> away from free shipping.",
     "free_shipping_unlocked": "Your order ships free.",
     "items_heading": "Items in your cart",
-    "summary_heading": "Order summary"
+    "summary_heading": "Order summary",
+    "taxes_included_shipping_at_checkout": "Tax included. Shipping calculated at checkout."
   },
   "contact": {
     "intro": "Questions about an order, sizing, or a specific product? Send us a message.",

@@ -1,11 +1,22 @@
 [
   {
     "name": "theme_info",
-    "theme_name": "Acero",
+    "theme_name": "Temple de Acero",
     "theme_version": "1.0.0",
     "theme_author": "Nonstop Infotech",
     "theme_documentation_url": "https://nonstop-infotect-pvt-ltd.gitbook.io/nonstop-infotect-pvt-ltd-docs",
     "theme_support_url": "https://nonstop-infotect-pvt-ltd.gitbook.io/nonstop-infotect-pvt-ltd-docs/support-and-diagnostics/support"
+  },
+  {
+    "name": "t:settings.favicon",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "t:settings.favicon_image",
+        "info": "t:settings.favicon_info"
+      }
+    ]
   },
   {
     "name": "t:settings.colors",
@@ -178,24 +189,81 @@
         "info": "t:settings.free_shipping_threshold_info",
         "default": 0
       },
-      { "type": "header", "content": "t:settings.cart_upsell" },
-      { "type": "checkbox", "id": "cart_upsell_enabled", "label": "t:settings.cart_upsell_enabled", "default": true },
-      { "type": "text", "id": "cart_upsell_heading", "label": "t:settings.cart_upsell_heading", "info": "t:settings.cart_upsell_heading_info" },
-      { "type": "collection", "id": "cart_upsell_collection", "label": "t:settings.cart_upsell_collection", "info": "t:settings.cart_upsell_collection_info" },
-      { "type": "range", "id": "cart_upsell_limit", "label": "t:settings.cart_upsell_limit", "min": 2, "max": 10, "step": 1, "default": 6 }
+      {
+        "type": "header",
+        "content": "t:settings.cart_upsell"
+      },
+      {
+        "type": "checkbox",
+        "id": "cart_upsell_enabled",
+        "label": "t:settings.cart_upsell_enabled",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "cart_upsell_heading",
+        "label": "t:settings.cart_upsell_heading",
+        "info": "t:settings.cart_upsell_heading_info"
+      },
+      {
+        "type": "collection",
+        "id": "cart_upsell_collection",
+        "label": "t:settings.cart_upsell_collection",
+        "info": "t:settings.cart_upsell_collection_info"
+      },
+      {
+        "type": "range",
+        "id": "cart_upsell_limit",
+        "label": "t:settings.cart_upsell_limit",
+        "min": 2,
+        "max": 10,
+        "step": 1,
+        "default": 6
+      }
     ]
   },
   {
     "name": "t:settings.social_media",
     "settings": [
-      { "type": "header", "content": "t:settings.social_accounts" },
-      { "type": "text", "id": "social_instagram_link", "label": "t:settings.social_instagram" },
-      { "type": "text", "id": "social_tiktok_link", "label": "t:settings.social_tiktok" },
-      { "type": "text", "id": "social_youtube_link", "label": "t:settings.social_youtube" },
-      { "type": "text", "id": "social_facebook_link", "label": "t:settings.social_facebook" },
-      { "type": "text", "id": "social_x_link", "label": "t:settings.social_x" },
-      { "type": "text", "id": "social_pinterest_link", "label": "t:settings.social_pinterest" },
-      { "type": "text", "id": "social_strava_link", "label": "t:settings.social_strava" }
+      {
+        "type": "header",
+        "content": "t:settings.social_accounts"
+      },
+      {
+        "type": "text",
+        "id": "social_instagram_link",
+        "label": "t:settings.social_instagram"
+      },
+      {
+        "type": "text",
+        "id": "social_tiktok_link",
+        "label": "t:settings.social_tiktok"
+      },
+      {
+        "type": "text",
+        "id": "social_youtube_link",
+        "label": "t:settings.social_youtube"
+      },
+      {
+        "type": "text",
+        "id": "social_facebook_link",
+        "label": "t:settings.social_facebook"
+      },
+      {
+        "type": "text",
+        "id": "social_x_link",
+        "label": "t:settings.social_x"
+      },
+      {
+        "type": "text",
+        "id": "social_pinterest_link",
+        "label": "t:settings.social_pinterest"
+      },
+      {
+        "type": "text",
+        "id": "social_strava_link",
+        "label": "t:settings.social_strava"
+      }
     ]
   }
 ]

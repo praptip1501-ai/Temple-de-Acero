@@ -66,7 +66,10 @@
     "secondary_background": "Secondary background",
     "accent": "Accent",
     "button_label": "Button label",
-    "background_gradient": "Background gradient"
+    "background_gradient": "Background gradient",
+    "favicon": "Favicon",
+    "favicon_image": "Favicon image",
+    "favicon_info": "Shown in browser tabs and bookmarks. Use a square image of at least 32 × 32 px. When empty, the favicon from your brand settings is used."
   },
   "variants": {
     "text_style": {
@@ -370,7 +373,9 @@
       "spec_value": "Value",
       "custom_liquid": "Custom Liquid",
       "custom_liquid_label": "Liquid code",
-      "custom_liquid_info": "Add app snippets or other Liquid code."
+      "custom_liquid_info": "Add app snippets or other Liquid code.",
+      "prefer_rich_media": "Show video or 3D model first",
+      "prefer_rich_media_info": "When the product has a video or 3D model, it replaces the main image."
     },
     "label": {
       "name": "Comparison table",
@@ -386,7 +391,8 @@
       "row_other": "Second column value",
       "row_emphasis": "Emphasize this row",
       "footnote": "Footnote",
-      "footnote_info": "Only show figures you can verify."
+      "footnote_info": "Only show figures you can verify.",
+      "caption": "Table title"
     },
     "stacks": {
       "name": "Curated sets",

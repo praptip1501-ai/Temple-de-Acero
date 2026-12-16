@@ -121,7 +121,8 @@
     "drawer_count_unit": {
       "one": "件商品",
       "other": "件商品"
-    }
+    },
+    "taxes_included_shipping_at_checkout": "含税。运费在结账时计算。"
   },
   "contact": {
     "order_number": "订单号（选填）",
@@ -217,8 +218,8 @@
     "added_to_cart": "已添加到购物车",
     "sold_out": "已售罄",
     "description": "描述",
-    "view_image": "View image: {{ title }}",
-    "image_zoom": "Expanded product image",
+    "view_image": "查看图片：{{ title }}",
+    "image_zoom": "放大的产品图片",
     "previous_media": "上一张图片",
     "next_media": "下一张图片",
     "previous_video": "上一个视频",
@@ -260,10 +261,10 @@
     "results_for": "找到 {{ count }} 个 {{ terms }} 的相关结果",
     "no_results": "未找到 {{ terms }} 的相关结果",
     "live_results_announcement": {
-      "one": "{{ count }} result found for {{ terms }}",
-      "other": "{{ count }} results found for {{ terms }}"
+      "one": "找到 {{ count }} 个“{{ terms }}”的结果",
+      "other": "找到 {{ count }} 个“{{ terms }}”的结果"
     },
-    "live_no_results_announcement": "No results found for {{ terms }}",
+    "live_no_results_announcement": "未找到“{{ terms }}”的结果",
     "browse_heading": "按目标选购",
     "no_results_hint": "请检查拼写、尝试更宽泛的词，或从目标开始浏览。",
     "articles_heading": "Journal",
@@ -408,9 +409,9 @@
     "char_limit_reached": "{{ limit }} / {{ limit }} 个字符。已达到单条消息上限。"
   },
   "localization": {
-    "form_label": "Region and language",
+    "form_label": "地区和语言",
     "language": "Language",
-    "country_region_currency": "Country/region and currency",
+    "country_region_currency": "国家/地区和币种",
     "update_language": "更新"
   },
   "home": {
@@ -439,57 +440,57 @@
   },
   "customer": {
     "account_fallback": "Account",
-    "log_out": "Log out",
+    "log_out": "退出",
     "login_page": {
       "cancel": "Cancel",
-      "create_account": "Create account",
+      "create_account": "创建账户",
       "email": "Email",
-      "forgot_password": "Forgot your password?",
+      "forgot_password": "忘记密码？",
       "guest_continue": "Continue",
-      "guest_title": "Continue as a guest",
+      "guest_title": "以访客身份继续",
       "password": "Password",
       "sign_in": "Sign in",
       "submit": "Submit",
       "title": "Login"
     },
     "recover_password": {
-      "title": "Reset your password",
-      "subtext": "We will send you an email to reset your password",
-      "success": "We've sent you an email with a link to update your password."
+      "title": "重置密码",
+      "subtext": "我们将向您发送一封重置密码的电子邮件",
+      "success": "我们已向您发送一封包含密码更新链接的电子邮件。"
     },
     "register": {
-      "title": "Create account",
-      "first_name": "First name",
-      "last_name": "Last name",
+      "title": "创建账户",
+      "first_name": "名字",
+      "last_name": "姓氏",
       "email": "Email",
       "password": "Password",
       "submit": "Create"
     },
     "account": {
       "title": "Account",
-      "details": "Account details",
-      "view_addresses": "View addresses",
-      "return": "Return to Account details"
+      "details": "账户详情",
+      "view_addresses": "查看地址",
+      "return": "返回账户详情"
     },
     "orders": {
-      "title": "Order history",
+      "title": "订单历史记录",
       "order_number": "Order",
-      "order_number_link": "Order number {{ number }}",
+      "order_number_link": "订单号 {{ number }}",
       "date": "Date",
-      "payment_status": "Payment status",
-      "fulfillment_status": "Fulfillment status",
+      "payment_status": "付款状态",
+      "fulfillment_status": "发货状态",
       "total": "Total",
-      "none": "You haven't placed any orders yet."
+      "none": "您尚未下过订单。"
     },
     "order": {
       "title": "Order {{ name }}",
       "date_html": "Placed on {{ date }}",
-      "cancelled_html": "Order Cancelled on {{ date }}",
+      "cancelled_html": "订单已于 {{ date }} 取消",
       "cancelled_reason": "Reason: {{ reason }}",
-      "billing_address": "Billing Address",
-      "payment_status": "Payment Status",
-      "shipping_address": "Shipping Address",
-      "fulfillment_status": "Fulfillment Status",
+      "billing_address": "账单地址",
+      "payment_status": "付款状态",
+      "shipping_address": "收货地址",
+      "fulfillment_status": "发货状态",
       "discount": "Discount",
       "shipping": "Shipping",
       "tax": "Tax",
@@ -499,46 +500,46 @@
       "quantity": "Quantity",
       "total": "Total",
       "fulfilled_at_html": "Fulfilled {{ date }}",
-      "track_shipment": "Track shipment",
+      "track_shipment": "跟踪货件",
       "subtotal": "Subtotal"
     },
     "addresses": {
       "title": "Addresses",
       "default": "Default",
-      "add_new": "Add a new address",
-      "edit_address": "Edit address",
-      "first_name": "First name",
-      "last_name": "Last name",
+      "add_new": "添加新地址",
+      "edit_address": "编辑地址",
+      "first_name": "名字",
+      "last_name": "姓氏",
       "company": "Company",
       "address1": "Address 1",
       "address2": "Address 2",
       "city": "City",
       "country": "Country/region",
       "province": "Province",
-      "zip": "Postal/ZIP code",
+      "zip": "邮政编码",
       "phone": "Phone",
-      "set_default": "Set as default address",
-      "add": "Add address",
-      "update": "Update address",
+      "set_default": "设为默认地址",
+      "add": "添加地址",
+      "update": "更新地址",
       "cancel": "Cancel",
       "edit": "Edit",
       "delete": "Delete",
-      "delete_confirm": "Are you sure you wish to delete this address?"
+      "delete_confirm": "确定要删除此地址吗？"
     },
     "activate_account": {
-      "title": "Activate account",
-      "subtext": "Create your password to activate your account.",
+      "title": "激活账户",
+      "subtext": "创建密码以激活您的账户。",
       "password": "Password",
-      "password_confirm": "Confirm password",
-      "submit": "Activate account",
-      "cancel": "Decline invitation"
+      "password_confirm": "确认密码",
+      "submit": "激活账户",
+      "cancel": "拒绝邀请"
     },
     "reset_password": {
-      "title": "Reset account password",
-      "subtext": "Enter a new password",
+      "title": "重置账户密码",
+      "subtext": "输入新密码",
       "password": "Password",
-      "password_confirm": "Confirm password",
-      "submit": "Reset password"
+      "password_confirm": "确认密码",
+      "submit": "重置密码"
     }
   }
 }

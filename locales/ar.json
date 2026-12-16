@@ -60,13 +60,21 @@
     "comment_form_submit": "نشر",
     "comment_form_title": "إضافة تعليق",
     "comments_count": {
+      "zero": "لا توجد تعليقات",
       "one": "تعليق واحد",
-      "other": "{{ count }} تعليقات"
+      "two": "تعليقان",
+      "few": "{{ count }} تعليقات",
+      "many": "{{ count }} تعليقًا",
+      "other": "{{ count }} تعليق"
     },
     "no_articles": "لا توجد مقالات بعد.",
     "articles_count": {
+      "zero": "لا توجد مقالات",
       "one": "مقال واحد",
-      "other": "{{ count }} مقالات"
+      "two": "مقالان",
+      "few": "{{ count }} مقالات",
+      "many": "{{ count }} مقالًا",
+      "other": "{{ count }} مقال"
     },
     "coming_soon": "قريبًا",
     "empty_cta": "تسوق المجموعة",
@@ -94,12 +102,20 @@
     "empty": "سلة التسوق فارغة.",
     "empty_description": "يبدو أنك لم تضف أي منتجات إلى سلتك بعد.",
     "icon_label": {
+      "zero": "سلة التسوق (لا توجد منتجات)",
       "one": "سلة التسوق (منتج واحد)",
-      "other": "سلة التسوق ({{ count }} منتجات)"
+      "two": "سلة التسوق (منتجان)",
+      "few": "سلة التسوق ({{ count }} منتجات)",
+      "many": "سلة التسوق ({{ count }} منتجًا)",
+      "other": "سلة التسوق ({{ count }} منتج)"
     },
     "item_count": {
+      "zero": "لا توجد منتجات في السلة",
       "one": "منتج واحد في السلة",
-      "other": "{{ count }} منتجات في السلة"
+      "two": "منتجان في السلة",
+      "few": "{{ count }} منتجات في السلة",
+      "many": "{{ count }} منتجًا في السلة",
+      "other": "{{ count }} منتج في السلة"
     },
     "item_removed": "تمت إزالة المنتج من السلة",
     "updated": "تم تحديث سلة التسوق",
@@ -119,9 +135,14 @@
     "note_accordion_label": "تعليمات خاصة",
     "total_label": "الإجمالي التقديري",
     "drawer_count_unit": {
+      "zero": "منتج",
       "one": "منتج",
-      "other": "منتجات"
-    }
+      "two": "منتج",
+      "few": "منتجات",
+      "many": "منتجًا",
+      "other": "منتج"
+    },
+    "taxes_included_shipping_at_checkout": "شامل الضريبة. يتم احتساب الشحن عند الدفع."
   },
   "contact": {
     "order_number": "رقم الطلب (اختياري)",
@@ -218,7 +239,7 @@
     "sold_out": "نفد من المخزون",
     "description": "الوصف",
     "view_image": "عرض الصورة: {{ title }}",
-    "image_zoom": "صورة المنتج المكبرة",
+    "image_zoom": "صورة المنتج المكبّرة",
     "previous_media": "الصورة السابقة",
     "next_media": "الصورة التالية",
     "previous_video": "الفيديو السابق",
@@ -253,15 +274,23 @@
     "results_heading": "نتائج البحث",
     "view_all_results": "عرض جميع النتائج",
     "results_count_announcement": {
-      "one": "نتيجة واحدة متاحة",
-      "other": "{{ count }} نتائج متاحة"
+      "zero": "لا توجد نتائج",
+      "one": "تتوفر نتيجة واحدة",
+      "two": "تتوفر نتيجتان",
+      "few": "تتوفر {{ count }} نتائج",
+      "many": "تتوفر {{ count }} نتيجة",
+      "other": "تتوفر {{ count }} نتيجة"
     },
     "no_results_announcement": "لم يتم العثور على نتائج لـ {{ terms }}",
     "results_for": "تم العثور على {{ count }} نتائج لـ {{ terms }}",
     "no_results": "لم يتم العثور على نتائج لـ {{ terms }}",
     "live_results_announcement": {
+      "zero": "لم يتم العثور على نتائج لـ {{ terms }}",
       "one": "تم العثور على نتيجة واحدة لـ {{ terms }}",
-      "other": "تم العثور على {{ count }} نتائج لـ {{ terms }}"
+      "two": "تم العثور على نتيجتين لـ {{ terms }}",
+      "few": "تم العثور على {{ count }} نتائج لـ {{ terms }}",
+      "many": "تم العثور على {{ count }} نتيجة لـ {{ terms }}",
+      "other": "تم العثور على {{ count }} نتيجة لـ {{ terms }}"
     },
     "live_no_results_announcement": "لم يتم العثور على نتائج لـ {{ terms }}",
     "browse_heading": "التسوق حسب الهدف",
@@ -285,8 +314,12 @@
     },
     "goals": {
       "products_count": {
-        "one": "{{ count }} منتج",
-        "other": "{{ count }} منتجات"
+        "zero": "لا توجد منتجات",
+        "one": "منتج واحد",
+        "two": "منتجان",
+        "few": "{{ count }} منتجات",
+        "many": "{{ count }} منتجًا",
+        "other": "{{ count }} منتج"
       }
     },
     "range": {
@@ -345,22 +378,26 @@
     "no_collections": "لم يتم العثور على مجموعات.",
     "no_products": "لم يتم العثور على منتجات.",
     "products_count": {
-      "one": "1 product",
-      "other": "{{ count }} products"
+      "zero": "لا توجد منتجات",
+      "one": "منتج واحد",
+      "two": "منتجان",
+      "few": "{{ count }} منتجات",
+      "many": "{{ count }} منتجًا",
+      "other": "{{ count }} منتج"
     },
     "filter": "Filter",
     "filters": "Filters",
-    "active_filters": "Active filters",
-    "clear_all": "Clear all",
+    "active_filters": "عوامل التصفية النشطة",
+    "clear_all": "مسح الكل",
     "remove_filter": "Remove {{ filter }}",
-    "show_results": "Show results",
+    "show_results": "عرض النتائج",
     "value_unavailable": "Unavailable",
-    "price_min": "Min price",
-    "price_max": "Max price",
+    "price_min": "أدنى سعر",
+    "price_max": "أعلى سعر",
     "price_to": "to",
     "sort_by": "Sort by",
     "filtering": {
-      "show_more": "Show more"
+      "show_more": "عرض المزيد"
     },
     "view_all": "عرض الكل",
     "view_grid": "شبكة",
@@ -397,8 +434,12 @@
   },
   "filters": {
     "active_count": {
-      "one": "1 active filter",
-      "other": "{{ count }} active filters"
+      "zero": "لا توجد عوامل تصفية نشطة",
+      "one": "عامل تصفية نشط واحد",
+      "two": "عاملا تصفية نشطان",
+      "few": "{{ count }} عوامل تصفية نشطة",
+      "many": "{{ count }} عامل تصفية نشطًا",
+      "other": "{{ count }} عامل تصفية نشط"
     }
   },
   "forms": {
@@ -410,7 +451,7 @@
   "localization": {
     "form_label": "المنطقة واللغة",
     "language": "اللغة",
-    "country_region_currency": "البلد/المنطقة والعملة",
+    "country_region_currency": "الدولة/المنطقة والعملة",
     "update_language": "تحديث"
   },
   "home": {
@@ -439,57 +480,57 @@
   },
   "customer": {
     "account_fallback": "Account",
-    "log_out": "Log out",
+    "log_out": "تسجيل الخروج",
     "login_page": {
       "cancel": "Cancel",
-      "create_account": "Create account",
+      "create_account": "إنشاء حساب",
       "email": "Email",
-      "forgot_password": "Forgot your password?",
+      "forgot_password": "هل نسيت كلمة المرور؟",
       "guest_continue": "Continue",
-      "guest_title": "Continue as a guest",
+      "guest_title": "المتابعة كضيف",
       "password": "Password",
       "sign_in": "Sign in",
       "submit": "Submit",
       "title": "Login"
     },
     "recover_password": {
-      "title": "Reset your password",
-      "subtext": "We will send you an email to reset your password",
-      "success": "We've sent you an email with a link to update your password."
+      "title": "إعادة تعيين كلمة المرور",
+      "subtext": "سنرسل إليك بريدًا إلكترونيًا لإعادة تعيين كلمة المرور",
+      "success": "أرسلنا إليك بريدًا إلكترونيًا يحتوي على رابط لتحديث كلمة المرور."
     },
     "register": {
-      "title": "Create account",
-      "first_name": "First name",
-      "last_name": "Last name",
+      "title": "إنشاء حساب",
+      "first_name": "الاسم الأول",
+      "last_name": "اسم العائلة",
       "email": "Email",
       "password": "Password",
       "submit": "Create"
     },
     "account": {
       "title": "Account",
-      "details": "Account details",
-      "view_addresses": "View addresses",
-      "return": "Return to Account details"
+      "details": "تفاصيل الحساب",
+      "view_addresses": "عرض العناوين",
+      "return": "العودة إلى تفاصيل الحساب"
     },
     "orders": {
-      "title": "Order history",
+      "title": "سجل الطلبات",
       "order_number": "Order",
-      "order_number_link": "Order number {{ number }}",
+      "order_number_link": "رقم الطلب {{ number }}",
       "date": "Date",
-      "payment_status": "Payment status",
-      "fulfillment_status": "Fulfillment status",
+      "payment_status": "حالة الدفع",
+      "fulfillment_status": "حالة التنفيذ",
       "total": "Total",
-      "none": "You haven't placed any orders yet."
+      "none": "لم تقدّم أي طلبات بعد."
     },
     "order": {
       "title": "Order {{ name }}",
       "date_html": "Placed on {{ date }}",
-      "cancelled_html": "Order Cancelled on {{ date }}",
+      "cancelled_html": "تم إلغاء الطلب في {{ date }}",
       "cancelled_reason": "Reason: {{ reason }}",
-      "billing_address": "Billing Address",
-      "payment_status": "Payment Status",
-      "shipping_address": "Shipping Address",
-      "fulfillment_status": "Fulfillment Status",
+      "billing_address": "عنوان الفوترة",
+      "payment_status": "حالة الدفع",
+      "shipping_address": "عنوان الشحن",
+      "fulfillment_status": "حالة التنفيذ",
       "discount": "Discount",
       "shipping": "Shipping",
       "tax": "Tax",
@@ -499,46 +540,46 @@
       "quantity": "Quantity",
       "total": "Total",
       "fulfilled_at_html": "Fulfilled {{ date }}",
-      "track_shipment": "Track shipment",
+      "track_shipment": "تتبّع الشحنة",
       "subtotal": "Subtotal"
     },
     "addresses": {
       "title": "Addresses",
       "default": "Default",
-      "add_new": "Add a new address",
-      "edit_address": "Edit address",
-      "first_name": "First name",
-      "last_name": "Last name",
+      "add_new": "إضافة عنوان جديد",
+      "edit_address": "تعديل العنوان",
+      "first_name": "الاسم الأول",
+      "last_name": "اسم العائلة",
       "company": "Company",
       "address1": "Address 1",
       "address2": "Address 2",
       "city": "City",
       "country": "Country/region",
       "province": "Province",
-      "zip": "Postal/ZIP code",
+      "zip": "الرمز البريدي",
       "phone": "Phone",
-      "set_default": "Set as default address",
-      "add": "Add address",
-      "update": "Update address",
+      "set_default": "تعيين كعنوان افتراضي",
+      "add": "إضافة عنوان",
+      "update": "تحديث العنوان",
       "cancel": "Cancel",
       "edit": "Edit",
       "delete": "Delete",
-      "delete_confirm": "Are you sure you wish to delete this address?"
+      "delete_confirm": "هل تريد بالتأكيد حذف هذا العنوان؟"
     },
     "activate_account": {
-      "title": "Activate account",
-      "subtext": "Create your password to activate your account.",
+      "title": "تفعيل الحساب",
+      "subtext": "أنشئ كلمة مرور لتفعيل حسابك.",
       "password": "Password",
-      "password_confirm": "Confirm password",
-      "submit": "Activate account",
-      "cancel": "Decline invitation"
+      "password_confirm": "تأكيد كلمة المرور",
+      "submit": "تفعيل الحساب",
+      "cancel": "رفض الدعوة"
     },
     "reset_password": {
-      "title": "Reset account password",
-      "subtext": "Enter a new password",
+      "title": "إعادة تعيين كلمة مرور الحساب",
+      "subtext": "أدخل كلمة مرور جديدة",
       "password": "Password",
-      "password_confirm": "Confirm password",
-      "submit": "Reset password"
+      "password_confirm": "تأكيد كلمة المرور",
+      "submit": "إعادة تعيين كلمة المرور"
     }
   }
 }

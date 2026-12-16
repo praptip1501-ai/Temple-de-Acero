@@ -37,7 +37,10 @@
     "secondary_background": "Tło dodatkowe",
     "accent": "Akcent",
     "button_label": "Etykieta przycisku",
-    "background_gradient": "Gradient tła"
+    "background_gradient": "Gradient tła",
+    "favicon": "Favikona",
+    "favicon_image": "Obraz favikony",
+    "favicon_info": "Wyświetlana na kartach przeglądarki i w zakładkach. Użyj kwadratowego obrazu o rozmiarze co najmniej 32 × 32 px. Jeśli pole jest puste, używana jest favikona z ustawień marki."
   },
   "sections": {
     "groups": {
@@ -70,7 +73,7 @@
       "hide_newsletter_on_home_info": "Użyj, gdy strona główna kończy się już własnym rozdziałem z zapisem, aby klienci widzieli tylko jeden formularz.",
       "wordmark_text": "Tekst logotypu",
       "wordmark_text_info": "Używany również w wierszu praw autorskich. Pozostaw puste, aby użyć nazwy sklepu.",
-      "enable_follow_on_shop": "Enable Follow on Shop"
+      "enable_follow_on_shop": "Włącz Follow on Shop"
     },
     "custom_liquid": {
       "name": "Niestandardowy kod Liquid",
@@ -117,10 +120,10 @@
       "button_style": "Styl",
       "style_primary": "Główny",
       "style_secondary": "Dodatkowy",
-      "button_label_1": "First button label",
-      "button_link_1": "First button link",
-      "button_label_2": "Second button label",
-      "button_link_2": "Second button link"
+      "button_label_1": "Etykieta pierwszego przycisku",
+      "button_link_1": "Link pierwszego przycisku",
+      "button_label_2": "Etykieta drugiego przycisku",
+      "button_link_2": "Link drugiego przycisku"
     },
     "ticker": {
       "name": "Przewijany pasek",
@@ -213,7 +216,9 @@
       "spec_value": "Wartość",
       "custom_liquid": "Niestandardowy kod Liquid",
       "custom_liquid_label": "Kod Liquid",
-      "custom_liquid_info": "Dodaj fragmenty kodu aplikacji lub inny kod Liquid."
+      "custom_liquid_info": "Dodaj fragmenty kodu aplikacji lub inny kod Liquid.",
+      "prefer_rich_media": "Najpierw pokaż film lub model 3D",
+      "prefer_rich_media_info": "Jeśli produkt ma film lub model 3D, zastępuje on główny obraz."
     },
     "label": {
       "name": "Etykieta wartości odżywczych",
@@ -229,7 +234,8 @@
       "row_other": "Wartość w drugiej kolumnie",
       "row_emphasis": "Wyróżnij ten wiersz",
       "footnote": "Przypis",
-      "footnote_info": "Pokazuj tylko dane, które możesz potwierdzić."
+      "footnote_info": "Pokazuj tylko dane, które możesz potwierdzić.",
+      "caption": "Tytuł tabeli"
     },
     "stacks": {
       "name": "Zestawy produktów",
@@ -514,25 +520,25 @@
       "name": "Baner kolekcji"
     },
     "main_login": {
-      "name": "Customer login"
+      "name": "Logowanie klienta"
     },
     "main_register": {
-      "name": "Customer registration"
+      "name": "Rejestracja klienta"
     },
     "main_account": {
-      "name": "Customer account"
+      "name": "Konto klienta"
     },
     "main_order": {
-      "name": "Customer order"
+      "name": "Zamówienie klienta"
     },
     "main_addresses": {
-      "name": "Customer addresses"
+      "name": "Adresy klienta"
     },
     "main_activate_account": {
-      "name": "Activate account"
+      "name": "Aktywacja konta"
     },
     "main_reset_password": {
-      "name": "Reset password"
+      "name": "Resetowanie hasła"
     }
   },
   "general": {

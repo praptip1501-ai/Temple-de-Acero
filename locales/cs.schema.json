@@ -37,7 +37,10 @@
     "secondary_background": "Sekundární pozadí",
     "accent": "Akcent",
     "button_label": "Popisek tlačítka",
-    "background_gradient": "Přechod pozadí"
+    "background_gradient": "Přechod pozadí",
+    "favicon": "Favicon",
+    "favicon_image": "Obrázek favicon",
+    "favicon_info": "Zobrazuje se na kartách prohlížeče a v záložkách. Použijte čtvercový obrázek o velikosti alespoň 32 × 32 px. Když pole zůstane prázdné, použije se favicon z nastavení vaší značky."
   },
   "sections": {
     "groups": {
@@ -70,7 +73,7 @@
       "hide_newsletter_on_home_info": "Použijte, když domovská stránka již končí vlastní kapitolou s přihlášením, aby zákazníci viděli jen jeden formulář.",
       "wordmark_text": "Text logotypu",
       "wordmark_text_info": "Používá se také v řádku autorských práv. Ponechte prázdné pro použití názvu obchodu.",
-      "enable_follow_on_shop": "Enable Follow on Shop"
+      "enable_follow_on_shop": "Povolit Follow on Shop"
     },
     "custom_liquid": {
       "name": "Vlastní Liquid",
@@ -117,10 +120,10 @@
       "button_style": "Styl",
       "style_primary": "Primární",
       "style_secondary": "Sekundární",
-      "button_label_1": "First button label",
-      "button_link_1": "First button link",
-      "button_label_2": "Second button label",
-      "button_link_2": "Second button link"
+      "button_label_1": "Text prvního tlačítka",
+      "button_link_1": "Odkaz prvního tlačítka",
+      "button_label_2": "Text druhého tlačítka",
+      "button_link_2": "Odkaz druhého tlačítka"
     },
     "ticker": {
       "name": "Běžící pás",
@@ -213,7 +216,9 @@
       "spec_value": "Hodnota",
       "custom_liquid": "Vlastní Liquid",
       "custom_liquid_label": "Kód Liquid",
-      "custom_liquid_info": "Přidejte úryvky kódu aplikací nebo jiný kód Liquid."
+      "custom_liquid_info": "Přidejte úryvky kódu aplikací nebo jiný kód Liquid.",
+      "prefer_rich_media": "Nejdřív zobrazit video nebo 3D model",
+      "prefer_rich_media_info": "Pokud má produkt video nebo 3D model, nahradí hlavní obrázek."
     },
     "label": {
       "name": "Nutriční štítek",
@@ -229,7 +234,8 @@
       "row_other": "Hodnota ve druhém sloupci",
       "row_emphasis": "Zvýraznit tento řádek",
       "footnote": "Poznámka pod čarou",
-      "footnote_info": "Uvádějte jen údaje, které můžete ověřit."
+      "footnote_info": "Uvádějte jen údaje, které můžete ověřit.",
+      "caption": "Název tabulky"
     },
     "stacks": {
       "name": "Sady produktů",
@@ -514,25 +520,25 @@
       "name": "Banner kolekcí"
     },
     "main_login": {
-      "name": "Customer login"
+      "name": "Přihlášení zákazníka"
     },
     "main_register": {
-      "name": "Customer registration"
+      "name": "Registrace zákazníka"
     },
     "main_account": {
-      "name": "Customer account"
+      "name": "Zákaznický účet"
     },
     "main_order": {
-      "name": "Customer order"
+      "name": "Objednávka zákazníka"
     },
     "main_addresses": {
-      "name": "Customer addresses"
+      "name": "Adresy zákazníka"
     },
     "main_activate_account": {
-      "name": "Activate account"
+      "name": "Aktivace účtu"
     },
     "main_reset_password": {
-      "name": "Reset password"
+      "name": "Obnovení hesla"
     }
   },
   "general": {
