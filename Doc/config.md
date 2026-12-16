@@ -19,7 +19,7 @@ Complete technical reference for all **3 files** in `config/`: `settings_schema.
 | `theme_version` | `1.0.0` | Semantic version used by `shopify theme package` |
 | `theme_author` | `Acero` | Developer / studio name |
 | `theme_documentation_url` | `https://github.com/praptip1501-ai/Temple-de-Acero/blob/main/Temple-de-Acero.md` | Required public Help Center URL (host externally outside private repos) |
-| `theme_support_url` | `https://github.com/praptip1501-ai/Temple-de-Acero/blob/main/Temple-de-Acero.md` | Required public merchant support contact URL (or use `theme_support_email`, never both) |
+| `theme_support_url` | `https://www.nonstopinfotech.com/contact-us/` | Required public merchant support contact URL (or use `theme_support_email`, never both) |
 
 ### Global Theme Editor Settings Panels
 
