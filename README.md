@@ -2,8 +2,6 @@
 
 **Acero** is a modern editorial Shopify Online Store 2.0 theme built with a full sections-everywhere architecture, native `color_scheme_group` support, modular ES module web components, and WCAG-focused accessibility and RTL internationalization.
 
-For the complete merchant setup and customization guide, see [Temple-de-Acero.md](./Temple-de-Acero.md).
-
 ---
 
 ## Overview & Key Capabilities
