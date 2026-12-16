@@ -16,3 +16,9 @@ Complete documentation for the **Acero** Shopify Online Store 2.0 theme, organiz
 | [Snippets (`snippets/`)](./snippet.md) | All 45 Liquid helpers with `@param` signatures and callers |
 | [Assets (`assets/`)](./asset.md) | All 40 JS modules, 24 stylesheets, and 28 inline SVG icons |
 | [Locales (`locales/`)](./locale.md) | All 35 storefront locales, 22 schema locales, and RTL architecture |
+
+---
+
+## Need Help?
+- **Theme Support:** [https://www.nonstopinfotech.com/contact-us/](https://www.nonstopinfotech.com/contact-us/)
+- **Support Scope & Changelog:** See [Merchant Help Center](./merchant-guide.md#6-support-policy--changelog)
