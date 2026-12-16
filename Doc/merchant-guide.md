@@ -32,6 +32,7 @@
 See [`section.md`](./section.md), [`block.md`](./block.md), and [`template.md`](./template.md) for full setting-by-setting details across all 40 sections, 22 blocks, and 22 templates (including Classic & New Customer Accounts, Collection Filters, Quick View, Video Reels, Specification Lists, Comparison Tables, Curated Sets, and Gift Cards).
 
 ## 6. Support Policy & Changelog
+- **Support Portal:** [https://nonstop-infotect-pvt-ltd.gitbook.io/nonstop-infotect-pvt-ltd-docs/support](https://nonstop-infotect-pvt-ltd.gitbook.io/nonstop-infotect-pvt-ltd-docs/support) (Email: `vaibhavlonbale.nonstop@gmail.com` · Web: [nonstopinfotech.com/contact-us](https://www.nonstopinfotech.com/contact-us/))
 - **Standard Support Covers:** Built-in setup guidance and bug fixes for unmodified Acero v1.0.0 code across current Chrome, Safari, Firefox, and Edge releases.
 - **Outside Standard Support:** Custom Liquid/CSS/JS changes, third-party apps, and store catalog entry.
-- **v1.0.0:** Initial Theme Store release.
+- **v1.0.0:** Initial Theme Store release by **Nonstop Infotech**.

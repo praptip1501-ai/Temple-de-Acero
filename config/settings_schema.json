@@ -3,9 +3,9 @@
     "name": "theme_info",
     "theme_name": "Acero",
     "theme_version": "1.0.0",
-    "theme_author": "Acero",
+    "theme_author": "Nonstop Infotech",
     "theme_documentation_url": "https://nonstop-infotect-pvt-ltd.gitbook.io/nonstop-infotect-pvt-ltd-docs",
-    "theme_support_url": "https://www.nonstopinfotech.com/contact-us/"
+    "theme_support_url": "https://nonstop-infotect-pvt-ltd.gitbook.io/nonstop-infotect-pvt-ltd-docs/support"
   },
   {
     "name": "t:settings.colors",

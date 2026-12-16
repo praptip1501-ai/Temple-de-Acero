@@ -46,5 +46,5 @@
 - **Theme Check:** Configured via `.theme-check.yml`.
 - **Installation:** Upload `Acero-1.0.0.zip` in **Shopify Admin → Online Store → Themes → Add theme → Upload zip file**, or connect the repository via Shopify CLI (`shopify theme dev` / `shopify theme push`).
 - **Documentation:** [https://nonstop-infotect-pvt-ltd.gitbook.io/nonstop-infotect-pvt-ltd-docs](https://nonstop-infotect-pvt-ltd.gitbook.io/nonstop-infotect-pvt-ltd-docs) (`Doc/`)
-- **Support:** [https://www.nonstopinfotech.com/contact-us/](https://www.nonstopinfotech.com/contact-us/)
-- **Theme Metadata:** Configured in `config/settings_schema.json` under `theme_info` (`Acero` v1.0.0).
+- **Support Portal:** [https://nonstop-infotect-pvt-ltd.gitbook.io/nonstop-infotect-pvt-ltd-docs/support](https://nonstop-infotect-pvt-ltd.gitbook.io/nonstop-infotect-pvt-ltd-docs/support) (`vaibhavlonbale.nonstop@gmail.com` · [Contact Form](https://www.nonstopinfotech.com/contact-us/))
+- **Theme Metadata:** Configured in `config/settings_schema.json` under `theme_info` (`Acero` v1.0.0 by **Nonstop Infotech**).
