@@ -9,10 +9,10 @@
   assign per_page = section.settings.products_per_page | default: 16
   if section.settings.columns_desktop == '3'
     assign grid_cols = 'lg:grid-cols-3'
-    assign product_sizes = '(min-width: 1800px) 575px, (min-width: 1024px) 31vw, (min-width: 640px) 46vw, 92vw'
+    assign product_sizes = '(min-width: 1800px) 575px, (min-width: 1024px) 31vw, (min-width: 640px) 46vw, 46vw'
   else
     assign grid_cols = 'lg:grid-cols-4'
-    assign product_sizes = '(min-width: 1800px) 430px, (min-width: 1024px) 23vw, (min-width: 640px) 46vw, 92vw'
+    assign product_sizes = '(min-width: 1800px) 430px, (min-width: 1024px) 23vw, (min-width: 640px) 46vw, 46vw'
   endif
   assign filter_style = section.settings.filter_style | default: 'sidebar'
   assign use_sidebar = false
@@ -133,7 +133,7 @@
             {%- if collection.products.size > 0 -%}
               <h2 class="sr-only">{{ 'collections.products_heading' | t }}</h2>
               <div>
-                <ul id="product-grid" role="list" class="m-0 p-0 list-none grid grid-cols-1 sm:grid-cols-2 {{ grid_cols }} gap-x-4 md:gap-x-6 gap-y-12 md:gap-y-16 stagger-fade-in">
+                <ul id="product-grid" role="list" class="m-0 p-0 list-none grid grid-cols-2 {{ grid_cols }} gap-x-4 md:gap-x-6 gap-y-12 md:gap-y-16 stagger-fade-in">
                   {%- for product in collection.products -%}
                     {%- liquid
                       if forloop.index <= 4

@@ -21,32 +21,32 @@
         "goal-1": {
           "type": "goal",
           "settings": {
-            "collection": "",
-            "title": "Essentials",
+            "collection": "strength",
+            "title": "",
             "timestamp": ""
           }
         },
         "goal-2": {
           "type": "goal",
           "settings": {
-            "collection": "",
-            "title": "Signature",
+            "collection": "endurance",
+            "title": "",
             "timestamp": ""
           }
         },
         "goal-3": {
           "type": "goal",
           "settings": {
-            "collection": "",
-            "title": "New Arrivals",
+            "collection": "recovery",
+            "title": "",
             "timestamp": ""
           }
         },
         "goal-4": {
           "type": "goal",
           "settings": {
-            "collection": "",
-            "title": "Accessories",
+            "collection": "everyday",
+            "title": "",
             "timestamp": ""
           }
         }
@@ -60,7 +60,9 @@
     },
     "main": {
       "type": "main-collection",
-      "settings": {}
+      "settings": {
+        "color_scheme": "scheme-1"
+      }
     },
     "assurance": {
       "type": "assurance",
@@ -106,7 +108,7 @@
       ],
       "settings": {
         "label": "Before you buy",
-        "color_scheme": "scheme-3"
+        "color_scheme": "scheme-1"
       }
     }
   },
